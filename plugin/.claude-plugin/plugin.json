@@ -1,7 +1,7 @@
 {
   "name": "sommelier",
   "displayName": "sommelier",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared, weekly-refreshed knowledge base; your choices, rules and logs stay in your own folder.",
   "author": {
     "name": "agent-sommelier",
@@ -9,19 +9,31 @@
   },
   "homepage": "https://github.com/agent-sommelier/sommelier",
   "repository": "https://github.com/agent-sommelier/sommelier",
-  "keywords": ["skills", "plugins", "mcp", "recommendation", "knowledge-base", "korean"],
+  "keywords": [
+    "skills",
+    "plugins",
+    "mcp",
+    "recommendation",
+    "knowledge-base",
+    "korean"
+  ],
   "engines": {
     "claude-code": ">=2.1.323"
   },
   "network": {
-    "hosts": ["github.com", "raw.githubusercontent.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"]
+    "hosts": [
+      "github.com",
+      "raw.githubusercontent.com",
+      "objects.githubusercontent.com",
+      "release-assets.githubusercontent.com"
+    ]
   },
   "userConfig": {
     "python": {
       "type": "string",
       "title": "Python command",
-      "description": "Interpreter the hooks run (3.9+). macOS/Linux: python3. Windows: the full path of python.exe (python3 there is usually the Microsoft Store stub) or py. The setup skill finds the right value.",
-      "default": "python3"
+      "description": "Full path of the Python 3.9+ interpreter the hooks run. Print it with: py -c \"import sys;print(sys.executable)\" (Windows) or python3 -c \"import sys;print(sys.executable)\" (macOS, Linux). A bare name such as python3 depends on PATH (the Microsoft Store stub on Windows, the developer-tools shim for macOS apps). The setup skill checks and saves it.",
+      "required": true
     },
     "root": {
       "type": "directory",
@@ -34,5 +46,6 @@
       "description": "Show up to 3 matching entries under prompts that start a new kind of work (off = lookups only when Claude decides to).",
       "default": true
     }
-  }
+  },
+  "license": "MIT"
 }

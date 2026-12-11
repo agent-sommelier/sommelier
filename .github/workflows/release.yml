@@ -1,10 +1,19 @@
-# Knowledge release: packs knowledge/ into knowledge.tar.gz (deterministic), publishes it as a GitHub release asset,
-# then commits knowledge/LATEST ("<tag> <sha256> engine=<plugin version>"). Installed plugins read LATEST from
-# raw.githubusercontent.com once a day, download the asset over HTTPS, verify the sha256, check it against the
-# user's personal layer and swap it in (plugin/scripts/sommelier_lib.py, design-v2 B4). Order matters: the asset
-# exists before LATEST names it, so a client never sees a tag without its tarball.
+# Knowledge release: packs knowledge/ into knowledge.tar.gz (deterministic), signs the release pointer LATEST
+# ("<tag> <sha256> engine=<plugin version> ts=<unix time>" + "ed25519=<signature>"), publishes the tarball as a GitHub
+# release asset, then commits knowledge/LATEST. Installed plugins read LATEST from raw.githubusercontent.com once a
+# day, verify its Ed25519 signature against the keys pinned in plugin/release-keys.txt (shipped with the plugin, so a
+# token that can push here cannot change them for existing installs), refuse a release older than the installed one,
+# download the asset over HTTPS, verify the sha256, check it against the user's personal layer and swap it in
+# (plugin/scripts/sommelier_lib.py; security review round 6, M3). Order matters: the asset exists before LATEST names
+# it, so a client never sees a tag without its tarball.
 #
-# Run it by hand (Actions -> release -> Run workflow) after the weekly knowledge merge, or call it from that job.
+# Hardening: runs only on main (`if:` below), actions pinned by commit SHA, the checkout keeps no credentials, the
+# token reaches only the two publishing steps, and the signing key is a secret of the `release` environment (set it to
+# require the maintainer's approval and to allow only main). Offline signing instead (preferred): leave the secret
+# unset, download the run's `LATEST` artifact, run `sommelier.py sign-latest LATEST --sign-key <offline file>` locally
+# and commit it (docs/MAINTENANCE.md, "Release signing").
+#
+# Run it by hand (Actions -> release -> Run workflow, branch main) after the weekly knowledge merge.
 name: release
 
 on:
@@ -15,7 +24,7 @@ on:
         required: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release
@@ -23,45 +32,66 @@ concurrency:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
     env:
       ONTOLOGY_ROOT: ${{ github.workspace }}/knowledge
       ONTOLOGY_HOME: ${{ runner.temp }}/onto-home
       ONTOLOGY_NO_LOG: "1"
       ONTOLOGY_NO_PERSONAL: "1"
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: gate (check, eval)
+      - name: gate (check, eval, leak scan of what is published)
         run: |
           python3 -P plugin/scripts/onto.py check
           python3 -P plugin/scripts/onto.py eval
+          python3 -P plugin/scripts/onto.py leak-scan knowledge
 
-      - name: pack
+      - name: pack and sign
         env:
           TAG_INPUT: ${{ inputs.tag }}
+          SOMMELIER_RELEASE_KEY: ${{ secrets.SOMMELIER_RELEASE_KEY }}
         run: |
           tag="${TAG_INPUT:-k-$(date -u +%G)-W$(date -u +%V)}"
-          python3 -I plugin/scripts/sommelier.py pack-knowledge "$RUNNER_TEMP/rel" --tag "$tag"
+          if [ -n "$SOMMELIER_RELEASE_KEY" ]; then sign="--sign-key-env SOMMELIER_RELEASE_KEY"; else sign=""; fi
+          python3 -I plugin/scripts/sommelier.py pack-knowledge "$RUNNER_TEMP/rel" --tag "$tag" $sign
           echo "TAG=$tag" >> "$GITHUB_ENV"
+          grep -q '^ed25519=' "$RUNNER_TEMP/rel/LATEST" && echo "SIGNED=1" >> "$GITHUB_ENV" || echo "SIGNED=0" >> "$GITHUB_ENV"
 
-      - name: publish the release asset
+      - name: publish the release asset (tagged at this exact commit)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$TAG" "$RUNNER_TEMP/rel/knowledge.tar.gz" "$RUNNER_TEMP/rel/knowledge.sha256" \
-            --title "knowledge $TAG" --notes "Knowledge release $TAG (sha256 in knowledge.sha256)."
+            --target "$GITHUB_SHA" --title "knowledge $TAG" \
+            --notes "Knowledge release $TAG (sha256 in knowledge.sha256; LATEST is Ed25519-signed)."
+
+      - name: keep the unsigned LATEST for offline signing
+        if: env.SIGNED != '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: LATEST
+          path: ${{ runner.temp }}/rel/LATEST
 
       - name: commit knowledge/LATEST
+        if: env.SIGNED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cp "$RUNNER_TEMP/rel/LATEST" knowledge/LATEST
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add knowledge/LATEST
           git commit -m "knowledge: release $TAG"
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

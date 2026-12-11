@@ -38,7 +38,7 @@ Claude Code only at the end.
 1. Install the plugin (Claude Code 2.1.323+):
    ```
    claude plugin marketplace add agent-sommelier/sommelier
-   claude plugin install sommelier@sommelier --config python=<python> --config root=<old-repo>
+   claude plugin install sommelier@sommelier --config python=<absolute path of python> --config root=<old-repo>
    ```
    (Without a published repo: `claude plugin marketplace add <local checkout of this repo>`.)
 2. Setup against the existing folder, preview first:
@@ -71,8 +71,11 @@ Claude Code only at the end.
 7. Other PCs: `git pull` the personal repo, then steps 1-6 there.
 
 ## Rollback
-`claude plugin uninstall sommelier@sommelier`, `sommelier.py --root <old-repo> uninstall --yes` (removes `common*`,
-`state/`, the install record and the `.gitignore` lines; keeps `personal/` and `logs/`), then restore
+In this order: `sommelier.py --root <old-repo> uninstall --yes` (removes only what sommelier created: `common*`, this
+PC's `state/<host>/`, the install record and the `.gitignore` lines; keeps `personal/`, `logs/` and any folder of
+yours with one of those names), then close every Claude Code session and run `claude plugin uninstall
+sommelier@sommelier` in a terminal (the hooks stay harmless even if a session outlives the plugin folder: they exit 0
+when their script is gone), then restore
 `settings.json`, `CLAUDE.md` and the skill folder from the backups. The old flat setup works again as before: it never
 read `common/`, `logs/` or `state/`.
 

@@ -48,7 +48,36 @@ def _export_plan(dest):
     return plan
 
 
+# Only files git tracks are exported (security review round 6, M1: the working tree also holds untracked notes, and a
+# UTF-16 file written by PowerShell 5.1 was copied without being scanned). Only these file types are exported; the
+# leak scan refuses any other type and any file that is not UTF-8.
+EXPORT_EXT = (".md", ".yaml", ".yml", ".txt", ".json", ".py", ".sh")
+EXPORT_NAMES = (".gitkeep", ".gitignore", ".gitattributes", "LATEST", "LICENSE")
+
+
+def _export_type_ok(name):
+    return name in EXPORT_NAMES or name.lower().endswith(EXPORT_EXT)
+
+
+def _tracked(top):
+    """{normcase absolute path} of every file git tracks under top, or None (no git, or not a checkout)."""
+    if not shutil.which("git"):
+        return None
+    try:
+        r = subprocess.run(["git", "-C", str(top), "ls-files", "-z"], capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode:
+        return None
+    return {os.path.normcase(os.path.abspath(os.path.join(str(top), p)))
+            for p in r.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+
+
 def _copy_common(dest):
+    flat = os.path.normcase(os.path.abspath(ENGINE)) == os.path.normcase(os.path.abspath(ROOT))
+    tracked = _tracked(ROOT if flat else os.path.dirname(ENGINE))
+    if tracked is None:
+        raise SystemExit("export-common: refusing: needs git and a checkout (only tracked files are exported)")
     n = 0
     for s, t0 in _export_plan(dest):
         if not s.exists():
@@ -56,7 +85,7 @@ def _copy_common(dest):
         files = [s] if s.is_file() else sorted(p for p in s.rglob("*") if p.is_file())
         for f in files:
             r = f.relative_to(s).as_posix() if f != s else ""
-            if EXPORT_SKIP.search(f.as_posix()):
+            if EXPORT_SKIP.search(f.as_posix()) or os.path.normcase(os.path.abspath(str(f))) not in tracked:
                 continue
             t = Path(t0, r) if r else t0
             t.parent.mkdir(parents=True, exist_ok=True)
@@ -235,19 +264,53 @@ def leak_patterns(git=None, allowed=None):
     return pats
 
 
+def _decode_any(raw):
+    """(text, encoding) for any bytes: UTF-8 (with or without BOM), UTF-16 (BOM, or NUL-interleaved without one),
+    else Latin-1 (never fails), so every byte of every file is scanned."""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        try:
+            return raw[3:].decode("utf-8"), "utf-8-sig"
+        except UnicodeDecodeError:
+            pass
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            return raw.decode("utf-16"), "utf-16"
+        except UnicodeDecodeError:
+            pass
+    try:
+        return raw.decode("utf-8"), "utf-8"
+    except UnicodeDecodeError:
+        pass
+    if len(raw) >= 4 and raw.count(b"\0") * 3 >= len(raw):
+        for enc in ("utf-16-le", "utf-16-be"):
+            try:
+                return raw.decode(enc), enc
+            except UnicodeDecodeError:
+                pass
+    return raw.decode("latin-1"), "latin-1"
+
+
 def leak_scan(base, pats=None):
-    """Every text file under base: owner identifiers, emails, local user paths, session ids (UUIDs), personal ids and
-    personal text. Returns 'LEAK <kind>: <path>:<line>: <match>' lines."""
+    """Every file under base: owner identifiers, emails, local user paths, session ids (UUIDs), personal ids and
+    personal text, in any encoding (fails closed: a file that is not plain UTF-8, or of a type outside EXPORT_EXT, is
+    itself a hit). Returns 'LEAK <kind>: <path>:<line>: <match>' lines."""
     pats = leak_patterns() if pats is None else pats
     hits = []
     for f in sorted(Path(base).rglob("*")):
         if not f.is_file() or EXPORT_SKIP.search(f.as_posix()):
             continue
-        try:
-            text = f.read_bytes().decode("utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
         rel = f.relative_to(base).as_posix()
+        try:
+            raw = f.read_bytes()
+        except OSError as e:
+            hits.append(f"LEAK unreadable file: {rel} ({type(e).__name__})")
+            continue
+        if not _export_type_ok(f.name):
+            hits.append(f"LEAK file type not allowed in the common layer: {rel}")
+        text, enc = _decode_any(raw)
+        if enc != "utf-8":
+            hits.append(f"LEAK not plain UTF-8 ({enc}; cannot be published, clients refuse it): {rel}")
+        text = text.replace("\0", "")
         for i, line in enumerate(text.splitlines(), 1):
             found = [(lbl, m.group(0)) for lbl, rx in pats for m in [rx.search(line)] if m]
             found += [("email", m.group(0)) for m in _EMAIL.finditer(line) if not _EMAIL_OK.match(m.group(0))]
@@ -340,6 +403,10 @@ def main_selftest(args):
         dest = tmp / "export"
         rc, out = _run([launcher, "export-common", dest], env_nolog)
         ok("export-common + leak scan", rc == 0 and "leak scan: pass" in out, out[-800:])
+        tracked = _tracked(Path(ENGINE).parent if os.path.normcase(ENGINE) != os.path.normcase(ROOT) else ROOT)
+        ok("export holds only tracked files", tracked is not None and dest.exists() and all(
+            _export_type_ok(p.name) for p in dest.rglob("*") if p.is_file() and not EXPORT_SKIP.search(p.as_posix())),
+           str(tracked is not None))
         ok("export has no personal layer", not any(dest.rglob("personal")) and dest.joinpath(
             "knowledge", "INDEX.md").exists() and "rule-" not in dest.joinpath("plugin", "CORE.md").read_text(
             encoding="utf-8") if dest.exists() else False)
@@ -361,6 +428,17 @@ def main_selftest(args):
         hits = leak_scan(planted, [])
         ok("leak scan catches email, session id, local paths", {h.split(":")[0] for h in hits} >=
            {"LEAK email", "LEAK session id", "LEAK local path"} and len(hits) >= 4, "\n".join(hits))
+        # ... in every encoding, and refuses what it cannot publish (round 6, M1)
+        enc = tmp / "encodings"
+        enc.mkdir()
+        (enc / "u16.md").write_bytes(f"mail someone{at}corp-mail.io\n".encode("utf-16"))
+        (enc / "u16nobom.md").write_bytes(f"path C:/{users}/someone/x\n".encode("utf-16-le"))
+        (enc / "latin.md").write_bytes(b"note \xff someone" + at.encode() + b"corp-mail.io\n")
+        (enc / "image.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        hits = leak_scan(enc, [])
+        ok("leak scan reads UTF-16 and Latin-1 files and refuses non-UTF-8 and non-text files", all(
+            any(h.endswith(f) or f"{f}:" in h for h in hits) for f in ("u16.md", "u16nobom.md", "latin.md", "image.png"))
+           and sum("LEAK email" in h for h in hits) == 2 and any("LEAK local path" in h for h in hits), "\n".join(hits))
 
         # the common repo's own owner/org is allowed (manifests, install lines, commit author); a personal owner is not
         ident = tmp / "ident"
@@ -400,6 +478,10 @@ def main_selftest(args):
            set(hooks) == {"SessionStart", "UserPromptSubmit", "PostToolUse"} and cmds and all(
                isinstance(h.get("args"), list) and h.get("command") == "${user_config.python}" for h in cmds)
            and "PowerShell" in hooks["PostToolUse"][0].get("matcher", "").split("|"))
+        py_opt = (man.get("userConfig") or {}).get("python", {})
+        ok("hooks fail open: `-I -c <guard>` before the script; python option required, no default (round 6, C1/M8)",
+           cmds and all(h["args"][:2] == ["-I", "-c"] and "os.path.isfile(p)" in h["args"][2] for h in cmds)
+           and py_opt.get("required") is True and "default" not in py_opt)
         names = set()
         for f in (pl / "skills").glob("*/SKILL.md"):
             m = re.search(r"(?m)^name: (\S+)", f.read_text(encoding="utf-8"))

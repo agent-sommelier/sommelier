@@ -10,7 +10,14 @@
       "source": "./plugin",
       "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared knowledge base, remembering your own choices locally.",
       "category": "productivity",
-      "tags": ["skills", "plugins", "mcp", "recommendation", "knowledge-base"]
+      "tags": [
+        "skills",
+        "plugins",
+        "mcp",
+        "recommendation",
+        "knowledge-base"
+      ],
+      "license": "MIT"
     }
   ]
 }

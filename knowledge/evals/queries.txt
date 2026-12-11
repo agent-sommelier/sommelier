@@ -147,3 +147,16 @@ AAA급 오픈월드 게임 만들고 싶어 => strat-small-to-large-staged-build
 광고 캠페인 문구 몇 개 써줘 => (none)
 오늘 할 일 하나씩 정리해줘 => (none)
 과학적으로 설명해줘 => (none)
+# Ultra-short beginner requests (round 6 beginner review, M1: a Hangul syllable now counts 2 toward the hint length floor)
+회의록 정리해줘 => strat-meeting-notes-action-items, mcp-meeting-notes-connectors
+로고 디자인 해줘 => skill-logo-design
+PDF 요약해줘 => skill-anthropic-pdf
+인스타 카드뉴스 만들어줘 => strat-sns-card-news-pipeline
+발표 자료 PPT 만들어줘 => skill-anthropic-pptx, skill-ppt-master
+워드 문서 만들어줘 => skill-anthropic-docx
+엑셀 표 정리해줘 => skill-anthropic-xlsx
+코드 리뷰 해줘 => feat-code-review
+영상 자막 뽑아줘 => mcp-youtube-transcript
+블로그 글 써줘 => (none)
+자기소개서 첨삭해줘 => (none)
+오늘 날씨 어때 => (none)

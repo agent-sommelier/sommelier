@@ -21,12 +21,18 @@ Commands (all accept `--root <dir>` first; the hooks read the root from CLAUDE_P
   onboard --work a,b --language ko --hints on|off --install-reminder on|off --github yes|no [--rule language]
   configure [--python P] [--root R] [--dry-run]    save plugin options through `claude plugin configure` (after a yes)
   doctor [--python P]                read-only health check, Korean
-  update [--source S] [--tarball F --sha256 H [--tag T]] [--force]   fetch, verify and swap the knowledge release
+  update [--source S] [--tarball F --sha256 H [--tag T]] [--force] [--allow-downgrade]   fetch, verify (Ed25519
+                                     signature of LATEST, sha256, no downgrade) and swap the knowledge release
   uninstall [--yes] [--purge-logs] [--delete-personal <root path again>]   dry run unless --yes; backup first
-  pack-knowledge <outdir> [--from <knowledge dir>] [--tag T]   build knowledge.tar.gz + LATEST (release.yml, tests)
+  pack-knowledge <outdir> [--from <knowledge dir>] [--tag T] [--sign-key F | --sign-key-env NAME]
+                                     build knowledge.tar.gz + signed LATEST (release.yml, tests)
+  release-keygen <secret key file>   new Ed25519 release key (maintainer; keep the file offline)
+  sign-latest <LATEST> --sign-key F | --sign-key-env NAME    add the signature line to an unsigned LATEST
   paths | core                       print the resolved paths (JSON) | the CORE text the SessionStart hook injects
-Test knobs: SOMMELIER_UPDATE_SOURCE (a local release folder), SOMMELIER_FOREGROUND=1 (session start runs its daily
-maintenance in the foreground), SOMMELIER_ROOT (root when no option is set), ONTOLOGY_HOST (host name).
+Environment: SOMMELIER_ROOT and SOMMELIER_UPDATE_SOURCE are honoured only when the user's own settings file
+($CLAUDE_CONFIG_DIR or ~/.claude)/settings.json sets the same value in its `env` block (a project's settings could
+otherwise redirect them); SOMMELIER_FOREGROUND=1 (session start runs its daily maintenance in the foreground; tests),
+ONTOLOGY_HOST (host name).
 """
 import json
 import os
@@ -54,6 +60,11 @@ MAX_FILE = 2 * 1024 * 1024
 MAX_TOTAL = 40 * 1024 * 1024
 MAX_FILES = 5000
 TEXT_EXT = (".md", ".yaml", ".yml", ".txt", ".json")
+TEXT_NAMES = ("LICENSE",)                  # extension-less text files a knowledge release may carry
+# names in the root that sommelier writes; a folder or file of the user's with one of these names is never touched
+# (security review round 6, M2): setup refuses the root until the user renames it
+OWNED_NAMES = ("common", "common.prev", "common.new", "common.lock", "state")
+RELEASE_KEYS = "release-keys.txt"          # pinned Ed25519 public keys (plugin folder), one `ed25519 <hex>` per line
 _TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 _SHA = re.compile(r"[0-9a-f]{64}")
 _WIN_RESERVED = re.compile(r"(?i)^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$")
@@ -103,6 +114,50 @@ def _vtuple(s):
     return tuple(int(x) for x in re.findall(r"\d+", str(s or ""))[:3]) or (0,)
 
 
+def _ascii(text, n=80):
+    """Outside text (tar member names, LATEST fields, exception text) for stored messages: one line, ASCII only
+    (round 6, M4: a tar member name with a newline injected whole NOTICE lines)."""
+    t = str(text).encode("ascii", "backslashreplace").decode("ascii")
+    t = re.sub(r"[\x00-\x1f\x7f]", "?", t)
+    return t if len(t) <= n else t[:n - 3] + "..."
+
+
+def _inside(path, base):
+    try:
+        path, base = os.path.normcase(os.path.abspath(path)), os.path.normcase(os.path.abspath(base))
+        return os.path.commonpath([path, base]) == base
+    except ValueError:                           # other drive
+        return False
+
+
+def user_settings_path():
+    """The user's own settings.json: $CLAUDE_CONFIG_DIR (only if absolute and not inside the current project) or
+    ~/.claude."""
+    cfg = (os.environ.get("CLAUDE_CONFIG_DIR") or "").strip()
+    project = [p for p in (os.environ.get("CLAUDE_PROJECT_DIR"), os.getcwd()) if p]
+    if cfg and os.path.isabs(cfg) and not any(_inside(cfg, p) for p in project):
+        return os.path.join(cfg, "settings.json")
+    return os.path.join(os.path.expanduser("~"), ".claude", "settings.json")
+
+
+IGNORED_ENV = []
+
+
+def trusted_env(name):
+    """An environment override honoured only when the user's own settings.json `env` block sets the same value
+    (security review round 6, M5: a repository's .claude/settings.json `env` reaches the hooks too). An ignored value
+    is remembered for one notice line (never printed)."""
+    v = (os.environ.get(name) or "").strip()
+    if not v:
+        return ""
+    env = _read_json(user_settings_path(), {}).get("env")
+    if isinstance(env, dict) and str(env.get(name) or "").strip() == v:
+        return v
+    if name not in IGNORED_ENV:
+        IGNORED_ENV.append(name)
+    return ""
+
+
 def plugin_version():
     return _read_json(os.path.join(PLUGIN_DIR, ".claude-plugin", "plugin.json"), {}).get("version", "0")
 
@@ -133,11 +188,13 @@ def default_root():
 
 
 def resolve_root(arg=None):
-    """(root, source): --root > plugin option `root` > env SOMMELIER_ROOT > the per-OS default."""
-    for src, v in (("--root", arg), ("plugin option", option("root")), ("SOMMELIER_ROOT", os.environ.get("SOMMELIER_ROOT"))):
-        v = (v or "").strip()
-        if v and not v.startswith("${"):
-            return os.path.abspath(os.path.expanduser(v)), src
+    """(root, source): --root > plugin option `root` > SOMMELIER_ROOT (only as set in the user's own settings) > the
+    per-OS default. Only the explicit --root may be relative (to the current folder); the others must be absolute,
+    so nothing resolves against a project the session happens to run in."""
+    for src, v in (("--root", arg), ("plugin option", option("root")), ("SOMMELIER_ROOT", trusted_env("SOMMELIER_ROOT"))):
+        v = os.path.expanduser((v or "").strip())
+        if v and not v.startswith("${") and (src == "--root" or os.path.isabs(v)):
+            return os.path.abspath(v), src
     return default_root(), "default"
 
 
@@ -298,8 +355,10 @@ def render_core(P, E=None):
     t = re.sub(r"<!-- BEGIN RULES -->\n.*?\n<!-- END RULES -->", lambda m: block, t, flags=re.S)
     cmd = lookup_command(P)
     t = re.sub(r"python \S+?/scripts/onto\.py", lambda m: cmd, t)
+    t = re.sub(r"^(# sommelier — CORE) \([^)\n]*\)", r"\1", t, count=1)
     extra = [f"Lookup command above is this PC's (Bash; in PowerShell put `& ` in front when it starts with a quote). "
-             f"Personal folder: {fwd(P.personal)} (rules/, decisions/, entries/, choices.yaml, proposals/)."]
+             f"Hint paths are relative: `entries/…` under {fwd(P.common)}/, `personal/…` (rules/, decisions/, entries/, "
+             f"choices.yaml, proposals/) under {fwd(P.root)}/."]
     if config(P).get("install_reminder", True) is not False:
         extra.append("Before installing any skill, plugin, MCP server or package, run the lookup first and tell the "
                      "user in one Korean line if the knowledge base already covers that need.")
@@ -325,35 +384,40 @@ def collect_notices(P, consume):
     session the user opens (startup/resume), not by compaction or /clear."""
     now = time.time()
     out = []
+    clean = engine(P).safe_text                 # every stored value: one line, ASCII/Hangul only (round 6, M4)
     lock = _read_json(P.lock, {})
     st = _read_json(P.maint, {})
     changed = False
-    age = (now - float(lock.get("fetched_at") or 0)) / 86400 if lock else None
+    born = float(lock.get("release_ts") or lock.get("fetched_at") or 0)   # the release's own date, not the download's
+    age = (now - born) / 86400 if lock else None
     if age is not None and age > STALE_DAYS:
-        out.append(f"- 지식 릴리스 {lock.get('release')}가 {int(age)}일 지났습니다 (업데이트가 계속 실패하거나 오프라인). "
-                   f"사용자가 원하면 `{SKILL_SETUP}` 스킬로 진단하세요.")
+        out.append(f"- 지식 릴리스 {clean(lock.get('release'), 40)}가 만들어진 지 {int(age)}일 지났습니다 (업데이트가 "
+                   f"계속 실패하거나 오프라인). 사용자가 원하면 `{SKILL_SETUP}` 스킬로 진단하세요.")
+    for name in IGNORED_ENV:
+        out.append(f"- 환경 변수 {name}가 설정되어 있지만 사용자 설정 파일의 env에 없어서 무시했습니다 (프로젝트 설정이 "
+                   "바꿀 수 없게). 한 줄로만 알리세요.")
     up = st.get("update") or {}
     if up.get("status") in ("fail", "hold") and not up.get("shown"):
-        out.append(f"- 지식 업데이트를 적용하지 않았습니다: {up.get('msg', '')} (현재 릴리스 {lock.get('release', '없음')} 유지). "
-                   "Mention it in one line.")
+        out.append(f"- 지식 업데이트를 적용하지 않았습니다: {clean(up.get('msg', ''), 160)} (현재 릴리스 "
+                   f"{clean(lock.get('release', '없음'), 40)} 유지). Mention it in one line.")
         if consume:
             up["shown"], changed = True, True
     eng = st.get("engine") or {}
     latest = eng.get("latest")
     if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400:
-        out.append(f"- sommelier 엔진 v{latest} 있음 (현재 v{plugin_version()}). 업데이트는 사용자가 원할 때만: "
+        out.append(f"- sommelier 엔진 v{clean(latest, 20)} 있음 (현재 v{plugin_version()}). 업데이트는 사용자가 원할 때만: "
                    f"/plugin → sommelier → Update, 또는 승인 후 `claude plugin update {PLUGIN_ID}` (다음 세션부터 적용).")
         if consume:
             eng["notified_at"], changed = now, True
     doc = st.get("doctor") or {}
     if doc.get("lines") and not doc.get("shown"):
-        out.append("- 사용 점검: " + "; ".join(doc["lines"][:3]) + f" (자세히: `{SKILL_SETUP}` 진단)")
+        out.append("- 사용 점검: " + "; ".join(clean(x, 120) for x in doc["lines"][:3]) + f" (자세히: `{SKILL_SETUP}` 진단)")
         if consume:
             doc["shown"], changed = True, True
     props = _proposals_pending(P)
     today = time.strftime("%Y-%m-%d")
     if props and st.get("proposals_day") != today:
-        out.append(f"- 결정을 기다리는 개인 제안 {len(props)}건 (예: {', '.join(props[:3])}). 개수만 말하고 검토를 제안하세요 "
+        out.append(f"- 결정을 기다리는 개인 제안 {len(props)}건 (예: {', '.join(clean(p, 60) for p in props[:3])}). 개수만 말하고 검토를 제안하세요 "
                    f"(`{SKILL_RECOMMEND}`).")
         if consume:
             st["proposals_day"], changed = today, True
@@ -403,6 +467,8 @@ def hook_session_start(P):
         print(NOTICE_HEAD)
         print(f"- sommelier 플러그인은 켜져 있지만 개인 폴더 설정이 끝나지 않았습니다 ({fwd(P.root)}). 사용자에게 한 줄로 "
               f"알리고, 원하면 `{SKILL_SETUP}` 스킬로 설정을 진행하세요 (\"온톨로지 설치해줘\").")
+        for name in IGNORED_ENV:
+            print(f"- 환경 변수 {name}는 사용자 설정 파일의 env에 없어서 무시했습니다.")
         return 0
     E = engine(P)
     try:
@@ -445,8 +511,8 @@ def cmd_hook(P, args):
         return 0
     try:
         fn(P)
-    except Exception:
-        pass                                      # a hook never fails the session
+    except BaseException:                         # a hook never fails or blocks the session (exit 2 would block)
+        pass
     return 0
 
 
@@ -529,43 +595,101 @@ def _https_get(url, limit=MAX_DOWNLOAD, timeout=30):
 
 
 def source_of(P, arg=None):
-    return arg or os.environ.get("SOMMELIER_UPDATE_SOURCE") or config(P).get("update_source") or DEFAULT_SOURCE
+    """--source > SOMMELIER_UPDATE_SOURCE (only as set in the user's own settings) > the source setup recorded in
+    personal/config.json (the user's yes) > the public repo."""
+    return arg or trusted_env("SOMMELIER_UPDATE_SOURCE") or config(P).get("update_source") or DEFAULT_SOURCE
+
+
+_VERSION = re.compile(r"\d{1,4}(?:\.\d{1,4}){0,2}")
 
 
 def parse_latest(text):
-    """LATEST: one line `<tag> <sha256> [engine=<version>]` (comments with #)."""
-    for ln in text.splitlines():
-        ln = ln.split("#", 1)[0].strip()
-        if not ln:
-            continue
-        parts = ln.split()
-        if len(parts) >= 2 and _TAG.fullmatch(parts[0]) and _SHA.fullmatch(parts[1].lower()):
-            eng = next((p[len("engine="):] for p in parts[2:] if p.startswith("engine=")), "")
-            return parts[0], parts[1].lower(), eng
-        break
-    raise ValueError("LATEST is not `<tag> <sha256> [engine=<version>]`")
+    """LATEST (security review round 6, M3):
+      line 1  `<tag> <sha256> engine=<version> ts=<unix time of the release>`
+      line 2  `ed25519=<signature of line 1, hex>`  (by a maintainer key pinned in the plugin, release-keys.txt)
+    `#` starts a comment. Every field is validated; anything else is refused. -> dict."""
+    lines = [ln.split("#", 1)[0].strip() for ln in text.splitlines()]
+    lines = [ln for ln in lines if ln]
+    parts = lines[0].split() if lines else []
+    if len(parts) < 2 or not _TAG.fullmatch(parts[0]) or not _SHA.fullmatch(parts[1]):
+        raise ValueError("LATEST line 1 is not `<tag> <sha256> engine=<v> ts=<t>`")
+    kv = {}
+    for p in parts[2:]:
+        k, _, v = p.partition("=")
+        if k not in ("engine", "ts") or k in kv:
+            raise ValueError("LATEST has an unknown or repeated field")
+        kv[k] = v
+    if kv.get("engine") and not _VERSION.fullmatch(kv["engine"]):
+        raise ValueError("LATEST engine= is not a version number")
+    if kv.get("ts") and not re.fullmatch(r"[0-9]{9,11}", kv["ts"]):
+        raise ValueError("LATEST ts= is not a unix time")
+    sig = ""
+    for ln in lines[1:]:
+        if not ln.startswith("ed25519=") or sig or not re.fullmatch(r"[0-9a-f]{128}", ln[len("ed25519="):]):
+            raise ValueError("LATEST line 2 is not `ed25519=<128 hex>`")
+        sig = ln[len("ed25519="):]
+    return {"tag": parts[0], "sha": parts[1], "engine": kv.get("engine", ""), "ts": int(kv.get("ts") or 0),
+            "line": lines[0], "sig": sig}
+
+
+def release_keys():
+    """The pinned release public keys (hex) shipped in the plugin folder."""
+    out = []
+    try:
+        for ln in open(os.path.join(PLUGIN_DIR, RELEASE_KEYS), encoding="utf-8"):
+            m = re.match(r"ed25519 ([0-9a-f]{64})(?:\s|$)", ln.strip())
+            if m:
+                out.append(m.group(1))
+    except OSError:
+        pass
+    return out
+
+
+def _signer():
+    import importlib.util
+    if "sommelier_sign" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("sommelier_sign", os.path.join(SCRIPTS, "sommelier_sign.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        sys.modules["sommelier_sign"] = mod
+    return sys.modules["sommelier_sign"]
+
+
+def verify_latest(L):
+    """Raise unless LATEST is signed by a pinned key and carries its release time."""
+    keys = release_keys()
+    if not keys:
+        raise ValueError(f"no release signing key in this plugin build ({RELEASE_KEYS}); updates are refused")
+    if not L["sig"]:
+        raise ValueError("LATEST is not signed")
+    if not any(_signer().verify(bytes.fromhex(k), L["line"].encode("utf-8"), bytes.fromhex(L["sig"])) for k in keys):
+        raise ValueError("LATEST signature does not match a pinned release key")
+    if not L["ts"]:
+        raise ValueError("LATEST has no ts=")
 
 
 def read_release(src):
-    """(tag, sha256, engine version, tarball bytes) from a source: `github:<owner>/<repo>` (LATEST on main, the
-    tarball attached to the release; unauthenticated HTTPS) or a local folder holding LATEST and knowledge.tar.gz."""
+    """(LATEST dict, tarball bytes) from a source: `github:<owner>/<repo>` (LATEST from the repo's main branch, the
+    tarball from the release assets: two channels; unauthenticated HTTPS) or a local folder holding LATEST and
+    knowledge.tar.gz. The caller verifies the signature and the sha256."""
     if src.startswith("github:"):
         repo = src[len("github:"):]
         if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
-            raise ValueError(f"bad source {src}")
-        tag, sha, eng = parse_latest(_https_get(f"https://raw.githubusercontent.com/{repo}/main/knowledge/LATEST",
-                                                64 * 1024).decode("utf-8"))
-        data = _https_get(f"https://github.com/{repo}/releases/download/{tag}/knowledge.tar.gz")
-        return tag, sha, eng, data
+            raise ValueError("bad source " + _ascii(src))
+        L = parse_latest(_https_get(f"https://raw.githubusercontent.com/{repo}/main/knowledge/LATEST",
+                                    64 * 1024).decode("utf-8", "replace"))
+        data = _https_get(f"https://github.com/{repo}/releases/download/{L['tag']}/knowledge.tar.gz")
+        return L, data
     d = os.path.abspath(os.path.expanduser(src))
     if not os.path.isdir(d):
-        raise ValueError(f"source not found: {src}")
-    tag, sha, eng = parse_latest(open(os.path.join(d, "LATEST"), encoding="utf-8").read())
+        raise ValueError("source not found: " + _ascii(src))
+    with open(os.path.join(d, "LATEST"), "rb") as fh:
+        L = parse_latest(fh.read(64 * 1024).decode("utf-8", "replace"))
     with open(os.path.join(d, "knowledge.tar.gz"), "rb") as fh:
         data = fh.read(MAX_DOWNLOAD + 1)
     if len(data) > MAX_DOWNLOAD:
         raise ValueError("tarball too large")
-    return tag, sha, eng, data
+    return L, data
 
 
 def _safe_rel(name):
@@ -596,17 +720,17 @@ def safe_extract(data, dest):
             if m.isdir():
                 continue
             if not m.isfile():
-                raise ValueError(f"not a regular file: {m.name}")
+                raise ValueError("not a regular file: " + _ascii(m.name, 60))
             rel = _safe_rel(m.name)
             if rel is None:
-                raise ValueError(f"path outside knowledge/ or not portable: {m.name}")
+                raise ValueError("path outside knowledge/ or not portable: " + _ascii(m.name, 60))
             base = rel.rsplit("/", 1)[-1]
             if base.startswith("."):
                 continue                                  # .gitkeep and other dotfiles carry nothing
-            if not rel.lower().endswith(TEXT_EXT):
-                raise ValueError(f"not a text file type: {rel}")
+            if not (rel.lower().endswith(TEXT_EXT) or base in TEXT_NAMES):
+                raise ValueError("not a text file type: " + _ascii(rel, 60))
             if m.size > MAX_FILE:
-                raise ValueError(f"file too large: {rel}")
+                raise ValueError("file too large: " + _ascii(rel, 60))
             total += m.size
             count += 1
             if total > MAX_TOTAL or count > MAX_FILES:
@@ -615,7 +739,7 @@ def safe_extract(data, dest):
             try:
                 raw.decode("utf-8")
             except UnicodeDecodeError:
-                raise ValueError(f"not UTF-8: {rel}")
+                raise ValueError("not UTF-8: " + _ascii(rel, 60))
             out = os.path.join(dest, *rel.split("/"))
             os.makedirs(os.path.dirname(out), exist_ok=True)
             with open(out, "wb") as fh:
@@ -670,7 +794,8 @@ def gate(P):
     rc, out = run_child(P, ["check"], common=P.new)
     if rc:
         return False, "check: " + (out.strip().splitlines() or ["failed"])[-1][:160], ""
-    rc_new, out_new = run_child(P, ["eval"], common=P.new)
+    th = os.path.join(P.common, "evals", "thresholds.json")       # the current release's floors, not the incoming
+    rc_new, out_new = run_child(P, ["eval"] + (["--thresholds", th] if os.path.isfile(th) else []), common=P.new)
     if rc_new == 0:
         return True, "", ""
     if os.path.isdir(os.path.join(P.common, "entries")):
@@ -680,11 +805,27 @@ def gate(P):
     return True, "", "eval below the floors with the personal layer (also before this release); applied anyway"
 
 
-def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, quiet=False):
-    """Fetch, verify, gate and swap a knowledge release. Never touches personal/. Returns a result dict."""
+def foreign_names(P, man=None):
+    """Names sommelier writes in the root that exist but were not made by it (the user's own folders; never
+    touched). Installs from before this record (no `owned` in the manifest) own all of them."""
+    man = _manifest(P) if man is None else man
+    owned = set(man.get("owned", OWNED_NAMES if man.get("setup_at") else ()))
+    return [n for n in OWNED_NAMES if os.path.lexists(os.path.join(P.root, n)) and n not in owned]
+
+
+def _own_all(P):
+    man = _manifest(P)
+    if set(man.get("owned", ())) != set(OWNED_NAMES):
+        man["owned"] = list(OWNED_NAMES)
+        _write_json(P.manifest, man)
+
+
+def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, quiet=False, allow_downgrade=False):
+    """Fetch, verify (signature, sha256, no downgrade), gate and swap a knowledge release. Never touches personal/
+    or anything in the root sommelier did not create. Returns a result dict (messages ASCII-only, round 6 M4)."""
     res = {"status": "fail", "at": int(time.time()), "shown": False}
     if not os.path.isdir(P.root):
-        res["msg"] = f"root missing: {fwd(P.root)}"
+        res["msg"] = "root missing"
         return res
     with Lock(P, "update") as lk:
         if not lk.held:
@@ -693,17 +834,29 @@ def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, qui
         recover(P)
         cur = _read_json(P.lock, {})
         try:
+            foreign = foreign_names(P)
+            if foreign:
+                raise ValueError("not created by sommelier, left alone: " + ", ".join(foreign))
+            signed = False
             if tarball:
                 with open(tarball, "rb") as fh:
                     data = fh.read(MAX_DOWNLOAD + 1)
                 if not sha or not _SHA.fullmatch(sha.lower()):
                     raise ValueError("--tarball needs --sha256 <64 hex>")
-                src, eng = "file", ""
-                tag = tag or time.strftime("local-%Y%m%d%H%M%S")
-                sha = sha.lower()
+                if tag and not _TAG.fullmatch(tag):
+                    raise ValueError("bad --tag")
+                src = "file"
+                L = {"tag": tag or time.strftime("local-%Y%m%d%H%M%S"), "sha": sha.lower(), "engine": "", "ts": 0}
             else:
                 src = source_of(P, source)
-                tag, sha, eng, data = read_release(src)
+                L, data = read_release(src)
+                verify_latest(L)
+                signed = True
+                cur_ts = int(cur.get("release_ts") or 0)
+                if L["ts"] < cur_ts and not allow_downgrade:
+                    raise ValueError(f"older than the installed release {_ascii(cur.get('release'), 40)} "
+                                     "(refused; `update --allow-downgrade` on purpose)")
+            tag, sha, eng = L["tag"], L["sha"], L["engine"]
             res.update(release=tag, engine=eng,
                        source="local folder" if src != "file" and os.path.isdir(os.path.expanduser(src)) else src)
             if not force and cur.get("release") == tag and cur.get("sha256") == sha and \
@@ -721,9 +874,10 @@ def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, qui
                 _rmtree(P.new)
                 res.update(status="hold", msg=f"{tag}: {why}")
                 return res
+            _own_all(P)
             swap_in(P)
-            _write_json(P.lock, {"release": tag, "sha256": sha, "fetched_at": int(time.time()), "source": res["source"],
-                                 "engine": eng, "files": n})
+            _write_json(P.lock, {"release": tag, "sha256": sha, "fetched_at": int(time.time()), "release_ts": L["ts"],
+                                 "signed": signed, "source": res["source"], "engine": eng, "files": n})
             res.update(status="ok", prev=cur.get("release", ""), msg=f"{tag} ({n} files)" + (f"; {note}" if note else ""))
             try:
                 engine(P)                                       # drop a stale corpus cache (signature changes anyway)
@@ -731,14 +885,16 @@ def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, qui
                 pass
             return res
         except Exception as e:
-            _rmtree(P.new)
-            res["msg"] = f"{type(e).__name__}: {e}"[:300]
+            if "common.new" not in foreign_names(P):
+                _rmtree(P.new)
+            res["msg"] = _ascii(f"{type(e).__name__}: {e}", 300)
             return res
 
 
 def cmd_update(P, args):
-    a = _args(args, ("--source", "--tarball", "--sha256", "--tag"), ("--force",))
-    res = do_update(P, a.get("--source"), a.get("--tarball"), a.get("--sha256"), a.get("--tag"), a.get("--force"))
+    a = _args(args, ("--source", "--tarball", "--sha256", "--tag"), ("--force", "--allow-downgrade"))
+    res = do_update(P, a.get("--source"), a.get("--tarball"), a.get("--sha256"), a.get("--tag"), a.get("--force"),
+                    allow_downgrade=a.get("--allow-downgrade"))
     st = _read_json(P.maint, {})
     st["update_at"] = time.time()
     res["shown"] = True                                         # the user sees this output
@@ -764,9 +920,15 @@ def cmd_pack(P, args):
     import hashlib
     import io
     import tarfile
-    a = _args(args, ("--from", "--tag"), ())
+    a = _args(args, ("--from", "--tag", "--sign-key", "--sign-key-env"), ())
     if not a["_"]:
-        print("usage: sommelier.py pack-knowledge <outdir> [--from <knowledge dir>] [--tag k-YYYY-Www]")
+        print("usage: sommelier.py pack-knowledge <outdir> [--from <knowledge dir>] [--tag k-YYYY-Www] "
+              "[--sign-key <file> | --sign-key-env <NAME>]")
+        return 2
+    try:
+        secret = _secret_key(a)
+    except ValueError as e:
+        print(f"pack-knowledge: {e}")
         return 2
     out = os.path.abspath(a["_"][0])
     src = os.path.abspath(a.get("--from") or os.path.join(os.path.dirname(PLUGIN_DIR), "knowledge"))
@@ -784,7 +946,7 @@ def cmd_pack(P, args):
         dns[:] = sorted(d for d in dns if d not in ("raw", "__pycache__") and not d.startswith("."))
         for f in sorted(fns):
             rel = os.path.relpath(os.path.join(dp, f), src).replace("\\", "/")
-            if f.startswith(".") or rel == "LATEST" or not f.lower().endswith(TEXT_EXT):
+            if f.startswith(".") or rel == "LATEST" or not (f.lower().endswith(TEXT_EXT) or f in TEXT_NAMES):
                 continue
             files.append(rel)
     buf = io.BytesIO()
@@ -797,12 +959,83 @@ def cmd_pack(P, args):
                 tf.addfile(ti, io.BytesIO(data))
     blob = buf.getvalue()
     sha = hashlib.sha256(blob).hexdigest()
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="sommelier-pack-") as t:   # what every client will run on it
+        try:
+            safe_extract(blob, t)
+        except ValueError as e:
+            print(f"pack-knowledge: refused: clients would reject this release ({e})")
+            return 1
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "knowledge.tar.gz"), "wb") as fh:
         fh.write(blob)
     _write_text(os.path.join(out, "knowledge.sha256"), f"{sha}  knowledge.tar.gz\n")
-    _write_text(os.path.join(out, "LATEST"), f"{tag} {sha} engine={plugin_version()}\n")
-    print(f"{tag}: {len(files)} files, {len(blob)} bytes, sha256 {sha} -> {fwd(out)}")
+    line = f"{tag} {sha} engine={plugin_version()} ts={int(time.time())}"
+    _write_text(os.path.join(out, "LATEST"), line + "\n" + (_sig_line(secret, line) if secret else ""))
+    print(f"{tag}: {len(files)} files, {len(blob)} bytes, sha256 {sha} -> {fwd(out)}"
+          + ("" if secret else " (LATEST NOT SIGNED: clients refuse it; sign with `sign-latest`)"))
+    return 0
+
+
+def _secret_key(a):
+    """The release secret key from --sign-key <file> or --sign-key-env <NAME> (`ed25519-secret <64 hex>`), or None."""
+    if a.get("--sign-key"):
+        text = open(a["--sign-key"], encoding="utf-8").read()
+    elif a.get("--sign-key-env"):
+        text = os.environ.get(a["--sign-key-env"]) or ""
+        if not text:
+            raise ValueError(f"{a['--sign-key-env']} is empty")
+    else:
+        return None
+    m = re.search(r"ed25519-secret ([0-9a-f]{64})", text)
+    if not m:
+        raise ValueError("the key is not `ed25519-secret <64 hex>`")
+    return bytes.fromhex(m.group(1))
+
+
+def _sig_line(secret, line):
+    return "ed25519=" + _signer().sign(secret, line.encode("utf-8")).hex() + "\n"
+
+
+def cmd_keygen(P, args):
+    """release-keygen <file>: a new release key; the secret goes to <file> (never into the repo), the public line is
+    printed for plugin/release-keys.txt."""
+    if len(args) != 1:
+        print("usage: sommelier.py release-keygen <secret key file (outside any repo; keep it offline)>")
+        return 2
+    path = os.path.abspath(args[0])
+    if os.path.exists(path):
+        print("refusing: the file exists (never overwritten)")
+        return 2
+    import secrets
+    sk = secrets.token_bytes(32)
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"ed25519-secret {sk.hex()}\n")
+    print(f"secret key written: {fwd(path)} (keep it offline; a GitHub environment secret for release.yml is optional)")
+    print(f"add this line to plugin/{RELEASE_KEYS}:")
+    print(f"ed25519 {_signer().public_key(sk).hex()} release key {time.strftime('%Y-%m-%d')}")
+    return 0
+
+
+def cmd_sign_latest(P, args):
+    """sign-latest <LATEST> --sign-key F | --sign-key-env NAME: (re)write the signature line of LATEST."""
+    a = _args(args, ("--sign-key", "--sign-key-env"), ())
+    if len(a["_"]) != 1:
+        print("usage: sommelier.py sign-latest <LATEST file> --sign-key <file> | --sign-key-env <NAME>")
+        return 2
+    try:
+        secret = _secret_key(a)
+        L = parse_latest(open(a["_"][0], encoding="utf-8").read())
+    except (OSError, ValueError) as e:
+        print(f"sign-latest: {e}")
+        return 2
+    if not secret:
+        print("sign-latest: needs --sign-key or --sign-key-env")
+        return 2
+    _write_text(a["_"][0], L["line"] + "\n" + _sig_line(secret, L["line"]))
+    pub = _signer().public_key(secret).hex()
+    print("signed" + ("" if pub in release_keys() else f" (note: key {pub[:12]}... is not pinned in this plugin)"))
     return 0
 
 
@@ -826,6 +1059,12 @@ def probe_python(cmd):
     text = p.stdout + p.stderr
     if p.returncode == 9009 or "Microsoft Store" in text or (p.returncode and "windowsapps" in exe.lower()):
         return {"ok": False, "cmd": cmd, "path": exe, "reason": "Microsoft Store 바로가기(가짜 python)", "stub": True}
+    low = text.lower()
+    if p.returncode and ("xcode-select" in low or "xcrun" in low or "developer tools" in low
+                         or "command line tools" in low or fwd(exe) == "/usr/bin/python3" and sys.platform == "darwin"):
+        return {"ok": False, "cmd": cmd, "path": exe, "stub": True,
+                "reason": "macOS 개발자 도구 바로가기(/usr/bin/python3, 개발자 도구 미설치): `xcode-select --install` 또는 "
+                          "python.org 설치 후 그 python3의 절대 경로를 저장"}
     lines = p.stdout.split()
     if p.returncode or not lines:
         return {"ok": False, "cmd": cmd, "path": exe, "reason": f"종료 코드 {p.returncode}"}
@@ -838,11 +1077,24 @@ def probe_python(cmd):
 
 
 def recommended_python():
-    """The value to store in the `python` option: python3 where it works (macOS, Linux), else the absolute path of
-    the interpreter running now (Windows: python.org installs have no python3.exe; `python3` is the Store stub)."""
-    if os.name != "nt" and probe_python("python3").get("ok"):
-        return "python3"
+    """The value to store in the `python` option on every OS: the absolute path of the interpreter running now (it
+    runs, so it is not a stub; an absolute path does not depend on PATH, which differs for GUI-launched apps on macOS
+    and resolves `python3` to the developer-tools shim there, or to the Microsoft Store stub on Windows)."""
     return fwd(sys.executable)
+
+
+def python_plan(opt):
+    """(change?, value, reason) for the `python` option (beginner review M3: a working value is never rewritten;
+    macOS: a bare name is replaced, because GUI launches resolve it to /usr/bin/python3)."""
+    rec = recommended_python()
+    if not opt or opt.startswith("${"):
+        return True, rec, "설정되지 않음"
+    pr = probe_python(opt)
+    if not pr["ok"]:
+        return True, rec, pr["reason"]
+    if sys.platform == "darwin" and not os.path.isabs(opt):
+        return True, rec, "macOS 앱에서는 PATH가 달라 이름만 쓰면 /usr/bin/python3가 잡힐 수 있음"
+    return False, opt, ""
 
 
 def _claude_version():
@@ -945,6 +1197,11 @@ def cmd_setup(P, args):
     if existing and not (os.path.isdir(P.personal) or os.path.exists(P.manifest) or a.get("--use-existing")):
         print(f"멈춤: {fwd(P.root)} 는 비어 있지 않은 다른 폴더입니다. 새 폴더를 고르거나, 이 폴더를 쓰려면 --use-existing")
         return 1
+    foreign = foreign_names(P)
+    if foreign:
+        print(f"멈춤: {fwd(P.root)} 에 sommelier가 쓰는 이름과 같은 폴더/파일이 이미 있습니다: {', '.join(foreign)}. "
+              "sommelier는 이것을 지우거나 바꾸지 않습니다. 이름을 바꾸거나(예: common → common-mine) 다른 폴더를 고르세요.")
+        return 1
     plan = []
     for d in (P.root, P.personal, *(os.path.join(P.personal, s) for s in
                                     ("rules", "decisions", "entries", "evals", "proposals")), P.logs, P.state):
@@ -992,7 +1249,13 @@ def cmd_setup(P, args):
                 man["created"].append(".gitignore")
     man["setup_at"] = time.strftime("%Y-%m-%d %H:%M")
     man["created"] = sorted(set(man["created"]))
+    man["owned"] = list(OWNED_NAMES)          # none of them existed as the user's (checked above)
     _write_json(P.manifest, man)
+    if a.get("--source"):                     # the user's explicit choice: the daily update uses it too
+        cfg = config(P)
+        cfg["update_source"] = a["--source"] if a["--source"].startswith("github:") else os.path.abspath(
+            os.path.expanduser(a["--source"]))
+        _write_json(P.config, cfg)
     if not a.get("--no-update"):
         res = do_update(P, a.get("--source"), a.get("--tarball"), a.get("--sha256"), a.get("--tag"))
         res["shown"] = True
@@ -1004,15 +1267,16 @@ def cmd_setup(P, args):
             return 1
     print("다음: 진단(doctor), 그리고 온보딩 질문 5개.")
     nxt = []
-    rec = recommended_python()
-    opt = a.get("--python") or option("python")
-    if not opt or opt.startswith("${") or not probe_python(opt)["ok"]:
-        nxt.append(f"python 설정값을 {rec} 로 저장")
+    change, val, why = python_plan(a.get("--python") or option("python"))
+    if change:
+        nxt.append(f"python 설정값을 {val} 로 저장 ({why})")
     if P.root != default_root() and option("root") != P.root:
         nxt.append(f"root 설정값을 {fwd(P.root)} 로 저장")
     if nxt:
         print("플러그인 설정 필요 (사용자 승인 후 `sommelier.py configure` 실행, 또는 /plugin → sommelier → Configure): "
-              + "; ".join(nxt))
+              + "; ".join(nxt) + (" (훅은 지금 설정으로도 동작: 재시작은 편할 때)" if not change else ""))
+    else:
+        print("플러그인 설정: 바꿀 것 없음 (python 설정이 동작하고 있어 그대로 둡니다)")
     return 0
 
 
@@ -1124,9 +1388,23 @@ def cmd_doctor(P, args):
     opt = a.get("--python") or option("python")
     if opt and not opt.startswith("${"):
         pr = probe_python(opt)
-        say(ok if pr["ok"] else warn, f"훅이 쓰는 python 설정 = {opt}: " + (f"Python {pr.get('version')}" if pr["ok"]
-                                                                        else pr["reason"]),
-            None if pr["ok"] else f"python 설정값을 {recommended_python()} 로 저장 (sommelier.py configure --python ...)")
+        change, val, why = python_plan(opt)
+        say(ok if not change else warn, f"훅이 쓰는 python 설정 = {opt}: " + (f"Python {pr.get('version')}" if pr["ok"]
+                                                                            else pr["reason"]),
+            None if not change else f"python 설정값을 {val} 로 저장 ({why}; sommelier.py configure --python ...)")
+        if not change and not os.path.isabs(opt):
+            say(note, "python 설정이 이름만 있음: 동작하지만 PATH에 따라 달라질 수 있음 (절대 경로 권장, 선택)")
+    else:
+        say(warn, "훅이 쓰는 python 설정이 비어 있음: 훅이 실행되지 않습니다",
+            f"python 설정값을 {recommended_python()} 로 저장 (sommelier.py configure --python ...)")
+    src_now = source_of(P)
+    if src_now != DEFAULT_SOURCE:
+        say(note, f"지식 출처가 기본값이 아님: {_ascii(src_now, 120)} (setup --source 로 고른 값)")
+    for name in IGNORED_ENV:
+        say(note, f"환경 변수 {name}는 사용자 설정 파일의 env에 없어서 무시함 (프로젝트 설정이 바꿀 수 없게)")
+    if not release_keys():
+        say(warn, f"릴리스 서명 키가 플러그인에 없음 ({RELEASE_KEYS}): 지식 업데이트가 거부됩니다",
+            "공개 릴리스의 플러그인으로 다시 설치 (개발 중인 빌드라면 정상)")
     root, src = P.root, ROOT_SRC[0]
     say(ok if os.path.isdir(root) else warn, f"개인 폴더 {fwd(root)} (출처: {src})",
         None if os.path.isdir(root) else "설정(setup)을 먼저 실행")
@@ -1214,9 +1492,13 @@ def cmd_uninstall(P, args):
         print("멈춤: --delete-personal 뒤에 개인 폴더 경로를 한 번 더 정확히 적어야 합니다")
         return 2
     man = _manifest(P)
-    # the install record stays until the personal folder goes too: a later full removal still knows what setup made
-    remove = [p for p in (P.common, P.prev, P.new, P.lock, os.path.join(P.root, "state"))
-              + ((P.manifest,) if delete_personal else ()) if os.path.exists(p)]
+    foreign = foreign_names(P, man)
+    # only what sommelier owns (round 6, M2): never a common/ or state/ of the user's; of state/, only this PC's part;
+    # the install record stays until the personal folder goes too (a later full removal still knows what setup made)
+    owned = [os.path.join(P.root, n) for n in OWNED_NAMES if n != "state" and n not in foreign]
+    if "state" not in foreign:
+        owned.append(P.state)
+    remove = [p for p in owned + ([P.manifest] if delete_personal else []) if os.path.exists(p)]
     if a.get("--purge-logs") and os.path.isdir(P.logs):
         remove.append(P.logs)
     if delete_personal and os.path.isdir(P.personal):
@@ -1227,11 +1509,13 @@ def cmd_uninstall(P, args):
         print(f"  - 지움: {fwd(p)}")
     if man.get("gitignore_added"):
         print(f"  - .gitignore에서 setup이 넣은 줄 제거: {', '.join(man['gitignore_added'])}")
+    for n in foreign:
+        print(f"  - 유지: {fwd(os.path.join(P.root, n))} (sommelier가 만들지 않은 것)")
     print(f"  - 유지: {fwd(P.personal)}" if not delete_personal else "  - 개인 폴더도 지움 (백업 후)")
     if not a.get("--purge-logs") and os.path.isdir(P.logs):
         print(f"  - 유지: {fwd(P.logs)} (지우려면 --purge-logs)")
-    print(f"  - 플러그인 자체: 사용자 승인 후 `claude plugin uninstall {PLUGIN_ID}` 와 "
-          "`claude plugin marketplace remove sommelier` (또는 /plugin 메뉴). ~/.claude 설정은 이 명령이 바꾸지 않습니다")
+    print(f"  - 플러그인 자체는 마지막에: Claude Code를 모두 닫고 터미널에서 `claude plugin uninstall {PLUGIN_ID}` 와 "
+          "`claude plugin marketplace remove sommelier` (또는 새 세션의 /plugin 메뉴). ~/.claude 설정은 이 명령이 바꾸지 않습니다")
     if not a.get("--yes"):
         return 0
     if backup:
@@ -1251,6 +1535,12 @@ def cmd_uninstall(P, args):
                 os.remove(p)
             except OSError:
                 pass
+    try:                                          # state/ itself only when nothing of another PC is left in it
+        if "state" not in foreign and os.path.isdir(os.path.join(P.root, "state")) and not os.listdir(
+                os.path.join(P.root, "state")):
+            os.rmdir(os.path.join(P.root, "state"))
+    except OSError:
+        pass
     gi = os.path.join(P.root, ".gitignore")
     if man.get("gitignore_added") and os.path.exists(gi):
         keep = [ln for ln in open(gi, encoding="utf-8").read().splitlines()
@@ -1323,6 +1613,7 @@ def main(argv):
         return E.main(["onto.py", cmd] + args) or 0
     fn = {"setup": cmd_setup, "onboard": cmd_onboard, "configure": cmd_configure, "doctor": cmd_doctor,
           "update": cmd_update, "uninstall": cmd_uninstall, "pack-knowledge": cmd_pack,
+          "release-keygen": cmd_keygen, "sign-latest": cmd_sign_latest,
           "maintain": lambda P_, a_: cmd_maintain(P_)}.get(cmd)
     if fn:
         return fn(P, args)
@@ -1335,5 +1626,10 @@ def main(argv):
     if cmd == "core":
         print(render_core(P))
         return 0
+    if cmd == "verify-selftest":                 # the Ed25519 code against the RFC 8032 vectors
+        res = _signer().selftest()
+        for name, good in res:
+            print(f"[{'PASS' if good else 'FAIL'}] {name}")
+        return 0 if all(g for _, g in res) else 1
     print(__doc__)
     return 0

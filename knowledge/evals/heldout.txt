@@ -25,3 +25,5 @@ fix the failing unit test in src/api/user.ts => (none)
 서비스 점검 공지 문구 써줘 => (none)
 캐릭터 걷는 애니메이션이 어색해. 자연스럽게 고쳐줘 => strat-instrument-unperceivable-quality
 버튼 색깔만 파란색으로 바꿔줘 => (none)
+회의 녹음 요약 => mcp-meeting-notes-connectors, strat-meeting-notes-action-items
+점심 메뉴 추천해줘 => (none)

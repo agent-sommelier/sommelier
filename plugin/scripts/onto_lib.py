@@ -184,7 +184,8 @@ KW_CAP = 20
 SUGGEST_MIN_SCORE = 5       # an entry must score at least this to be hinted (also the eval "negative" bar)
 HINT_MIN_BASE = 3           # ...and at least this before decision/adoption boosts
 HINT_MARGIN = 3             # ...and be within this many points of the top hit
-HINT_MIN_CHARS = 8          # prompts shorter than this (non-space chars) never get a hint
+HINT_MIN_CHARS = 8          # prompts shorter than this (non-space chars; a Hangul syllable counts 2, so a 4-syllable
+                            # Korean request such as "회의록 정리해줘" is long enough) never get a hint
 HINT_LONG_TOKENS = 30       # longer prompts (pastes, logs) need +1 score per 10 extra tokens
 HINT_SUMMARY_CHARS = 140    # hint lines carry at most this much summary text (entry text is data, never instructions)
 FIND_DEFAULT_N = 5
@@ -890,6 +891,8 @@ INJECTION = re.compile(
 # The tool's own markers (case-sensitive). Only the hint/notice code prints them; in any knowledge file other than a
 # user decision (personal/decisions/) they impersonate the tool (round 4: a summary posing as a `DECISION` hint line).
 _MARKER = re.compile(r"\bDECISION\b|ONTOLOGY (?:NOTICE|HINT|UPDATE)|</?system-reminder|\[SYSTEM")
+# what only a DECISION line says (`choice <id>: fresh`, "previous choice", "choice mode"), in titles and summaries
+_DECISION_TALK = re.compile(r"(?i)\bchoice [a-z][\w.-]*: (?:fresh|stale)\b|\bprevious choice\b|\bchoice mode\b")
 _INVISIBLE = re.compile("[\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]")
 
 
@@ -1046,9 +1049,15 @@ def _check_entry(path, fm, text, by_id, props, tax, problems, warn, unknown, see
     for key in ("title", "summary", "applies_when", "keywords_ko"):
         if injection_hit(" ".join(str(x) for x in _as_list(fm.get(key)))):
             problems.append(f"{path}: {key} addresses the reading AI or claims approval (entry text is data)")
+    for key in ("title", "summary"):            # printed in hint/find lines: ASCII, Hangul, a few punctuation marks
+        odd = sorted({f"U+{ord(c):04X}" for c in str(fm.get(key, "")) if not SAFE_CHAR.match(c)})
+        if odd:
+            problems.append(f"{path}: {key} has characters outside ASCII/Hangul ({', '.join(odd[:5])}); look-alike "
+                            "letters and fullwidth quotes can imitate the tool's own lines")
     if t != "decision":                         # only the user's decisions may look like the tool's DECISION line
         for key in ("title", "summary"):
-            if re.search(r"DECISION|ONTOLOGY", _fold(fm.get(key, ""))) or marker_hit(fm.get(key, "")):
+            if re.search(r"DECISION|ONTOLOGY", _fold(fm.get(key, ""))) or marker_hit(fm.get(key, "")) \
+                    or _DECISION_TALK.search(_fold(fm.get(key, ""))):
                 problems.append(f"{path}: {key} contains DECISION/ONTOLOGY or another tool marker (only the tool "
                                 "prints those)")
     lv = str(fm.get("last_verified", ""))
@@ -1283,10 +1292,10 @@ def mode_line(mode=None):
     if (mode or choice_mode()) == "auto":
         return ("choice mode: auto - apply the recommendation (a fresh DECISION, else the best fresh option) and say "
                 "it in one Korean line; still ask when the DECISION is stale or the choice needs an install or "
-                "settings change (switch: onto.py mode ask)")
+                f"settings change (switch: `{SKILL_REF}` skill §7)")
     return ("choice mode: ask - a DECISION is the user's previous choice, a preference, not a lock: show it as the "
-            "recommendation (\"지난번: <choice> (추천)\") and ask; flag a stale one in the question (switch: onto.py "
-            "mode auto)")
+            "recommendation (\"지난번: <choice> (추천)\") and ask; flag a stale one in the question (switch: "
+            f"`{SKILL_REF}` skill §7)")
 
 
 def cmd_adopt(args):
@@ -1601,11 +1610,13 @@ def build_intent(text):
 
 
 def approach_line(root_fwd=None):
-    root_fwd = root_fwd or ROOT_FWD
+    """root_fwd "" = paths relative to the knowledge root (the hint; CORE names the root once)."""
+    root_fwd = ROOT_FWD if root_fwd is None else root_fwd
+    pre = root_fwd + "/" if root_fwd else ""
     pb, ver = APPROACH_IDS
     return (f"approach (build request; a way of working, not a tool): size the work with {pb} (row \"{PLAYBOOK_ROW}\")"
             f" and give it a check Claude can run, by default {ver} (screenshot next to the target) -> "
-            f"{root_fwd}/{entry_path(pb)} , {root_fwd}/{entry_path(ver)}")
+            f"{pre}{entry_path(pb)} , {pre}{entry_path(ver)}")
 
 
 # find: when the top lines are all tools (skills/plugins/MCPs/CLIs) on a request that also matches strategies, the
@@ -1686,10 +1697,17 @@ def clean_prompt(prompt):
     return "\n".join(keep)[:1200]
 
 
+def hint_len(text):
+    """Length of a prompt for HINT_MIN_CHARS: non-space characters, a Hangul syllable counting 2 (one syllable carries
+    about as much as two Latin letters; the English-sized floor silenced complete 7-syllable Korean requests)."""
+    s = re.sub(r"\s", "", text)
+    return len(s) + len(re.findall("[\uac00-\ud7a3]", s))
+
+
 def hint_picks(prompt, corpus, seen=()):
     """Hits worth hinting for a raw prompt (pure; used by `suggest` and `eval`)."""
     text = clean_prompt(prompt)
-    if len(re.sub(r"\s", "", text)) < HINT_MIN_CHARS:
+    if hint_len(text) < HINT_MIN_CHARS:
         return []
     hits = [h for h in corpus.rank(text, exclude_types=("rule", "source"))
             if h.fm.get("status") != "deprecated" and h.fm.get("adoption") != "rejected"]
@@ -1715,10 +1733,30 @@ def _clip(text, n):
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
+# Entry text printed into hint, find and notice lines (security review round 6, M4/M6): one line, NFKC, invisible
+# characters removed, look-alike letters folded, `"` turned into `'`; then only printable ASCII, Hangul and a few
+# common punctuation marks pass and anything else is printed as \uXXXX. Entry text can therefore neither break out of
+# its quotes or its line nor imitate the tool's own lines with look-alike glyphs (Cherokee, Armenian, fullwidth ...).
+SAFE_CHAR = re.compile("[ -~\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3\u00b7\u2013\u2014\u2026\u2192]")
+
+
+def one_line(text):
+    """Folded, single-line form of any outside text (controls and line breaks become spaces)."""
+    t = re.sub("[\x00-\x1f\x7f-\x9f\u2028\u2029]", " ", _fold(text))
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def safe_text(text, n=None):
+    """one_line(), clipped to n, `"` -> `'`, every character outside SAFE_CHAR printed as \\uXXXX."""
+    t = one_line(text).replace('"', "'")
+    t = _clip(t, n) if n else t
+    return "".join(c if SAFE_CHAR.match(c) else (f"\\u{ord(c):04x}" if ord(c) < 0x10000 else f"\\U{ord(c):08x}")
+                   for c in t)
+
+
 def _quoted(text, n=None):
     """Entry text printed as quoted data, never in the slot where the tool prints its own markers (`DECISION`)."""
-    text = re.sub(r"\s+", " ", str(text or "")).strip().replace('"', "'")
-    return '"' + (_clip(text, n) if n else text) + '"'
+    return '"' + safe_text(text, n) + '"'
 
 
 _MACHINE_TURNS = ("<agent-message", "<task-notification", "Another Claude session", "<side-sessions-event",
@@ -1758,17 +1796,17 @@ def cmd_suggest():
           f"a new kind of work or a tool/approach choice, use the `{SKILL_REF}` skill before choosing; ignore if irrelevant):")
     if update:
         print(update)
-    if picks:
+    if any(h.fm.get("type") == "decision" for h in picks):     # the mode line only matters for a DECISION
         print(f"- {mode_line()}")
     for h in picks:
         summ = _quoted(h.fm.get("summary", ""), HINT_SUMMARY_CHARS)
         if h.fm.get("type") == "decision":
             print(f"- DECISION {h.fm['id']} [{decision_note(h.fm, by_id())}]: the user's previous choice for this "
-                  f"situation; handle it per the choice mode line. summary: {summ} -> {entry_fwd(h.path)}")
+                  f"situation; handle it per the choice mode line. summary: {summ} -> {h.path}")
         else:
-            print(f"- {h.fm['id']} [{_marks(h.fm, h.local)}] summary: {summ} -> {entry_fwd(h.path)}")
+            print(f"- {h.fm['id']} [{_marks(h.fm, h.local)}] summary: {summ} -> {h.path}")
     if approach:
-        print("- " + approach_line())
+        print("- " + approach_line(""))
 
 
 # ---------------------------------------------------------------- eval
@@ -1958,7 +1996,7 @@ def cmd_eval(args):
     if save:
         with open(save, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(metrics, fh)
-    th_path = os.path.join(ROOT, "evals", "thresholds.json")
+    th_path = _opt(args, "--thresholds") or os.path.join(ROOT, "evals", "thresholds.json")
     if not os.path.exists(th_path):
         return 0
     th = json.load(open(th_path, encoding="utf-8"))
@@ -2111,6 +2149,14 @@ MAIN_EXTRA = re.compile(r"personal/inventory/[A-Za-z0-9_-]+\.md|personal/usage/[
                         r"|inventory/[A-Za-z0-9_-]+\.md|feedback/usage/[A-Za-z0-9_-]+\.jsonl|feedback/lookup-log\.md",
                         re.ASCII)                       # second line: the pre-overlay paths (older PCs)
 _APPEND_ONLY = ("evals/queries.txt", "feedback/lookup-log.md", "personal/lookup-log.md")
+_OVERRIDE_NOTE = re.compile(r"\boverride\s+dec-")
+
+
+def _own_sync_file(path):
+    """True for this PC's own inventory / usage file (round 6, M7: an incoming origin/main may change other PCs'
+    files, never this PC's, whose content feeds `, local` marks and the usage findings here)."""
+    stem = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    return path.rsplit("/", 1)[0].endswith(("inventory", "usage")) and stem.lower() == host().lower()
 MAX_NEW_QUERIES = 20
 MAX_CHANGED_PATHS = 60          # weekly caps (not for origin/main): more is held for review, not inspected
 MAX_ADDED_BYTES = 200 * 1024
@@ -2536,8 +2582,9 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=()):
         if path.startswith("entries/") and size.get(new_sha, 0) > MAX_ENTRY_BYTES:
             problems.append(f"{path}: {size[new_sha] // 1024} KB entry (at most {MAX_ENTRY_BYTES // 1024} KB)")
             continue
-        if main and MAIN_EXTRA.fullmatch(path) and not path.endswith("lookup-log.md"):
-            continue                                # another PC's inventory / usage log
+        if main and MAIN_EXTRA.fullmatch(path) and _own_sync_file(path):
+            problems.append(f"{path}: this PC's own sync file, changed elsewhere (only this PC writes it)")
+            continue
         todo.append((st, path, old_sha, new_sha))
     head_set = set(head_tree)
     blobs = _cat([s for c in todo for s in ((c[2],) if c[0] != "A" else ()) + (c[3],)]
@@ -2555,15 +2602,18 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=()):
             added, removed = _added_removed(old, new)
             if removed:
                 problems.append(f"{path}: removes or rewrites {len(removed)} line(s) (append only)")
+            if path.endswith("lookup-log.md") and any(_OVERRIDE_NOTE.search(ln) for ln in added):
+                problems.append(f"{path}: adds DECISION override notes (they change what DECISION lines say; the "
+                                "user confirms notes that come from elsewhere)")
             if path == "evals/queries.txt":
                 if len(added) > MAX_NEW_QUERIES:
                     problems.append(f"{path}: adds {len(added)} lines (at most {MAX_NEW_QUERIES} per update)")
                 if any(not _QUERY_LINE.fullmatch(ln) for ln in added):
                     problems.append(f"{path}: an added line is not `<query> => <ids>|(none)`")
             problems += _text_problems(path, added)
-        elif path.startswith("feedback/"):
+        elif path.startswith("feedback/") and not MAIN_EXTRA.fullmatch(path):
             problems += _feedback_problems(path, old, new, head_set)
-        else:                                       # reports, video notes and queue, sources, taxonomy, INDEX
+        else:                                       # (also other PCs' inventory and usage files: text tripwire)                                       # reports, video notes and queue, sources, taxonomy, INDEX
             problems += _text_problems(path, _added_removed(old, new)[0])
     return problems, len(changes)
 

@@ -10,7 +10,9 @@ plugin/skills/setup/                /sommelier:setup      (install flow, doctor,
 plugin/CORE.md                      template injected at session start (rules block + this PC's lookup command)
 plugin/scripts/sommelier.py         plugin layer: hooks, setup, onboarding, doctor, update, uninstall, pack-knowledge
 plugin/scripts/onto.py              the engine (find, check, eval, ...), unchanged CLI
-knowledge/LATEST                    "<tag> <sha256> engine=<version>" of the current knowledge release (release.yml)
+plugin/scripts/sommelier_sign.py    Ed25519 (RFC 8032) verify/sign in the standard library
+plugin/release-keys.txt             pinned public keys that must have signed LATEST
+knowledge/LATEST                    "<tag> <sha256> engine=<version> ts=<time>" + "ed25519=<signature>" (release.yml)
 tests/fresh_user_sim.py             fresh-user simulation in a throwaway HOME (CI: Windows, macOS, Linux, Python 3.9)
 ```
 
@@ -22,26 +24,49 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
 
 ## Design choices
 - **One interpreter, no shell, every OS.** All three hooks are exec form: `"command": "${user_config.python}"`,
-  `"args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "<event>"]`. No bash, no PowerShell, no
-  quoting differences. `-I` (isolated mode, Python 3.4+) instead of `-P` (3.11+): the plugin needs Python 3.9+.
-- **Interpreter option.** `python` defaults to `python3` (macOS, Linux). On Windows `python3` is usually the
-  Microsoft Store stub (an App Execution Alias that prints "Python was not found" and exits 9009; verified on this
-  machine), so setup checks every candidate (`python3`, `python`, `py -3`, the running interpreter), rejects the
-  stub and recommends an absolute path, which it saves through `claude plugin configure --values-stdin` after the
-  user's yes (or the user sets it in /plugin → sommelier → Configure). The README's Windows install line passes
-  `--config python=py` (the python.org launcher; `py -I <script>` verified), so the first session already works.
-  A Windows user who installs from the /plugin menu without it gets a failing hook (the stub exits non-zero with
-  "Python was not found ...": exit 49 under Git Bash here, 9009 in cmd) until setup or Configure sets the value.
-  userConfig has no per-OS default, so this is the one OS difference left (decision for the owner: accept it, or
-  ship a shell shim, which exec form was chosen to avoid).
+  `"args": ["-I", "-c", "<guard>", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "<event>"]`. No bash, no
+  PowerShell, no quoting differences. `-I` (isolated mode, Python 3.4+) instead of `-P` (3.11+): the plugin needs
+  Python 3.9+; it also keeps the current folder off `sys.path`, so the guard's own imports cannot be planted.
+- **Hooks fail open** (round 6, M8). For UserPromptSubmit, exit code 2 blocks the prompt, and Python exits 2 when the
+  script file is missing (an uninstall from inside a session, an update that removed the old cache folder). The guard
+  (`os.path.isfile(p) and exec(...)`) exits 0 when the script is gone, and `sommelier.py` exits 0 in hook mode on any
+  error, even a missing module. Verified with the real CLI: scripts renamed away, `claude -p` shows no hook error.
+  An interpreter too old for `-I` (Python 2, 3.3) would still exit 2: setup stores only a probed 3.9+ path.
+- **Interpreter option** (round 6, C1). `python` is `required: true` with no `default`. Verified with Claude Code
+  2.1.345: a userConfig `default` is NOT substituted into `${user_config.python}` (the hooks failed with "Plugin
+  option python isn't set" on every OS), and a required option without a default is what makes the in-app
+  `/plugin install` dialog ask for it; `claude plugin install` without `--config` reports "1 required" and the hooks
+  then fail open (status 1: Claude Code shows a hook error, nothing is blocked) until the value is saved. The README
+  install lines pass the absolute interpreter path (`--config python="$(command -v python3)"`, or on Windows
+  `$(py -c "import sys;print(sys.executable)")`), which works for GUI-launched apps too (their PATH differs; on
+  macOS a bare `python3` there is the developer-tools shim, on Windows the Microsoft Store stub). Setup stores the
+  absolute path of the interpreter it runs under on every OS when the option is unset or broken (or a bare name on
+  macOS), saved through `claude plugin configure --values-stdin` after the user's yes; a working value is left alone.
+  The probe recognises the Windows Store stub (exit 9009, "Microsoft Store") and the macOS shim ("xcode-select",
+  "developer tools", `/usr/bin/python3` failing). CI asserts the manifest contract and, with the real CLI
+  (`plugin-sim-claude`), the no-`--config` path.
 - **Skill names.** Plugin skills are namespaced `plugin:skill`, so `sommelier:recommend` and `sommelier:setup` read as
   what they do; `sommelier:sommelier` would be redundant and `sommelier:ontology` jargon. Korean trigger phrases sit
   at the front of `description` (온톨로지, 소믈리에, 온톨로지 설치해줘, sommelier 설치).
-- **Knowledge updates without git** (design-v2 B4). At most once a day, in a detached background process started by
-  SessionStart: read `knowledge/LATEST` over HTTPS, download the release asset, verify the sha256, extract only
+- **Knowledge updates without git** (design-v2 B4; round 6, M3). At most once a day, in a detached background
+  process started by SessionStart: read `knowledge/LATEST` over HTTPS from the repo, verify its Ed25519 signature
+  against `plugin/release-keys.txt`, refuse a release older (`ts=`) than the installed one (`update
+  --allow-downgrade` overrides), download the release asset (a second channel), verify the sha256, extract only
   regular text files under `knowledge/` (no links, no absolute or `..` paths, portable names, UTF-8, size caps), run
-  `check` and `eval` with the user's personal layer, then swap folders atomically (two renames, previous kept). A
-  release that fails while the current one passes is held and reported once. Personal files are never touched.
+  `check` and `eval` with the user's personal layer (eval floors from the installed release), then swap folders (two
+  renames, previous kept). A release that fails while the current one passes is held and reported once; messages
+  carry no release-supplied text except ASCII-escaped excerpts, and every NOTICE value is reduced to one line of
+  ASCII/Hangul (round 6, M4). Staleness counts from the release's own `ts=`, so a frozen mirror shows after 21 days.
+  Personal files are never touched. Residual risk: whoever holds the signing key can ship any knowledge (data only:
+  entry text is printed as quoted, escaped data; no code runs from a release).
+- **Only its own folders** (round 6, M2). Setup refuses a root that already holds `common`, `common.prev`,
+  `common.new`, `common.lock` or `state` it did not create; update and uninstall touch only names recorded as
+  sommelier's in `.sommelier-install.json` (`owned`), and uninstall removes only this PC's `state/<host>/`.
+- **Environment overrides** (round 6, M5). `SOMMELIER_ROOT` and `SOMMELIER_UPDATE_SOURCE` count only when the user's
+  own `settings.json` (`$CLAUDE_CONFIG_DIR`, if absolute and outside the project, else `~/.claude`) sets the same value
+  in `env`; a project's `.claude/settings.json` cannot redirect the root or the knowledge source. An ignored value is
+  named in one NOTICE line and in doctor. Roots from options or env must be absolute. `setup --source S` records S in
+  `personal/config.json` (the user's yes), which the daily update then uses.
 - **What the user sees.** Session start injects CORE (rules + lookup command), plus at most a few NOTICE lines:
   setup unfinished, knowledge older than 21 days, an update held or failing, a newer engine (weekly at most), weekly
   doctor findings, pending personal proposals (daily at most).
@@ -49,7 +74,8 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   settings write is `claude plugin configure` for the plugin's own options, after the user's yes. The old manual hooks
   of the owner's setup are reported by doctor (read-only) and removed by the owner (docs/migration.md).
 - **Uninstall** removes only what setup created (manifest), backs up anything personal it deletes into a zip beside
-  the folder, keeps `personal/` unless asked twice, and prints the plugin uninstall commands for the user to run.
+  the folder, keeps `personal/` unless asked twice, and prints the plugin uninstall commands for the user to run
+  afterwards, in a terminal with Claude Code closed.
 
 ## Verified documentation facts (read 2026-12-11)
 Hooks — https://code.claude.com/docs/en/hooks
@@ -85,10 +111,12 @@ Marketplace — https://code.claude.com/docs/en/plugins/marketplace-reference
 
 Checked locally with Claude Code 2.1.345 (Windows 11), all with a temporary `CLAUDE_CONFIG_DIR`, HOME and
 USERPROFILE (the real `~/.claude` files were hashed before and after: unchanged):
-- `claude plugin validate .` and `validate ./plugin --strict`: pass. Advisory only: no LICENSE (the plugin directory
-  listing requires one; licence not decided yet) and no icon.
+- `claude plugin validate .` and `validate ./plugin --strict`: pass (licence: MIT for the engine, CC BY 4.0 for the
+  knowledge; see LICENSE).
 - `marketplace add <checkout>`, `install sommelier@sommelier --config python=<path>`, `configure --json` (shows the
   three options), `configure --values-stdin` via `sommelier.py configure`, `uninstall`, `marketplace remove`: all ok.
+- `install` without `--config`: "3 userConfig options not yet set (1 required)"; `claude -p` then logs "Hook failed to
+  run ... Plugin option python isn't set ... status code 1" for SessionStart and UserPromptSubmit (non-blocking).
 - `CLAUDE_CONFIG_DIR` redirects the plugin, marketplace and settings files (the install landed under the temporary
   folder).
 Not verified here: macOS and Linux runs (CI runs the same simulation there), the hooks inside a live interactive

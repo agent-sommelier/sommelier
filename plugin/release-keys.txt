@@ -1,0 +1,6 @@
+# Pinned Ed25519 public keys for knowledge releases (security review round 6, M3). One line per key:
+#   ed25519 <64 hex> <comment>
+# The client refuses any LATEST that no key here signed. Generate a key with
+#   python plugin/scripts/sommelier.py release-keygen <file outside the repo>
+# and add the printed line here (docs/MAINTENANCE.md, "Release signing"). No key is pinned yet: the repository
+# and its first release are not published, so every update is refused until the maintainer adds one.

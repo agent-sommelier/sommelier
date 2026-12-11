@@ -25,4 +25,17 @@ def _load(name):
 
 
 if __name__ == "__main__":
-    _sys.exit(_load("sommelier_lib").main(_sys.argv[1:]))
+    # A hook never blocks the session (security review round 6, M8): for UserPromptSubmit, exit code 2 means "block the
+    # prompt", so in hook mode every failure, even a missing or broken module, ends with exit 0. hooks.json also starts
+    # this file through a guard that exits 0 when the file itself is gone (a removed or replaced plugin folder).
+    _argv = _sys.argv[1:]
+    _hook = "hook" in _argv[:3]
+    try:
+        _rc = _load("sommelier_lib").main(_argv)
+    except SystemExit as _e:
+        _rc = 0 if _hook else _e.code
+    except BaseException:
+        if not _hook:
+            raise
+        _rc = 0
+    _sys.exit(0 if _hook else _rc)

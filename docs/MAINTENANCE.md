@@ -14,8 +14,9 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
 - The weekly job still runs against the maintainer's old personal repository (flat layout). Cutover to this repo is a
   separate, reviewed change: point the scheduled task here, finish `.github/workflows/merge-weekly.yml` (disabled
   design today) and port `onto.py guard` to the `knowledge/` paths below.
-- Releases: `.github/workflows/release.yml` (manual) packs `knowledge/` into `knowledge.tar.gz`, publishes it as a
-  GitHub release asset and commits `knowledge/LATEST`. Installed plugins download it at most once a day (B4).
+- Releases: `.github/workflows/release.yml` (manual, main only) packs `knowledge/` into `knowledge.tar.gz`, signs
+  `knowledge/LATEST`, publishes the tarball as a GitHub release asset and commits LATEST. Installed plugins download
+  it at most once a day (B4) and refuse anything not signed by a key pinned in `plugin/release-keys.txt`.
 
 ## Hard rules
 - Knowledge updates are automatic: new entries, `signals`, summaries, tags/aliases, keywords, model facts, marking
@@ -99,13 +100,36 @@ For open lines in `knowledge/research/video-queue.md` (up to 5 per sitting): rea
 `skip <reason>`, commit.
 
 ## Releases and engine versions
-- Knowledge: run release.yml after a merge. Tag `k-YYYY-Www` (`-2` for a second one that week). Clients refuse a
-  release whose sha256 differs, whose tarball holds anything but text files under `knowledge/`, or that fails `check`
-  or `eval` against the user's personal layer; the previous release stays in use.
+- Knowledge: run release.yml (branch main) after a merge. Tag `k-YYYY-Www` (`-2` for a second one that week).
+  Clients refuse a release whose LATEST is unsigned or signed by an unpinned key, that is older (`ts=`) than the one
+  installed, whose sha256 differs, whose tarball holds anything but text files under `knowledge/`, or that fails
+  `check` or `eval` against the user's personal layer (eval floors: the installed release's `thresholds.json`); the
+  previous release stays in use. `pack-knowledge` runs the client's extraction on its own output first.
 - Engine (plugin): bump `version` in `plugin/.claude-plugin/plugin.json` for every engine change users should get;
   `LATEST` carries `engine=<version>`, so installed plugins older than that show a one-line notice (weekly at most).
   Users update the plugin themselves. Before a release: `selftest`, `tests/fresh_user_sim.py`, and
   `claude plugin validate .` (CI runs the first two on Windows, macOS and Linux).
+
+## Release signing (security review round 6, M3)
+- `LATEST` = `<tag> <sha256> engine=<version> ts=<unix time>` plus `ed25519=<signature of that line>`. The client
+  (`sommelier_lib.verify_latest`, stdlib Ed25519 in `plugin/scripts/sommelier_sign.py`, RFC 8032 vectors in
+  `sommelier.py verify-selftest` and the simulation) checks it against `plugin/release-keys.txt`, which ships inside
+  the plugin: a token that can push to main or create releases cannot change the key of existing installs (engine
+  updates are manual).
+- One-time setup, on the maintainer's own machine: `python plugin/scripts/sommelier.py release-keygen <file outside
+  any repo>`; add the printed `ed25519 <hex> ...` line to `plugin/release-keys.txt`, bump the plugin version and
+  release the plugin. Keep the secret file offline (password manager or an encrypted drive).
+- Signing each release, either: (a) offline (preferred): leave the `SOMMELIER_RELEASE_KEY` secret unset; release.yml
+  publishes the tarball and uploads the unsigned `LATEST` as a run artifact; download it, check its sha256 against the
+  asset, run `sommelier.py sign-latest LATEST --sign-key <file>` and commit it as `knowledge/LATEST`; or (b) in CI: put
+  the secret file's line into the `SOMMELIER_RELEASE_KEY` secret of the GitHub environment `release`, with required
+  reviewers (the maintainer) and deployment branches limited to main.
+- Key rotation: add the new key line, release the plugin, wait until most installs updated, sign with the new key,
+  then remove the old line in a later plugin release. A lost or leaked key: remove its line and release the plugin;
+  installs that do not update the plugin keep trusting it (residual risk).
+- `knowledge/LATEST` is committed by the workflow with the job token pushed explicitly (the checkout keeps no
+  credentials). A ruleset that blocks direct pushes to main needs `github-actions` as a bypass actor for this one
+  file, or commit LATEST by hand after option (a).
 
 ## Appendix: Routine prompt (mirror; for after cutover)
 ```

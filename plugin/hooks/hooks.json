@@ -1,5 +1,5 @@
 {
-  "description": "sommelier: SessionStart injects the core instructions and notices and starts the daily knowledge check in the background; UserPromptSubmit prints up to 3 matching entries; PostToolUse (async) logs reads of the knowledge base. Exec form: no shell on any OS.",
+  "description": "sommelier: SessionStart injects the core instructions and notices and starts the daily knowledge check in the background; UserPromptSubmit prints up to 3 matching entries; PostToolUse (async) logs reads of the knowledge base. Exec form: no shell on any OS. `-I -c <guard> <script>`: the guard runs the script only if it exists and otherwise exits 0, so a removed or replaced plugin folder never blocks a prompt (exit 2 would); -I keeps the current folder and PYTHON* variables out.",
   "hooks": {
     "SessionStart": [
       {
@@ -7,7 +7,14 @@
           {
             "type": "command",
             "command": "${user_config.python}",
-            "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "session-start"],
+            "args": [
+              "-I",
+              "-c",
+              "import os,sys;p=sys.argv[1];sys.argv=sys.argv[1:];os.path.isfile(p) and exec(compile(open(p,'rb').read(),p,'exec'),{'__name__':'__main__','__file__':p})",
+              "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py",
+              "hook",
+              "session-start"
+            ],
             "timeout": 30
           }
         ]
@@ -19,7 +26,14 @@
           {
             "type": "command",
             "command": "${user_config.python}",
-            "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "prompt"],
+            "args": [
+              "-I",
+              "-c",
+              "import os,sys;p=sys.argv[1];sys.argv=sys.argv[1:];os.path.isfile(p) and exec(compile(open(p,'rb').read(),p,'exec'),{'__name__':'__main__','__file__':p})",
+              "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py",
+              "hook",
+              "prompt"
+            ],
             "timeout": 10
           }
         ]
@@ -32,7 +46,14 @@
           {
             "type": "command",
             "command": "${user_config.python}",
-            "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "tool"],
+            "args": [
+              "-I",
+              "-c",
+              "import os,sys;p=sys.argv[1];sys.argv=sys.argv[1:];os.path.isfile(p) and exec(compile(open(p,'rb').read(),p,'exec'),{'__name__':'__main__','__file__':p})",
+              "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py",
+              "hook",
+              "tool"
+            ],
             "timeout": 10,
             "async": true
           }
