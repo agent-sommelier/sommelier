@@ -89,7 +89,7 @@ jobs:
           - os: ubuntu-latest
             py: python3
             version: "3.12"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04   # ubuntu-latest (26.04) has no Python 3.9 build
             py: python3
             version: "3.9"
     runs-on: ${{ matrix.os }}
