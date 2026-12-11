@@ -14,7 +14,7 @@ Read cost ladder: `CORE.md` (always loaded, tiny) → `INDEX.md` (grep only) →
   - `choices.yaml`: `adoption:` (`<id>: adopted|trial|rejected`; absent = none) and `pins:` (`<id>: {install,
     source_url, at}` written by `onto.py adopt`; `check` prints `PIN CHANGED` when the common entry changes them).
   - `rules/rule-*.md`, `decisions/dec-*.md`, `entries/<type>/<id>.md` (personal research; same schema; shadows a
-    common entry with the same id), `taxonomy.yaml` (extra aliases/ko words, merged), `evals/queries.txt` (personal
+    common entry with the same id), `taxonomy.yaml` (extra tag aliases/words and entry keywords, merged; see "Languages"), `evals/queries.txt` (personal
     queries, e.g. for decisions) and `evals/coverage.yaml` (domain weights).
   - Per PC and synced by the SessionStart sync: `inventory/<host>.md`, `usage/<host>.jsonl`, `lookup-log.md`,
     `prefs.json` (choice mode).
@@ -22,7 +22,8 @@ Read cost ladder: `CORE.md` (always loaded, tiny) → `INDEX.md` (grep only) →
 
 ## Entry = one file
 
-Path: `entries/<type>/<id>.md` (rules and decisions: `personal/rules/`, `personal/decisions/`). One concept per file. Body ≤ ~60 lines. English (Korean only in `keywords_ko`).
+Path: `entries/<type>/<id>.md` (rules and decisions: `personal/rules/`, `personal/decisions/`). One concept per file. Body ≤ ~60 lines. Common entries are English only (`check` reports any other script);
+the user's own language lives in the personal layer (see "Languages").
 
 ### Types and id prefixes
 
@@ -53,7 +54,7 @@ id: skill-example
 type: skill
 title: Example Skill
 summary: One line, <=140 chars, what it does and why it matters.
-keywords_ko: [디자인, 랜딩페이지]
+keywords: [landing page, hero section, web design]
 tags:
   activity: [design, frontend]
   object: [web-ui]
@@ -79,12 +80,14 @@ Field rules
   also" and packaging relations go in the optional fields below.
 - `always: yes` only in `personal/rules/rule-*.md` files that must be in every session (`onto.py index` compiles
   them into CORE.md). Keep these few; `check` reports `always` anywhere else.
-- `keywords_ko`: 3–8 Korean words a user would actually type. Include standalone words (`컨텍스트`, `토큰`) as well as
-  compounds (`컨텍스트관리`) — queries are space-separated, so compounds alone are hard to hit. Avoid bare generic words
-  that fit many unrelated requests (`정리`, `인사이트`, `프로젝트`, `분석`, `자동화`, `스킬`, `훅`, `디자인`, `에이전트`,
-  `이슈`: `check -v` warns); use a compound instead (`인스타인사이트`, `노트정리`). Exception: the one canonical entry
-  per word (`GENERIC_OWNER` in `scripts/onto_lib.py`, e.g. `훅` → feat-hooks, `스킬` → feat-skills, `디자인` →
-  skill-impeccable) keeps the bare word without a warning; changing an owner is a script change (local session).
+- `keywords`: 3–15 English words or short phrases a user would actually type (`check -v` warns outside that range).
+  Include standalone words (`context`, `tokens`) as well as phrases (`context window`). Avoid bare generic words that
+  fit many unrelated requests (`organize`, `insight`, `project`, `analysis`, `automation`, `skill`, `hook`, `design`,
+  `agent`, `issue`: `check -v` warns); use a phrase instead (`instagram insights`, `meeting notes`). Exception: the
+  one canonical entry per word (`GENERIC_OWNER` in `scripts/onto_lib.py`, e.g. `hooks` → feat-hooks, `skills` →
+  feat-skills, `design` → skill-impeccable) keeps the bare word without a warning; changing an owner is a script
+  change (local session). The legacy field `keywords_ko` is still read in personal entries; common entries use
+  `keywords` only.
 - `title` / `summary`: never contain `DECISION` or `ONTOLOGY` (except `dec-*` entries; `check` reports it): `find` and
   the hint print those words only as their own markers.
 - `last_verified`: the date the entry's source was last re-checked; never later than tomorrow (`check` reports it).
@@ -104,7 +107,7 @@ Decision entries (`dec-*`, written only by the user's session)
   recommend it and ask (ask) or apply it while fresh (auto); stale choices and installs/settings changes are asked.
 - A one-off different pick never edits the decision; it is logged in `personal/lookup-log.md` with the note
   `override <dec-id> -> <id>`. From 2 such lines `find` and the hint add `overridden N times: suggest updating it`.
-- Keep `keywords_ko` and tags narrow (the situation's own words): `find` lifts a decision (+4) only when it matches
+- Keep `keywords` and tags narrow (the situation's own words): `find` lifts a decision (+4) only when it matches
   on its own terms (base score >= 3), and the hint shows it whenever it does.
 
 Optional link and availability fields (omit when empty; ids must exist). Links are stored in one direction and the
@@ -137,7 +140,7 @@ finds or writes skills, a strategy for vetting plugins).
 - `technique` — how Claude does it: skill, subagent, hooks, mcp, memory, prompting, scheduling, worktree, …
 
 Facets are **open**: add a new tag when nothing fits, and register it in `taxonomy.yaml` with aliases (English
-synonyms) and `ko` (Korean words). `onto.py check` lists unregistered tags. Prefer existing tags; 2–6 tags per facet max.
+synonyms). Words in another language go in the personal overlay (see "Languages"). `onto.py check` lists unregistered tags. Prefer existing tags; 2–6 tags per facet max.
 
 ### Body sections (keep short)
 
@@ -164,29 +167,52 @@ targets: [skill-old]
 candidates: [skill-new]
 created: 2026-12-11
 ---
-## 결정 카드 (Korean, ~7 lines)
-- 결정할 것: one-line question
-- 선택지: the options, lettered by the card itself (A, B, C … with a short label each; e.g. A 전부 적용 /
-  B 일부 적용: … / C 유지 / D 보류). Sessions ask the user to pick using exactly these letters.
-- 추천: which option, and why in one clause
-- 결정 안 하면: default = keep the current practice (say what that means concretely)
-- 되돌리기: how to undo after adopting (uninstall command, file to restore, record to delete)
-- 충돌하는 다른 제안: other pending proposals with overlapping targets/candidates and how they interact
-- 바뀌는 것: every settings edit, install and command the options would apply, one per item, verbatim (or 없음).
-  A session applies only steps listed here or in 마이그레이션, and only those the user confirmed.
-## 요약 (Korean, 3 lines; explain each technical term in parentheses on first use)
-## 비교표 (Korean): fit-to-intent · features · differences · pros/cons · maintenance · security · token/cost · trust signals
-## 추천안 + 이유 (Korean)
-## 마이그레이션 방법 (if accepted; settings snippets must be merge-safe - add keys, never replace a whole object)
-## 부록 (optional: long evidence, video notes)
+## Decision card (~7 lines)
+- Decision: one-line question
+- Options: the options, lettered by the card itself (A, B, C … with a short label each; e.g. A apply all /
+  B apply part: … / C keep / D defer). Sessions ask the user to pick using exactly these letters.
+- Recommendation: which option, and why in one clause
+- If undecided: default = keep the current practice (say what that means concretely)
+- Undo: how to undo after adopting (uninstall command, file to restore, record to delete)
+- Conflicting proposals: other pending proposals with overlapping targets/candidates and how they interact
+- Changes: every settings edit, install and command the options would apply, one per item, verbatim (or none).
+  A session applies only steps listed here or in Migration, and only those the user confirmed.
+## Summary (3 lines; explain each technical term in parentheses on first use)
+## Comparison: fit-to-intent · features · differences · pros/cons · maintenance · security · token/cost · trust signals
+## Recommendation and why
+## Migration (if accepted; settings snippets must be merge-safe - add keys, never replace a whole object)
+## Appendix (optional: long evidence, video notes)
 ```
 
-Proposal rules: keep each file ≤ ~120 lines (move long evidence to `## 부록`). The decision fields `decided`,
+Proposal rules: keep each file ≤ ~120 lines (move long evidence to `## Appendix`). The decision fields `decided`,
 `decided_at`, `decision` and `accepted_parts` (with `status: partial`: short labels of the accepted options) are written
 only by the user's session when the user decides; a proposal from the weekly job never contains them, and the weekly
 job never edits an existing proposal (new evidence goes into the weekly report). While a proposal is pending its
 `targets` keep their current recommendation (mark them with `pending_proposal`); the new practice lives in the
-`candidates` entries. Proposals with overlapping `targets` cross-reference each other in 충돌하는 다른 제안 (or merge).
+`candidates` entries. Proposals with overlapping `targets` cross-reference each other in Conflicting proposals (or merge).
+
+## Languages (the i18n hook)
+
+The common layer is English only: entries, taxonomy, evals, reports, CORE text, hints, notices, skills and docs.
+Engine output addressed to the user says "in the user's language"; the language itself is a personal preference
+(`personal/config.json` `language`, e.g. `en`, `ko`, `ja`, set at onboarding, plus any personal rule). Retrieval is
+Unicode-aware (`\w` matching; scripts without spaces between words, such as Hangul, kana and CJK, get substring
+partial matching and a shorter minimum prompt length for hints), so another language only needs words, not code:
+
+- `personal/taxonomy.yaml`: the same sections as the common file. Per tag, `words: [..]` (legacy name `ko:`) adds
+  search words to every entry carrying that tag; lists merge with the common aliases. An `entries:` section adds
+  per-entry keywords without copying the entry: `  <entry-id>: {keywords: [..]}`.
+- `personal/i18n/<lang>/lang.json` (optional language pack; every key optional, regex values are alternatives joined
+  to the English pattern, a pattern that does not compile is ignored):
+  `stop` (filler words never searched), `suffixes` (word endings stripped before matching, e.g. particles),
+  `no_partial` (short words that must match whole), `generic` (`{word: owner-id or ""}`, the bare generic words of
+  `keywords`), and the regex keys `followup` (follow-ups about earlier output: no hint), `build_verb`, `build_object`,
+  `build_ask` (build requests that get the task-start playbook line), `approval_claim` (text claiming the user's
+  approval: reported by `check`) and `relocation` (a moved entry's "originally from" wording).
+- `personal/evals/queries.txt`: queries in the user's language with expected ids (merged into the main eval set).
+- Future: a shared pack `knowledge/i18n/<lang>/`. Its `lang.json` is already loaded when present (before the
+  personal packs, which add to it); shared word lists for it would use the personal `taxonomy.yaml` format. Only a
+  local session adds a pack; the weekly job never writes i18n files or non-English text.
 
 ## Other files
 
@@ -209,7 +235,7 @@ job never edits an existing proposal (new evidence goes into the weekly report).
   `ONTOLOGY_PERSONAL=<root>/personal`; logs and state go to `<root>/logs` and `<root>/state/<host>`. Entry paths in
   `check` and `find` keep the `personal/...` form for personal files.
 - `evals/queries.txt` — retrieval self-test queries with expected ids (`onto.py eval`; the weekly job may append).
-  `evals/heldout.txt` — 24 queries never used for tuning, gated with their own floors (`heldout` in thresholds.json);
+  `evals/heldout.txt` — 26 queries never used for tuning, gated with their own floors (`heldout` in thresholds.json);
   nobody edits them to make a change pass. grep@15 (INDEX grep path) is reported, not gated.
   `evals/os-matrix.md` — every OS-dependent point and its status.
 - `personal/inventory/<host>.md` — what is available on one PC, rewritten by `onto.py inventory` at SessionStart. Generated
@@ -218,5 +244,5 @@ job never edits an existing proposal (new evidence goes into the weekly report).
   `- name` or `- plugin: skill, skill`. Any other `## ` section (e.g. `## Session-visible skills`, appended by a
   session from its own skill listing) is kept across refreshes. `find` and the hint mark entries whose skill or
   plugin name appears here as `local`. `inventory/cloud-check.md` (common) records what the cloud job's environment can reach.
-- `reports/YYYY-Www.md` — weekly Korean report.
+- `reports/YYYY-Www.md` — weekly report (English).
 - `sources.md` — where the weekly job looks.

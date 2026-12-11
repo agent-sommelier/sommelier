@@ -3,7 +3,7 @@ id: skill-youtube-watch
 type: skill
 title: youtube-watch (local custom skill)
 summary: "Reads a YouTube video or live stream completely without API key: captions or local GPU Whisper transcript plus scene-change screenshots."
-keywords_ko: [유튜브, 영상읽기, 영상요약, 자막없는, 팟캐스트, 라이브, 캡처, 슬라이드]
+keywords: [youtube, watch video, video summary, no captions, podcast, live stream, screenshots, youtube-watch, watch this video, youtube link, scene screenshots, whisper transcript, summarize this video]
 tags:
   activity: [video-parsing, research]
   object: [youtube]

@@ -3,7 +3,7 @@ id: tool-ccstatusline
 type: tool
 title: ccstatusline - customizable Claude Code statusline
 summary: "Interactive TUI to build a Claude Code statusline from widgets: model, git, tokens, context %, session cost, block timer, powerline."
-keywords_ko: [상태표시줄, 스테이터스라인, 커스터마이징, 파워라인, 상태줄, 상태바, statusline]
+keywords: [status line, statusline, customize statusline, powerline, status bar, ccstatusline, statusline widgets, session cost display]
 tags:
   activity: [meta]
   object: [claude-code, usage-cost]

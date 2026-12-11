@@ -3,7 +3,7 @@ id: strat-tdd-failing-tests-first
 type: strategy
 title: TDD with Claude - commit failing tests before any implementation
 summary: "Have Claude write tests from the spec, confirm they fail, commit them, then implement until green without touching the tests."
-keywords_ko: [TDD, 테스트주도, 실패테스트, 테스트먼저, 검증]
+keywords: [tdd, test-driven, failing tests, tests first, verification, failing tests first, commit tests first, tests from spec, tests before implementation, red tests]
 tags:
   activity: [testing, coding]
   object: [codebase]

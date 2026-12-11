@@ -3,7 +3,7 @@ id: skill-context-engineering
 type: skill
 title: Agent Skills for Context Engineering (muratcankoylan)
 summary: "Context engineering skills for agent builders: context fundamentals/degradation, compression, memory, multi-agent patterns, evaluation"
-keywords_ko: [컨텍스트엔지니어링, 에이전트설계, 멀티에이전트, 메모리설계, 평가]
+keywords: [context engineering, agent architecture, multi-agent, memory architecture, evaluation, context engineering skills, context degradation, context compression, agent memory design, multi-agent patterns]
 tags:
   activity: [ai-engineering, architecture]
   object: [claude-api]

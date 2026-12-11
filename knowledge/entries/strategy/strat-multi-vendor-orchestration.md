@@ -3,7 +3,7 @@ id: strat-multi-vendor-orchestration
 type: strategy
 title: Multi-vendor orchestration - a lead agent delegates to other vendors' models
 summary: "Lead model briefs other vendors' models: delegated implementation, meta-prompt handoff, cross-model review, file-split work, routing skills."
-keywords_ko: [오케스트레이션, 멀티모델, 모델분업, 코덱스, 제미나이, 교차검수, 메타프롬프팅, 위임]
+keywords: [orchestration, multi-model, model split, codex, gemini, cross review, meta prompting, delegate, other vendors, delegate to codex, meta prompt, gpt, multi-vendor]
 tags:
   activity: [coding, meta, planning]
   object: [claude-code]
@@ -17,7 +17,7 @@ signals: {evidence: medium, official: no}
 last_verified: 2026-12-11
 ---
 ## What
-One AI calls another inside one workflow (not you hopping between chat windows). Patterns shown (허드 AI, in T3 Code):
+One AI calls another inside one workflow (not you hopping between chat windows). Patterns shown (Heodeu AI, in T3 Code):
 1. Good-listener lead, strong-executor worker: the model that best understands intent writes the brief; a strong but
    literal model implements as a subagent ("... hand implementation to <model>"); the lead summarises. Watch for
    unrequested extras from the worker.
@@ -47,4 +47,4 @@ One AI calls another inside one workflow (not you hopping between chat windows).
 - Tooling: tool-t3-code (threads across vendors), or `codex exec` / codex-plugin-cc from Claude Code.
 
 ## Sources
-- https://www.youtube.com/watch?v=DIOWx683NdU (허드 AI, 2026-12-08; patterns [04:13]-[11:08], when/not [12:20]-[12:46]; detail in research/videos/DIOWx683NdU.md)
+- https://www.youtube.com/watch?v=DIOWx683NdU (Heodeu AI, 2026-12-08; patterns [04:13]-[11:08], when/not [12:20]-[12:46]; detail in research/videos/DIOWx683NdU.md)

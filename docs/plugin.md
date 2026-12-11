@@ -46,8 +46,9 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   "developer tools", `/usr/bin/python3` failing). CI asserts the manifest contract and, with the real CLI
   (`plugin-sim-claude`), the no-`--config` path.
 - **Skill names.** Plugin skills are namespaced `plugin:skill`, so `sommelier:recommend` and `sommelier:setup` read as
-  what they do; `sommelier:sommelier` would be redundant and `sommelier:ontology` jargon. Korean trigger phrases sit
-  at the front of `description` (온톨로지, 소믈리에, 온톨로지 설치해줘, sommelier 설치).
+  what they do; `sommelier:sommelier` would be redundant and `sommelier:ontology` jargon. English trigger phrases
+  sit at the front of `description` ("sommelier", "ontology", "set up sommelier", "install the ontology"); phrases in
+  other languages come later as a per-language extension, not in the shared skills.
 - **Knowledge updates without git** (design-v2 B4; round 6, M3). At most once a day, in a detached background
   process started by SessionStart: read `knowledge/LATEST` over HTTPS from the repo, verify its Ed25519 signature
   against `plugin/release-keys.txt`, refuse a release older (`ts=`) than the installed one (`update

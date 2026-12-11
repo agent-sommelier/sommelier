@@ -3,7 +3,7 @@ id: mcp-context7
 type: mcp
 title: Context7 (Upstash) - up-to-date library docs
 summary: "Fetches current, version-specific library docs and code examples into context so Claude stops using outdated APIs. MCP or CLI+skill."
-keywords_ko: [컨텍스트7, 공식문서, 라이브러리문서, 최신문서, API문서, 문서기준, 최신버전]
+keywords: [context7, official docs, library docs, latest docs, api docs, latest version, up-to-date docs, outdated api, version-specific docs, api reference, docs for library, up to date docs, current docs, deprecated api]
 tags:
   activity: [coding, research]
   object: [library-docs]

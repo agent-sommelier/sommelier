@@ -3,7 +3,7 @@ id: strat-verification-feedback-loop-browser
 type: strategy
 title: Give Claude a way to verify - browser and screenshot-driven iteration
 summary: "Default check for any web app, game or 3D build: Claude runs, clicks and screenshots its output (Chrome/Playwright) and fixes until it passes"
-keywords_ko: [피드백루프, 스크린샷, 브라우저테스트, 자체검증, 실행확인, 화면확인, 웹게임, 브라우저게임]
+keywords: [feedback loop, screenshot, browser testing, self verification, check it runs, visual check, web game, browser game, screenshot loop, check in browser, verify visually, game screenshot, check it works, never looked at it]
 tags:
   activity: [testing, frontend, design, game-dev, creative-coding]
   object: [browser, web-ui, 3d]

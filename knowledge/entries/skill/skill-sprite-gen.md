@@ -3,7 +3,7 @@ id: skill-sprite-gen
 type: skill
 title: sprite-gen - game sprite sheets via an image model
 summary: "Skill + Python CLI: image model (Codex/ChatGPT or Grok login) draws rows; alpha cleanup, frame slicing, atlas + manifest; A/B big, 1 run"
-keywords_ko: [스프라이트, 스프라이트시트, 픽셀아트, 게임캐릭터, 걷기애니메이션, 2D게임]
+keywords: [sprite, sprite sheet, pixel art, game character, walk animation, 2d game, walk cycle, texture atlas]
 tags:
   activity: [game-dev, design]
   object: [image]
@@ -35,4 +35,4 @@ on both sides. Verdict big; ~1x time, 1.8x cost + Codex usage.
 
 ## Sources
 - https://github.com/aldegad/sprite-gen (README, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [07:26]-[08:45])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [07:26]-[08:45])

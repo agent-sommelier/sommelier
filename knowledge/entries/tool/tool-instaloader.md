@@ -3,7 +3,7 @@ id: tool-instaloader
 type: tool
 title: Instaloader - Instagram public data downloader
 summary: "Python CLI/library to download Instagram posts, reels, captions, comments and profile metadata; read-only, rate-limited."
-keywords_ko: [인스타로더, 인스타그램, 인스타다운로드, 게시물수집, 릴스다운로드]
+keywords: [instaloader, instagram, instagram download, collect posts, download reels, download instagram, instagram posts download, scrape instagram profile, instagram comments download, download posts, public instagram profile, download comments]
 tags:
   activity: [sns-management, research, data-analysis]
   object: [instagram]

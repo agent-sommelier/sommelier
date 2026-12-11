@@ -3,7 +3,7 @@ id: strat-hooks-format-guard-notify
 type: strategy
 title: "Starter hook set - auto-format, guard destructive commands, notify, re-inject after compaction"
 summary: "Four small deterministic hooks power users run - PostToolUse format, PreToolUse block, Notification alert, SessionStart(compact) reminders."
-keywords_ko: [훅설정, 자동포맷, 위험명령차단, 알림, 훅레시피]
+keywords: [hook setup, auto format, block dangerous commands, notification, hook recipes, format on save, block rm -rf, notify when done, desktop notification, starter hooks]
 tags:
   activity: [automation, security]
   object: [claude-code]

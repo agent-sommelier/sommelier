@@ -3,7 +3,7 @@ id: skill-archify
 type: skill
 title: Archify - interactive architecture and workflow diagrams as one HTML file
 summary: "Idea, plan, workflow or codebase -> one self-contained interactive HTML diagram (click to expand); JSON->HTML CLI, compare/delta mode"
-keywords_ko: [아키텍처다이어그램, 다이어그램, 구조도, 워크플로그림, 업무구조도, 인터랙티브, 아키파이]
+keywords: [architecture diagram, diagram, structure diagram, workflow diagram, process map, interactive diagram, archify, system diagram, html diagram]
 tags:
   activity: [architecture, writing]
   object: [diagram, codebase]
@@ -35,4 +35,4 @@ walkthroughs, and `compare architecture base.json head.json` -> Architecture Del
 
 ## Sources
 - https://github.com/tt-a1i/archify (README, opened 2026-12-11)
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; [07:18]-[07:42])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; [07:18]-[07:42])

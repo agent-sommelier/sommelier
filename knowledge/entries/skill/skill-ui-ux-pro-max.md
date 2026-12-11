@@ -3,7 +3,7 @@ id: skill-ui-ux-pro-max
 type: skill
 title: UI/UX Pro Max (nextlevelbuilder)
 summary: "Searchable design database skill: UI styles, color palettes, font pairings, UX rules and chart types across 10+ frontend stacks."
-keywords_ko: [UI디자인, UX, 컬러팔레트, 폰트조합, 디자인시스템]
+keywords: [ui design, ux, color palette, font pairing, design system, ui-ux-pro-max, ui styles, ux rules, style guide]
 tags:
   activity: [design, frontend]
   object: [web-ui, mobile-app]
@@ -36,4 +36,4 @@ Runs a local Python search script. Shareuhack warns against wholesale adoption (
 
 ## Sources
 - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill ; https://www.shareuhack.com/en/tools/claude-skills-ranking
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; [04:26]-[05:11])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; [04:26]-[05:11])

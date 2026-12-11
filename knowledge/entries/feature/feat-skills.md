@@ -3,7 +3,7 @@ id: feat-skills
 type: feature
 title: Claude Code Skills (SKILL.md)
 summary: Reusable instruction packages Claude auto-loads by description or you run as /name; progressive disclosure keeps context cheap.
-keywords_ko: [스킬, 스킬만들기, 슬래시명령, 커스텀명령, 재사용지침, 업무매뉴얼, 스킬로만들어줘, 프론트매터]
+keywords: [skill, skills, make a skill, slash command, custom command, reusable instructions, playbook, frontmatter, skill.md, skill frontmatter, create slash command, loads when relevant, package a checklist, auto loaded]
 tags:
   activity: [meta, automation]
   object: [claude-code]
@@ -67,6 +67,6 @@ plugin `skills/` (run as `/plugin:skill`), managed/enterprise dir. Custom slash 
 - https://www.youtube.com/watch?v=WH-CuZEQa_A (ByteGrad 2026-11-22; /batch demo [21:14]-[22:14], context: fork skill [05:31]-[06:56])
 - https://www.youtube.com/watch?v=Jz4QT0vH-MU (Eric Tech 2026-11-22; writing skills [06:05]-[07:18])
 - https://www.youtube.com/watch?v=BLXKd0IUqM8 (AI Engineer, Justin Poehnelt 2026-12-07; [06:38]-[08:26], [18:17]-[20:47])
-- https://www.youtube.com/watch?v=Pe0JfLJMvik (카일스쿨, 2026-11-18, Korean non-developer lesson 3; [13:33]-[21:38], [25:59]-[27:46], [29:20])
+- https://www.youtube.com/watch?v=Pe0JfLJMvik (Kyle School, 2026-11-18, Korean non-developer lesson 3; [13:33]-[21:38], [25:59]-[27:46], [29:20])
 - https://www.youtube.com/watch?v=S2bgAvhOync (Eric Tech, 2026-11-26; non-procedural skills [05:21]-[06:09])
 - https://www.youtube.com/watch?v=Z2alL7ve3bg (Greenkokki AI, 2026-11-14; claude.ai skill by chat [15:37]-[16:49])

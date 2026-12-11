@@ -3,7 +3,7 @@ id: mcp-instagram-graph
 type: mcp
 title: Instagram Graph API MCP (community, e.g. jlbadano/ig-mcp)
 summary: "Community MCPs over Meta's official Instagram Graph API: posts, insights, comments, DMs, publishing for Business/Creator accounts."
-keywords_ko: [인스타그램, 인스타, 게시물, 인스타인사이트, 댓글관리, DM, 업로드]
+keywords: [instagram, insta, instagram post, instagram insights, manage comments, instagram dm, upload post, instagram api, instagram graph api, instagram comments, publish to instagram, business account, creator account, ig mcp]
 tags:
   activity: [sns-management, data-analysis]
   object: [instagram]

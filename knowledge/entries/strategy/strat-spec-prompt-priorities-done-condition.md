@@ -3,7 +3,7 @@ id: strat-spec-prompt-priorities-done-condition
 type: strategy
 title: Spec-style prompt with ranked priorities numeric targets and a done condition
 summary: Structure big prompts as GOAL / PRIORITIES / CONSTRAINTS / numeric TARGET / VERIFICATION / DONE WHEN so the model knows when to stop.
-keywords_ko: [프롬프트구조, 프롬프트템플릿, 프롬프트우선순위, 끝조건, 완료조건, 숫자목표, 원샷, 작업지시서]
+keywords: [prompt structure, prompt template, prompt priorities, done condition, completion criteria, numeric targets, one shot, work order, done when, ranked priorities, big prompt]
 tags:
   activity: [planning, coding, creative-coding]
   object: [claude-code]
@@ -78,7 +78,7 @@ DONE WHEN    both verification gates pass
   "simple static HTML and CSS" / "ask me questions first" (renders as choice cards in Desktop).
 
 ## Sources
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   template 2-2 [09:02], technique ranking [23:50], prompt anatomy #39/#35 [25:12]-[25:43], bonus [25:43], limits [26:14])
 - https://www.youtube.com/watch?v=dSBMdZtIsnk (Metics Media, 2026-11-20; [06:00]-[10:05])
 - https://www.youtube.com/watch?v=O7DN7V65F4k (Maddy Zhang 2026-12-06, Anthropic paid partnership; brief [03:24]-[04:45])

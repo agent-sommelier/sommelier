@@ -3,7 +3,7 @@ id: strat-anthropic-context-engineering
 type: strategy
 title: "Anthropic: effective context engineering for agents"
 summary: "Context is a scarce budget: right-altitude prompts, few distinct tools, just-in-time retrieval, compaction tuned for recall, external notes"
-keywords_ko: [컨텍스트, 토큰, 아끼는법, 컨텍스트엔지니어링, 컨텍스트관리, 토큰절약, 프롬프트설계, 에이전트설계]
+keywords: [context engineering, context management, save tokens, prompt design, agent architecture, context budget, just-in-time retrieval, right altitude, prompts for agents, context tokens, long session]
 tags:
   activity: [ai-engineering, meta]
   object: [claude-code, claude-api]

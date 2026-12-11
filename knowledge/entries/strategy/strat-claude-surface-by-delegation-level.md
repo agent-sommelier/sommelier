@@ -3,7 +3,7 @@ id: strat-claude-surface-by-delegation-level
 type: strategy
 title: Pick the Claude surface by job size and where the work ends
 summary: "Pick surface by job size: chat -> create docs -> in apps -> Cowork schedules -> Claude Code on files -> many sessions; web/docs=Cowork."
-keywords_ko: [어떤클로드, 코워크, 클로드코드, 사용법지도, 맡기기, 일시키기, 표면선택, 단계]
+keywords: [which claude, cowork, claude code, usage map, delegate, hand off work, choose surface, cowork or code, which surface, where to start, job size, which claude product, which product]
 tags:
   activity: [meta, planning]
   object: [claude-code, claude-app]
@@ -37,4 +37,4 @@ Claude Code. Payments, passwords, logins, transfers, submits stay manual.
   (the creator uses an always-on Mac mini instead).
 
 ## Sources
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20, 789k views; map [00:45], Cowork vs Code [05:25]-[05:45], team [06:36]-[07:21])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20, 789k views; map [00:45], Cowork vs Code [05:25]-[05:45], team [06:36]-[07:21])

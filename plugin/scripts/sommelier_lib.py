@@ -18,9 +18,9 @@ Commands (all accept `--root <dir>` first; the hooks read the root from CLAUDE_P
   hook session-start|prompt|tool     the plugin's SessionStart / UserPromptSubmit / PostToolUse hooks (never fail)
   find|mode|adopt|check|eval|stats|coverage ...   the engine's commands on <root>/common + <root>/personal
   setup [--check] [--dry-run] [--offline] [--source S] [--tarball F --sha256 H] [--python P] [--use-existing]
-  onboard --work a,b --language ko --hints on|off --install-reminder on|off --github yes|no [--rule language]
+  onboard --work a,b --language en --hints on|off --install-reminder on|off --github yes|no [--rule language]
   configure [--python P] [--root R] [--dry-run]    save plugin options through `claude plugin configure` (after a yes)
-  doctor [--python P]                read-only health check, Korean
+  doctor [--python P]                read-only health check
   update [--source S] [--tarball F --sha256 H [--tag T]] [--force] [--allow-downgrade]   fetch, verify (Ed25519
                                      signature of LATEST, sha256, no downgrade) and swap the knowledge release
   uninstall [--yes] [--purge-logs] [--delete-personal <root path again>]   dry run unless --yes; backup first
@@ -361,7 +361,7 @@ def render_core(P, E=None):
              f"choices.yaml, proposals/) under {fwd(P.root)}/."]
     if config(P).get("install_reminder", True) is not False:
         extra.append("Before installing any skill, plugin, MCP server or package, run the lookup first and tell the "
-                     "user in one Korean line if the knowledge base already covers that need.")
+                     f"user in one line in {user_language(P)} if the knowledge base already covers that need.")
     return t.rstrip() + "\n" + "\n".join(extra) + "\n"
 
 
@@ -391,34 +391,36 @@ def collect_notices(P, consume):
     born = float(lock.get("release_ts") or lock.get("fetched_at") or 0)   # the release's own date, not the download's
     age = (now - born) / 86400 if lock else None
     if age is not None and age > STALE_DAYS:
-        out.append(f"- 지식 릴리스 {clean(lock.get('release'), 40)}가 만들어진 지 {int(age)}일 지났습니다 (업데이트가 "
-                   f"계속 실패하거나 오프라인). 사용자가 원하면 `{SKILL_SETUP}` 스킬로 진단하세요.")
+        out.append(f"- The knowledge release {clean(lock.get('release'), 40)} is {int(age)} days old (updates keep "
+                   f"failing or the PC is offline). If the user wants, diagnose with the `{SKILL_SETUP}` skill.")
     for name in IGNORED_ENV:
-        out.append(f"- 환경 변수 {name}가 설정되어 있지만 사용자 설정 파일의 env에 없어서 무시했습니다 (프로젝트 설정이 "
-                   "바꿀 수 없게). 한 줄로만 알리세요.")
+        out.append(f"- The environment variable {name} is set but not in the user settings file's env, so it was "
+                   "ignored (project settings cannot change it). Mention it in one line only.")
     up = st.get("update") or {}
     if up.get("status") in ("fail", "hold") and not up.get("shown"):
-        out.append(f"- 지식 업데이트를 적용하지 않았습니다: {clean(up.get('msg', ''), 160)} (현재 릴리스 "
-                   f"{clean(lock.get('release', '없음'), 40)} 유지). Mention it in one line.")
+        out.append(f"- The knowledge update was not applied: {clean(up.get('msg', ''), 160)} (keeping the current "
+                   f"release {clean(lock.get('release', 'none'), 40)}). Mention it in one line.")
         if consume:
             up["shown"], changed = True, True
     eng = st.get("engine") or {}
     latest = eng.get("latest")
     if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400:
-        out.append(f"- sommelier 엔진 v{clean(latest, 20)} 있음 (현재 v{plugin_version()}). 업데이트는 사용자가 원할 때만: "
-                   f"/plugin → sommelier → Update, 또는 승인 후 `claude plugin update {PLUGIN_ID}` (다음 세션부터 적용).")
+        out.append(f"- sommelier engine v{clean(latest, 20)} is available (current v{plugin_version()}). Update only when "
+                   f"the user wants: /plugin → sommelier → Update, or after a yes `claude plugin update {PLUGIN_ID}` "
+                   "(applies from the next session).")
         if consume:
             eng["notified_at"], changed = now, True
     doc = st.get("doctor") or {}
     if doc.get("lines") and not doc.get("shown"):
-        out.append("- 사용 점검: " + "; ".join(clean(x, 120) for x in doc["lines"][:3]) + f" (자세히: `{SKILL_SETUP}` 진단)")
+        out.append("- Usage check: " + "; ".join(clean(x, 120) for x in doc["lines"][:3])
+                   + f" (details: `{SKILL_SETUP}` diagnosis)")
         if consume:
             doc["shown"], changed = True, True
     props = _proposals_pending(P)
     today = time.strftime("%Y-%m-%d")
     if props and st.get("proposals_day") != today:
-        out.append(f"- 결정을 기다리는 개인 제안 {len(props)}건 (예: {', '.join(clean(p, 60) for p in props[:3])}). 개수만 말하고 검토를 제안하세요 "
-                   f"(`{SKILL_RECOMMEND}`).")
+        out.append(f"- {len(props)} personal proposal(s) await a decision (e.g. {', '.join(clean(p, 60) for p in props[:3])}). "
+                   f"Say only the count and offer a review (`{SKILL_RECOMMEND}`).")
         if consume:
             st["proposals_day"], changed = today, True
     if changed:
@@ -430,8 +432,21 @@ def collect_notices(P, consume):
     return out
 
 
-NOTICE_HEAD = ("ONTOLOGY NOTICE (tell the user in Korean, 1-3 lines, at the start of your first reply, then continue "
+NOTICE_HEAD = ("ONTOLOGY NOTICE (tell the user in {lang}, 1-3 lines, at the start of your first reply, then continue "
                "with their request):")
+
+
+def user_language(P):
+    """The user's answer language for instructions to Claude: personal/config.json `language` (a code such as en, ko,
+    ja; set at onboarding) as a name, or "the user's language" when unset or odd."""
+    lang = str(config(P).get("language") or "").strip()
+    if not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})?", lang):
+        return "the user's language"
+    return LANG_NAMES.get(lang.lower(), lang)
+
+
+def notice_head(P):
+    return NOTICE_HEAD.format(lang=user_language(P))
 
 
 def maintenance_due(P):
@@ -464,11 +479,11 @@ def hook_session_start(P):
     data = _hook_input()
     recover(P)
     if not os.path.isdir(os.path.join(P.common, "entries")):
-        print(NOTICE_HEAD)
-        print(f"- sommelier 플러그인은 켜져 있지만 개인 폴더 설정이 끝나지 않았습니다 ({fwd(P.root)}). 사용자에게 한 줄로 "
-              f"알리고, 원하면 `{SKILL_SETUP}` 스킬로 설정을 진행하세요 (\"온톨로지 설치해줘\").")
+        print(notice_head(P))
+        print(f"- The sommelier plugin is on, but the personal folder is not set up yet ({fwd(P.root)}). Tell the user "
+              f"in one line and, if they want, run the setup with the `{SKILL_SETUP}` skill (\"set up sommelier\").")
         for name in IGNORED_ENV:
-            print(f"- 환경 변수 {name}는 사용자 설정 파일의 env에 없어서 무시했습니다.")
+            print(f"- The environment variable {name} is not in the user settings file's env, so it was ignored.")
         return 0
     E = engine(P)
     try:
@@ -479,7 +494,7 @@ def hook_session_start(P):
     source = str(data.get("source") or "")
     notices = collect_notices(P, consume=source in ("", "startup", "resume"))
     if notices:
-        print(NOTICE_HEAD)
+        print(notice_head(P))
         print("\n".join(notices))
     if maintenance_due(P):
         spawn_maintenance(P)
@@ -530,22 +545,22 @@ def quick_findings(P):
         s = E.usage_summary([r for r in recs if r.get("sid") in started], start)
         if s["users"] >= 5 and (now - start) / 86400 >= 3:
             if s["consulted"] == 0:
-                out.append(f"최근 사용자 세션 {s['users']}개에서 조회가 한 번도 없음")
+                out.append(f"no lookup at all in the last {s['users']} user sessions")
             elif s["hints"] >= 5 and s["followed"] == 0:
-                out.append(f"힌트 {s['hints']}회 뒤 조회가 없음 (힌트가 맞지 않을 수 있음)")
+                out.append(f"no lookup after {s['hints']} hints (the hints may not fit)")
         miss = [r for r in s["misses"]] if s else []
         if len(miss) >= 3:
             ex = ", ".join(sorted({(r.get("q") or "")[:30] for r in miss[-5:]})[:2])
-            out.append(f"못 찾은 조회 {len(miss)}건 (예: {ex}): 조사할지 물어보기")
+            out.append(f"{len(miss)} lookups found nothing (e.g. {ex}): ask whether to research them")
     except Exception:
         pass
     rdir = os.path.join(P.personal, "rules")
     if os.path.isdir(rdir) and len([f for f in os.listdir(rdir) if f.endswith(".md")]) > 5:
-        out.append("규칙이 5개를 넘음 (매 세션 비용 증가)")
+        out.append("more than 5 rules (each session costs more)")
     d = os.path.join(P.personal, "proposals")
     old = [p for p in _proposals_pending(P) if time.time() - os.path.getmtime(os.path.join(d, p + ".md")) > 28 * 86400]
     if old:
-        out.append(f"4주 넘게 대기 중인 제안 {len(old)}건")
+        out.append(f"{len(old)} proposal(s) pending for more than 4 weeks")
     return out
 
 
@@ -904,11 +919,12 @@ def cmd_update(P, args):
         st.setdefault("engine", {})["latest"] = res["engine"]
     if os.path.isdir(P.root):
         _write_json(P.maint, st)
-    label = {"ok": "적용", "same": "최신 상태", "hold": "보류 (이전 릴리스 유지)", "fail": "실패 (이전 릴리스 유지)"}[res["status"]]
-    print(f"지식 업데이트: {label}: {res.get('msg', '')}")
+    label = {"ok": "applied", "same": "up to date", "hold": "held (previous release kept)",
+             "fail": "failed (previous release kept)"}[res["status"]]
+    print(f"Knowledge update: {label}: {res.get('msg', '')}")
     eng = res.get("engine")
     if eng and _vtuple(eng) > _vtuple(plugin_version()):
-        print(f"엔진(플러그인) v{eng} 있음 (현재 v{plugin_version()}): 업데이트는 사용자 승인 후 /plugin 또는 "
+        print(f"Engine (plugin) v{eng} is available (current v{plugin_version()}): update after the user's yes via /plugin or "
               f"`claude plugin update {PLUGIN_ID}`")
     return 0 if res["status"] in ("ok", "same") else 1
 
@@ -1047,32 +1063,32 @@ def probe_python(cmd):
     import subprocess
     cmd = (cmd or "").strip()
     if not cmd or cmd.startswith("${"):
-        return {"ok": False, "cmd": cmd, "reason": "설정되지 않음"}
+        return {"ok": False, "cmd": cmd, "reason": "not set"}
     exe = cmd if os.path.isabs(cmd) and os.path.exists(cmd) else shutil.which(cmd)
     if not exe:
-        return {"ok": False, "cmd": cmd, "reason": "찾을 수 없음 (PATH에 없음)"}
+        return {"ok": False, "cmd": cmd, "reason": "not found (not on PATH)"}
     try:
         p = subprocess.run([exe, "-I", "-c", "import sys;print('%d.%d.%d' % sys.version_info[:3]);print(sys.executable)"],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
     except (OSError, subprocess.SubprocessError) as e:
-        return {"ok": False, "cmd": cmd, "path": exe, "reason": f"실행 실패 ({type(e).__name__})"}
+        return {"ok": False, "cmd": cmd, "path": exe, "reason": f"failed to run ({type(e).__name__})"}
     text = p.stdout + p.stderr
     if p.returncode == 9009 or "Microsoft Store" in text or (p.returncode and "windowsapps" in exe.lower()):
-        return {"ok": False, "cmd": cmd, "path": exe, "reason": "Microsoft Store 바로가기(가짜 python)", "stub": True}
+        return {"ok": False, "cmd": cmd, "path": exe, "reason": "Microsoft Store shortcut (stub python)", "stub": True}
     low = text.lower()
     if p.returncode and ("xcode-select" in low or "xcrun" in low or "developer tools" in low
                          or "command line tools" in low or fwd(exe) == "/usr/bin/python3" and sys.platform == "darwin"):
         return {"ok": False, "cmd": cmd, "path": exe, "stub": True,
-                "reason": "macOS 개발자 도구 바로가기(/usr/bin/python3, 개발자 도구 미설치): `xcode-select --install` 또는 "
-                          "python.org 설치 후 그 python3의 절대 경로를 저장"}
+                "reason": "macOS developer-tools shim (/usr/bin/python3, developer tools not installed): `xcode-select --install` or "
+                          "install from python.org and save that python3's absolute path"}
     lines = p.stdout.split()
     if p.returncode or not lines:
-        return {"ok": False, "cmd": cmd, "path": exe, "reason": f"종료 코드 {p.returncode}"}
+        return {"ok": False, "cmd": cmd, "path": exe, "reason": f"exit code {p.returncode}"}
     ver = _vtuple(lines[0])
     real = lines[1] if len(lines) > 1 else exe
     if ver < MIN_PY:
         return {"ok": False, "cmd": cmd, "path": real, "version": lines[0],
-                "reason": f"Python {lines[0]}: {MIN_PY[0]}.{MIN_PY[1]} 이상 필요"}
+                "reason": f"Python {lines[0]}: {MIN_PY[0]}.{MIN_PY[1]} or newer needed"}
     return {"ok": True, "cmd": cmd, "path": real, "version": lines[0]}
 
 
@@ -1088,12 +1104,12 @@ def python_plan(opt):
     macOS: a bare name is replaced, because GUI launches resolve it to /usr/bin/python3)."""
     rec = recommended_python()
     if not opt or opt.startswith("${"):
-        return True, rec, "설정되지 않음"
+        return True, rec, "not set"
     pr = probe_python(opt)
     if not pr["ok"]:
         return True, rec, pr["reason"]
     if sys.platform == "darwin" and not os.path.isabs(opt):
-        return True, rec, "macOS 앱에서는 PATH가 달라 이름만 쓰면 /usr/bin/python3가 잡힐 수 있음"
+        return True, rec, "macOS apps have a different PATH: a bare name may resolve to /usr/bin/python3"
     return False, opt, ""
 
 
@@ -1125,53 +1141,56 @@ def prereqs(P, a, show=True):
     rows = []
     v = sys.version_info
     rows.append((v[:2] >= MIN_PY, True, f"Python {v[0]}.{v[1]}.{v[2]} ({fwd(sys.executable)})"
-                 + ("" if v[:2] >= MIN_PY else f": {MIN_PY[0]}.{MIN_PY[1]} 이상 필요")))
+                 + ("" if v[:2] >= MIN_PY else f": {MIN_PY[0]}.{MIN_PY[1]} or newer needed")))
     opt = a.get("--python") or option("python")
     if opt and not opt.startswith("${"):
         pr = probe_python(opt)
-        rows.append((pr["ok"], True, f"플러그인 설정 python = {opt}: " + (f"정상 (Python {pr.get('version')})" if pr["ok"]
+        rows.append((pr["ok"], True, f"plugin option python = {opt}: " + (f"OK (Python {pr.get('version')})" if pr["ok"]
                                                                        else pr["reason"])))
     rec = recommended_python()
-    rows.append((True, False, f"권장 python 설정값: {rec}"))
-    rows.append((_writable(P.root), True, f"개인 폴더 {fwd(P.root)} 쓰기 가능" if _writable(P.root)
-                 else f"개인 폴더 {fwd(P.root)}에 쓸 수 없음"))
+    rows.append((True, False, f"Recommended python value: {rec}"))
+    rows.append((_writable(P.root), True, f"personal folder {fwd(P.root)} is writable" if _writable(P.root)
+                 else f"cannot write to the personal folder {fwd(P.root)}"))
     src = source_of(P, a.get("--source"))
     if a.get("--offline") or a.get("--tarball") or not src.startswith("github:"):
-        rows.append((True, False, "인터넷 확인 생략 (오프라인/로컬 릴리스)"))
+        rows.append((True, False, "internet check skipped (offline / local release)"))
     else:
         try:
             _https_get("https://github.com", 2 * 1024 * 1024, timeout=10)
-            rows.append((True, True, "github.com 연결 정상 (지식 업데이트에 필요)"))
+            rows.append((True, True, "github.com reachable (needed for knowledge updates)"))
         except Exception as e:
-            rows.append((False, True, f"github.com 연결 실패 ({type(e).__name__}): 지식을 받을 수 없음"))
+            rows.append((False, True, f"github.com not reachable ({type(e).__name__}): cannot download the knowledge"))
     import shutil
-    rows.append((True, False, "git 있음 (선택 사항)" if shutil.which("git") else "git 없음 (선택 사항: 없어도 동작)"))
+    rows.append((True, False, "git found (optional)" if shutil.which("git") else "git not found (optional: works without it)"))
     exe, cv = _claude_version()
     if exe and cv:
         good = _vtuple(cv) >= MIN_CLAUDE
         rows.append((good, False, f"Claude Code {cv}" + ("" if good else
-                    f": {'.'.join(map(str, MIN_CLAUDE))} 이상 필요 (플러그인이 로드되지 않음)")))
+                    f": {'.'.join(map(str, MIN_CLAUDE))} or newer needed (the plugin will not load)")))
     else:
-        rows.append((True, False, "claude 명령 없음 (데스크톱 앱 등): 플러그인 설정은 /plugin 메뉴에서"))
+        rows.append((True, False, "no claude command (desktop app etc.): plugin options are in the /plugin menu"))
     if show:
         for ok, blocking, text in rows:
-            print(f"[{'정상' if ok else ('막힘' if blocking else '주의')}] {text}")
+            print(f"[{'OK' if ok else ('BLOCKED' if blocking else 'WARN')}] {text}")
     return rows
 
 
-PERSONAL_README = """# sommelier 개인 폴더
+PERSONAL_README = """# sommelier personal folder
 
-이 폴더는 당신만의 설정입니다. 공통 지식(common/)과 달리 업데이트로 바뀌지 않고, 삭제(uninstall)해도 지워지지 않습니다.
+This folder holds your own settings. Unlike the common knowledge (common/), updates never change it, and uninstall
+does not delete it.
 
-- `config.json`: 온보딩 답변(작업 종류, 언어, 힌트, 설치 알림, GitHub 백업)
-- `rules/`: 규칙 (매 세션 따르는 것; `always: yes`만 세션에 주입)
-- `decisions/`: 결정 (특정 상황에서 지난번에 고른 것)
-- `choices.yaml`: 채택/거절 기록
-- `entries/`: 내가 조사해 추가한 항목
-- `evals/`: 내 조회 평가 질문, 작업 종류 가중치
-- `proposals/`: 나에게 온 제안 (결정 대기)
+- `config.json`: onboarding answers (kinds of work, language, hints, install reminder, GitHub backup)
+- `rules/`: rules (followed in every session; only `always: yes` ones are injected into sessions)
+- `decisions/`: decisions (what you picked last time for a given situation)
+- `choices.yaml`: adopted / rejected record
+- `entries/`: entries you researched and added
+- `taxonomy.yaml`: extra search words, e.g. in your own language (`words:` per tag, `entries:` per entry)
+- `i18n/<lang>/lang.json`: an optional language pack (stop words, word endings; see the repo's docs/SCHEMA.md)
+- `evals/`: your own lookup test questions, weights per kind of work
+- `proposals/`: proposals made to you (awaiting a decision)
 
-백업: 이 `personal/` 폴더만 복사하면 됩니다 (OneDrive 같은 폴더 동기화나 비공개 git 저장소도 가능).
+Backup: copy just this `personal/` folder (a synced folder such as OneDrive or a private git repository also works).
 """
 
 
@@ -1182,25 +1201,25 @@ def _manifest(P):
 def cmd_setup(P, args):
     a = _args(args, ("--source", "--tarball", "--sha256", "--tag", "--python"),
               ("--check", "--dry-run", "--offline", "--use-existing", "--no-update"))
-    print(f"sommelier 설정 (개인 폴더: {fwd(P.root)}; 플러그인 v{plugin_version()})")
+    print(f"sommelier setup (personal folder: {fwd(P.root)}; plugin v{plugin_version()})")
     rows = prereqs(P, a)
     blocked = [t for ok, b, t in rows if b and not ok]
     if a.get("--check"):
-        print("결과: " + ("통과" if not blocked else f"막힘 {len(blocked)}건 (위 [막힘] 항목을 먼저 해결)"))
+        print("Result: " + ("passed" if not blocked else f"{len(blocked)} blocked (fix the [BLOCKED] items above first)"))
         return 1 if blocked else 0
     if blocked:
-        print("설정을 멈춥니다: [막힘] 항목을 먼저 해결하세요. Python 설치: https://www.python.org/downloads/ "
-              "(Windows: 설치 화면에서 'Add python.exe to PATH' 선택; macOS: python.org 설치 파일 또는 "
-              "`xcode-select --install`; Linux: 배포판 패키지 python3)")
+        print("Setup stopped: fix the [BLOCKED] items first. Install Python: https://www.python.org/downloads/ "
+              "(Windows: tick 'Add python.exe to PATH' in the installer; macOS: the python.org installer or "
+              "`xcode-select --install`; Linux: the distribution's python3 package)")
         return 1
     existing = os.path.isdir(P.root) and any(os.scandir(P.root))
     if existing and not (os.path.isdir(P.personal) or os.path.exists(P.manifest) or a.get("--use-existing")):
-        print(f"멈춤: {fwd(P.root)} 는 비어 있지 않은 다른 폴더입니다. 새 폴더를 고르거나, 이 폴더를 쓰려면 --use-existing")
+        print(f"Stopped: {fwd(P.root)} is another folder that is not empty. Pick a new folder, or --use-existing to use this one")
         return 1
     foreign = foreign_names(P)
     if foreign:
-        print(f"멈춤: {fwd(P.root)} 에 sommelier가 쓰는 이름과 같은 폴더/파일이 이미 있습니다: {', '.join(foreign)}. "
-              "sommelier는 이것을 지우거나 바꾸지 않습니다. 이름을 바꾸거나(예: common → common-mine) 다른 폴더를 고르세요.")
+        print(f"Stopped: {fwd(P.root)} already holds folders/files with names sommelier uses: {', '.join(foreign)}. "
+              "sommelier never deletes or changes them. Rename them (e.g. common → common-mine) or pick another folder.")
         return 1
     plan = []
     for d in (P.root, P.personal, *(os.path.join(P.personal, s) for s in
@@ -1217,15 +1236,15 @@ def cmd_setup(P, args):
     add = [ln for ln in GITIGNORE_LINES if ln not in have]
     if add:
         plan.append(("gitignore", gi))
-    print("할 일:")
+    print("To do:")
     for kind, p in plan:
-        print(f"  - {'폴더 만들기' if kind == 'dir' else '파일 만들기' if kind == 'file' else '.gitignore에 줄 추가 ' + ', '.join(add)}:"
+        print(f"  - {'create folder' if kind == 'dir' else 'create file' if kind == 'file' else 'add lines to .gitignore ' + ', '.join(add)}:"
               f" {fwd(p)}")
-    print(f"  - 공통 지식 받기: {fwd(source_of(P, a.get('--source')) if not a.get('--tarball') else a['--tarball'])}"
-          + (" (생략)" if a.get("--no-update") else ""))
-    print("  - ~/.claude 설정 파일은 건드리지 않습니다 (훅은 플러그인에 들어 있음)")
+    print(f"  - download the common knowledge: {fwd(source_of(P, a.get('--source')) if not a.get('--tarball') else a['--tarball'])}"
+          + (" (skipped)" if a.get("--no-update") else ""))
+    print("  - ~/.claude settings files are not touched (the hooks come with the plugin)")
     if a.get("--dry-run"):
-        print("(미리보기: 아무것도 바꾸지 않았습니다)")
+        print("(preview: nothing was changed)")
         return 0
     man = _manifest(P)
     for kind, p in plan:
@@ -1236,7 +1255,7 @@ def cmd_setup(P, args):
             _write_text(p, PERSONAL_README)
             man["created"].append("personal/README.md")
         elif p == P.config:
-            _write_json(p, {"created": time.strftime("%Y-%m-%d"), "language": "ko", "hints": True,
+            _write_json(p, {"created": time.strftime("%Y-%m-%d"), "language": "en", "hints": True,
                             "install_reminder": True, "github_backup": False, "work": []})
             man["created"].append("personal/config.json")
         else:
@@ -1262,28 +1281,29 @@ def cmd_setup(P, args):
         st = _read_json(P.maint, {})
         st["update_at"], st["update"] = time.time(), res
         _write_json(P.maint, st)
-        print(f"공통 지식: {res['status']}: {res.get('msg', '')}")
+        print(f"Common knowledge: {res['status']}: {res.get('msg', '')}")
         if res["status"] not in ("ok", "same"):
             return 1
-    print("다음: 진단(doctor), 그리고 온보딩 질문 5개.")
+    print("Next: the diagnosis (doctor), then the 5 onboarding questions.")
     nxt = []
     change, val, why = python_plan(a.get("--python") or option("python"))
     if change:
-        nxt.append(f"python 설정값을 {val} 로 저장 ({why})")
+        nxt.append(f"save the python value {val} ({why})")
     if P.root != default_root() and option("root") != P.root:
-        nxt.append(f"root 설정값을 {fwd(P.root)} 로 저장")
+        nxt.append(f"save the root value {fwd(P.root)}")
     if nxt:
-        print("플러그인 설정 필요 (사용자 승인 후 `sommelier.py configure` 실행, 또는 /plugin → sommelier → Configure): "
-              + "; ".join(nxt) + (" (훅은 지금 설정으로도 동작: 재시작은 편할 때)" if not change else ""))
+        print("Plugin settings needed (after the user's yes run `sommelier.py configure`, or /plugin → sommelier → "
+              "Configure): " + "; ".join(nxt)
+              + (" (the hooks work with the current settings: restart whenever convenient)" if not change else ""))
     else:
-        print("플러그인 설정: 바꿀 것 없음 (python 설정이 동작하고 있어 그대로 둡니다)")
+        print("Plugin settings: nothing to change (the python setting works, so it stays as is)")
     return 0
 
 
 def cmd_onboard(P, args):
     a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--rule"), ())
     if not os.path.isdir(P.personal):
-        print("먼저 setup을 실행하세요")
+        print("Run setup first")
         return 1
     cfg = config(P)
     yes = ("on", "yes", "true", "1", "y")
@@ -1291,7 +1311,7 @@ def cmd_onboard(P, args):
         work = [w.strip() for w in a["--work"].split(",") if w.strip()]
         bad = [w for w in work if w not in WORK_DOMAINS]
         if bad:
-            print(f"모르는 작업 종류: {', '.join(bad)} (가능: {', '.join(WORK_DOMAINS)})")
+            print(f"Unknown kind of work: {', '.join(bad)} (available: {', '.join(WORK_DOMAINS)})")
             return 2
         cfg["work"] = work
         cov = os.path.join(P.personal, "evals", "coverage.yaml")
@@ -1308,9 +1328,9 @@ def cmd_onboard(P, args):
         cfg["github_backup"] = a["--github"].lower() in yes
     cfg["onboarded"] = time.strftime("%Y-%m-%d")
     _write_json(P.config, cfg)
-    print(f"저장: {fwd(P.config)}")
+    print(f"Saved: {fwd(P.config)}")
     if a.get("--rule") == "language":
-        lang = cfg.get("language", "ko")
+        lang = cfg.get("language", "en")
         name = LANG_NAMES.get(lang, lang)
         p = os.path.join(P.personal, "rules", "rule-answer-language.md")
         _write_text(p, f"""---
@@ -1318,7 +1338,7 @@ id: rule-answer-language
 type: rule
 title: Answer the user in {name}
 summary: Every reply, question, report or summary shown to the user is in {name}; internal notes may stay in English.
-keywords_ko: [언어, 답변, 한국어, 보고]
+keywords: [answer language, reply language, language, {name.lower()}]
 tags:
   activity: [meta]
   object: [claude-code]
@@ -1331,9 +1351,9 @@ last_verified: {time.strftime('%Y-%m-%d')}
 ## What
 The user chose this during sommelier onboarding ({time.strftime('%Y-%m-%d')}).
 """)
-        print(f"규칙 저장: {fwd(p)}")
+        print(f"Rule saved: {fwd(p)}")
     elif a.get("--rule"):
-        print(f"모르는 규칙 템플릿: {a['--rule']} (가능: language)")
+        print(f"Unknown rule template: {a['--rule']} (available: language)")
         return 2
     rc, out = run_child(P, ["check"])
     print("check: " + (out.strip().splitlines() or [""])[0])
@@ -1351,12 +1371,12 @@ def cmd_configure(P, args):
         print("usage: sommelier.py configure [--python P] [--root R] [--dry-run]")
         return 2
     if "python" in vals and not probe_python(vals["python"])["ok"]:
-        print(f"멈춤: python={vals['python']} 로는 실행할 수 없습니다 ({probe_python(vals['python'])['reason']})")
+        print(f"Stopped: python={vals['python']} cannot run ({probe_python(vals['python'])['reason']})")
         return 1
     payload = json.dumps(vals, ensure_ascii=False)
     exe = shutil.which("claude")
     if a.get("--dry-run") or not exe:
-        print(("claude 명령이 없어 직접 설정해야 합니다: /plugin → sommelier → Configure 에서 " if not exe else "실행할 명령: ")
+        print(("No claude command, set it by hand: in /plugin → sommelier → Configure " if not exe else "Command to run: ")
               + (", ".join(f"{k} = {v}" for k, v in vals.items()) if not exe else
                  f"echo '{payload}' | claude plugin configure {PLUGIN_ID} --values-stdin"))
         return 0 if exe or a.get("--dry-run") else 1
@@ -1364,14 +1384,14 @@ def cmd_configure(P, args):
                        capture_output=True, encoding="utf-8", errors="replace", timeout=120)
     print((p.stdout + p.stderr).strip())
     if p.returncode == 0:
-        print("Claude Code를 다시 시작하면 적용됩니다.")
+        print("Applies after restarting Claude Code.")
     return p.returncode
 
 
 # ---------------------------------------------------------------- doctor (plugin layout)
 def cmd_doctor(P, args):
     a = _args(args, ("--python",), ())
-    ok, warn, note = "[정상]", "[주의]", "[참고]"
+    ok, warn, note = "[OK]", "[WARN]", "[NOTE]"
     issues = [0]
 
     def say(tag, text, fix=None):
@@ -1381,45 +1401,45 @@ def cmd_doctor(P, args):
             for ln in fix.splitlines():
                 print(f"       → {ln}")
 
-    print("sommelier 진단 (읽기 전용: 아무것도 바꾸지 않습니다. → 줄은 사용자가 승인하면 적용할 수정안)")
+    print("sommelier diagnosis (read-only: changes nothing. → lines are fixes to apply after the user's yes)")
     v = sys.version_info
     say(ok if v[:2] >= MIN_PY else warn, f"Python {v[0]}.{v[1]}.{v[2]} ({fwd(sys.executable)})",
-        None if v[:2] >= MIN_PY else "Python 3.9 이상 설치: https://www.python.org/downloads/")
+        None if v[:2] >= MIN_PY else "install Python 3.9 or newer: https://www.python.org/downloads/")
     opt = a.get("--python") or option("python")
     if opt and not opt.startswith("${"):
         pr = probe_python(opt)
         change, val, why = python_plan(opt)
-        say(ok if not change else warn, f"훅이 쓰는 python 설정 = {opt}: " + (f"Python {pr.get('version')}" if pr["ok"]
+        say(ok if not change else warn, f"python setting the hooks use = {opt}: " + (f"Python {pr.get('version')}" if pr["ok"]
                                                                             else pr["reason"]),
-            None if not change else f"python 설정값을 {val} 로 저장 ({why}; sommelier.py configure --python ...)")
+            None if not change else f"save the python value {val} ({why}; sommelier.py configure --python ...)")
         if not change and not os.path.isabs(opt):
-            say(note, "python 설정이 이름만 있음: 동작하지만 PATH에 따라 달라질 수 있음 (절대 경로 권장, 선택)")
+            say(note, "the python setting is a bare name: it works but depends on PATH (an absolute path is recommended, optional)")
     else:
-        say(warn, "훅이 쓰는 python 설정이 비어 있음: 훅이 실행되지 않습니다",
-            f"python 설정값을 {recommended_python()} 로 저장 (sommelier.py configure --python ...)")
+        say(warn, "the python setting the hooks use is empty: the hooks do not run",
+            f"save the python value {recommended_python()} (sommelier.py configure --python ...)")
     src_now = source_of(P)
     if src_now != DEFAULT_SOURCE:
-        say(note, f"지식 출처가 기본값이 아님: {_ascii(src_now, 120)} (setup --source 로 고른 값)")
+        say(note, f"knowledge source is not the default: {_ascii(src_now, 120)} (chosen with setup --source)")
     for name in IGNORED_ENV:
-        say(note, f"환경 변수 {name}는 사용자 설정 파일의 env에 없어서 무시함 (프로젝트 설정이 바꿀 수 없게)")
+        say(note, f"environment variable {name} is not in the user settings file's env, so it is ignored (project settings cannot change it)")
     if not release_keys():
-        say(warn, f"릴리스 서명 키가 플러그인에 없음 ({RELEASE_KEYS}): 지식 업데이트가 거부됩니다",
-            "공개 릴리스의 플러그인으로 다시 설치 (개발 중인 빌드라면 정상)")
+        say(warn, f"no release signing key in the plugin ({RELEASE_KEYS}): knowledge updates will be refused",
+            "reinstall the plugin from a public release (normal for a development build)")
     root, src = P.root, ROOT_SRC[0]
-    say(ok if os.path.isdir(root) else warn, f"개인 폴더 {fwd(root)} (출처: {src})",
-        None if os.path.isdir(root) else "설정(setup)을 먼저 실행")
+    say(ok if os.path.isdir(root) else warn, f"personal folder {fwd(root)} (from: {src})",
+        None if os.path.isdir(root) else "run setup first")
     lock = _read_json(P.lock, {})
     if not os.path.isdir(os.path.join(P.common, "entries")):
-        say(warn, "공통 지식 없음", "sommelier.py update (인터넷 필요)")
+        say(warn, "no common knowledge", "sommelier.py update (needs internet)")
     else:
         age = (time.time() - float(lock.get("fetched_at") or 0)) / 86400
-        say(ok if age <= STALE_DAYS else warn, f"공통 지식 {lock.get('release', '?')} ({int(age)}일 전 받음, 파일 "
-            f"{lock.get('files', '?')}개, 출처 {lock.get('source', '?')})",
-            None if age <= STALE_DAYS else "sommelier.py update 로 다시 받기 (실패하면 아래 업데이트 기록 확인)")
+        say(ok if age <= STALE_DAYS else warn, f"common knowledge {lock.get('release', '?')} (downloaded {int(age)} days ago, "
+            f"{lock.get('files', '?')} files, source {lock.get('source', '?')})",
+            None if age <= STALE_DAYS else "download again with sommelier.py update (if it fails, see the update record below)")
     st = _read_json(P.maint, {})
     up = st.get("update") or {}
     if up.get("status") in ("fail", "hold"):
-        say(warn, f"마지막 업데이트 {up['status']}: {up.get('msg', '')}", "sommelier.py update 로 다시 시도")
+        say(warn, f"last update {up['status']}: {up.get('msg', '')}", "try again with sommelier.py update")
     hooks = _read_json(os.path.join(PLUGIN_DIR, "hooks", "hooks.json"), {}).get("hooks", {})
     events = {e: g for e, g in hooks.items()}
     missing = [e for e in ("SessionStart", "UserPromptSubmit", "PostToolUse") if e not in events]
@@ -1427,24 +1447,24 @@ def cmd_doctor(P, args):
     for g in events.get("PostToolUse", []):
         matcher = g.get("matcher", "")
     pw = "PowerShell" in matcher.split("|")
-    say(ok if not missing and pw else warn, "플러그인 훅: " + (", ".join(events) or "없음")
-        + f" (PostToolUse matcher {matcher or '-'})", None if not missing and pw else "플러그인을 다시 설치")
-    say(ok if hints_on(P) else note, "힌트 " + ("켜짐" if hints_on(P) else "꺼짐 (설정 hints 또는 personal/config.json)"))
+    say(ok if not missing and pw else warn, "plugin hooks: " + (", ".join(events) or "none")
+        + f" (PostToolUse matcher {matcher or '-'})", None if not missing and pw else "reinstall the plugin")
+    say(ok if hints_on(P) else note, "hints " + ("on" if hints_on(P) else "off (option hints or personal/config.json)"))
     if os.path.isdir(os.path.join(P.common, "entries")):
         rc, out = run_child(P, ["check"])
-        say(ok if rc == 0 else warn, "check (공통 + 개인): " + (out.strip().splitlines() or ["?"])[0][:140],
-            None if rc == 0 else "개인 항목(personal/)의 문제를 고치기: sommelier.py check -v")
+        say(ok if rc == 0 else warn, "check (common + personal): " + (out.strip().splitlines() or ["?"])[0][:140],
+            None if rc == 0 else "fix the problems in personal entries (personal/): sommelier.py check -v")
         import subprocess
         t0 = time.time()
         try:
             env = dict(os.environ, ONTOLOGY_NO_LOG="1")
             env["CLAUDE_PLUGIN_OPTION_ROOT"] = P.root
             subprocess.run([sys.executable, "-I", SELF_PY, "hook", "prompt"], capture_output=True, timeout=30, env=env,
-                           input=json.dumps({"session_id": "doctor-latency", "prompt": "랜딩페이지 디자인 만들어줘"}).encode())
+                           input=json.dumps({"session_id": "doctor-latency", "prompt": "make me a landing page design"}).encode())
             ms = int((time.time() - t0) * 1000)
-            say(ok if ms < 400 else note, f"프롬프트 훅 지연 {ms} ms (목표 200 ms 내외; 첫 실행은 캐시 생성으로 느릴 수 있음)")
+            say(ok if ms < 400 else note, f"prompt hook latency {ms} ms (target about 200 ms; the first run can be slower while it builds its cache)")
         except Exception as e:
-            say(warn, f"프롬프트 훅 실행 실패: {type(e).__name__}")
+            say(warn, f"prompt hook failed to run: {type(e).__name__}")
     legacy = []
     for name in ("settings.json", "settings.local.json"):
         sp = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude"), name)
@@ -1455,24 +1475,24 @@ def cmd_doctor(P, args):
         if re.search(r"onto\.py (?:suggest|touch)|session_start\.sh", txt):
             legacy.append(name)
     if legacy:
-        say(note, f"예전 수동 훅이 {', '.join(legacy)}에 남아 있음: 플러그인과 함께 켜져 있으면 힌트가 두 번 나옵니다",
-            "docs/migration.md 의 절차로 예전 훅 제거 (설정 변경: 사용자 승인 후)")
+        say(note, f"old manual hooks remain in {', '.join(legacy)}: while on together with the plugin, hints appear twice",
+            "remove the old hooks as in docs/migration.md (a settings change: after the user's yes)")
     if os.path.isdir(os.path.join(P.root, ".git")):
         import shutil
-        say(note, "개인 폴더가 git 저장소입니다" + ("" if shutil.which("git") else " (git 명령 없음)"))
+        say(note, "the personal folder is a git repository" + ("" if shutil.which("git") else " (no git command)"))
     if os.path.isdir(os.path.join(P.common, "entries")):
         import runpy
         E = engine(P)
         try:
             if not os.path.exists(E.usage_path()):
-                say(note, "아직 사용 기록 없음 (새 설치라면 정상: 다음 세션부터 쌓입니다)")
+                say(note, "no usage record yet (normal for a new install: it builds up from the next session)")
             else:
                 g = runpy.run_path(os.path.join(SCRIPTS, "onto_doctor.py"), init_globals=vars(E))
                 g["usage_section"](say, ok, warn)
         except Exception as e:
-            say(note, f"사용 기록 분석 생략 ({type(e).__name__})")
-        say(ok, f"선택 모드: {'매번 묻기(ask)' if E.choice_mode() == 'ask' else '자동(auto)'}")
-    print(f"요약: 수정 제안 {issues[0]}건" + (" (모두 사용자 승인 후에만 적용)" if issues[0] else " - 문제 없음"))
+            say(note, f"usage analysis skipped ({type(e).__name__})")
+        say(ok, f"choice mode: {'ask every time (ask)' if E.choice_mode() == 'ask' else 'automatic (auto)'}")
+    print(f"Summary: {issues[0]} suggested fix(es)" + (" (each applied only after the user's yes)" if issues[0] else " - no problems"))
     return 0
 
 
@@ -1484,12 +1504,12 @@ def cmd_uninstall(P, args):
     import zipfile
     a = _args(args, ("--delete-personal",), ("--yes", "--purge-logs"))
     if not os.path.isdir(P.root):
-        print(f"개인 폴더 없음: {fwd(P.root)} (지울 것이 없습니다)")
+        print(f"No personal folder: {fwd(P.root)} (nothing to remove)")
         return 0
     delete_personal = bool(a.get("--delete-personal"))
     if delete_personal and os.path.normcase(os.path.abspath(os.path.expanduser(a["--delete-personal"]))) \
             != os.path.normcase(P.root):
-        print("멈춤: --delete-personal 뒤에 개인 폴더 경로를 한 번 더 정확히 적어야 합니다")
+        print("Stopped: --delete-personal must be followed by the exact personal folder path once more")
         return 2
     man = _manifest(P)
     foreign = foreign_names(P, man)
@@ -1504,18 +1524,19 @@ def cmd_uninstall(P, args):
     if delete_personal and os.path.isdir(P.personal):
         remove.append(P.personal)
     backup = [p for p in remove if p in (P.logs, P.personal)]
-    print("sommelier 제거 (" + ("실행" if a.get("--yes") else "미리보기: 아무것도 지우지 않음") + ")")
+    print("sommelier uninstall (" + ("running" if a.get("--yes") else "preview: nothing is deleted") + ")")
     for p in remove:
-        print(f"  - 지움: {fwd(p)}")
+        print(f"  - delete: {fwd(p)}")
     if man.get("gitignore_added"):
-        print(f"  - .gitignore에서 setup이 넣은 줄 제거: {', '.join(man['gitignore_added'])}")
+        print(f"  - remove the lines setup added to .gitignore: {', '.join(man['gitignore_added'])}")
     for n in foreign:
-        print(f"  - 유지: {fwd(os.path.join(P.root, n))} (sommelier가 만들지 않은 것)")
-    print(f"  - 유지: {fwd(P.personal)}" if not delete_personal else "  - 개인 폴더도 지움 (백업 후)")
+        print(f"  - keep: {fwd(os.path.join(P.root, n))} (not created by sommelier)")
+    print(f"  - keep: {fwd(P.personal)}" if not delete_personal else "  - delete the personal folder too (after a backup)")
     if not a.get("--purge-logs") and os.path.isdir(P.logs):
-        print(f"  - 유지: {fwd(P.logs)} (지우려면 --purge-logs)")
-    print(f"  - 플러그인 자체는 마지막에: Claude Code를 모두 닫고 터미널에서 `claude plugin uninstall {PLUGIN_ID}` 와 "
-          "`claude plugin marketplace remove sommelier` (또는 새 세션의 /plugin 메뉴). ~/.claude 설정은 이 명령이 바꾸지 않습니다")
+        print(f"  - keep: {fwd(P.logs)} (--purge-logs to delete)")
+    print(f"  - the plugin itself last: close every Claude Code window and run `claude plugin uninstall {PLUGIN_ID}` and "
+          "`claude plugin marketplace remove sommelier` in a terminal (or the /plugin menu of a new session). This command "
+          "does not change ~/.claude settings")
     if not a.get("--yes"):
         return 0
     if backup:
@@ -1526,7 +1547,7 @@ def cmd_uninstall(P, args):
                     for f in fns:
                         full = os.path.join(dp, f)
                         z.write(full, os.path.relpath(full, P.root))
-        print(f"백업: {fwd(zp)}")
+        print(f"Backup: {fwd(zp)}")
     for p in remove:
         if os.path.isdir(p):
             _rmtree(p)
@@ -1561,10 +1582,10 @@ def cmd_uninstall(P, args):
     try:
         if not os.listdir(P.root) and ("./" in man.get("created", []) or delete_personal):
             os.rmdir(P.root)
-            print(f"빈 개인 폴더도 지움: {fwd(P.root)}")
+            print(f"Also deleted the empty personal folder: {fwd(P.root)}")
     except OSError:
         pass
-    print("완료. 남은 것: " + (", ".join(sorted(os.listdir(P.root))) if os.path.isdir(P.root) else "없음"))
+    print("Done. Left: " + (", ".join(sorted(os.listdir(P.root))) if os.path.isdir(P.root) else "nothing"))
     return 0
 
 
@@ -1607,7 +1628,7 @@ def main(argv):
     if cmd in PASS_THROUGH:
         recover(P)
         if not os.path.isdir(os.path.join(P.common, "entries")):
-            print(f"공통 지식이 없습니다 ({fwd(P.common)}): 먼저 `sommelier.py setup` (또는 update)")
+            print(f"No common knowledge ({fwd(P.common)}): run `sommelier.py setup` (or update) first")
             return 1
         E = engine(P)
         return E.main(["onto.py", cmd] + args) or 0

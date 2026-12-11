@@ -3,7 +3,7 @@ id: strat-human-gate-irreversible-actions
 type: strategy
 title: Let agents read freely but gate irreversible or costly actions on a human
 summary: "Explicit agent rules (e.g. Arduino Jeep AGENTS.md) - reads are free; irreversible actions or spend above a cap need human approval."
-keywords_ko: [승인, 위험작업, 예산한도, 안전장치, 되돌릴수없는, 광고집행, 광고캠페인, 아두이노]
+keywords: [approval, risky actions, budget limit, safeguard, irreversible, run ads, ad campaign, arduino, human approval, irreversible actions, spending cap, approval gate, ad spend, ask before acting]
 tags:
   activity: [security, automation, sns-management]
   object: [claude-code]
@@ -51,11 +51,11 @@ last_verified: 2026-12-11
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #1 AGENTS.md rules, #7 budget cap)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #7 [19:44], #1 [22:22]-[22:40], template 5-3 [22:50])
 - https://www.youtube.com/watch?v=vlfCjWuv4es (Lydia Hallie, AIE 2026-11-12; [06:03]-[07:12])
 - https://code.claude.com/docs/en/hooks
 - https://www.youtube.com/watch?v=nT_oMAIZ3P4 (RoboNuggets 2026-11-24; trust-interview prompt on screen [06:32]-[06:43])
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20: "결제·비번만 내 손으로" - payments, passwords, logins, transfers,
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20: "only payments and passwords by my own hand" - payments, passwords, logins, transfers,
   submit buttons by hand [04:22], [05:06], [10:16])
 - https://www.youtube.com/watch?v=9gZXj1dqp40 (Nate Herk, 2026-11-27, sponsored by Blotato; standing approval [03:01]-[03:11], source re-check [09:39])

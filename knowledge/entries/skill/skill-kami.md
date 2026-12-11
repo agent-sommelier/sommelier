@@ -3,7 +3,7 @@ id: skill-kami
 type: skill
 title: Kami (tw93) document layout and export
 summary: "Layout rules and templates so agents export well-typeset PDF, PNG and editable PowerPoint from content (reports, resumes, one-pagers)."
-keywords_ko: [문서레이아웃, PDF내보내기, 보고서디자인, 이력서, 인쇄물]
+keywords: [document layout, export pdf, report design, resume, print layout, kami, typeset pdf, one-pager, resume pdf]
 tags:
   activity: [writing, document-processing, design]
   object: [pdf, slides]

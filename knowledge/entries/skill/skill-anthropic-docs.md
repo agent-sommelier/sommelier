@@ -3,7 +3,7 @@ id: skill-anthropic-docs
 type: skill
 title: docs (Anthropic skill for claude.ai Docs via the Claude Docs connector)
 summary: "Installed official skill: default for docs to keep/share; editable, commentable claude.ai Doc; exports Word/PDF/MD/Google Docs"
-keywords_ko: [문서, 문서작성, 보고서, 제안서, 이력서, 자기소개서, 클로드독스, 공유문서]
+keywords: [document, write a document, report, proposal, resume, cover letter, claude docs, shared document, report doc, shareable doc, export to word, editable doc]
 tags:
   activity: [writing, document-processing]
   object: [claude-app, docx, pdf]

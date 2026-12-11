@@ -3,7 +3,7 @@ id: strat-task-start-playbook
 type: strategy
 title: "Task-start playbook: pick approach, model, effort and delegation by task size"
 summary: "Before a task, size it (XS-L, creative build, fan-out, research, unclear WHAT) and follow that row: plan, check, subagents, model, effort."
-keywords_ko: [작업시작, 긴작업, 장기작업, 토큰절약, 모델선택, 노력수준, 작업규모, 작업계획]
+keywords: [task start, long task, long-running task, save tokens, model selection, effort level, task size, task plan, how to start, which approach, before starting, playbook, plan first, size a task]
 tags:
   activity: [planning, meta, coding, research]
   object: [claude-code, codebase]
@@ -16,9 +16,9 @@ signals: {official: yes}
 last_verified: 2026-12-11
 ---
 ## What
-A router over existing entries: classify the task in one line before starting, say it to the user (e.g. "작업 규모:
-M -> 조사 서브에이전트 -> plan.md -> 단계별 구현"), then follow the row. Compiled from official docs (costs, agents,
-workflows, prompt caching, long-running harness, unhobbling post); the rows only point to entries.
+A router over existing entries: classify the task in one line before starting, say it to the user (e.g. "Task size:
+M -> research subagent -> plan.md -> step-by-step build"), then follow the row. Compiled from official docs (costs,
+agents, workflows, prompt caching, long-running harness, unhobbling post); the rows only point to entries.
 
 | Size / type | Signal | Default approach | Check (before calling it done) | Entries |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ workflows, prompt caching, long-running harness, unhobbling post); the rows only
 | S | One feature/bug or one component, clear scope, < ~1 h | Complete brief in chat (goal, constraints, done condition, verification target); `/clear` after | One check Claude can run that returns pass/fail: a test, or a screenshot next to the target for visual work | feat-effort-levels, strat-verification-feedback-loop-browser |
 | M | Multi-file or unfamiliar code, 1-3 h | Existing codebase: cheap search subagents -> short plan (chat or plan.md); greenfield: short plan, no search subagents (nothing to search). Implement in checkpoints; high effort only for bug hunts in existing code; handoff before context gets long | Tests at each checkpoint; the full suite (or a browser run) at the end | strat-research-plan-implement-fic, feat-subagents, strat-handoff-doc-fresh-session |
 | L | Multi-session, overnight, many milestones | Progress file + feature list + one feature per session; fixed model for the session; Fable lead only if the user chooses | Each feature in the list marked pass/fail by an end-to-end test, every session | strat-anthropic-long-running-harness, skill-planning-with-files, strat-prompt-cache-friendly-sessions |
-| Greenfield visual/creative build | Game, 3D scene, video, web toy, animation, simulation ("만들어줘" with a look in mind) | One brief with a visual target (reference image or mockup) and a done condition -> build -> screenshot check by default -> staged small-to-large only when the scope is beyond one component -> blind critic subagent only for multi-hour unattended runs. Real places, history, science: ground in real data and label departures. Assets code cannot draw well: Claude directs specialist generators | Screenshot beside the target each iteration; measurement scripts for motion, audio, performance (fps) and dimensions; human eyes/ears for taste; human gate before spend or hardware | strat-verification-feedback-loop-browser, strat-reference-image-first-build, strat-small-to-large-staged-build, strat-instrument-unperceivable-quality, strat-blind-critic-subagent, strat-ground-in-real-data, strat-claude-director-specialist-generators, strat-human-gate-irreversible-actions |
+| Greenfield visual/creative build | Game, 3D scene, video, web toy, animation, simulation ("build me this" with a look in mind) | One brief with a visual target (reference image or mockup) and a done condition -> build -> screenshot check by default -> staged small-to-large only when the scope is beyond one component -> blind critic subagent only for multi-hour unattended runs. Real places, history, science: ground in real data and label departures. Assets code cannot draw well: Claude directs specialist generators | Screenshot beside the target each iteration; measurement scripts for motion, audio, performance (fps) and dimensions; human eyes/ears for taste; human gate before spend or hardware | strat-verification-feedback-loop-browser, strat-reference-image-first-build, strat-small-to-large-staged-build, strat-instrument-unperceivable-quality, strat-blind-critic-subagent, strat-ground-in-real-data, strat-claude-director-specialist-generators, strat-human-gate-irreversible-actions |
 | Fan-out | Same step over > ~10 items, audits, migrations | Offer a dynamic workflow (the user opts in), run a small slice first, mind the size guideline | The small slice is reviewed before the rest runs | feat-dynamic-workflows |
 | Research | "Find out / compare" | Today: ask before researching (ontology SKILL gap step). Deep multi-source research: state cost in the question, then `/deep-research` or the deep-research skill. Quick inline check without asking only if the research-tiers proposal is adopted | Every claim has a source that was opened; unverified ones are marked | skill-anthropic-deep-research, feat-web-search-fetch |
 | Unknown WHAT | Requirements unclear | Interview -> spec file -> fresh session | The user confirms the spec before building | strat-interview-driven-spec |

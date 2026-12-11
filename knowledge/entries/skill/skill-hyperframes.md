@@ -3,7 +3,7 @@ id: skill-hyperframes
 type: skill
 title: HyperFrames (HeyGen) video creation skills
 summary: "Official HeyGen skills to create and edit videos with code: write HTML compositions, animate, add audio, render MP4 via the hyperframes CLI."
-keywords_ko: [영상제작, 영상편집, 숏폼, 모션그래픽, 동영상생성, 슬라이드영상, 하이퍼프레임즈]
+keywords: [video creation, video editing, short form, motion graphics, generate video, slide video, hyperframes, heygen, html video, video with code, animated video, render mp4, animate text, music track]
 tags:
   activity: [video-production, sns-management]
   object: [youtube, instagram]
@@ -45,6 +45,6 @@ render to MP4 - start with short clips).
 
 ## Sources
 - https://github.com/heygen-com/hyperframes ; https://skills.sh/
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; [07:42]-[09:12])
-- https://www.youtube.com/watch?v=XJILzLeuAfg (에알남/보스턴빌더, 2026-11-25; influencer; 6-s intro render time [19:22]-[21:00])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; [07:42]-[09:12])
+- https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; influencer; 6-s intro render time [19:22]-[21:00])
 - https://www.youtube.com/watch?v=EYzW3slyG24 (Chase AI, 2026-12-07; catalog [13:41]-[14:39], setup [04:10])

@@ -3,7 +3,7 @@ id: strat-claude-director-specialist-generators
 type: strategy
 title: Claude as director - specialist generators make the assets
 summary: "Claude plans, scripts, wires the pipeline; specialist 3D/video/music/image models make assets; fix a reuse ratio, humans make taste calls."
-keywords_ko: [AI도구조합, 도구조합, 감독, 영상생성프롬프트, 연기지시, 캐릭터시트, 스토리보드, character sheet]
+keywords: [combine ai tools, tool combination, director, video generation prompt, acting direction, character sheet, storyboard, ai director, asset pipeline, specialist generators]
 tags:
   activity: [creative-coding, video-production, automation]
   object: [3d, audio, music]
@@ -44,5 +44,5 @@ Rules seen:
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #44 creator reply + storyboard sheet, #33, #15, #12, #21)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16; #44 [02:43]-[03:08], template 1-3 [04:30], #33 [07:58]-[08:15],
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; #44 [02:43]-[03:08], template 1-3 [04:30], #33 [07:58]-[08:15],
   #15 [15:37], #12 [16:51], technique ranking [23:50], limits [26:14])

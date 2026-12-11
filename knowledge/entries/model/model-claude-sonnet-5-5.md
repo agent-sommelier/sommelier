@@ -3,7 +3,7 @@ id: model-claude-sonnet-5-5
 type: model
 title: Claude Sonnet 5.5
 summary: "Best speed/intelligence balance (Sep 28 2026): everyday coding, agents, data analysis; $2/$10 per MTok, 1M context, fast latency."
-keywords_ko: [소네트, 일상코딩, 빠른모델, 가성비, 서브에이전트모델]
+keywords: [sonnet, everyday coding, fast model, cost effective, subagent model, sonnet 5.5, balanced model, cost effective model, mid-tier model, opus or sonnet]
 tags:
   activity: [coding, data-analysis, writing, ai-engineering]
   object: [claude-api, claude-code]

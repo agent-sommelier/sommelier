@@ -3,7 +3,7 @@ id: skill-trailofbits-skills
 type: skill
 title: Trail of Bits security skills
 summary: "Security-firm audit skills: static-analysis (Semgrep/CodeQL), variant-analysis, differential-review, insecure-defaults, supply-chain risk"
-keywords_ko: [보안, 취약점, 보안감사, 시큐어코딩, 정적분석]
+keywords: [security, vulnerability, security audit, secure coding, static analysis, trail of bits, semgrep, codeql, variant analysis, supply chain risk, insecure defaults]
 tags:
   activity: [security, code-review]
   object: [codebase, github]

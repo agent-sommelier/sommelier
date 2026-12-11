@@ -3,7 +3,7 @@ id: skill-pm-skills-phuryn
 type: skill
 title: PM Skills Marketplace (Pawel Huryn)
 summary: "100+ product-management skills and commands: discovery, strategy, PRD, market research, metrics, SQL, cohort and A/B analysis."
-keywords_ko: [기획, PRD, 제품기획, 프로덕트매니저, 시장조사, 지표분석]
+keywords: [product planning, prd, product management, product manager, market research, metrics analysis, pm skills, product discovery, product strategy, cohort analysis, a/b analysis]
 tags:
   activity: [planning, research, data-analysis]
   object: [spreadsheet]

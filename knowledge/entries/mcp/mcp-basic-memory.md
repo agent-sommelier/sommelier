@@ -3,7 +3,7 @@ id: mcp-basic-memory
 type: mcp
 title: Basic Memory - Markdown knowledge base MCP
 summary: "Local-first MCP that reads and writes a Markdown knowledge graph (Obsidian-compatible) so agents and humans share persistent notes."
-keywords_ko: [베이직메모리, 마크다운, 옵시디언, 지식베이스, 노트]
+keywords: [basic memory, markdown, obsidian, knowledge base, notes, markdown knowledge base, persistent notes, shared notes, knowledge base mcp, local-first notes]
 tags:
   activity: [meta, writing, research]
   object: [claude-code]

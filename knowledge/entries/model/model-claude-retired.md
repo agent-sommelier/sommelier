@@ -3,7 +3,7 @@ id: model-claude-retired
 type: model
 title: "Deprecated and retired Claude models (do not use these ids)"
 summary: "Opus 4.5 retires 2027-01-22; Sonnet 4.5, Opus 4.1, Opus 4, Sonnet 4, all Claude 3.x/2/1 ids already retired (404); use listed replacements."
-keywords_ko: [지원종료모델, 폐기모델, 은퇴모델, 구모델ID, 모델교체, 404오류]
+keywords: [retired model, deprecated model, old model id, replace model, 404 error, model not found, 404 model, replace model id, opus 4.5, sonnet 4.5, claude-3, returns 404, claude 3 opus]
 tags:
   activity: [ai-engineering]
   object: [claude-api, claude-code]

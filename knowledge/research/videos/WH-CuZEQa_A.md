@@ -14,7 +14,7 @@ recipes (hermetic `claude -p`, Storybook MCP, show-me skill, Desktop Code-tab af
   Control toggle, Context %, Connectors, Commit changes); "Import N Claude Code CLI sessions" on the start screen.
   Evidence: [00:23]-[02:10], sheet_001 (f_00002-f_00009), f_00011.  Confidence: high (demoed)
   Proposed entry: id=feat-claude-desktop-code-tab, tags a:coding a:frontend a:mobile o:claude-code o:desktop-app t:verification t:context-management,
-  keywords_ko [클로드데스크톱, 코드탭, 데스크톱앱, 챕터고정, 사이드챗, 디프코멘트, iOS시뮬레이터, 깨어있기, 미리보기], summary "Desktop Code tab:
+  keywords_ko [Claude Desktop, Code tab, desktop app, pinned chapters, side chat, diff comments, iOS simulator, keep awake, preview], summary "Desktop Code tab:
   preview pane, pinned chapters, inline diff comments into the prompt, Cmd+; side chat, keep-awake, iOS Simulator, saved environments."
   (Relation: feat-btw-side-chat covers /btw in CLI; feat-browser-chrome covers the preview pane; this entry would hold the rest.)
 
@@ -45,7 +45,7 @@ recipes (hermetic `claude -p`, Storybook MCP, show-me skill, Desktop Code-tab af
   Source: https://storybook.js.org/blog/storybook-mcp-for-react/ (React). Install line not shown.
   Evidence: [06:57]-[08:24], f_00020, f_00021 (tool calls), f_00022.  Confidence: high (demoed)
   Proposed entry: id=mcp-storybook, tags a:frontend a:design o:react o:design-system o:claude-code t:mcp,
-  keywords_ko [스토리북, 컴포넌트재사용, 디자인시스템, 컴포넌트라이브러리, UI컴포넌트, 리액트], summary "Storybook's MCP lets Claude list and read your
+  keywords_ko [Storybook, component reuse, design system, component library, UI components, React], summary "Storybook's MCP lets Claude list and read your
   components' docs and stories (all states) so new screens reuse the design system instead of re-creating components."
 
 - [UPDATE feat-headless-agent-sdk] feature — hermetic, schema-validated `claude -p` call from a script
@@ -89,7 +89,7 @@ recipes (hermetic `claude -p`, Storybook MCP, show-me skill, Desktop Code-tab af
   Pocock" - attribution uncertain.
   Evidence: [15:43]-[17:34], f_00041 (SKILL.md), f_00042, f_00043.  Confidence: high (skill text on screen)
   Proposed entry: id=skill-humanlayer-show-me, tags a:learning a:coding a:documentation o:codebase t:visualization t:skills,
-  keywords_ko [코드설명, 시각적설명, 콜트리, 다이어그램, 코드이해, 쇼미], summary "Slash skill that explains the current code topic visually -
+  keywords_ko [code explanation, visual explanation, call tree, diagram, code understanding, show me], summary "Slash skill that explains the current code topic visually -
   pseudocode, call trees, file trees, before/after sketches or a small HTML artifact - instead of long prose."
   (Alternative already in ontology: skill-visual-explainer = heavier HTML pages/decks.)
 

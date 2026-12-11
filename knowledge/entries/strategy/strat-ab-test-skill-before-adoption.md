@@ -3,7 +3,7 @@ id: strat-ab-test-skill-before-adoption
 type: strategy
 title: A/B-test a skill, plugin or MCP before adopting it
 summary: "Run same prompt with/without the skill (same model/effort, 3 runs, median), grade objectively, report time/cost; stars don't predict effect"
-keywords_ko: [스킬비교, 스킬평가, 스킬테스트, AB테스트, 스킬효과, 효과, 비교테스트, 도입판단]
+keywords: [compare skills, evaluate skill, skill test, ab test, skill effectiveness, comparison test, adoption decision, a/b test skill, skill worth it, try before adopting, without the skill]
 tags:
   activity: [meta, testing]
   object: [claude-code]
@@ -62,6 +62,6 @@ Overall 8 big, 4 small, 1 none. Most "big" ones cost 2-6x, so install per task t
 - Official harness: `claude plugin eval` (feat-plugin-eval) runs this protocol for a plugin or skills directory - cases with graders, 3 runs with vs without (WITH / W/OUT / delta), HTML report, CI gate. Prefer it over hand-built setups; keep the manual protocol for MCP-only candidates or cross-tool comparisons.
 
 ## Sources
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; method [00:26]-[00:48], verdict table [17:27]-[17:52])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; method [00:26]-[00:48], verdict table [17:27]-[17:52])
 - https://www.youtube.com/watch?v=BLXKd0IUqM8 (AI Engineer, 2026-12-07; [12:17]-[20:47])
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; [09:24]-[09:33])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; [09:24]-[09:33])

@@ -3,7 +3,7 @@ id: strat-3d-scene-realism-lighting
 type: strategy
 title: Realism tricks for code-built 3D scenes - lighting first, deliberate imperfection
 summary: "Photoreal look for code-built 3D scenes: lighting first (one low sun + haze), deliberate imperfection, baked light, world-space styles"
-keywords_ko: [사실감, 사실적, 포토리얼, 진짜같은, 사진처럼, 조명, 라이트베이킹, 진짜처럼]
+keywords: [realism, realistic, photorealistic, looks real, lighting, light baking, realistic 3d, baked lighting, looks fake, 3d scene lighting]
 tags:
   activity: [creative-coding, design]
   object: [3d]
@@ -45,5 +45,5 @@ Concrete instructions to put in a 3D prompt or spec (from the video's top Claude
 - strat-blind-critic-subagent: "spot the real" critic finds which of these tricks is missing.
 
 ## Sources
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16; #43 [03:09]-[03:13], #42 [03:29]-[04:04], #32 [08:22],
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; #43 [03:09]-[03:13], #42 [03:29]-[04:04], #32 [08:22],
   #26 [11:09], #6 [20:06]-[20:18], #2 [21:53]-[21:58])

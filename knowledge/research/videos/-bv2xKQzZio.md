@@ -54,8 +54,8 @@ about his newer **Cook** skill (github.com/Leonxlnx/cook) and his article "How I
   Always set a cap and your usage limit.
   Evidence: [12:53]-[15:05], f_00059-f_00071. Confidence: high (on screen), quality unmeasured.
   Proposed entry: id=skill-cook, status watch, tags a:design a:frontend a:creative-coding o:web-ui o:3d t:skill
-  t:verification t:subagent, keywords_ko [쿡, 쿡스킬, 레퍼런스매칭, 장시간자율, 디자인루프, 99퍼센트, 크리틱루프,
-  레온린], summary "Leon Lin's /cook loop: intake with defaults, refs + numeric per-axis bar, rounds of build ->
+  t:verification t:subagent, keywords_ko [cook, cook skill, reference matching, long autonomous run, design loop, 99 percent, critique loop,
+  Leon Lin], summary "Leon Lin's /cook loop: intake with defaults, refs + numeric per-axis bar, rounds of build ->
   stills -> zero-context critics until >=9/10; default 8h+, set a cap."
 
 - [UPDATE skill-taste-skill] skill — creator identity and successor
@@ -76,8 +76,8 @@ about his newer **Cook** skill (github.com/Leonxlnx/cook) and his article "How I
   800+), browsable or via MCP (15 tools in /mcp). Cook's intake uses it by default to pull 4-6 references. The install
   command is "from its site". URL not shown legibly; the repo/site name is uncertain (site header "Inspo.").
   Evidence: [02:04]-[02:25], f_00014-f_00015, [14:13]. Confidence: med
-  Proposed entry: id=mcp-inspo, status watch, tags a:design a:frontend o:web-ui t:mcp, keywords_ko [인스포, 디자인레퍼런스,
-  참고사이트, 레퍼런스수집, 영감], summary "MCP over a curated archive of ~830 production websites so the agent pulls design
+  Proposed entry: id=mcp-inspo, status watch, tags a:design a:frontend o:web-ui t:mcp, keywords_ko [inspo, design reference,
+  reference sites, reference collection, inspiration], summary "MCP over a curated archive of ~830 production websites so the agent pulls design
   references itself; Cook uses it for refs."
 
 - [NEW] mcp — awwwards-mcp
@@ -89,7 +89,7 @@ about his newer **Cook** skill (github.com/Leonxlnx/cook) and his article "How I
   The npx path returns an install hint for them.
   Evidence: [02:25]-[02:35], f_00017-f_00018. Confidence: high (on screen); owner/repo name not legible.
   Proposed entry: id=mcp-awwwards, status watch, tags a:design a:frontend o:web-ui t:mcp t:browser-automation,
-  keywords_ko [어워즈, 어워드사이트, 디자인레퍼런스, 사이트캡처, 모션녹화], summary "npx awwwards-mcp: search award-winning
+  keywords_ko [awards, award sites, design reference, site capture, motion recording], summary "npx awwwards-mcp: search award-winning
   sites with screenshots, extract design DNA, capture/record live sites; browser tools need global install."
 
 - [UPDATE skill-agent-browser] skill — design-reference use
@@ -107,7 +107,7 @@ about his newer **Cook** skill (github.com/Leonxlnx/cook) and his article "How I
   its skill.
   Evidence: [03:39]-[04:56], f_00023-f_00029. Confidence: high
   Proposed entry: id=strat-three-direction-mockups-first, tags a:design a:frontend a:planning o:web-ui t:prompting,
-  keywords_ko [시안3개, 목업먼저, 디자인방향, 비교뷰어, 랜딩페이지시안], summary "Before building, have Claude make 3 HTML
+  keywords_ko [3 drafts, mockup first, design direction, comparison viewer, landing page drafts], summary "Before building, have Claude make 3 HTML
   design directions in one side-by-side viewer (desktop/tablet/mobile), pick one, then build; cheap to iterate."
 
 - [UPDATE strat-spec-prompt-priorities-done-condition] strategy — numeric match target plus human score calibration
@@ -146,7 +146,7 @@ about his newer **Cook** skill (github.com/Leonxlnx/cook) and his article "How I
   to request the exact change.
   Evidence: [11:11]-[11:50], f_00055. Confidence: med
   Proposed entry: id=strat-targeted-design-feedback, tags a:design a:frontend o:web-ui t:prompting, keywords_ko
-  [피드백방법, 구체적피드백, 스크린샷표시, 디자인수정요청, 말로설명], summary "Give design feedback as exact deltas or
+  [feedback method, specific feedback, screenshot markup, design revision request, verbal description], summary "Give design feedback as exact deltas or
   marked-up screenshots; if you lack words, have Claude describe what it built first, then target that part."
 
 - [UPDATE strat-blind-critic-subagent] strategy — target score plus a judge from another model

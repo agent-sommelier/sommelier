@@ -3,7 +3,7 @@ id: feat-claude-app-unconfirmed-claims
 type: feature
 title: Unconfirmed or inaccurate claims about claude.ai features (Nov 2026 video)
 summary: "Fact-check log of a Nov 2026 video: claude.ai /slides and /design shortcuts, Opus 5.5 '25% more usage', chat auto-continue card unconfirmed."
-keywords_ko: [루머, 팩트체크, 영상주장검증, 근거없는주장]
+keywords: [rumor, fact check, verify video claims, unfounded claims, unconfirmed, is this true, slides shortcut, design shortcut, auto continue, is that real, youtube claims, does it exist]
 tags:
   activity: [meta]
   object: [claude-app]
@@ -30,5 +30,5 @@ last_verified: 2026-12-11
 - Use: before repeating these claims to the user; re-check if Anthropic publishes them later.
 
 ## Sources
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; map [00:45], model slide [08:51], limit card [06:03])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; map [00:45], model slide [08:51], limit card [06:03])
 - https://www.anthropic.com/claude-opus-5-5 ; https://code.claude.com/docs/en/errors

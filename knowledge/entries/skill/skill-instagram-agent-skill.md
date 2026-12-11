@@ -3,7 +3,7 @@ id: skill-instagram-agent-skill
 type: skill
 title: instagram-agent-skill (Jakeschincariol)
 summary: "13 Instagram commands: Reels from 26 scored hook formulas, viral research, linted captions, 1080x1350 carousels, stories, DMs, weekly plan."
-keywords_ko: [인스타그램, 릴스, 캐러셀, 카드뉴스, 캡션, 인스타운영, SNS]
+keywords: [instagram, reels, carousel, card news, caption, run instagram, social media, instagram reels, reels script, viral reels, carousel post, instagram captions, instagram stories, instagram content plan]
 tags:
   activity: [sns-management, writing]
   object: [instagram]

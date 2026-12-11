@@ -3,7 +3,7 @@ id: skill-huggingface-skills
 type: skill
 title: Hugging Face skills (official)
 summary: "Official HF skills: hf CLI, datasets, model training with TRL, vision training, Gradio, Spaces, papers, Jobs, Trackio, transformers.js."
-keywords_ko: [허깅페이스, 모델학습, 파인튜닝, 데이터셋, 머신러닝]
+keywords: [hugging face, model training, fine-tuning, dataset, machine learning, train a model, datasets, gradio, hf spaces, transformers]
 tags:
   activity: [ai-engineering, data-analysis]
   object: [huggingface]

@@ -3,7 +3,7 @@ id: src-mcpmarket-skills-leaderboard
 type: source
 title: MCP Market Agent Skills Leaderboard
 summary: "Skill directory ranking individual skills by the GitHub stars of their parent repo; good for discovery, weak as a quality signal."
-keywords_ko: [스킬순위, 리더보드, MCP마켓, 스킬마켓]
+keywords: [skill ranking, leaderboard, mcp market, skill market, skills leaderboard, mcp market skills, skill stars, popular skills]
 tags:
   activity: [meta, research]
   object: [claude-code]

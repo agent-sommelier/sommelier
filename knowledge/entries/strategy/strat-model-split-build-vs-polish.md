@@ -3,7 +3,7 @@ id: strat-model-split-build-vs-polish
 type: strategy
 title: Split models by phase - cheaper model builds and frontier model designs or polishes
 summary: Use the expensive/slow model only where it matters most (design or final polish) and a cheaper model for the bulk of implementation.
-keywords_ko: [모델분업, 모델선택, 비용절감, 저렴한모델, 마감작업, 설계구현분리]
+keywords: [model split, model selection, cut costs, cheaper model, polish pass, design then build, cheaper model builds, frontier model, cost by phase, building and finishing, switching models, finishing pass]
 tags:
   activity: [coding, creative-coding, meta]
   object: [claude-code]
@@ -50,7 +50,7 @@ implementer a complete written plan so it does not need the bigger model's conte
   (strat-prompt-cache-friendly-sessions).
 
 ## Sources
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #31 [08:41], template 2-3 [09:02], #27 [10:46], #14 [15:57], #11 [17:22], numbers [23:21])
 - https://every.to/guides/compound-engineering
 - https://www.youtube.com/watch?v=C33hJGt-ySg (Claude, "Fable 5.2 or Opus?" 2026-11-11; lead + Sonnet subagents [02:19]-[02:58])

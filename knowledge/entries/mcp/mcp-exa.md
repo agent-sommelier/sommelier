@@ -3,7 +3,7 @@ id: mcp-exa
 type: mcp
 title: Exa MCP - neural web and code search
 summary: "Exa's hosted MCP for semantic web search, page contents, code context search and deep research; free tier with rate limits."
-keywords_ko: [엑사, 웹검색, 검색, 리서치, 코드검색]
+keywords: [exa, web search, neural search, research, code search, exa search, semantic web search, code context search, find similar pages]
 tags:
   activity: [research]
   object: [web-data, library-docs]

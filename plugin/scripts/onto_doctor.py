@@ -1,4 +1,4 @@
-"""`onto.py doctor`: read-only health check, Korean output (design-v2 B11). Kept out of onto.py so the hooks, which
+"""`onto.py doctor`: read-only health check (design-v2 B11). Kept out of onto.py so the hooks, which
 import the engine on every call, do not pay for it. onto.py runs this file by explicit path with its own globals
 (runpy, so `python -P` still imports nothing from this folder); it is not a standalone script."""
 # flake8: noqa  (names such as ROOT, home, usage_summary come from the engine's globals, onto_lib.py)
@@ -8,7 +8,7 @@ import re
 import sys
 import time
 
-# ---------------------------------------------------------------- doctor (read-only, Korean output)
+# ---------------------------------------------------------------- doctor (read-only)
 HOOK_EVENTS = (("SessionStart", "session_start.sh", None),
                ("UserPromptSubmit", "onto.py suggest", None),
                ("PostToolUse", "onto.py touch", ("Read", "Skill", "Bash", "PowerShell")))
@@ -49,35 +49,35 @@ def usage_section(say, ok, warn):
     tsince = telemetry_since()
     start = max(now - USAGE_WINDOW_DAYS * 86400, tsince or 0)
     if not os.path.exists(usage_path()):
-        say(warn, "사용 기록 없음 (훅이 아직 실행되지 않았거나 기록 폴더에 쓸 수 없음)",
-            "위의 훅 항목을 먼저 확인")
+        say(warn, "no usage record (the hooks have not run yet, or the log folder is not writable)",
+            "check the hook lines above first")
     else:
         recs = load_usage([usage_path()])
         started = {r.get("sid") for r in recs if r.get("event") == "session" and (r.get("ts") or 0) >= start}
         s = usage_summary([r for r in recs if r.get("sid") in started], start)
         n, days = s["users"], max(0.0, (now - start) / 86400)
-        line = (f"최근 {days:.0f}일 (기록 시작 이후): 사용자 세션 {n}개 · 조회한 세션 {s['consulted']}개"
-                f" ({s['consulted'] / (n or 1):.0%}) · 조회 {s['lookups']}회 (세션당 {s['lookups'] / (n or 1):.1f})"
-                f" · 힌트 {s['hints']}회 중 후속 조회 {s['followed']}회 · 못 찾음/약함 "
-                f"{s['results'].get('miss', 0) + s['results'].get('weak', 0)}회")
+        line = (f"last {days:.0f} days (since logging began): {n} user sessions · {s['consulted']} sessions consulted"
+                f" ({s['consulted'] / (n or 1):.0%}) · {s['lookups']} lookups ({s['lookups'] / (n or 1):.1f} per session)"
+                f" · {s['followed']} of {s['hints']} hints followed by a lookup · not found/weak "
+                f"{s['results'].get('miss', 0) + s['results'].get('weak', 0)}")
         if n < DOCTOR_MIN_SESSIONS or days < DOCTOR_MIN_DAYS:
-            say("[참고]", f"아직 데이터가 부족합니다 ({days:.0f}일, 세션 {n}개)")
+            say("[NOTE]", f"not enough data yet ({days:.0f} days, {n} sessions)")
         elif s["consulted"] == 0:
-            say(warn, line, "조회 기록이 한 번도 남지 않았습니다. 대개 기록 경로 문제입니다: 훅 matcher(PowerShell 포함)와 "
-                            "CORE.md 가져오기를 확인하세요 (조회가 필요 없는 작업만 했다면 정상입니다)")
+            say(warn, line, "no lookup was ever logged. Usually a logging-path problem: check the hook matcher (PowerShell "
+                            "included) and the CORE.md import (normal if no task needed a lookup)")
         elif s["hints"] >= 5 and s["followed"] == 0:
-            say(warn, line, "힌트 뒤에 이어진 조회가 없습니다. 힌트가 맞지 않았을 수 있으니, 방해되면 해당 항목을 rejected로 "
-                            "두거나 키워드를 좁히세요")
+            say(warn, line, "no lookup followed the hints. They may not have fit: if they get in the way, mark the entry "
+                            "rejected or narrow its keywords")
         else:
             say(ok, line)
         if len(s["misses"]) >= 5:
-            say("[참고]", f"못 찾은/약한 조회 {len(s['misses'])}건: 주간 작업이 별칭·태그를 보강합니다 (onto.py stats 로 확인)")
+            say("[NOTE]", f"{len(s['misses'])} lookups found nothing or little: the weekly job extends aliases and tags (see onto.py stats)")
 
 
 def cmd_doctor():
-    """Read-only health check in Korean. Never changes settings or files; prints fixes for the user to approve."""
+    """Read-only health check. Never changes settings or files; prints fixes for the user to approve."""
     import shutil
-    ok, warn, fixes = "[정상]", "[주의]", []
+    ok, warn, fixes = "[OK]", "[WARN]", []
     issues = 0
 
     def say(tag, text, fix=None):
@@ -88,40 +88,40 @@ def cmd_doctor():
             for ln in fix.splitlines():
                 print(f"       → {ln}")
 
-    print("온톨로지 진단 (읽기 전용: 설정과 파일을 바꾸지 않습니다. "
-          "→ 줄은 사용자가 승인하면 적용할 수 있는 수정안입니다)")
+    print("Ontology diagnosis (read-only: settings and files are not changed. "
+          "→ lines are fixes that can be applied after the user's yes)")
     v = sys.version_info
     if v < (3, 8):
-        say(warn, f"Python {v.major}.{v.minor}: 너무 오래됨",
-            "Python 3.11 이상 설치 (python.org 또는 winget install Python.Python.3.12)")
+        say(warn, f"Python {v.major}.{v.minor}: too old",
+            "install Python 3.11 or newer (python.org or winget install Python.Python.3.12)")
     else:
         say(ok, f"Python {v.major}.{v.minor}.{v.micro}"
-            + ("" if v >= (3, 11) else " (3.11 미만: 훅의 -P 옵션 대신 -I 사용)"))
+            + ("" if v >= (3, 11) else " (below 3.11: the hooks use -I instead of -P)"))
     git = shutil.which("git")
     is_repo = os.path.exists(os.path.join(ROOT, ".git"))
-    say(ok if git and is_repo else "[참고]",
-        ("git 있음" + ("" if is_repo else " (저장소는 git 체크아웃이 아님: 동기화 없이 조회만 동작)"))
-        if git else "git 없음 (선택 사항: 조회·힌트는 동작, 주간 동기화만 꺼짐)")
-    src = {"env": "환경변수 ONTOLOGY_ROOT", "config": f"설정 파일 {config_path().replace(os.sep, '/')}",
-           "script": "스크립트 위치"}[ROOT_SRC]
+    say(ok if git and is_repo else "[NOTE]",
+        ("git found" + ("" if is_repo else " (the repo is not a git checkout: lookups work, without sync)"))
+        if git else "git not found (optional: lookups and hints work, only the weekly sync is off)")
+    src = {"env": "environment variable ONTOLOGY_ROOT", "config": f"config file {config_path().replace(os.sep, '/')}",
+           "script": "script location"}[ROOT_SRC]
     missing = [p for p in ("entries", "INDEX.md", "taxonomy.yaml") if not os.path.exists(os.path.join(ROOT, p))]
     if missing:
-        say(warn, f"저장소 위치 {ROOT_FWD} ({src}): {', '.join(missing)} 없음",
-            f"올바른 저장소 경로를 {config_path().replace(os.sep, '/')} 에 {{\"root\": \"<경로>\"}} 로 지정하거나 "
-            "ONTOLOGY_ROOT 설정")
+        say(warn, f"repo location {ROOT_FWD} ({src}): {', '.join(missing)} missing",
+            f"set the right repo path in {config_path().replace(os.sep, '/')} as {{\"root\": \"<path>\"}} or set "
+            "ONTOLOGY_ROOT")
     else:
-        say(ok, f"저장소 위치 {ROOT_FWD} (출처: {src})")
+        say(ok, f"repo location {ROOT_FWD} (from: {src})")
     if ROOT_SRC != "script" and os.path.normcase(ROOT) != os.path.normcase(SCRIPT_ROOT):
-        say("[참고]", f"실행 중인 스크립트는 다른 체크아웃({SCRIPT_ROOT.replace(os.sep, '/')})에 있습니다: "
-            "그 코드가 위 저장소의 데이터를 읽습니다")
+        say("[NOTE]", f"the running script is in another checkout ({SCRIPT_ROOT.replace(os.sep, '/')}): "
+            "that code reads the data of the repo above")
 
     if not os.path.exists(os.path.join(ENGINE, "scripts", "session_start.sh")):
         # plugin layout (the common repo): the hooks and skills ship with the plugin; the plugin's own doctor checks
         # them, the personal folder and the knowledge release
-        say("[참고]", "플러그인 구성: 훅·스킬은 sommelier 플러그인에 들어 있습니다. 전체 진단은 "
+        say("[NOTE]", "plugin layout: the hooks and skills ship with the sommelier plugin. Full diagnosis: "
             f"python {ENGINE_FWD}/scripts/sommelier.py doctor")
         usage_section(say, ok, warn)
-        print(f"요약: 수정 제안 {issues}건" + (" (모두 사용자 승인 후에만 적용)" if issues else " - 문제 없음"))
+        print(f"Summary: {issues} suggested fix(es)" + (" (each applied only after the user's yes)" if issues else " - no problems"))
         return 0
     # hooks (read-only parse of the user's settings files)
     cmds, read_err = [], []
@@ -134,8 +134,8 @@ def cmd_doctor():
         except Exception as e:
             read_err.append(f"{name}: {type(e).__name__}")
     if read_err:
-        say(warn, f"설정 파일을 읽지 못함 ({'; '.join(read_err)})",
-            "JSON 문법 확인 (Claude Code의 /hooks 화면에서도 확인 가능)")
+        say(warn, f"could not read a settings file ({'; '.join(read_err)})",
+            "check the JSON syntax (Claude Code's /hooks screen shows it too)")
     on_windows = os.name == "nt"
     settings_p = os.path.join(home(), ".claude", "settings.json").replace("\\", "/")
     for ev, needle, tools in HOOK_EVENTS:
@@ -145,23 +145,24 @@ def cmd_doctor():
                    "UserPromptSubmit": f"python {ENGINE_FWD}/scripts/onto.py suggest",
                    "PostToolUse": f"python {ENGINE_FWD}/scripts/onto.py touch"}[ev]
             extra = ', "matcher": "Read|Grep|Glob|Skill|Bash|PowerShell"' if ev == "PostToolUse" else ""
-            say(warn, f"{ev} 훅 없음 ({needle})",
-                f"{settings_p} 의 hooks.{ev} 배열에 추가(기존 항목 유지): "
+            say(warn, f"{ev} hook missing ({needle})",
+                f"add to the hooks.{ev} array in {settings_p} (keep the existing items): "
                 f"{{{extra.lstrip(', ')}{', ' if extra else ''}\"hooks\": [{{\"type\": \"command\", \"command\": \"{cmd}\"}}]}}")
             continue
         m, c, f = found[0]
-        where = "" if _rel_in_root(c) is not None else " (다른 위치의 스크립트를 가리킴)"
+        where = "" if _rel_in_root(c) is not None else " (points to a script elsewhere)"
         if tools:
             need = [t for t in tools if (t != "PowerShell" or on_windows) and not _matcher_covers(m, t)]
             if need:
-                say(warn, f"{ev} 훅 matcher \"{m}\"에 {', '.join(need)} 없음 ({f}){where}: 해당 도구로 한 조회·읽기가 기록되지 않음",
-                    f"{home().replace(os.sep, '/')}/.claude/{f} 의 이 훅 matcher를 "
-                    f"\"{'|'.join([x for x in m.split('|') if x] + need)}\" 로 변경 (다른 항목은 그대로)")
+                say(warn, f"{ev} hook matcher \"{m}\" lacks {', '.join(need)} ({f}){where}: lookups and reads with those "
+                    "tools are not logged",
+                    f"change this hook's matcher in {home().replace(os.sep, '/')}/.claude/{f} to "
+                    f"\"{'|'.join([x for x in m.split('|') if x] + need)}\" (everything else unchanged)")
                 continue
-        say(ok if not where else warn, f"{ev} 훅 있음 ({f}){where}",
-            f"훅 명령의 경로를 {ENGINE_FWD} 로 맞추기" if where else None)
+        say(ok if not where else warn, f"{ev} hook present ({f}){where}",
+            f"point the hook command's path at {ENGINE_FWD}" if where else None)
     if not any(e == "PreToolUse" and "preinstall-check" in c for e, m, c, f in cmds):
-        say("[참고]", "PreToolUse 설치 전 알림 훅(onto.py preinstall-check)은 설치되지 않음 (선택 사항)")
+        say("[NOTE]", "the PreToolUse pre-install reminder hook (onto.py preinstall-check) is not installed (optional)")
 
     # SKILL copy
     src_sk = os.path.join(ENGINE, "skill", "ontology", "SKILL.md")
@@ -171,10 +172,10 @@ def cmd_doctor():
     except OSError:
         same = None
     if same:
-        say(ok, "ontology 스킬 사본이 최신")
+        say(ok, "the ontology skill copy is current")
     else:
-        say(warn, "ontology 스킬 사본이 " + ("없음" if same is None else "저장소 버전과 다름"),
-            f"다음 세션 시작 때 자동으로 복사됩니다. 지금 하려면: cp \"{src_sk.replace(os.sep, '/')}\" "
+        say(warn, "the ontology skill copy is " + ("missing" if same is None else "different from the repo's"),
+            f"it is copied automatically at the next session start. To do it now: cp \"{src_sk.replace(os.sep, '/')}\" "
             f"\"{dst_sk.replace(os.sep, '/')}\"")
 
     usage_section(say, ok, warn)
@@ -198,29 +199,29 @@ def cmd_doctor():
         pass
     problems = []
     if old:
-        problems.append(f"7일 넘은 세션 상태 파일 {len(old)}개")
+        problems.append(f"{len(old)} session state files older than 7 days")
     if wts:
-        problems.append(f"남은 임시 worktree {len(wts)}개")
+        problems.append(f"{len(wts)} leftover temporary worktrees")
     if stale_lock:
-        problems.append("1시간 넘은 동기화 잠금(lock)")
+        problems.append("a sync lock older than 1 hour")
     if git and is_repo and last_sync and now - last_sync > 3 * 86400:
-        problems.append(f"마지막 동기화 {int((now - last_sync) // 86400)}일 전")
+        problems.append(f"last sync {int((now - last_sync) // 86400)} days ago")
     if os.path.exists(os.path.join(sd, "sync_error")):
-        problems.append("동기화 오류 기록 있음: " + _clip(open(os.path.join(sd, "sync_error"), encoding="utf-8",
+        problems.append("a sync error was recorded: " + _clip(open(os.path.join(sd, "sync_error"), encoding="utf-8",
                                                           errors="replace").read(), 100))
     if problems:
-        say(warn, f"상태 폴더 {sd.replace(os.sep, '/')}: " + "; ".join(problems),
-            "세션 시작 동기화(30분 간격)가 오래된 파일을 정리합니다. 계속 남으면 동기화가 돌지 않는 것이니 "
-            "SessionStart 훅과 git 상태를 확인하세요."
-            + (f"\n잠금 해제(승인 후): rm -rf \"{lock.replace(os.sep, '/')}\"" if stale_lock else "")
-            + (f"\n오래된 세션 파일 삭제(승인 후): find \"{sd.replace(os.sep, '/')}\" -maxdepth 1 \\( -name 'hinted-*' "
+        say(warn, f"state folder {sd.replace(os.sep, '/')}: " + "; ".join(problems),
+            "the session-start sync (every 30 minutes) cleans up old files. If they stay, the sync is not running: "
+            "check the SessionStart hook and the git state."
+            + (f"\nremove the lock (after a yes): rm -rf \"{lock.replace(os.sep, '/')}\"" if stale_lock else "")
+            + (f"\ndelete old session files (after a yes): find \"{sd.replace(os.sep, '/')}\" -maxdepth 1 \\( -name 'hinted-*' "
                "-o -name 'snap-*' -o -name 'used-*' -o -name 'notified-*' -o -name 'announced-*' -o -name "
                "'preinstall-*' \\) -mtime +7 -delete" if old else "")
-            + (f"\n임시 worktree 정리(승인 후): git -C \"{ROOT_FWD}\" worktree prune" if wts else ""))
+            + (f"\nclean up temporary worktrees (after a yes): git -C \"{ROOT_FWD}\" worktree prune" if wts else ""))
     else:
-        say(ok, "상태 폴더 정상")
+        say(ok, "state folder OK")
     mode = choice_mode()
-    say(ok, f"선택 모드: {'매번 묻기(ask)' if mode == 'ask' else '자동(auto)'} "
-            f"({os.path.join(sd, 'prefs.json').replace(os.sep, '/')}; 바꾸기: onto.py mode ask|auto)")
-    print(f"요약: 수정 제안 {issues}건" + (" (모두 사용자 승인 후에만 적용)" if issues else " - 문제 없음"))
+    say(ok, f"choice mode: {'ask every time (ask)' if mode == 'ask' else 'automatic (auto)'} "
+            f"({os.path.join(sd, 'prefs.json').replace(os.sep, '/')}; change: onto.py mode ask|auto)")
+    print(f"Summary: {issues} suggested fix(es)" + (" (each applied only after the user's yes)" if issues else " - no problems"))
     return 0

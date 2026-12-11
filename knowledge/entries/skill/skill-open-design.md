@@ -3,7 +3,7 @@ id: skill-open-design
 type: skill
 title: OpenDesign (nexu-io/open-design) - local AI design workspace with skills and DESIGN.md systems
 summary: "Local-first design agent workspace: 151 DESIGN.md design systems, 100+ skills, templates; drives your claude CLI; MCP for Claude Code. Watch"
-keywords_ko: [디자인툴, 디자인시스템, 프로토타입, 오픈디자인, 디자인에이전트]
+keywords: [design tool, design system, prototype, open design, design agent, opendesign, design workspace, design.md, design prototype, local design tool]
 tags:
   activity: [design, frontend]
   object: [web-ui]

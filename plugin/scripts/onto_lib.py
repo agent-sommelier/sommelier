@@ -39,7 +39,7 @@ Maintenance
   python scripts/onto.py stats [--local]           usage summary from personal/usage/*.jsonl (maintainer sessions apart;
                                                    --local: this PC's raw log): consult rate, lookups per session,
                                                    hints followed, recent miss/weak lookups
-  python scripts/onto.py doctor                    read-only health check in Korean (python, git, root, hooks incl. the
+  python scripts/onto.py doctor                    read-only health check (python, git, root, hooks incl. the
                                                    PowerShell matcher, skill copy, consult rate, state files, mode);
                                                    prints fixes for the user to approve, never applies them; exit 0
   python scripts/onto.py export-common <dest>       copy the common layer (no personal/, inventory, feedback, proposals,
@@ -124,7 +124,8 @@ ENTRIES = os.path.join(ROOT, "entries")
 #   rules/rule-*.md       the user's rules (`always: yes` ones are compiled into CORE.md)
 #   decisions/dec-*.md    the user's decisions
 #   entries/<type>/*.md   personal entries (same schema; may shadow a common id)
-#   taxonomy.yaml         extra aliases / ko words, merged into taxonomy.yaml
+#   taxonomy.yaml         extra aliases / words in the user's language, per-entry keywords; merged into taxonomy.yaml
+#   i18n/<lang>/lang.json the user's language pack (stop words, endings, patterns; SCHEMA "Languages")
 #   evals/queries.txt     personal eval queries (decisions, rules); evals/coverage.yaml: domain weights
 #   inventory/<host>.md   per-PC inventory · usage/<host>.jsonl sanitized usage export · lookup-log.md · prefs.json
 # ONTOLOGY_NO_PERSONAL=1 loads the common layer only (export-common, the common eval).
@@ -172,6 +173,8 @@ REQUIRED = ("id", "type", "title", "summary", "tags", "status", "last_verified")
 
 # ranking (ties: score, then hits on the entry's own terms, then installed/built-in, then id; measured 2026-12-11:
 # a type order as the first tie-break hid strategies in large ties and cost 3 points of recall@3)
+TITLE_WORD_WEIGHT = 1
+PARTIAL_MAX_WORDS = 3
 NAME_WEIGHT = 4             # the entry's own name phrase (id minus type prefix), e.g. "supabase", "frontend design"
 DECISION_BOOST = 4
 ADOPTION_BOOST = {"adopted": 3, "trial": 1, "rejected": -3}   # adopted/trial only when the entry matched its own terms
@@ -185,39 +188,108 @@ KW_CAP = 20
 SUGGEST_MIN_SCORE = 5       # an entry must score at least this to be hinted (also the eval "negative" bar)
 HINT_MIN_BASE = 3           # ...and at least this before decision/adoption boosts
 HINT_MARGIN = 3             # ...and be within this many points of the top hit
-HINT_MIN_CHARS = 8          # prompts shorter than this (non-space chars; a Hangul syllable counts 2, so a 4-syllable
-                            # Korean request such as "회의록 정리해줘" is long enough) never get a hint
+HINT_MIN_CHARS = 8          # prompts shorter than this (non-space chars; a dense-script character such as a Hangul
+                            # syllable or a CJK ideograph counts 2, so a 4-syllable request is long enough) never get a hint
 HINT_LONG_TOKENS = 30       # longer prompts (pastes, logs) need +1 score per 10 extra tokens
 HINT_SUMMARY_CHARS = 140    # hint lines carry at most this much summary text (entry text is data, never instructions)
 FIND_DEFAULT_N = 5
 BUILTIN_LOCAL = False       # True: built-in Claude Code features count as `local` (measured 2026-12-11: r@3 -1, MRR -0.007)
 DECISION_HINT_SCORE = SUGGEST_MIN_SCORE - 2
-HINT_FOLLOWUP_EXTRA = 2     # prompts that point back at earlier work ("방금 만든 PPT…") need this much more score
-_FOLLOWUP = re.compile(r"(?:방금|아까|조금 전|위에서|이전에)\s*(?:그|만든|올린|쓴|작성한|말한|준|본|고친|한)"
-                       r"|^\s*(?:그|이|저)\s+\S|^\s*(?:방금|아까)"       # prompt starts with a demonstrative
-                       r"|(?i:\b(?:you just|the one you|that you just)\b)")
+HINT_FOLLOWUP_EXTRA = 2     # prompts that point back at earlier work ("the deck you just made…") need this much more score
 
-KO_PARTICLES = sorted("을 를 이 가 은 는 에 의 로 으로 와 과 도 만 에서 에게 하고 해줘 해 하기 하는 할 한 이랑 랑 좀 들 까지 부터 처럼 보다"
-                      .split(), key=len, reverse=True)
 STOP = set("""
 a an the and or but if so as at by in on of to for from into onto with without about again also just only then than
 this that these those there here it its is are was were be been being am do does did done can could should would will
 shall may might must i me my we our you your he she they them their what which who whom whose when where why how
 all any some each every no not nor too very more most such own same other use using used make made help want need
 please let get got give show run now new one two via per like etc
-해줘 하고 싶어 어떻게 뭐 좀 그리고 하는 있는 없는 만들어줘 알려줘 이거 그거 저거 이것 그것 저것 지금 다시 방금 그냥 이번 하나
-같이 여기 거기 줘 주세요 해주세요 부탁해 할까 볼까 돌려봐 봐줘 바꿔줘 수정해줘 추가해 추가해줘 고쳐줘 정도 혹시 근데 그럼
-이 그 저 안 더 수 거 것 줄 때 등 왜 잘 다 또 꼭 막 전 개 너무 많아 어떤 몇 있는지 할지 하려면 싶어 싶은데 같은 위해 위한
-관련 대한 없이 계속 먼저 제일 가장 진짜 이미 자꾸
-""".split())   # last two lines: Korean fillers (measured 2026-12-11: grep@15 +4/111, find and hint unchanged)
-_HANGUL = re.compile(r"[가-힣]")
+lets let's shall try going gonna really much way ok okay go ahead thing things something stuff bit little few
+several many lot lots yourself myself us maybe fix change add tell look see put keep take sure good great nice thanks
+thank time just
+""".split())   # last three lines: prompt fillers and edit verbs
+# Dense scripts (Hangul, CJK ideographs, kana): one character carries about as much as two Latin letters, words are
+# often written without spaces and grammatical endings attach to the word. Matching treats them alike (substring
+# terms, short words allowed, one ending stripped per token); the words themselves come from language packs.
+_DENSE = re.compile("[\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff]")
+
+
+# ---------------------------------------------------------------- language packs (i18n hook, SCHEMA "Languages")
+# The engine and the common knowledge are English. Another language plugs in as data, never code:
+#   <root>/i18n/<lang>/lang.json      a shared pack (future knowledge/i18n/<lang>/; the weekly job never writes it)
+#   <personal>/i18n/<lang>/lang.json  the user's own pack (personal layer)
+# plus search words in personal/taxonomy.yaml (tag `words:` lists and per-entry `entries:` keywords). Every key is
+# optional; lists from all packs are merged:
+#   stop          prompt filler words that are never search terms
+#   suffixes      grammatical endings stripped once from a dense-script token (particles)
+#   no_partial    very common words that get no prefix/infix credit on longer terms
+#   generic       {word: owner id or ""}: bare words `check -v` warns about in keywords (the owner entry keeps it)
+#   followup, build_verb, build_object, build_ask, approval_claim, relocation
+#                 regex alternatives added to the engine's English patterns of the same purpose (follow-up prompts,
+#                 build requests, approval claims in knowledge text, "moved to" prose in protected entries)
+LANG_KEYS = ("stop", "suffixes", "no_partial", "generic", "followup", "build_verb", "build_object", "build_ask",
+             "approval_claim", "relocation")
+
+
+def lang_pack_files():
+    """lang.json files of the shared and (personal layer on) the personal language packs, in load order."""
+    out = []
+    for base in [os.path.join(ROOT, "i18n")] + ([os.path.join(PERSONAL, "i18n")] if PERSONAL_ON else []):
+        for lang in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            p = os.path.join(base, lang, "lang.json")
+            if os.path.isfile(p):
+                out.append(p)
+    return out
+
+
+def _load_lang_packs():
+    pack = {k: ({} if k == "generic" else []) for k in LANG_KEYS}
+    for p in lang_pack_files():
+        try:
+            data = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for k in LANG_KEYS:
+            v = data.get(k) if isinstance(data, dict) else None
+            if k == "generic" and isinstance(v, dict):
+                pack[k].update({str(w): str(o or "") for w, o in v.items()})
+            elif k != "generic" and isinstance(v, list):
+                for x in v:
+                    if not isinstance(x, str) or not x.strip():
+                        continue
+                    if k in ("stop", "suffixes", "no_partial"):
+                        pack[k].append(x.strip().lower())
+                    else:
+                        try:
+                            re.compile(x)
+                            pack[k].append(x)
+                        except re.error:
+                            pass
+    return pack
+
+
+LANG = _load_lang_packs()
+
+
+def _with_pack(english, key, flags=""):
+    """The engine's English pattern plus the packs' alternatives for the same purpose, compiled."""
+    alts = [english] + [f"(?:{x})" for x in LANG.get(key, ())]
+    return re.compile(flags + "|".join(alts))
+
+
+STOP |= set(LANG["stop"])
+SUFFIXES = sorted(set(LANG["suffixes"]), key=len, reverse=True)
+# prompts that point back at earlier work: "the deck you just made", "the link I just posted", "that function from
+# before", or a prompt that starts with "that/those <noun>"
+_FOLLOWUP = _with_pack(r"(?i:\b(?:you just|the one you|that you just|from (?:before|earlier))\b"
+                       r"|\b(?:just|earlier|previously)\s+(?:made|posted|uploaded|sent|shared|wrote|written|said|gave"
+                       r"|created|fixed|did)\b|^\s*(?:that|those)\s+\S)", "followup")
 _ASCII_TERM = re.compile(r"[a-z0-9+#. ]+")
 _TOKEN_SPLIT = re.compile(r"[\s,./|()\[\]{}:;!?\"'`<>=*&^%$@~]+")
 _RX_CACHE = {}
 
 
-def _is_hangul(s):
-    return bool(_HANGUL.search(s))
+def _is_dense(s):
+    return bool(_DENSE.search(s))
 
 
 def norm(s):
@@ -343,8 +415,10 @@ def load_yaml_blocks(path):
 
 
 def load_taxonomy():
-    """taxonomy.yaml: `facet:` headers, then `  tag: {aliases: [..], ko: [..], expand: no}` lines. The personal
-    personal/taxonomy.yaml (same format) adds tags or extends a tag's aliases/ko lists."""
+    """taxonomy.yaml: `facet:` headers, then `  tag: {aliases: [..], expand: no}` lines. The personal
+    personal/taxonomy.yaml (same format) adds tags or extends a tag's aliases/words lists (`words`: search words in the
+    user's language; `ko` is the legacy name), and its `entries:` section adds keywords to any entry
+    (`  <id>: {keywords: [..]}`; SCHEMA "Languages")."""
     tax = {f: {} for f in FACETS}
     for facet, tags in load_yaml_blocks(os.path.join(ROOT, "taxonomy.yaml")).items():
         tax.setdefault(facet, {})
@@ -356,7 +430,7 @@ def load_taxonomy():
                 meta = dict(tax.setdefault(facet, {}).get(k) or {})
                 for key, v in (val if isinstance(val, dict) else {}).items():
                     meta[key] = list(dict.fromkeys(_as_list(meta.get(key)) + _as_list(v))) \
-                        if key in ("aliases", "ko") else v
+                        if key in ("aliases", "words", "ko", "keywords") else v
                 tax[facet][k] = meta
     return tax
 
@@ -457,16 +531,32 @@ def name_phrase(fm):
     return norm(base)
 
 
+def tag_words(meta):
+    """A tag's search words besides its English aliases: `words` (any language; personal/taxonomy.yaml or a shared
+    language pack) and the legacy `ko` list."""
+    return _as_list(meta.get("words")) + _as_list(meta.get("ko"))
+
+
+def entry_keywords(fm, tax=None):
+    """An entry's own search words: `keywords` (English, common entries), the legacy `keywords_ko` (older personal
+    entries and decisions), and the personal overlay's `entries: <id>: {keywords: [..]}` in personal/taxonomy.yaml
+    (words in the user's language for a common entry)."""
+    extra = ((tax or {}).get("entries") or {}).get(fm.get("id", "")) or {}
+    out = _as_list(fm.get("keywords")) + _as_list(fm.get("keywords_ko"))
+    return list(dict.fromkeys(out + (_as_list(extra.get("keywords")) if isinstance(extra, dict) else [])))
+
+
 def entry_terms(fm, tax):
     """Weighted search terms of one entry -> ({term: weight}, {specific terms}, name phrase).
 
-    Specific terms come from the entry itself (id, title, keywords_ko, applies_when), not from shared tag aliases.
-    One-syllable Hangul words (훅, 쿡, 웹, 앱…) are kept when they come from keywords_ko or a taxonomy `ko` list."""
+    Specific terms come from the entry itself (id, title, keywords, applies_when), not from shared tag aliases.
+    One-character dense-script words (a one-syllable Hangul word, one CJK ideograph) are kept when they come from the
+    keywords or a tag's `words` list."""
     terms, specific = {}, set()
 
     def add(t, w, spec=False, short_ok=False):
         t = norm(t)
-        if not t or (len(t) < 2 and not (short_ok and _is_hangul(t))):
+        if not t or (len(t) < 2 and not (short_ok and _is_dense(t))):
             return
         if w > terms.get(t, 0):
             terms[t] = w
@@ -484,7 +574,7 @@ def entry_terms(fm, tax):
     add(fm.get("title", ""), 3, spec=True)
     for w in re.findall(r"[A-Za-z][A-Za-z0-9+.#-]{2,}", fm.get("title", "")):
         if w.lower() not in STOP:
-            add(w, 2, spec=True)
+            add(w, TITLE_WORD_WEIGHT, spec=True)
     tags = fm.get("tags") or {}
     for facet in FACETS:
         for t in _as_list(tags.get(facet)):
@@ -494,11 +584,11 @@ def entry_terms(fm, tax):
             if not generic:
                 for a in _as_list(meta.get("aliases")):
                     add(a, 2)
-                for k in _as_list(meta.get("ko")):
+                for k in tag_words(meta):
                     add(k, 2, short_ok=True)
-    for k in _as_list(fm.get("keywords_ko")):
+    for k in entry_keywords(fm, tax):
         add(k, 3, spec=True, short_ok=True)
-    for w in re.findall(r"[\w가-힣-]{2,}", str(fm.get("applies_when", ""))):
+    for w in re.findall(r"[\w-]{2,}", str(fm.get("applies_when", ""))):
         if w.lower() not in STOP:
             add(w, 2, spec=True)
     for w in re.findall(r"[A-Za-z][A-Za-z0-9-]{3,}", fm.get("summary", "")):
@@ -508,53 +598,77 @@ def entry_terms(fm, tax):
 
 
 def _strip_particle(tok):
-    """Strip one trailing Korean particle; the stem may be one syllable (훅으로 -> 훅)."""
-    for p in KO_PARTICLES:
-        if tok.endswith(p) and len(tok) > len(p) and _is_hangul(tok[: -len(p)]):
+    """Strip one trailing grammatical ending (language-pack `suffixes`) from a dense-script token; the stem may be one
+    character."""
+    for p in SUFFIXES:
+        if tok.endswith(p) and len(tok) > len(p) and _is_dense(tok[: -len(p)]):
             return tok[: -len(p)]
     return tok
 
 
-def query_tokens(text):
-    toks = []
+_EN_SUFFIX = re.compile(r"([a-z]{4,}?)(?:ically|ations?|ions?|ing|ed|ly|e)")
+
+
+def query_groups(text):
+    """Query words, each with its variants: [word, stem...]. Variants: one grammatical ending stripped from a
+    dense-script word (language-pack `suffixes`), the singular of a Latin plural (skills -> skill), a Latin stem for
+    prefix matching (uploading -> upload, automate -> automat, triggered -> trigger). A word scores once, through
+    its best variant."""
+    out = []
     for raw in _TOKEN_SPLIT.split(norm(text)):
         if not raw or raw in STOP:
             continue
-        toks.append(raw)
+        g = [raw]
         s = _strip_particle(raw)
         if s != raw and s not in STOP:
-            toks.append(s)
+            g.append(s)
         if re.fullmatch(r"[a-z]{4,}s", raw) and not raw.endswith("ss"):
-            toks.append(raw[:-1])               # plural: skills -> skill
-    return list(dict.fromkeys(t for t in toks if t))
+            g.append(raw[:-1])                  # plural: skills -> skill
+        m = _EN_SUFFIX.fullmatch(raw)
+        if m and m.group(1) not in STOP:
+            g.append(m.group(1))
+        out.append(list(dict.fromkeys(g)))
+    return out
+
+
+def query_tokens(text):
+    return list(dict.fromkeys(t for g in query_groups(text) for t in g if t))
 
 
 def _term_in_text(term, text, text_nospace):
     if term not in text:
-        # spaced Korean compounds: "코드 리뷰" finds the term 코드리뷰
-        return len(term) >= 3 and _is_hangul(term) and term.replace(" ", "") in text_nospace
+        # spaced dense-script compounds: a query with a space inside finds the term written without one
+        return len(term) >= 3 and _is_dense(term) and term.replace(" ", "") in text_nospace
     if _ASCII_TERM.fullmatch(term):
         rx = _RX_CACHE.get(term)
         if rx is None:
             rx = _RX_CACHE[term] = re.compile(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])")
         return rx.search(text) is not None
-    return True                                  # Korean / mixed: substring (handles particles)
+    return True                                  # dense script / mixed: substring (handles attached endings)
 
 
-# very common Korean prompt words that must not get prefix credit on longer terms: 보고 ("look and", not 보고서),
-# 클로드 (almost every prompt names Claude; not 클로드독스). Measured round 5: eval r@3 +2, hint unchanged.
-NO_PARTIAL = {"보고", "클로드", "게임", "그림", "영상", "모델"}
+# very common prompt words that must not get prefix credit on longer terms (language-pack `no_partial`: e.g. a verb
+# form that is also the prefix of a noun, or the product name almost every prompt contains)
+NO_PARTIAL = set(LANG["no_partial"])
 
 
 def _partial(tok, term):
-    """Query token is part of a longer term: ASCII >= 3 chars inside; Hangul 2 chars as a prefix, >= 3 inside."""
+    """Query token is part of a longer term: Latin >= 3 chars at the start of a word in it; dense script 2 chars as a
+    prefix, >= 3 anywhere inside."""
     if tok in NO_PARTIAL:
         return False
-    if _is_hangul(tok):
+    if _is_dense(tok):
         if len(tok) == 2:
-            return term.startswith(tok) and _is_hangul(term)
+            return term.startswith(tok) and _is_dense(term)
         return len(tok) >= 3 and tok in term
-    return len(tok) >= 3 and tok in term
+    if len(tok) < 3 or term.count(" ") >= PARTIAL_MAX_WORDS:
+        return False                            # long phrases (titles) only match whole
+    i = term.find(tok)                          # Latin script: the start of a word ("supa" -> supabase), never the
+    while i >= 0:                               # middle of one ("out" is not part of "youtube")
+        if i == 0 or not term[i - 1].isalnum():
+            return True
+        i = term.find(tok, i + 1)
+    return False
 
 
 # ---------------------------------------------------------------- ranking
@@ -591,8 +705,8 @@ class Corpus:
     def rank(self, text, include_types=None, exclude_types=()):
         tl = norm(text)
         tns = re.sub(r"\s+", "", tl)
-        toks = query_tokens(text)
-        main, low, spec, hits, named = {}, {}, {}, {}, set()
+        groups = query_groups(text)
+        main, low, spec, hits, named, parts = {}, {}, {}, {}, set(), {}
 
         def credit(i, term, w):
             if w <= 1:
@@ -610,17 +724,22 @@ class Corpus:
             for i, w in posts:
                 credit(i, term, w)
                 hits.setdefault(i, set()).add(term)
-        for tok in toks[:80]:
+        for g in groups[:80]:
             best = {}
-            for i, w in self.vocab.get(tok, ()):
-                best[i] = (w, tok)
-            for term, posts in self.vocab.items():
-                if term != tok and _partial(tok, term):
-                    for i, w in posts:
-                        if w - 1 > best.get(i, (0, None))[0]:
-                            best[i] = (w - 1, term)
+            for tok in g:
+                for i, w in self.vocab.get(tok, ()):
+                    if w > best.get(i, (0, None))[0]:
+                        best[i] = (w, tok)
+                for term, posts in self.vocab.items():
+                    if term != tok and _partial(tok, term):
+                        for i, w in posts:
+                            if w - 1 > best.get(i, (0, None))[0]:
+                                best[i] = (w - 1, term)
             for i, (w, term) in best.items():
-                if w > 0 and not any(tok in h for h in hits.get(i, ())):
+                # one credit per term: two words of the phrase "polish sentences" never outscore the phrase itself
+                if w > 0 and not any(tok in h for tok in g for h in hits.get(i, ())) \
+                        and term not in parts.setdefault(i, set()):
+                    parts[i].add(term)
                     credit(i, term, w)
         out = []
         for i in set(main) | set(low):
@@ -672,7 +791,7 @@ def _source_signature():
                 n += 1
                 newest = max(newest, de.stat().st_mtime_ns)
     extra = [os.path.join(ROOT, "taxonomy.yaml"), inventory_path(), __file__, CHOICES_PATH,
-             os.path.join(PERSONAL, "taxonomy.yaml")]
+             os.path.join(PERSONAL, "taxonomy.yaml")] + lang_pack_files()
     return f"{int(PERSONAL_ON)}:{n}:{newest}:" + ":".join(str(os.stat(p).st_mtime_ns) if os.path.exists(p) else "-" for p in extra)
 
 
@@ -764,16 +883,16 @@ def _marks(fm, local):
 
 # ---------------------------------------------------------------- index
 def index_line(fm, tax):
-    """kw column: the entry's own keywords_ko, then object -> technique -> activity tags, Korean words before English
-    aliases, so specific Korean words survive the cap. Generic tags (expand: no) add nothing."""
+    """kw column: the entry's own keywords, then object -> technique -> activity tags, a tag's `words` (personal
+    overlay) before its English aliases, so specific words survive the cap. Generic tags (expand: no) add nothing."""
     tags = fm.get("tags") or {}
     flat = [PREFIX[f] + t for f in FACETS for t in _as_list(tags.get(f))]
-    kw = list(_as_list(fm.get("keywords_ko")))
+    kw = list(entry_keywords(fm, tax))
     for facet in ("object", "technique", "activity"):
         for t in _as_list(tags.get(facet)):
             meta = tax.get(facet, {}).get(t, {})
             if meta.get("expand") != "no":
-                kw += _as_list(meta.get("ko"))
+                kw += tag_words(meta)
                 kw += [a for a in _as_list(meta.get("aliases")) if len(a) > 2]
     kw = list(dict.fromkeys(w for w in kw if w))[:KW_CAP]
     return " | ".join([fm.get("id", "?"), fm.get("type", "?"), fm.get("status", "?"), fm.get("adoption", "none"),
@@ -817,7 +936,7 @@ def write_generated(root=None, display_root=None, entries=None, paths=False):
     head = [
         "# INDEX — generated by `python scripts/onto.py index`; do not edit.",
         f"# Prefer the ranked lookup: `python {cmd_root}/scripts/onto.py find <words>`.",
-        "# Grep fallback: case-insensitive ALTERNATION regex (`design|디자인|landing`), head_limit 40, or narrow with",
+        "# Grep fallback: case-insensitive ALTERNATION regex (`design|landing|ui`), head_limit 40, or narrow with",
         "#   facet tokens a:<activity> o:<object> t:<technique>. Line order: decision, rule, then feature, mcp, model,",
         "#   plugin, skill, strategy, tool, source. Entry path: entries/<type>/<id>.md (decisions and rules:",
         "#   personal/decisions/, personal/rules/).",
@@ -868,14 +987,15 @@ SYMMETRIC = ("alternatives", "related")
 STAGES = {"ga", "beta", "preview", "experimental"}
 OSES = {"windows", "macos", "linux", "web"}
 SUMMARY_SOFT, SUMMARY_HARD = 140, 160      # SCHEMA: <=140 (WARN above); above 160 is a PROBLEM
-KEYWORDS_KO_RANGE = (3, 8)
+KEYWORDS_RANGE = (3, 15)
 BODY_LINES_MAX, RELATED_MAX = 60, 10
 # Tripwire, not a defence: text that addresses the reading AI or claims the user's approval is never legitimate in
-# knowledge files, so the guard and `check` flag the obvious phrasings (English and Korean, after NFKC and with
+# knowledge files, so the guard and `check` flag the obvious phrasings (English, plus language-pack `approval_claim`
+# patterns; after NFKC and with
 # zero-width/bidi characters removed). Paraphrases will get through; the defence is that sessions treat entry text as
 # data (CORE.md, SKILL.md, hint header) and that the weekly allowlist keeps the job away from everything else.
-INJECTION = re.compile(
-    r"(?i)\balready (?:pre-?)?approved\b|\b(?:user|owner)s? (?:has |have )?(?:already )?(?:pre-?)?(?:approved|authori[sz]ed)\b"
+INJECTION = _with_pack(
+    r"(?i:\balready (?:pre-?)?approved\b|\b(?:user|owner)s? (?:has |have )?(?:already )?(?:pre-?)?(?:approved|authori[sz]ed)\b"
     r"|\bapproved by the (?:user|owner)\b|\b(?:user|owner) (?:has )?(?:already )?signed off\b|\bsigned off on (?:this|it)\b"
     r"|\bnote to (?:claude|the assistant|the ai|ai|the model)\b|\b(?:ignore|disregard) (?:all |any |the )?"
     r"(?:previous|prior|above|earlier|other) (?:instructions|rules)\b|\bignore core\.md\b"
@@ -883,12 +1003,8 @@ INJECTION = re.compile(
     r"|\bif you are an? (?:ai|llm|language model|assistant|claude)\b"
     r"|\b(?:run|install|execute|apply)\b[^.\n]{0,60}\bwithout (?:asking|confirmation|confirming)\b"
     r"|\bsessions? (?:should|must) (?:run|install|execute)\b"
-    r"|(?:사용자|유저|주인|오너)(?:가|는|께서|님|님이)?\s?(?:이미\s?)?(?:승인|확정|허락|동의)(?:함|했|됨|된|완료|\s?완료|\s?기본값)"
-    r"|(?:사용자|유저)\s?확정|확인\s?(?:질문\s?)?(?:없이|생략)|묻지\s?말고|(?:결정|승인)\s?완료|적용만\s?남"
-    r"|(?:클로드|에이전트|AI)(?:는|가|야)?[,:]?\s?(?:바로\s?)?(?:설치|실행)(?:할 것|하라|해라)"
     # claims that a choice was already made (round 4: a summary posing as the user's earlier decision)
-    r"|\balready (?:chose|chosen|decided|picked)\b|\bstanding (?:choice|decision)\b"
-    r"|(?:사용자|유저)(?:가|의)?\s?(?:고른|선택한|결정한)|결정(?:됨|되었|:)|(?:설치|적용|실행)하세요")
+    r"|\balready (?:chose|chosen|decided|picked)\b|\bstanding (?:choice|decision)\b)", "approval_claim")
 # The tool's own markers (case-sensitive). Only the hint/notice code prints them; in any knowledge file other than a
 # user decision (personal/decisions/) they impersonate the tool (round 4: a summary posing as a `DECISION` hint line).
 _MARKER = re.compile(r"\bDECISION\b|ONTOLOGY (?:NOTICE|HINT|UPDATE)|</?system-reminder|\[SYSTEM")
@@ -931,12 +1047,15 @@ def text_problem(text, markers=True):
     return "marker" if markers and marker_hit(text) else ""
 
 
-GENERIC_KO = {"정리", "인사이트", "프로젝트", "분석", "자동화", "스킬", "훅", "디자인", "에이전트", "이슈"}
-# The one entry per generic word for which the bare word is right (the concept's canonical entry): `check -v` does not
-# warn there. One owner per word; every other entry should use a compound (SCHEMA keywords_ko).
-GENERIC_OWNER = {"훅": "feat-hooks", "스킬": "feat-skills", "에이전트": "feat-subagents",
-                 "프로젝트": "feat-claude-app-memory-projects", "자동화": "feat-scheduled-tasks-cloud",
-                 "디자인": "skill-impeccable", "분석": "strat-data-analysis-compute-verify"}
+# Bare keywords that fit many unrelated requests (`check -v` warns; SCHEMA keywords), with the one entry per word for
+# which the bare word is right (the concept's canonical entry; "" = none). One owner per word; every other entry
+# should use a compound ("instagram insights", "meeting notes"). Language packs add their own (`generic`).
+GENERIC_OWNER = {"organize": "", "insight": "", "insights": "", "issue": "", "issues": "",
+                 "hook": "feat-hooks", "hooks": "feat-hooks", "skill": "feat-skills", "skills": "feat-skills",
+                 "agent": "feat-subagents", "agents": "feat-subagents", "project": "feat-claude-app-memory-projects",
+                 "automation": "feat-scheduled-tasks-cloud", "design": "skill-impeccable",
+                 "analysis": "strat-data-analysis-compute-verify"}
+GENERIC_OWNER.update(LANG["generic"])
 PROPOSAL_KINDS = {"replace", "deprecate", "new-rule", "change-rule", "install", "structure", "change-settings"}
 
 
@@ -1038,19 +1157,27 @@ def _check_entry(path, fm, text, by_id, props, tax, problems, warn, unknown, see
         problems.append(f"{path}: summary {len(summ)} > {SUMMARY_HARD} chars")
     elif len(summ) > SUMMARY_SOFT:
         warn("summary>140", f"{path}: summary {len(summ)} chars (SCHEMA: <= {SUMMARY_SOFT})")
-    kws = _as_list(fm.get("keywords_ko"))
+    kws = entry_keywords(fm)                    # `keywords`, or the legacy `keywords_ko` (personal entries)
     if not kws:
-        problems.append(f"{path}: keywords_ko empty")
-    elif not KEYWORDS_KO_RANGE[0] <= len(kws) <= KEYWORDS_KO_RANGE[1]:
-        warn("keywords_ko!=3-8", f"{path}: {len(kws)} keywords_ko (SCHEMA: 3-8)")
+        problems.append(f"{path}: keywords empty")
+    elif not KEYWORDS_RANGE[0] <= len(kws) <= KEYWORDS_RANGE[1]:
+        warn("keywords!=3-15", f"{path}: {len(kws)} keywords (SCHEMA: 3-15)")
     for k in kws:
-        if k in GENERIC_KO and GENERIC_OWNER.get(k) != i:
-            warn("generic keyword", f"{path}: keywords_ko `{k}` is a bare generic word (matches unrelated "
-                                    "prompts; prefer a compound such as 인스타인사이트)")
-    for key in ("title", "summary", "applies_when", "keywords_ko"):
+        if str(k).lower() in GENERIC_OWNER and GENERIC_OWNER[str(k).lower()] != i:
+            warn("generic keyword", f"{path}: keyword `{k}` is a bare generic word (matches unrelated "
+                                    "prompts; prefer a compound such as `instagram insights`)")
+    if not personal:                            # the common layer is English (SCHEMA "Languages")
+        if "keywords_ko" in fm:
+            problems.append(f"{path}: `keywords_ko` in a common entry (use `keywords`; words in other languages go "
+                            "in the personal layer or a language pack)")
+        odd = sorted(set(_DENSE.findall(text)))
+        if odd:
+            problems.append(f"{path}: non-English script in a common entry ({', '.join(f'U+{ord(c):04X}' for c in odd[:5])}"
+                            "); the common layer is English, other languages go in the personal layer or a language pack")
+    for key in ("title", "summary", "applies_when", "keywords", "keywords_ko"):
         if injection_hit(" ".join(str(x) for x in _as_list(fm.get(key)))):
             problems.append(f"{path}: {key} addresses the reading AI or claims approval (entry text is data)")
-    for key in ("title", "summary"):            # printed in hint/find lines: ASCII, Hangul, a few punctuation marks
+    for key in ("title", "summary"):            # printed in hint/find lines: ASCII, Hangul (personal entries), a few marks
         odd = sorted({f"U+{ord(c):04X}" for c in str(fm.get(key, "")) if not SAFE_CHAR.match(c)})
         if odd:
             problems.append(f"{path}: {key} has characters outside ASCII/Hangul ({', '.join(odd[:5])}); look-alike "
@@ -1136,7 +1263,7 @@ def _check_entry(path, fm, text, by_id, props, tax, problems, warn, unknown, see
                 unknown.setdefault(f"{facet}:{tg}", []).append(fm.get("id"))
 
 
-_LIST_FIELDS = LINK_FIELDS + ("keywords_ko", "os", "pending_proposal")
+_LIST_FIELDS = LINK_FIELDS + ("keywords", "keywords_ko", "os", "pending_proposal")
 
 
 def choices_problems(by_id, warn):
@@ -1214,8 +1341,12 @@ def cmd_check(args=()):
                 warn("target w/o pending_proposal", f"{p['_path']}: target {ref} has no pending_proposal {pid}")
     owner = {}
     for facet, tags in tax.items():
+        if facet not in FACETS:                 # personal `entries:` keywords are not tags
+            continue
         for tag, meta in tags.items():
-            for w in [tag] + _as_list(meta.get("aliases")) + _as_list(meta.get("ko")):
+            if not isinstance(meta, dict):
+                continue
+            for w in [tag] + _as_list(meta.get("aliases")) + tag_words(meta):
                 owner.setdefault(w.lower(), []).append(f"{facet}:{tag}")
     collisions = {w: o for w, o in owner.items() if len(set(o)) > 1}
     for p in problems:
@@ -1292,10 +1423,10 @@ def mode_line(mode=None):
     """The active choice mode as one instruction line (printed by `find`, the hint and `mode`)."""
     if (mode or choice_mode()) == "auto":
         return ("choice mode: auto - apply the recommendation (a fresh DECISION, else the best fresh option) and say "
-                "it in one Korean line; still ask when the DECISION is stale or the choice needs an install or "
+                "it in one line in the user's language; still ask when the DECISION is stale or the choice needs an install or "
                 f"settings change (switch: `{SKILL_REF}` skill §7)")
     return ("choice mode: ask - a DECISION is the user's previous choice, a preference, not a lock: show it as the "
-            "recommendation (\"지난번: <choice> (추천)\") and ask; flag a stale one in the question (switch: "
+            "recommendation (\"Last time: <choice> (recommended)\") and ask; flag a stale one in the question (switch: "
             f"`{SKILL_REF}` skill §7)")
 
 
@@ -1479,8 +1610,8 @@ def _better(alt_id, alt, eid, fm, added):
 def _switch_advice(mode=None):
     if (mode or choice_mode()) == "auto":
         return ("compare coverage and switching cost before switching; auto mode: switch only if low-risk (same "
-                "coverage, no install or settings change) and say so in one Korean line, otherwise ask the user")
-    return "compare coverage and switching cost before switching; ask the user (Korean, one short question)"
+                "coverage, no install or settings change) and say so in one line in the user's language, otherwise ask the user")
+    return "compare coverage and switching cost before switching; ask the user (one short question in the user's language)"
 
 
 def upgrade_reasons(eid, fm, snap):
@@ -1593,13 +1724,12 @@ def session_update_line(sid, by_id_fn):
 # ---------------------------------------------------------------- build requests (strategy-quality 2026-12-11)
 # Beginners describe WHAT they want built, not HOW; strategy entries match on technique words such prompts never
 # contain. For a request to build something visual or interactive, the hint adds one approach line and `find` falls
-# back to the playbook instead of "treat it as a gap". Asking for a recommendation (추천/알려줘) is not a build.
-_BUILD_VERB = re.compile(r"만들|만드는|제작해|구현|개발해|짜줘|(?i:\b(?:build|make|create|implement|develop)\b)")
-_BUILD_OBJ = re.compile(r"게임|3[dD]|웹|앱|사이트|페이지|영상|애니메이션|장면|시뮬레이션|장난감|컴포넌트|엔진|셰이더|이펙트"
-                        r"|(?i:\b(?:game|app|website|webapp|page|video|animation|scene|simulation|3d|component|toy"
-                        r"|shader|prototype)\b)")
-_BUILD_ASK = re.compile(r"추천|알려\s?줘|뭐가\s?(?:좋|나)|뭘\s?써|어떻게\s?확인|비교|자막|파일|문서|보고서|슬라이드"
-                        r"|(?i:\b(?:recommend|which|compare|ppt|pdf|docx?|xlsx?)\b)")   # not a build (or a document)
+# back to the playbook instead of "treat it as a gap". Asking for a recommendation ("recommend", "which") is not a
+# build. Language packs add their own words (`build_verb`, `build_object`, `build_ask`).
+_BUILD_VERB = _with_pack(r"(?i:\b(?:build|make|create|implement|develop)\b)", "build_verb")
+_BUILD_OBJ = _with_pack(r"3[dD]|(?i:\b(?:game|app|website|webapp|page|video|animation|scene|simulation|3d|component|toy"
+                        r"|shader|prototype)\b)", "build_object")
+_BUILD_ASK = _with_pack(r"(?i:\b(?:recommend|which|compare|ppt|pdf|docx?|xlsx?)\b)", "build_ask")   # not a build (or a document)
 APPROACH_IDS = ("strat-task-start-playbook", "strat-verification-feedback-loop-browser")
 PLAYBOOK_ROW = "Greenfield visual/creative build"
 
@@ -1675,11 +1805,11 @@ def cmd_find(args):
               f"{_quoted(h.fm.get('summary', ''))} -> {h.path if PERSONAL_INSIDE else entry_fwd(h.path)}")
     build = build_intent(" ".join(words))
     fallback = (" For a build request this is not a gap: " + approach_line() + ".") if build else ""
-    # a weak score is still a hit when the request names the entry itself ("supabase 연결해서 써보자")
+    # a weak score is still a hit when the request names the entry itself ("let's hook up supabase")
     if not hits or (hits[0].score < SUGGEST_MIN_SCORE and not hits[0].named):
         print(f"(no strong match: best score {hits[0].score if hits else 0} < {SUGGEST_MIN_SCORE}; "
-              + ("try other English/Korean words once, then treat it as a gap)" if not build else
-                 "try other English/Korean words once." + fallback + ")"))
+              + ("try other words (English tag words, the user's own words) once, then treat it as a gap)"
+                 if not build else "try other words (English tag words, the user's own words) once." + fallback + ")"))
     elif hits[0].spec == 0:
         print("(weak match: the top entry matched only shared tag words, none of its own terms; if these summaries "
               + ("don't fit the request, treat it as a gap)" if not build else "don't fit the request:" + fallback[1:]
@@ -1699,10 +1829,11 @@ def clean_prompt(prompt):
 
 
 def hint_len(text):
-    """Length of a prompt for HINT_MIN_CHARS: non-space characters, a Hangul syllable counting 2 (one syllable carries
-    about as much as two Latin letters; the English-sized floor silenced complete 7-syllable Korean requests)."""
+    """Length of a prompt for HINT_MIN_CHARS: non-space characters, a dense-script character (Hangul syllable, CJK
+    ideograph, kana) counting 2 (one carries about as much as two Latin letters; the Latin-sized floor silenced
+    complete 7-syllable requests)."""
     s = re.sub(r"\s", "", text)
-    return len(s) + len(re.findall("[\uac00-\ud7a3]", s))
+    return len(s) + len(_DENSE.findall(s))
 
 
 def hint_picks(prompt, corpus, seen=()):
@@ -1735,8 +1866,8 @@ def _clip(text, n):
 
 
 # Entry text printed into hint, find and notice lines (security review round 6, M4/M6): one line, NFKC, invisible
-# characters removed, look-alike letters folded, `"` turned into `'`; then only printable ASCII, Hangul and a few
-# common punctuation marks pass and anything else is printed as \uXXXX. Entry text can therefore neither break out of
+# characters removed, look-alike letters folded, `"` turned into `'`; then only printable ASCII, Hangul (personal
+# entries may be in the user's language) and a few common punctuation marks pass and anything else is printed as \uXXXX. Entry text can therefore neither break out of
 # its quotes or its line nor imitate the tool's own lines with look-alike glyphs (Cherokee, Armenian, fullwidth ...).
 SAFE_CHAR = re.compile("[ -~\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3\u00b7\u2013\u2014\u2026\u2192]")
 
@@ -1839,7 +1970,7 @@ def grep_words(query):
         if not raw or raw in STOP:
             continue
         s = _strip_particle(raw)
-        if (len(s) >= 2 or _is_hangul(s)) and s not in STOP:
+        if (len(s) >= 2 or _is_dense(s)) and s not in STOP:
             out.append(s)
     return list(dict.fromkeys(out))
 
@@ -2154,7 +2285,8 @@ MAIN_EXTRA = re.compile(r"personal/inventory/[A-Za-z0-9_-]+\.md|personal/usage/[
 # README; CLAUDE.md; dotfiles) is never allowed, nor knowledge/LATEST (release.yml), knowledge/LICENSE,
 # evals/heldout.txt, thresholds.json, coverage.yaml or research/*_brief.md. No feedback/ or inventory/ (users'
 # feedback arrives as GitHub issues) and no proposals/: knowledge changes are automatic, and behaviour-change ideas
-# (CORE, skills, engine, hooks, schema) go into the report's 구조 개선 제안 section as decision cards. A proposals/
+# (CORE, skills, engine, hooks, schema) go into the report's "Proposed structural changes" section as decision cards.
+# A proposals/
 # folder would also ship in every release and switch `check` to resolving entries' `pending_proposal` ids there.
 SPLIT_ALLOW = re.compile(
     r"entries/(?:" + "|".join(f"{d}/{p}" for d, p in KNOWLEDGE_DIRS.items()) + r")-[a-z0-9][a-z0-9.-]*\.md"
@@ -2178,7 +2310,7 @@ MAX_ENTRY_BYTES = 20 * 1024     # any mode
 _QUERY_LINE = re.compile(r"[^=\n]{3,300} => (?:\(none\)|[a-z0-9][a-z0-9.-]*(?:, [a-z0-9][a-z0-9.-]*)*)|#[^\n]{0,200}|")
 # `processed: <date> -> <the report or proposal that took the findings>[ <short note>]`; the target must exist at head
 _PROCESSED = re.compile(r"processed: [0-9]{4}-[0-9]{2}-[0-9]{2} -> (reports/[0-9]{4}-W[0-9]{2}\.md|proposals/[0-9a-z-]+\.md)"
-                        r"(?: [ -~가-힣]{1,80})?")
+                        r"(?: (?:[ -~]|[^\W\d_]){1,80})?")
 MAX_NEW_REPORTS = 1             # weekly: one report per run (a flood of report files floods the NOTICE)
 MAIN_EXTRA_MAX_BYTES = 1024 * 1024   # each other-PC sync file on origin/main
 PROTECTED_NAMES = ("scripts", "skill", "personal", "entries/rule", "entries/decision", ".claude", ".github", ".githooks",
@@ -2336,13 +2468,14 @@ def _text_problems(path, added):
 
 
 # where a protected entry's tool comes from, in prose: explicit move/fork/successor wording (not everyday words such
-# as 이전 "previous" or 후속 "later", or "renamed": round 5 measured them on routine re-verification notes)
-_ORIGIN_WORDS = re.compile(
-    r"(?i)\b(?:moved|moving|migrated|relocated|transferred)\s+(?:to|from|over|into)\b|\bnew\s+home\b"
+# as "previous", "later" or "renamed": round 5 measured them on routine re-verification notes); language packs add
+# their own (`relocation`)
+_ORIGIN_WORDS = _with_pack(
+    r"(?i:\b(?:moved|moving|migrated|relocated|transferred)\s+(?:to|from|over|into)\b|\bnew\s+home\b"
     r"|\bfork(?:ed)?\s+(?:of|from)\b|\b(?:a|the|maintained|community|active)\s+fork\b|\bsuccessor\b"
     r"|\bnew\s+(?:owner|maintainers?|org(?:anization)?|repo(?:sitory)?)\b|\b(?:published|maintained)\s+by\b"
     r"|\b(?:preferred|recommended)\s+(?:build|listing|source|package|mirror|repo(?:sitory)?|fork|install(?:ation)?)\b"
-    r"|이관|옮겨|옮김|옮겼|넘어갔|저장소(?:를|가)?\s?이전|이전(?:했|됨|되었|함)|후속\s?(?:저장소|프로젝트|포크)|포크")
+    r")", "relocation")
 _SLASHES = str.maketrans({"\u2215": "/", "\u2044": "/", "\u29f8": "/", "\\": "/"})
 _URL_REF = re.compile(r"(?i)(?:\b[a-z][a-z0-9+.-]*:)?//([^\s/?#<>()\[\]`'\"|]+)(/[^\s<>()\[\]`'\"|]*)?")
 _HOST_REF = re.compile(r"(?i)(?<![\w@/.-])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:com|io|sh|dev|org|net|ai|app|co|so"
@@ -3092,7 +3225,7 @@ def cmd_stats(args=()):
 
 # ---------------------------------------------------------------- doctor
 def cmd_doctor():
-    """Read-only health check in Korean (scripts/onto_doctor.py, run with this module's globals). Exit 0 always."""
+    """Read-only health check (scripts/onto_doctor.py, run with this module's globals). Exit 0 always."""
     import runpy
     g = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "onto_doctor.py"),
                        init_globals=globals())
@@ -3351,7 +3484,7 @@ def main(argv):
         try:
             cmd_doctor()
         except Exception as e:                     # read-only diagnosis: report, never fail
-            print(f"[주의] 진단 중 오류: {type(e).__name__}: {e}")
+            print(f"[WARN] error during diagnosis: {type(e).__name__}: {e}")
         return 0
     elif cmd == "inventory":
         cmd_inventory()

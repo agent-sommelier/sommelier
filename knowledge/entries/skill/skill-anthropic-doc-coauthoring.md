@@ -3,7 +3,7 @@ id: skill-anthropic-doc-coauthoring
 type: skill
 title: doc-coauthoring (Anthropic official)
 summary: "Official structured co-writing workflow for docs, proposals and specs: context gathering, section-by-section drafting, reader testing."
-keywords_ko: [문서작성, 공동작성, 제안서, 기술문서, 글쓰기, 블로그, 글초안]
+keywords: [document writing, co-authoring, proposal, technical document, writing, draft, co-write, draft a proposal, technical spec doc, section by section, write together]
 tags:
   activity: [writing, planning]
   technique: [subagent]

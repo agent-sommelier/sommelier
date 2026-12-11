@@ -17,7 +17,7 @@ Six levels: 0 hand-written -> 1 Skill Creator -> 2 do the job once, then skill i
   Evidence: [04:55]-[05:20], f_00056-f_00061 (tweet, Cowork UI, the-decoder). Confidence: high (on-screen tweet);
   verify the date and plan list on claude.com.
   Proposed entry: id=feat-cowork-record-a-skill, tags a:automation a:meta o:claude-app t:skill t:computer-use,
-  keywords_ko [스킬녹화, 화면녹화스킬, 코워크, 시연으로스킬만들기, 녹화해서자동화], summary "Cowork '+ > Record a
+  keywords_ko [skill recording, screen-recording skill, Cowork, make skill by demo, record to automate], summary "Cowork '+ > Record a
   skill': record screen + voice while doing a task; Claude writes a reusable /skill (Pro/Max/Team, Jul 2026)."
 
 - [UPDATE feat-skills] feature — skills that are not procedures (Anthropic "skills are just folders")
@@ -37,7 +37,7 @@ Six levels: 0 hand-written -> 1 Skill Creator -> 2 do the job once, then skill i
   "Skills are a concrete step towards continuous learning" (day 1 no skills -> day 30 many skills).
   Evidence: [00:00]-[02:38], [10:17], f_00001, f_00012-f_00025. Confidence: med (paraphrase of an Anthropic talk)
   Proposed entry: id=strat-one-agent-many-skills, tags a:meta a:ai-engineering o:claude-code t:skill t:subagent,
-  keywords_ko [에이전트대신스킬, 단일에이전트, 스킬중심, 에이전트여러개, 노하우패키징], summary "Prefer one general agent
+  keywords_ko [skills instead of agents, single agent, skill-centric, many agents, packaging know-how], summary "Prefer one general agent
   (Claude Code) plus domain skills over a fleet of specialised agents; skills carry the know-how (Barry Zhang, Anthropic)."
 
 - [UPDATE feat-doctor-prompt-audit] feature — /checkup as announced
@@ -60,7 +60,7 @@ Six levels: 0 hand-written -> 1 Skill Creator -> 2 do the job once, then skill i
   browser-harness 615, playwright-cli 648; success 93.5% vs about 63%; $1.64 vs $2.66 per task.
   Evidence: [06:21]-[08:12], f_00073-f_00084. Confidence: low (sponsored, vendor numbers)
   Proposed entry: id=tool-ego-lite, status watch, tags a:automation a:testing o:browser t:browser-automation,
-  keywords_ko [에고브라우저, 에이전트브라우저, 로그인유지브라우저, 브라우저자동화], summary "Agent browser with your
+  keywords_ko [Ego Browser, agent browser, logged-in browser, browser automation], summary "Agent browser with your
   imported logins in separate Spaces; vendor claims 398 s vs 605 s and 93.5% vs ~63% success vs agent-browser (sponsored)."
 
 - [KNOWN feat-skills] skill = folder + SKILL.md; description is the label Claude reads to decide; open standard

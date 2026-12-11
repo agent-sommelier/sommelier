@@ -3,7 +3,7 @@ id: strat-agent-pr-wip-limit
 type: strategy
 title: PR WIP limit + draft promotion + merge automation for agent swarms
 summary: "Agents keep <=2 PRs open, promote drafts into free slots; a 15-min automation auto-merges approved green PRs and unsticks stalled checks"
-keywords_ko: [PR제한, 동시PR, 자동머지, 드래프트승격, 리뷰병목, 머지자동화, 오픈PR, 병목]
+keywords: [pr limit, concurrent prs, auto merge, draft promotion, review bottleneck, merge automation, open prs, too many prs, draft prs, merge queue, wip limit, stalled checks]
 tags:
   activity: [code-review, devops, automation]
   object: [github]

@@ -3,7 +3,7 @@ id: strat-compound-engineering-loop
 type: strategy
 title: Compound engineering - make every cycle leave reusable learnings
 summary: Plan -> work -> review -> compound - after each task Claude files what it learned (CLAUDE.md / docs/solutions) so the next task is easier.
-keywords_ko: [컴파운드엔지니어링, 회고, 학습기록, 지식축적, 레슨런, 개선루프, 세션기록, 반복설명]
+keywords: [compound engineering, retrospective, record learnings, knowledge accumulation, lessons learned, improvement loop, session log, repeated explanations, stop repeating mistakes, what we learned, after each task, learn from each task]
 tags:
   activity: [coding, meta, code-review]
   object: [codebase]
@@ -54,4 +54,4 @@ Every (Kieran Klaassen) and others converge on: the cheapest bug is the one Clau
 - https://code.claude.com/docs/en/settings-reference.md (cleanupPeriodDays, desktopSessionCleanupPeriodDays)
 - https://www.youtube.com/watch?v=OU0iA4Xo3Xw (Factory/Dex Horthy 2026-11-10; detection-patterns.md [42:00]-[43:43])
 - https://www.youtube.com/watch?v=hdFfDdPXRVk (Nate Herk 2026-12-04; cleanupPeriodDays + session mining [04:52]-[05:15])
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16; #34 playtest-to-skill [07:31]-[07:54])
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; #34 playtest-to-skill [07:31]-[07:54])

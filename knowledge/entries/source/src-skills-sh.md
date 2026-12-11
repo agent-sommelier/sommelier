@@ -3,7 +3,7 @@ id: src-skills-sh
 type: source
 title: skills.sh (Vercel open agent skills directory and leaderboard)
 summary: "Install-count leaderboard behind the npx skills CLI; best breadth signal for agent skills, but counts are gamed by spam forks."
-keywords_ko: [스킬디렉토리, 스킬순위, 리더보드, 설치수, npx skills]
+keywords: [skills directory, skill ranking, leaderboard, install count, npx skills, skills.sh, skill installs]
 tags:
   activity: [meta, research]
   object: [claude-code]
@@ -39,5 +39,5 @@ anonymous install telemetry: All Time, Trending (24h), Hot. Each skill page link
 ## Sources
 - https://skills.sh/ and https://skills.sh/trending (fetched 2026-12-11)
 - https://github.com/vercel-labs/skills
-- https://www.youtube.com/watch?v=XJILzLeuAfg (에알남/보스턴빌더, 2026-11-25; influencer; leaderboard frame [22:30])
+- https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; influencer; leaderboard frame [22:30])
 - https://www.youtube.com/watch?v=S2bgAvhOync (Eric Tech, 2026-11-26; Vercel tweet [00:14])

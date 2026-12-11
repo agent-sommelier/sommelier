@@ -3,7 +3,7 @@ id: strat-agent-trust-layers
 type: strategy
 title: "Agent trust layers (model, bound, watch, respond) and the six 'appropriate trust' settings"
 summary: "Trust agents in 4 layers; 6 knobs: reads run/writes ask, needed hosts only, narrow key, reader!=actor, read-only memory, sized budget"
-keywords_ko: [에이전트신뢰, 최소권한, 에이전트권한, 프롬프트인젝션, 인젝션, 외부콘텐츠, 피해범위, 에이전트보안]
+keywords: [agent trust, least privilege, agent permissions, prompt injection, injection, external content, blast radius, agent security, untrusted content]
 tags:
   activity: [security, ai-engineering, automation]
   object: [claude-code, claude-api]

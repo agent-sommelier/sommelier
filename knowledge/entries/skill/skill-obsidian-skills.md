@@ -3,7 +3,7 @@ id: skill-obsidian-skills
 type: skill
 title: obsidian-skills (official, by Obsidian CEO kepano)
 summary: "Official skills teaching agents Obsidian Flavored Markdown, Bases, JSON Canvas and the Obsidian CLI for note and vault work."
-keywords_ko: [옵시디언, 노트정리, 마크다운, 지식관리, 세컨드브레인, 옵서디언]
+keywords: [obsidian, note taking, markdown, knowledge management, second brain, obsidian markdown, obsidian bases, json canvas, obsidian cli, vault notes]
 tags:
   activity: [writing, research]
   object: [obsidian]

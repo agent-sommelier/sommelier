@@ -3,7 +3,7 @@ id: skill-anthropic-docx
 type: skill
 title: docx (Anthropic official document skill)
 summary: "Official Word skill: create, edit and read .docx with tracked changes, comments, styles and images via docx-js and OOXML editing."
-keywords_ko: [워드, 워드문서, DOCX, 문서편집, 변경내용추적]
+keywords: [word, word document, docx, edit document, track changes, tracked changes, word template, edit word file, word comments]
 tags:
   activity: [document-processing, writing]
   object: [docx]

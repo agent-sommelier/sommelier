@@ -3,7 +3,7 @@ id: strat-ai-ui-tells-checklist
 type: strategy
 title: Grade generated UI against a fixed "AI tell" checklist
 summary: "10 checkable AI-look tells (purple gradient, emoji icons, identical cards, no real photos, fake stats, low contrast...) to grade/fix UI"
-keywords_ko: [AI티, AI느낌, AI느낌제거, 슬롭, 디자인체크리스트, 웹디자인검수, 디자인검수, 전후비교]
+keywords: [ai look, ai feel, remove ai look, slop, design checklist, web design review, design review, before and after, ai tell checklist, purple gradient, emoji icons, looks ai generated, grade ui, slop checklist]
 tags:
   activity: [design, frontend, code-review]
   object: [web-ui]
@@ -49,7 +49,7 @@ spacing -> color -> icons -> copy -> type -> layout -> details -> visuals -> mot
   pointer devices; darker overlay for text on photos; smaller images for phones; no-JS menu fallback.
 
 ## Sources
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; checklist [11:27], results [12:41]-[13:07])
-- https://youtu.be/6rgRkP3kqXk (투더제이 TTJ, 2026-11-11; tells [02:20]-[04:25], Korean weights [08:02], before/after [11:10])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; checklist [11:27], results [12:41]-[13:07])
+- https://youtu.be/6rgRkP3kqXk (To The J (TTJ), 2026-11-11; tells [02:20]-[04:25], Korean weights [08:02], before/after [11:10])
 - https://www.youtube.com/watch?v=dSBMdZtIsnk (Metics Media, 2026-11-20; brief [06:00]-[09:31], placeholders [10:27], mobile [22:51]-[23:04])
 - https://www.youtube.com/watch?v=-bv2xKQzZio (AI LABS, 2026-11-12; bans [08:42]-[09:18], detector/swap test [09:18]-[10:02])

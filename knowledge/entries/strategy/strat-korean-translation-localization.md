@@ -3,7 +3,7 @@ id: strat-korean-translation-localization
 type: strategy
 title: Korean translation and localization with Claude (glossary + review loop)
 summary: "Translate with Claude: glossary, chunk by section, back-check meaning, Korean naturalness pass, keep agreed English terms; human spot-check."
-keywords_ko: [번역, 한국어번역, 영어번역, 현지화, 로컬라이제이션, 용어집, 번역투, 자막번역]
+keywords: [translation, korean translation, english translation, localization, glossary, translationese, subtitle translation, translate to korean, translate to english, localize, translation glossary]
 tags:
   activity: [translation, writing]
   object: [korean, docx, slides]
@@ -20,10 +20,10 @@ last_verified: 2026-12-11
 No extra tool is needed - current Claude models translate Korean<->English well; quality comes from the process.
 1. Glossary: `glossary.md` table (source term | Korean | keep-English? | note). Include product names, UI labels, and
    terms the user prefers in English (e.g. "skill", "PR"). Give it to every chunk.
-2. Brief: audience, register (합니다체 vs 해요체), what not to translate (code, URLs, placeholders like `{name}`).
+2. Brief: audience, register (formal vs casual polite), what not to translate (code, URLs, placeholders like `{name}`).
 3. Chunk by section (headings, subtitle blocks), keep structure 1:1; for SRT keep cue ids and timecodes untouched.
 4. Back-check: a second pass (or subagent) compares source vs target for omissions, numbers, negations, then a
-   naturalness pass (skill-im-not-ai rules: 번역투, 피동, "~하는 것이다").
+   naturalness pass (skill-im-not-ai rules: translationese, overused passives, stiff nominal endings).
 5. Human spot-check the 10% that matters (titles, legal, prices); add fixes to the glossary.
 
 ## When to use / not

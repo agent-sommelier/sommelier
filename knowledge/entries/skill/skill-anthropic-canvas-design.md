@@ -3,7 +3,7 @@ id: skill-anthropic-canvas-design
 type: skill
 title: canvas-design (Anthropic official poster/visual skill)
 summary: "Official skill: original posters, art and static visuals as PNG/PDF from a written design philosophy; no account or API needed."
-keywords_ko: [포스터, 비주얼, 카드뉴스, 이미지제작, 그래픽, 표지, 썸네일]
+keywords: [poster, visual graphics, card news, make an image, graphic, cover image, thumbnail, make a poster, art piece, static visual, canvas-design, visual art]
 tags:
   activity: [design]
   object: [image, pdf]

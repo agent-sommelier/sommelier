@@ -3,7 +3,7 @@ id: feat-claude-app-cowork-unified
 type: feature
 title: "claude.ai: Cowork and chat are one Claude"
 summary: "Since Sep 16 2026 claude.ai chat and Cowork share one box; Claude picks when to use Cowork tools; /docs or Output > Docs fixes output shape."
-keywords_ko: [코워크, 채팅, 클로드앱, 클로드닷에이아이, 한창, 결과물형태, 맡기기]
+keywords: [cowork, claude chat, claude.ai, single window, deliverable format, delegate a task, cowork vs chat, cowork mode, claude.ai chat, chat and cowork, output format]
 tags:
   activity: [meta, writing]
   object: [claude-app]
@@ -39,5 +39,5 @@ in the same message box and Claude decides which tools to use. Web, desktop and 
 ## Sources
 - https://claude.com/changelog/cowork-and-chat-are-one-claude
 - https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; map zone 1 [00:45]-[01:20])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; map zone 1 [00:45]-[01:20])
 - https://www.youtube.com/watch?v=Z2alL7ve3bg (Greenkokki AI, 2026-11-14; composer basics [00:31]-[02:27])

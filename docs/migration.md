@@ -47,10 +47,10 @@ Claude Code only at the end.
    <python> -I <plugin>/scripts/sommelier.py --root <old-repo> setup --use-existing
    <python> -I <plugin>/scripts/sommelier.py --root <old-repo> doctor
    ```
-   (`<plugin>` = the install path `claude plugin list --json` prints. Or just say "온톨로지 설치해줘" in a session:
+   (`<plugin>` = the install path `claude plugin list --json` prints. Or just say "set up sommelier" in a session:
    the `sommelier:setup` skill runs the same steps and asks before each.) `doctor` will list the old hooks as
    duplicates; that is step 4.
-3. Check: `... --root <old-repo> find 랜딩페이지 디자인 landing design` prints `DECISION` lines from your own
+3. Check: `... --root <old-repo> find landing page design` prints `DECISION` lines from your own
    decisions and paths under `<old-repo>/common/` and `<old-repo>/personal/`.
 4. Proposal, not applied: in `~/.claude/settings.json` (back it up first, e.g. `settings.json.bak-<date>`), remove
    exactly these three hook entries and leave everything else (other hooks, permissions, `pluginConfigs`) as is:

@@ -40,20 +40,20 @@ closed/paid, and "129 videos last month, Claude edited every one" is a self-repo
   before rendering anything; then render each beat as its own clip so a note re-renders only that beat; sound last; final render last.
   Evidence: [01:32]-[03:53], [06:16]-[06:33], [10:46]-[12:03]; slides f_00016, t_386, t_655  Confidence: high
   Proposed entry: id=strat-staged-claude-video-edit, tags a:video-production a:sns-management o:youtube o:instagram t:skill t:verification
-  t:planning-mode, keywords_ko [영상편집워크플로우, 러프컷, 스토리보드, 비트별렌더, 클로드영상편집, 컷편집, 모션그래픽], summary "Edit video with
+  t:planning-mode, keywords_ko [video editing workflow, rough cut, storyboard, per-beat render, Claude video editing, cut editing, motion graphics], summary "Edit video with
   Claude in gated stages: audio rough cut + beat stills approved before any render, per-beat clips so notes re-render one beat, sound last."
 - [NEW] strategy — Per-segment (per-beat) rendering as an incremental build cache
   What: each beat is its own mini-video; edits re-render one 10-20 s clip instead of the whole timeline; slices pre-render in the background so
   the 4K final is only changed slices + join. Measured: 16-min long-form full 4K render ~34 min before vs 522 s (8.7 min) "after slices and
   GPU footage" (on his machine) [11:17]-[11:58]; slide t_1036.  Confidence: high (shown, one machine)
-  Proposed: fold into strat-staged-claude-video-edit (Notes) or add to skill-hyperframes Notes; keywords_ko [부분렌더, 렌더시간단축, 4K렌더].
+  Proposed: fold into strat-staged-claude-video-edit (Notes) or add to skill-hyperframes Notes; keywords_ko [partial render, faster render time, 4K render].
 - [NEW] strategy — Bespoke review UI in the Browser pane with batched, timestamped notes ("say go")
   What: have Claude build a task-specific review page (cut trimmer, beat player, sound-curation player) on localhost in the Desktop Browser pane;
   the human scrubs and leaves notes pinned to exact seconds/items; Claude applies them only on "go"/Approve; the page shows check status,
   stale flags and blocks Approve while automated checks fail. Generalises to any media/design review loop.
   Evidence: [06:33]-[07:59], [12:24]-[13:38], [15:46]-[16:08]; f_00023, f_00041, f_00058, f_00069  Confidence: high
   Proposed entry: id=strat-custom-review-ui-batched-notes, tags a:video-production a:design a:meta o:web-ui t:verification t:ui-feedback,
-  keywords_ko [리뷰페이지, 검토UI, 피드백노트, 타임스탬프메모, 승인버튼, 브라우저패널], summary "Have Claude build a localhost review page where you
+  keywords_ko [review page, review UI, feedback notes, timestamp notes, approve button, browser panel], summary "Have Claude build a localhost review page where you
   pin notes to exact seconds/items; it applies them only on 'go', shows check status and blocks Approve while checks fail."
 - [UPDATE strat-blind-critic-subagent] strategy — fresh "checker" subagent "that didn't build it" verifies rendered frames before the human sees them
   What: video example — builder renders beats, a fresh subagent inspects one frame per beat (overlapping text, underline errors); failures show
@@ -66,8 +66,8 @@ closed/paid, and "129 videos last month, Claude edited every one" is a self-repo
   Install (README, f_00067): `npx skills add Leonxlnx/earshot` (agent skills) + `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`.
   Same author as taste-skill [15:23]-[15:27]. Repo verified via gh: 6,866 stars, created 2026-10-15, pushed 2026-11-22.
   Evidence: [15:12]-[15:35], f_00067  Confidence: high
-  Proposed entry: id=skill-earshot, tags a:video-production a:creative-coding a:game-dev o:audio t:skill t:mcp t:cli, keywords_ko [효과음,
-  사운드디자인, 효과음생성, 오디오, 사운드라이브러리, 이어샷], summary "Sound effects for agents that can't hear: ask in words, get real-recording-based
+  Proposed entry: id=skill-earshot, tags a:video-production a:creative-coding a:game-dev o:audio t:skill t:mcp t:cli, keywords_ko [sound effects,
+  sound design, sound effect generation, audio, sound library, Earshot], summary "Sound effects for agents that can't hear: ask in words, get real-recording-based
   takes from a 922-design catalogue, with loudness/fit checks; CLI, MCP and plugin." alternatives: tool-creative-asset-generators (ElevenLabs SFX).
 - [UPDATE strat-instrument-unperceivable-quality] strategy — sound: curated library + human listening, not model-generated SFX
   What: "If you just tell Claude, go knock out the sound design... it's going to really suck" [15:03]-[15:12]; give it an open-source library
@@ -82,7 +82,7 @@ closed/paid, and "129 videos last month, Claude edited every one" is a self-repo
 - [NEW] strategy — Ask Claude to check hardware and research the render path before final render
   What: otherwise it may render on CPU despite a strong GPU and take hours; explicitly ask for hardware check + research (GPU encode, slices).
   Evidence: [16:33]-[17:34], t_1012  Confidence: med (anecdote + the 34->8.7 min number)
-  Proposed: fold into strat-staged-claude-video-edit; keywords_ko [렌더링, GPU인코딩, 하드웨어확인].
+  Proposed: fold into strat-staged-claude-video-edit; keywords_ko [rendering, GPU encoding, hardware check].
 - [NEW] strategy — Versioned edit templates that improve per video ("template one, v2")
   What: after a satisfying edit, tell Claude to save it as a template; next video "do everything in template 1"; upgrade the template with each
   round of notes; keep several looks.  Evidence: [17:41]-[18:27], f_00074  Confidence: high
@@ -93,8 +93,8 @@ closed/paid, and "129 videos last month, Claude edited every one" is a self-repo
   finished videos.  Evidence: [18:35]-[19:48], f_00075, f_00077  Confidence: med (claim)
   Policy risk: deliberately evading Instagram's duplicate/unoriginal-content detection; may be treated as spam/inauthentic behaviour; use as
   genuine A/B testing of hooks rather than filter evasion.
-  Proposed: note under strat-sns-self-improving-content-loop (from 9gZXj1dqp40) or strat-staged-claude-video-edit; keywords_ko [트라이얼릴스,
-  훅AB테스트, 릴스변형, 숏폼AB테스트].
+  Proposed: note under strat-sns-self-improving-content-loop (from 9gZXj1dqp40) or strat-staged-claude-video-edit; keywords_ko [trial reels,
+  hook A/B test, reel variants, short-form A/B test].
 - [KNOWN tool-faster-whisper] tool — transcription with word timings for cuts.  Evidence: [04:10]
 - [KNOWN feat-browser-chrome] feature — Desktop Browser pane hosts the localhost players ("native", no DaVinci/CapCut MCP) [01:15]-[01:31]
 - [KNOWN skill-last30days] skill — appears as content in his demo short (78,000 stars claimed) (f_00069); nothing new.

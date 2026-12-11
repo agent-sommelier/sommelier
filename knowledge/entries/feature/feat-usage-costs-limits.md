@@ -3,7 +3,7 @@ id: feat-usage-costs-limits
 type: feature
 title: "Plan usage limits, /usage, usage credits and cost reporting (official)"
 summary: "Paid plans: 5-hour + weekly limits shared by claude.ai, Claude Code, Desktop; /usage shows bars, attribution, fixes; credits go past limits."
-keywords_ko: [사용량, 한도, 사용량한도, 리밋, 주간한도, 비용, 요금제, 추가사용량]
+keywords: [usage, usage limit, rate limit, weekly limit, cost, pricing plan, extra usage, usage credits, hit the limit, 5-hour limit, plan limits]
 tags:
   activity: [meta]
   object: [usage-cost, claude-code, claude-app]

@@ -3,7 +3,7 @@ id: skill-k-skill
 type: skill
 title: k-skill (NomaDamas) Korean services skill pack
 summary: "150+ skills for Korean life and work: KTX/bus, Kakao Map, real estate, law, DART, HWP editing, Naver news/blog, Korean humanizer."
-keywords_ko: [한글문서, HWP, 네이버, 카카오맵, 맞춤법, 부동산, 법령, 국내서비스]
+keywords: [korean, hwp, hangul document, naver, kakao map, spell check, real estate, korean law, korean services, ktx, dart]
 tags:
   activity: [research, writing, document-processing]
   object: [korean]
@@ -33,7 +33,7 @@ real-estate-search, delivery-tracking, coupang/danawa price search.
   korean-humanizer - compare on your own text.
 
 ## Notes
-Several skills route through the author's proxy server ("프록시 경유") or need public-data API keys; booking
+Several skills route through the author's proxy server ("via proxy") or need public-data API keys; booking
 skills (bus, forest lodge) can take real actions - confirm before any reservation or payment.
 
 ## Sources

@@ -3,7 +3,7 @@ id: mcp-canva
 type: mcp
 title: Canva AI Connector / MCP server (official)
 summary: "Official Canva MCP: create, edit, autofill, export designs (card news, thumbnails, decks); any plan, brand/autofill/resize need Pro+."
-keywords_ko: [캔바, 카드뉴스, 썸네일, 캐러셀, 포스터, 인스타그램, 브랜드템플릿]
+keywords: [canva, card news, thumbnail, carousel, poster, instagram post, brand template, canva design, autofill design, resize design, social graphics, canva export]
 tags:
   activity: [design, sns-management]
   object: [instagram]

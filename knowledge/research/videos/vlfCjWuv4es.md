@@ -20,7 +20,7 @@ sessions (orchestrator).
   environment (network access, secrets, setup script), start it in the cloud, see where it gets stuck".
   Evidence: [01:56] f_00004 "Out of the loop" slide; [16:35] f_00023; [17:15] f_00024 (network access / secrets / setup script)
   Confidence: high
-  Proposed entry: (update) add section "Out-of-the-loop mapping (Nov 2026 talk)"; keywords_ko add 루프밖, 자율세션, 관리자역할
+  Proposed entry: (update) add section "Out-of-the-loop mapping (Nov 2026 talk)"; keywords_ko add out of the loop, autonomous session, manager role
 
 - [UPDATE strat-lean-claude-md-agents-import + strat-anthropic-claude-code-best-practices] anti-pattern — Emphatic / generic CLAUDE.md lines now hurt
   What: With Opus 5.5, lines like "Think hard and be thorough", "Keep going until it's done", "IMPORTANT: always use the
@@ -38,7 +38,7 @@ sessions (orchestrator).
   Evidence: [03:53-04:08] extra/vlf/t238.jpg, t243.jpg (slide label "/doctor prompt-audit" over struck-out CLAUDE.md)
   Confidence: high (exact name on slide; exact flags/behaviour beyond "checks CLAUDE.md and skills" unknown)
   Proposed entry: id=feat-doctor-prompt-audit, tags a:meta o:claude-code t:memory t:context-management t:prompting,
-  keywords_ko [프롬프트감사, 클로드md정리, 지침정리, 모델업그레이드, 닥터, 스킬정리], summary "/doctor prompt-audit
+  keywords_ko [prompt audit, CLAUDE.md cleanup, instruction cleanup, model upgrade, doctor, skill cleanup], summary "/doctor prompt-audit
   checks CLAUDE.md and skills against the current model and removes instructions it no longer needs; run after model upgrades."
   (Alternatively fold into feat-memory-claude-md + strat-lean-claude-md-agents-import "Hygiene" bullet, which currently
   points to a community `/dx:review-claudemd` - the official command should replace that pointer.)
@@ -56,7 +56,7 @@ sessions (orchestrator).
   (`autoMode.environment` / `allow` / `hard_deny`, `$defaults` token, natural-language strings).
   Evidence: [04:11-05:11] f_00007 (What auto mode trusts by default), extra/vlf/t296.jpg-t308.jpg (settings.json)
   Confidence: high (keys read from slide)
-  Proposed entry: (update) feat-permission-modes "auto" bullet + keywords_ko 오토모드설정, 신뢰도메인
+  Proposed entry: (update) feat-permission-modes "auto" bullet + keywords_ko auto mode settings, trusted domains
 
 - [UPDATE feat-permission-modes] feature — Auto mode vs humans study (Anthropic, Aug 2026)
   What: 1,053 paid testers, one dangerous command swapped into each session: ~14% of people caught it; auto mode blocked
@@ -71,7 +71,7 @@ sessions (orchestrator).
   revert) leave it to the model; if not (deletes something for good, exposes a secret, sends something outside) make it a
   rule. Example: `"deny": ["Read(./.env)", "Read(~/.ssh/**)"]` (auto mode would otherwise allow reading .env).
   Evidence: [06:03-07:12] f_00010 ("Can I take it back?" Yes/No slide), sheet_002 frame 4 (settings.json deny)  Confidence: high
-  Proposed entry: (update) add the reversibility test + ordering fact; keywords_ko 거부규칙, 되돌릴수있나, 시크릿보호
+  Proposed entry: (update) add the reversibility test + ordering fact; keywords_ko deny rules, is it reversible, secret protection
 
 - [NEW] feature — Claude Code sandbox (OS-enforced) for local Bash
   What: Permissions only decide whether a tool call runs, not what it can reach once running (e.g. `npm test` runs
@@ -82,8 +82,8 @@ sessions (orchestrator).
   MCP servers and hooks run outside it.
   Evidence: [07:12-09:20] f_00011, f_00012, sheet_002 frame 4 ("sandbox - enforced by the operating system"; .env deny rule,
   ~/.ssh deny rule, collector.example "host not approved")  Confidence: high
-  Proposed entry: id=feat-sandbox-bash, tags a:security a:meta o:claude-code t:permissions, keywords_ko [샌드박스,
-  격리실행, 네트워크제한, 파일접근제한, 의존성공격, 공급망], summary "OS-enforced sandbox for Claude's Bash commands and
+  Proposed entry: id=feat-sandbox-bash, tags a:security a:meta o:claude-code t:permissions, keywords_ko [sandbox,
+  isolated execution, network restriction, file access restriction, dependency attack, supply chain], summary "OS-enforced sandbox for Claude's Bash commands and
   their children: file read/write and network host limits; deny rules flow to the OS; MCP/hooks/file tools stay outside."
   (No sandbox entry exists; feat-permission-modes/strat-permission-allowlist mention "the built-in sandbox" only in passing.)
 
@@ -136,7 +136,7 @@ sessions (orchestrator).
   sees failing checks and fixes them (ontology already lists `/autofix-pr`); for some PRs turn on GitHub "merge when
   ready" (auto-merge after all checks pass) - not the default, depends on risk.
   Evidence: [14:00-14:37] f_00019/f_00020 (PR/CI columns, "auto-merge" badges)  Confidence: high
-  Proposed entry: (update) note auto-merge pairing; keywords_ko CI자동수정, 자동머지
+  Proposed entry: (update) note auto-merge pairing; keywords_ko CI auto-fix, auto-merge
 
 - [UPDATE feat-code-review / strat-writer-reviewer-simplify-pass] strategy — Risk-tiered human review on top of Claude review
   What: On the Claude Code team every PR is first reviewed by Claude (not the writing session: fresh context + a separate

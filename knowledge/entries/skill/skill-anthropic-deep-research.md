@@ -3,7 +3,7 @@ id: skill-anthropic-deep-research
 type: skill
 title: deep-research (Anthropic multi-source research skill)
 summary: "Installed official skill: coordinates research subagents across many sources, synthesizes a narrative cited report; needs the Agent tool"
-keywords_ko: [딥리서치, 리서치, 조사, 자료조사, 시장조사, 비교조사, 조사비용, 출처]
+keywords: [deep research, research, investigation, market research, comparison research, research cost, sources, in-depth research, research report, compare alternatives, multi-source, cited research, narrative report, with citations]
 tags:
   activity: [research, writing]
   object: [web-data, claude-code]

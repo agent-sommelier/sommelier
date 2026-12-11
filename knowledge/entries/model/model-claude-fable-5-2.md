@@ -3,7 +3,7 @@ id: model-claude-fable-5-2
 type: model
 title: Claude Fable 5.2
 summary: "Most capable GA Anthropic model (Nov 9 2026): long-horizon agents, deep research, hard reasoning; $8/$40 per MTok, 1M context."
-keywords_ko: [페이블, 최고모델, 최상위모델, 장기작업, 심층추론, 딥리서치]
+keywords: [fable, best model, top model, long-running task, deep reasoning, deep research, fable 5.2, most capable model, smartest model, hardest problems, long-horizon]
 tags:
   activity: [ai-engineering, research, coding, architecture]
   object: [claude-api, claude-code]

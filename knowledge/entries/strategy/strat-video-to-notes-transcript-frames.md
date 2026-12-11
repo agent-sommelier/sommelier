@@ -3,7 +3,7 @@ id: strat-video-to-notes-transcript-frames
 type: strategy
 title: Read videos completely - transcript plus scene-change frames
 summary: "Read a video as transcript + scene-change screenshots so slides, code and on-screen numbers are not missed; then summarise or extract."
-keywords_ko: [영상읽기, 유튜브요약, 자막, 스크린샷, 영상파싱, 영상정리, 강의정리, 노트로정리]
+keywords: [read video, youtube summary, subtitles, screenshots, parse video, video notes, lecture notes, notes from video, slides in video, scene change frames, on-screen text]
 tags:
   activity: [video-parsing, research]
   object: [youtube, knowledge-base]

@@ -1,4 +1,4 @@
-# 클로드코드 사용법이 완전히 바뀌었습니다 | 11월 25일 앤트로픽 공식문서 기준 최신 활용 방법 — AI 비밀무기 | 직장인 AI 실전 공략 (2026-11-28, 18:01, 130,514 views) — https://www.youtube.com/watch?v=GWydKZ8udfo
+# "How to use Claude Code has completely changed | Latest usage per Anthropic's Nov 25 official docs" (Korean video) — AI Secret Weapon | Office Worker AI Playbook (2026-11-28, 18:01, 130,514 views) — https://www.youtube.com/watch?v=GWydKZ8udfo
 Trust: influencer (Korean office-worker channel) re-narrating the official doc; signal quality 2/5 — faithful paraphrase of
 https://code.claude.com/docs/{ko,en}/best-practices (screenshots of the Korean page shown on screen), almost nothing beyond
 the doc. Value: (a) confirms the ontology's best-practices entry, (b) a doc cross-check surfaced two small ontology gaps
@@ -47,7 +47,7 @@ Conclusion: no factual errors found; the video is a selective, accurate summary.
 - [KNOWN strat-interview-driven-spec] strategy — "Interview me until you could write the spec", then new session
   What: Claude asks multiple-choice questions (audience? summary length?) until requirements form a spec; start building in a fresh conversation with the spec.  Evidence: [11:07]-[12:05] f_00016, f_00017  Confidence: high
 - [KNOWN strat-anthropic-prompting-current-models] strategy — "be ambitious" phrase still works
-  What: Claude reads requests conservatively and builds the minimum; say "be ambitious" (욕심내서 완성도 있게) when you want the fuller version.  Evidence: [10:31]-[11:03]  Confidence: high
+  What: Claude reads requests conservatively and builds the minimum; say "be ambitious" ("go for it, make it polished and complete") when you want the fuller version.  Evidence: [10:31]-[11:03]  Confidence: high
 - [KNOWN strat-rewind-instead-of-correcting] strategy — Esc / Esc Esc (/rewind) / /clear after two failed corrections
   What: three "emergency buttons"; /clear also between unrelated tasks even with 1M context.  Evidence: [14:27]-[16:47] f_00021, f_00022  Confidence: high
 - [KNOWN feat-checkpointing-rewind] feature — /rewind restores conversation, files or both.  Evidence: [15:11]-[15:25]  Confidence: high
@@ -60,5 +60,5 @@ Conclusion: no factual errors found; the video is a selective, accurate summary.
 - Video's own anti-pattern: preference-only hooks (e.g. report tone) - delete them, let Claude decide.
 
 ## Notable quotes (<=15 words each, at most 2)
-- "클로드는 다 된 것처럼 보이면 멈춘다" [12:21] (paraphrasing the doc's "Claude stops when the work looks done")
-- "세 번째 지적은 ... 실패 하나를 더 얹을 뿐" [15:45]
+- "Claude stops when it looks like it's done" [12:21] (paraphrasing the doc's "Claude stops when the work looks done")
+- "a third correction ... just piles on one more failure" [15:45]

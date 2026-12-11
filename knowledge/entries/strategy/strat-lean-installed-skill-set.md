@@ -3,7 +3,7 @@ id: strat-lean-installed-skill-set
 type: strategy
 title: Keep the installed skill set lean - one skill per job, prune overlaps
 summary: "Overlapping skills compete for one request and each listed skill costs context; keep one per job, prune with /skill-doctor, call by /name."
-keywords_ko: [스킬충돌, 스킬겹침, 스킬정리, 스킬과다, 엉뚱한스킬, 엉뚱한, 충돌]
+keywords: [skill conflict, overlapping skills, prune skills, too many skills, wrong skill, conflict, wrong skill triggers, skill-doctor, uninstall skills]
 tags:
   activity: [meta]
   object: [claude-code]
@@ -48,4 +48,4 @@ removing the keywords they need to match.
 
 ## Sources
 - https://code.claude.com/docs/en/skills.md (Troubleshooting: "Skill descriptions are cut short", "Skill triggers too often"; skillOverrides; Find unused skills)
-- https://www.youtube.com/watch?v=XJILzLeuAfg (에알남/보스턴빌더, 2026-11-25; overlapping design skills [21:45]-[22:09]; influencer)
+- https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; overlapping design skills [21:45]-[22:09]; influencer)

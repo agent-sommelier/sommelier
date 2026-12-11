@@ -3,7 +3,7 @@ id: strat-cli-skills-vs-mcp-choice
 type: strategy
 title: Choose CLI+skill or MCP by features and auth - not by token fear
 summary: "With deferred tool loading the old MCP token tax is mostly gone; pick CLI+skill for scriptable tools, MCP for OAuth/stateful services."
-keywords_ko: [MCP, CLI, 도구선택, 스킬vsMCP, 토큰, 커넥터]
+keywords: [mcp, cli, tool choice, skill vs mcp, token cost, connector, cli vs mcp, mcp or cli, mcp token cost, cli or mcp, command line tool, better than mcp, mcp vs cli tool]
 tags:
   activity: [meta, automation]
   object: [claude-code]

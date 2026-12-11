@@ -3,7 +3,7 @@ id: feat-remote-control
 type: feature
 title: Remote Control and channels
 summary: "Drive a local Claude Code session from claude.ai or mobile app (/rc); channels push Telegram/Discord/iMessage events into a running session."
-keywords_ko: [리모트컨트롤, 원격제어, 모바일, 폰에서, 채널, 텔레그램, 디스코드]
+keywords: [remote control, control from phone, mobile, channels, telegram, discord, from my phone, mobile app, imessage, control my session, desktop from phone, phone control]
 tags:
   activity: [meta, automation]
   object: [claude-code, mobile-app]

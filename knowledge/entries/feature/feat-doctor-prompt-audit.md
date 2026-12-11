@@ -3,7 +3,7 @@ id: feat-doctor-prompt-audit
 type: feature
 title: "/doctor prompt-audit: prune CLAUDE.md, skills and agents written for older models"
 summary: "/doctor prompt-audit flags old-model prompting (emphasis, stale paths) in CLAUDE.md, skills, agents, commands; run after model upgrades."
-keywords_ko: [프롬프트감사, 프롬프트점검, 클로드md정리, 지침정리, 모델업그레이드, 닥터, 스킬정리, 설정점검]
+keywords: [prompt audit, prompt review, clean up claude.md, prune instructions, model upgrade, doctor, prune skills, settings checkup, doctor prompt-audit, outdated prompts, old model prompts, after model upgrade, audit claude.md, older models]
 tags:
   activity: [meta, writing]
   object: [claude-code, codebase]
@@ -53,4 +53,4 @@ last_verified: 2026-12-11
 - https://www.youtube.com/watch?v=S2bgAvhOync (Eric Tech, 2026-11-26; /checkup tweet [09:48])
 - https://www.youtube.com/watch?v=vlfCjWuv4es (Lydia Hallie, Anthropic, AI Engineer 2026-11-12; CLAUDE.md [03:19]-[04:08])
 - https://www.youtube.com/watch?v=0RF9ml43ups (Nate Herk, 2026-11-22; /doctor description and report [10:07]-[10:26])
-- https://www.youtube.com/watch?v=Pe0JfLJMvik (카일스쿨, 2026-11-18, Korean non-developer lesson 3; /doctor plan and report [21:39]-[22:25])
+- https://www.youtube.com/watch?v=Pe0JfLJMvik (Kyle School, 2026-11-18, Korean non-developer lesson 3; /doctor plan and report [21:39]-[22:25])

@@ -17,8 +17,8 @@ Managed Agents name for dynamic workflows (uncertain whether it is an official p
   teams that had the Messages API / Claude Code / Agent SDK but could not run them at scale or for hours.
   Evidence: [00:22-01:50], [02:29-03:18]  Confidence: high
   Proposed entry: id=feat-claude-managed-agents, tags a:ai-engineering a:automation a:architecture o:claude-api
-  t:subagent t:memory t:mcp t:skill, keywords_ko [매니지드에이전트, 관리형에이전트, 에이전트플랫폼, 호스팅에이전트,
-  에이전트배포, 장시간에이전트], summary "Claude Managed Agents (beta): hosted APIs for long-running agents - sandbox,
+  t:subagent t:memory t:mcp t:skill, keywords_ko [managed agents, managed-type agents, agent platform, hosted agents,
+  agent deployment, long-running agents], summary "Claude Managed Agents (beta): hosted APIs for long-running agents - sandbox,
   skills, MCP with sealed credentials, memory store, outcomes, multi-agent workflows; no harness to maintain."
   (Currently only a one-line pointer in feat-headless-agent-sdk.)
 
@@ -57,7 +57,7 @@ Managed Agents name for dynamic workflows (uncertain whether it is an official p
   enabled it is "very consistently" fixed and progress continues.
   Evidence: [12:27-16:17]  Confidence: high (concept, name "Dream API"), med (eval is anecdotal, no numbers)
   Proposed entry: id=feat-managed-agents-memory-dreaming, tags a:ai-engineering o:claude-api t:memory t:scheduling,
-  keywords_ko [드리밍, 꿈, 메모리정리, 기억통합, 에이전트메모리, 메모리충돌], summary "Managed Agents memory: agents write
+  keywords_ko [dreaming, dream, memory cleanup, memory consolidation, agent memory, memory conflict], summary "Managed Agents memory: agents write
   a versioned file store at runtime; Dream API (research preview) consolidates and fixes memories offline from session logs."
 
 - [NEW] strategy — Two-phase agent memory: encode in the hot path, consolidate offline from logs
@@ -66,7 +66,7 @@ Managed Agents name for dynamic workflows (uncertain whether it is an official p
   actually happened (session logs) and rewrites it; keep versions/audit trail so changes are reviewable.
   Evidence: [12:43-13:44], [14:58-15:09]  Confidence: high
   Proposed entry: id=strat-memory-encode-then-consolidate, tags a:ai-engineering a:meta o:knowledge-base o:claude-code
-  t:memory t:scheduling, keywords_ko [메모리통합, 기억정리, 메모리가드닝, 주기적정리], summary "Agents write memory greedily
+  t:memory t:scheduling, keywords_ko [memory consolidation, memory tidy-up, memory gardening, periodic cleanup], summary "Agents write memory greedily
   per task; add a scheduled consolidation pass over memory + session logs to deconflict and fix it; version every change."
   Relevance to this ontology: the user's own weekly-refresh/gardening of the ontology is the same pattern
   (strat-kb-llm-maintained-wiki, strat-kb-controlled-vocabulary) - cite as official support.

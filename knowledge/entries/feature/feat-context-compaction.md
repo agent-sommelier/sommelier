@@ -3,7 +3,7 @@ id: feat-context-compaction
 type: feature
 title: "Context window management: /context, /compact, auto-compact, /clear"
 summary: "Inspect context with /context, summarize with /compact [focus] or rewind-summarize, tune /autocompact; /clear between unrelated tasks."
-keywords_ko: [컨텍스트, 컴팩트, 요약, 토큰, 토큰절약, 긴세션, 컨텍스트창, 클리어]
+keywords: [context window, compact, summarize conversation, token usage, save tokens, long session, clear context, context full, context limit, autocompact, long conversation]
 tags:
   activity: [meta]
   object: [claude-code]

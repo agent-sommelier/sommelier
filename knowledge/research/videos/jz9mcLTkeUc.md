@@ -13,8 +13,8 @@ re-sent every turn: instruction file, skills list, tools, chat history [00:26-01
   LangChain blog "Improving Deep Agents with harness engineering", Vivek Trivedy, Feb 17 2026. Evidence: [01:42-01:58],
   sheet_001 frame 9, sheet_002 frame 1  Confidence: high (blog on screen; numbers from speech)
   Proposed: add as evidence to strat-anthropic-long-running-harness or a new src entry; id=src-langchain-harness-
-  engineering, tags a:ai-engineering / o:claude-code / t:verification t:context-management, keywords_ko [하네스엔지니어링,
-  하네스, 터미널벤치, 에이전트성능, 자기검증], summary "LangChain: changing only the harness (self-verify, traces) took
+  engineering, tags a:ai-engineering / o:claude-code / t:verification t:context-management, keywords_ko [harness engineering,
+  harness, Terminal-Bench, agent performance, self-verification], summary "LangChain: changing only the harness (self-verify, traces) took
   their agent 52.8%->66.5% on Terminal Bench 2.0 - harness matters as much as model."
 - [NEW] measurable/anti-pattern — ETH Zurich study: LLM-generated context files raise cost >20% and do not help
   What: arXiv 2602.11988 "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"
@@ -67,7 +67,7 @@ re-sent every turn: instruction file, skills list, tools, chat history [00:26-01
   interrupting the main task; the Q&A is not appended to the main chat, so it isn't re-sent every turn. Demo: "how many
   products are there on the website?" answered in a side tab. Evidence: [10:20-10:46], extra t_640  Confidence: high
   (shown working in Desktop) Proposed entry: id=feat-btw-side-question, tags a:meta a:coding / o:claude-code /
-  t:context-management, keywords_ko [사이드질문, 곁가지질문, btw, 작업중질문, 컨텍스트절약], summary "/btw <question>
+  t:context-management, keywords_ko [side question, tangent question, btw, mid-task question, context saving], summary "/btw <question>
   asks a side question answered from current context without interrupting or adding to the main conversation."
   (Verify CLI availability/version in changelog.)
 - [KNOWN feat-effort-levels / model entries] model guidance — Fable for hardest/longest tasks (may bill to extra usage
@@ -86,7 +86,7 @@ re-sent every turn: instruction file, skills list, tools, chat history [00:26-01
   recording), plugins for Claude Code, Codex, Cursor, Devin, Grok, Kimi, Kiro, OpenCode, Qoder, Windsurf, OpenClaw.
   Evidence: [12:19-12:55], f_00068  Confidence: med (repo real/popular; savings self-reported)  Proposed entry:
   id=plugin-ponytail, tags a:coding a:meta / o:claude-code o:codebase o:usage-cost / t:plugin t:prompting t:skill,
-  keywords_ko [포니테일, 과잉구현방지, 야그니, 코드줄이기, 출력토큰절약, 최소변경], summary "YAGNI plugin: before writing
+  keywords_ko [ponytail, prevent over-implementation, YAGNI, code reduction, output token saving, minimal change], summary "YAGNI plugin: before writing
   code Claude asks 'do I need this / does it already exist?'; claims ~half output tokens, ~25% cheaper tasks; levels."
   Compare with strat-writer-reviewer-simplify-pass and built-in /simplify.
 - [UPDATE strat-compress-command-output-rtk] tool — RTK (rtk-ai/rtk, www.rtk-ai.app)
@@ -102,7 +102,7 @@ re-sent every turn: instruction file, skills list, tools, chat history [00:26-01
   Repo on screen: Apache-2.0 (relicensed from MIT), ~145.5k stars, 13.9k forks, v0.9.105, 2,948 commits.
   Evidence: [13:17-13:51], f_00074  Confidence: med (repo on screen; savings unquantified)  Proposed entry:
   id=tool-graphify, tags a:coding a:research / o:codebase o:claude-code o:usage-cost / t:skill t:mcp
-  t:context-management, keywords_ko [그래피파이, 코드지도, 지식그래프, 코드베이스맵, 파일탐색절약, 대형프로젝트],
+  t:context-management, keywords_ko [Graphify, code map, knowledge graph, codebase map, cheaper file exploration, large project],
   summary "Local AST knowledge graph of a codebase (+SQL, configs, docs) queried via /graphify skill or MCP so Claude
   looks up structure instead of reading many files." Compare with mcp-serena (LSP symbols).
 

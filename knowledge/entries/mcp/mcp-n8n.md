@@ -3,7 +3,7 @@ id: mcp-n8n
 type: mcp
 title: n8n-mcp (czlonkowski) - build n8n workflows with Claude
 summary: "MCP giving Claude docs and schemas for 500+ n8n nodes plus validation, and optional n8n API access to create and deploy workflows."
-keywords_ko: [n8n, 워크플로우자동화, n8n자동화, 노코드]
+keywords: [n8n, workflow automation, n8n automation, no-code, n8n workflow, n8n nodes, no-code automation, deploy n8n workflow, n8n api]
 tags:
   activity: [automation]
   object: [web-data]

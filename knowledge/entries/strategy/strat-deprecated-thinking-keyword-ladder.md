@@ -3,7 +3,7 @@ id: strat-deprecated-thinking-keyword-ladder
 type: strategy
 title: Outdated - think / think hard / think harder / ultrathink budget ladder
 summary: "2025 magic-word thinking-budget ladder is gone; use /effort levels. ultrathink = deeper reasoning for one turn (xhigh on some surfaces)."
-keywords_ko: [울트라씽크, 생각키워드, 추론강도, effort, 구식, 폐기]
+keywords: [ultrathink, thinking keywords, think hard, reasoning effort, effort, outdated, deprecated, thinking budget, magic words, think harder keyword, ultrathink still work, say think harder]
 tags:
   activity: [meta]
   object: [claude-code]
@@ -40,4 +40,4 @@ Sprinkle "think" < "think hard" < "think harder" < "ultrathink" in prompts to al
 - https://dev.to/af2905g/most-claude-code-thinking-keywords-no-longer-work-in-the-nov-2025-build-lki
 - https://awesomeagents.ai/news/claude-code-ultrathink-returns-medium-effort-default/
 - https://code.claude.com/docs/en/model-config.md (ultrathink surfaces)
-- https://www.youtube.com/watch?v=GWydKZ8udfo (직장인 AI 실전 공략 2026-11-28; think hard/loop-until-done as outdated [03:49]-[05:30])
+- https://www.youtube.com/watch?v=GWydKZ8udfo (Office Worker AI Playbook 2026-11-28; think hard/loop-until-done as outdated [03:49]-[05:30])

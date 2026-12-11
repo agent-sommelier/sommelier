@@ -3,7 +3,7 @@ id: tool-creative-asset-generators
 type: tool
 title: Creative asset generators paired with Claude (3D, video, music, images, GPUs)
 summary: "Generators called from Claude: Tripo 3D, Seedance video, Suno/ElevenLabs audio, Midjourney refs, World Labs splats, rented GPUs."
-keywords_ko: [에셋, 에셋생성, 3D생성, 영상생성, 음악생성, 트리포, 수노, 미드저니]
+keywords: [assets, asset generation, 3d generation, video generation, music generation, tripo, suno, midjourney, seedance, world labs]
 tags:
   activity: [creative-coding, video-production, game-dev]
   object: [3d, audio, music]
@@ -59,7 +59,7 @@ in Nov 2026; creator claims). Claude writes their prompts, calls them via MCP/CL
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: tool badges per work, #21 Mixar, #48/#23 spawn.co)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16; numbers card [23:21], tool chains on cards #44 [02:43],
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; numbers card [23:21], tool chains on cards #44 [02:43],
   #42 [03:29], #38 [05:52], #33 [07:58], #15 [15:37], #12 [16:51], #10 [18:19])
 - https://www.youtube.com/watch?v=dSBMdZtIsnk (Metics Media, 2026-11-20; Artlist MCP [15:09]-[20:05], sponsored)
 - https://www.youtube.com/watch?v=9gZXj1dqp40 (Nate Herk, 2026-11-27, sponsored by Blotato; Build step diagram [02:41]-[02:47])

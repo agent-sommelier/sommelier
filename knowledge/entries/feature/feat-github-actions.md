@@ -3,7 +3,7 @@ id: feat-github-actions
 type: feature
 title: Claude Code GitHub Actions (and GitLab CI/CD)
 summary: "anthropics/claude-code-action@v1: @claude mentions in issues/PRs, or a prompt/skill on any event or cron; setup via /install-github-app."
-keywords_ko: [깃허브액션, 깃헙액션, CI연동, CI자동수정, 깃랩, 액션, 멘션, 정기실행]
+keywords: [github actions, ci integration, ci auto fix, gitlab, mention claude, scheduled ci, claude-code-action, gitlab ci, ci pipeline, auto fix ci, install github app, pr bot, tag claude, issue to pr]
 tags:
   activity: [devops]
   object: [github]

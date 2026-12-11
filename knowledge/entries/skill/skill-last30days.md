@@ -3,7 +3,7 @@ id: skill-last30days
 type: skill
 title: last30days (mvanhorn) social research skill
 summary: "Researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket, GitHub and web for the last 30 days, scored by real engagement."
-keywords_ko: [최신동향, 트렌드조사, 리서치, 레딧, 소셜리서치, 커뮤니티반응]
+keywords: [latest trends, trend research, research, reddit, social research, community reaction, last 30 days, last30days, trending now, reddit research, what people say, recent buzz]
 tags:
   activity: [research, sns-management]
   object: [youtube, social-media]

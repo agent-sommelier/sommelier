@@ -3,7 +3,7 @@ id: mcp-google-workspace-connectors
 type: mcp
 title: "Gmail, Google Calendar and Google Drive connectors (official claude.ai)"
 summary: "Official claude.ai/Desktop connectors: Gmail search/read/draft (send asks approval), Calendar events and availability, Drive files."
-keywords_ko: [지메일, 구글캘린더, 메일, 이메일, 일정, 캘린더, 메일커넥터, 받은편지함]
+keywords: [gmail, google calendar, email, calendar, mail connector, inbox, google drive, my inbox, my emails, calendar events, my schedule, availability]
 tags:
   activity: [communication, automation]
   object: [google-workspace, claude-app]

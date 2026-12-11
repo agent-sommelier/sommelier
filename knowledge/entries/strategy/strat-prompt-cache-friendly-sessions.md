@@ -3,7 +3,7 @@ id: strat-prompt-cache-friendly-sessions
 type: strategy
 title: Prompt-cache-friendly sessions - set model and setup first, then only append
 summary: "Cache is prefix-matched, per model: set model and fast mode before first message, then only append; send cheap side work to subagents."
-keywords_ko: [프롬프트캐시, 캐시, 캐시적중, 캐시만료, 모델변경, 모델전환, 토큰절약, 비용절감]
+keywords: [prompt cache, cache, cache hit, cache expiry, switch model, save tokens, cut costs, cache miss, cache friendly, cache read, costs jump, changed settings, mid conversation]
 tags:
   activity: [meta, coding]
   object: [claude-code, claude-api, usage-cost]
@@ -63,4 +63,4 @@ Rules (verified in Claude Code docs, Dec 2026):
 - https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything (Thariq Shihipar, 2026-04-30)
 - https://www.youtube.com/watch?v=0RF9ml43ups (Nate Herk, 2026-11-22; blog [02:12]-[03:35], TTL [04:34], mod [04:47]-[05:21], Abrams [06:17])
 - https://www.youtube.com/watch?v=4d6OK7IGdBU (Ben AI, 2026-11-10; mods [00:37]-[01:43], Cache Clock [08:54]-[10:11])
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16; #4 [20:59]-[21:29]); per-case detail in research/videos/5xOdW1uoqLg-cases.md
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; #4 [20:59]-[21:29]); per-case detail in research/videos/5xOdW1uoqLg-cases.md

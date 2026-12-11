@@ -3,7 +3,7 @@ id: src-anthropic-news-engineering
 type: source
 title: "Anthropic news, engineering blog and claude.dev blog"
 summary: "Anthropic launch announcements (models, products) + engineering posts with measured agent/harness advice; check weekly for new strategies"
-keywords_ko: [앤트로픽뉴스, 엔지니어링블로그, 공식블로그, 발표, 신모델소식]
+keywords: [anthropic news, engineering blog, official blog, announcement, new model news, anthropic blog, new model announcement, product launch]
 tags:
   activity: [research, ai-engineering, meta]
   object: [claude-code, claude-api]

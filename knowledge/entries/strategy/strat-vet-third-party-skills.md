@@ -3,7 +3,7 @@ id: strat-vet-third-party-skills
 type: strategy
 title: Vet third-party skills (and plugins/mods) before installing
 summary: "Before installing a downloaded skill/plugin, have Claude read every file, flag hidden instructions, URLs, scripts; or rebuild from own run."
-keywords_ko: [스킬검증, 스킬보안, 프롬프트인젝션, 외부스킬, 설치전검토, 악성스킬, 스킬보안검토, 보안]
+keywords: [vet skills, skill security, prompt injection, third-party skills, review before install, malicious skill, security, vet skill, skill safe, third-party skill, hidden instructions]
 tags:
   activity: [security, meta]
   object: [claude-code]

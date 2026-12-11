@@ -3,7 +3,7 @@ id: model-claude-haiku-5-5
 type: model
 title: Claude Haiku 5.5
 summary: "Fastest, cheapest current model (Oct 7 2026): classification, extraction, routing, subagents; from $0.10/$0.50 per MTok, 1M context."
-keywords_ko: [하이쿠, 저렴한모델, 빠른모델, 분류, 추출, 라우팅, 대량처리]
+keywords: [haiku, cheap model, fast model, classification, extraction, routing, bulk processing, haiku 5.5, cheapest model, fastest model]
 tags:
   activity: [ai-engineering, data-analysis, automation]
   object: [claude-api, claude-code]

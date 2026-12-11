@@ -49,7 +49,7 @@ Pro plan, Opus 5.5, effort High, permission mode Auto.
   Evidence: [06:00]-[09:31] f_00015-f_00018 (full text on screen), [09:34]-[10:05] f_00019  Confidence: high (prompt
   shown); effect unmeasured
   Proposed entry: id=strat-website-brief-prompt, tags a:design a:frontend a:planning o:web-ui t:prompting,
-  keywords_ko [홈페이지제작, 웹사이트만들기, 랜딩페이지, 프롬프트템플릿, 웹사이트기획, 브리프, 질문먼저], summary "One-shot
+  keywords_ko [homepage building, make a website, landing page, prompt template, website planning, brief, questions first], summary "One-shot
   site brief: build/business/sections+'don't need' line/style+3 colours/one goal/assets you have/static HTML; add a
   one-headline-one-button hero rule and 'ask me first'." Cross-link strat-spec-prompt-priorities-done-condition
   (generic version), strat-interview-driven-spec (heavy version), strat-ai-ui-tells-checklist (hero rule counters
@@ -84,7 +84,7 @@ Pro plan, Opus 5.5, effort High, permission mode Auto.
   Evidence: [15:46]-[19:35] t1015.jpg (artlist.io/mcp page), f_00049-f_00052, f_00055 (tool permissions)
   Confidence: high (on screen); sponsored
   Proposed entry: id=mcp-artlist, status watch, tags a:design a:video-production a:creative-coding o:image o:audio
-  t:mcp, keywords_ko [아트리스트, 이미지생성, AI이미지, 사진생성, 배경음악, 효과음, 보이스오버, 시드림], summary "Remote MCP
+  t:mcp, keywords_ko [Artlist, image generation, AI images, photo generation, background music, sound effects, voiceover, Seedream], summary "Remote MCP
   (mcp.artlist.io/mcp) to generate images/video/music/voiceover and search licensed music/SFX from Claude; quotes
   credits and waits for approval; saves files into the project."
 
@@ -112,7 +112,7 @@ Pro plan, Opus 5.5, effort High, permission mode Auto.
   Evidence: [23:14]-[28:56] f_00079-f_00086, f_00091 (API page), f_00051 (connector list), f_00083, f_00085
   Confidence: high (on screen); sponsored, single provider
   Proposed entry: id=plugin-hostinger, status watch, tags a:devops a:frontend o:web-ui t:plugin t:mcp, keywords_ko
-  [호스팅어, 웹호스팅, 웹사이트배포, 도메인연결, 홈페이지게시, 사이트공개], summary "Hostinger's Claude Code plugin (one-click
+  [Hostinger, web hosting, website deployment, domain connection, publish homepage, make site public], summary "Hostinger's Claude Code plugin (one-click
   from hPanel) adds a hosting MCP: create sites, upload/deploy, verify over HTTPS and manage domains by prompt."
   Gap: the ontology has no static-site deploy entry at all (Netlify/Vercel/Cloudflare Pages/GitHub Pages); Claude
   itself suggested "Netlify, GitHub Pages or Hostinger" (f_00024). Propose a comparison entry later.
@@ -129,7 +129,7 @@ Pro plan, Opus 5.5, effort High, permission mode Auto.
   Evidence: f_00012, f_00019, f_00024, f_00051, f_00055, f_00080, f_00083  Confidence: high (UI on screen)
   Proposed entry: UPDATE feat-browser-chrome (preview annotations, Viewport->Mobile, open in window, Servers panel) and
   optionally NEW id=feat-desktop-code-tab, tags a:coding a:frontend o:claude-code t:browser-automation,
-  keywords_ko [데스크톱앱, 코드탭, 미리보기, 클로드데스크톱, 프리뷰주석], summary "Claude Desktop Code tab: local folder
+  keywords_ko [desktop app, Code tab, preview, Claude Desktop, preview annotations], summary "Claude Desktop Code tab: local folder
   sessions with live preview (annotate, viewport), outputs/servers rails, per-session model/effort and connectors."
 
 - [KNOWN feat-permission-modes] feature — auto mode is the default permission mode; author recommends Auto for site

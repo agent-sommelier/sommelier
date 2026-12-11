@@ -3,7 +3,7 @@ id: src-hacker-news-claude-code
 type: source
 title: Hacker News - Claude Code and agentic coding threads
 summary: HN search for Claude Code / agentic coding posts; good for skeptical engineering takes and long-form practitioner write-ups.
-keywords_ko: [해커뉴스, HN, 개발자커뮤니티, 실무후기]
+keywords: [hacker news, hn, developer community, real-world experience, hn discussion, skeptical takes, practitioner write-ups]
 tags:
   activity: [meta, research]
   object: [claude-code]

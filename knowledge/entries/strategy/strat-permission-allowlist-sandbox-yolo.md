@@ -3,7 +3,7 @@ id: strat-permission-allowlist-sandbox-yolo
 type: strategy
 title: Allowlist safe commands and keep skip-permissions inside a sandbox
 summary: Use /permissions allowlists and auto mode for daily work; reserve --dangerously-skip-permissions for containers or VMs running long tasks.
-keywords_ko: [권한, 권한설정, 허용목록, 자동모드, 샌드박스, 욜로모드, 거부규칙, 권한프롬프트]
+keywords: [permissions, permission settings, allowlist, auto mode, sandbox, yolo mode, deny rules, permission prompts, allow commands, permission rules, safe commands, run in container]
 tags:
   activity: [security, meta]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: tool-cc-switch
 type: tool
 title: CC Switch - provider/config manager for Claude Code and other CLIs
 summary: "Cross-platform desktop app to switch API providers and manage MCP servers, skills and prompts for Claude Code, Codex, OpenCode."
-keywords_ko: [CC스위치, 프로바이더전환, API전환, MCP관리, 설정관리]
+keywords: [cc switch, switch provider, switch api, mcp management, config management, provider switcher, codex config, manage mcp servers, shared prompts]
 tags:
   activity: [meta]
   object: [claude-code]

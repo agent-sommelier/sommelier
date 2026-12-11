@@ -3,7 +3,7 @@ id: skill-instagram-skills-sergebulaev
 type: skill
 title: instagram-skills (sergebulaev)
 summary: "Nine Instagram marketing skills: captions, carousels, Reels hooks, hashtags, profile, weekly plan; draft-only unless Publora is connected."
-keywords_ko: [인스타그램, 인스타마케팅, 해시태그, 릴스훅, 캐러셀, 게시물예약]
+keywords: [instagram, instagram marketing, hashtags, reels hook, carousel, schedule posts, instagram caption, instagram profile, weekly content plan, publora]
 tags:
   activity: [sns-management, writing]
   object: [instagram]

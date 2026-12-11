@@ -3,7 +3,7 @@ id: strat-cost-reduction-checklist
 type: strategy
 title: Spend less usage - ranked checklist (Claude Code)
 summary: "Ranked: /usage and fix top row, /clear between tasks, right model, lower effort, cache-friendly habits, cheap subagents, CLI over MCP."
-keywords_ko: [비용절감, 사용량절약, 토큰절약, 한도, 리밋, 아끼기, 비용, 토큰]
+keywords: [cut costs, save usage, save tokens, usage limit, rate limit, spend less, cost, reduce cost, cost reduction, use fewer tokens]
 tags:
   activity: [meta]
   object: [usage-cost, claude-code]

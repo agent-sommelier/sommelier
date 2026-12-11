@@ -3,7 +3,7 @@ id: feat-artifacts
 type: feature
 title: Artifacts from Claude Code (shareable claude.ai pages)
 summary: "Publish session output as private, shareable static HTML/Markdown pages on claude.ai (reports, dashboards, explainers); /artifacts to list."
-keywords_ko: [아티팩트, 공유페이지, 리포트공유, 대시보드, 웹페이지게시, 결과공유]
+keywords: [artifact, share page, share report, publish dashboard, publish webpage, share results, shareable page, share link, publish report, share html, shareable link, claude.ai link, html page]
 tags:
   activity: [writing, data-analysis, presentation]
   object: [claude-code, web-ui, claude-app]

@@ -3,7 +3,7 @@ id: mcp-blender
 type: mcp
 title: Blender MCP (ahujasid mcp-for-blender)
 summary: "Drives a live Blender session (bpy code, viewport look, CC0 assets, 3D generators); A/B on game asset: more mesh defects than plain Claude."
-keywords_ko: [블렌더, 블렌더MCP, 3D모델링, 렌더링, 3D자동화, 3D씬, 모델링]
+keywords: [blender, blender mcp, 3d modeling, rendering, 3d automation, 3d scene, live blender, blender viewport, bpy]
 tags:
   activity: [creative-coding, video-production, game-dev]
   object: [3d]
@@ -52,5 +52,5 @@ Author: use it only to iterate conversationally while watching Blender.
 
 ## Sources
 - https://github.com/ahujasid/mcp-for-blender (README: tools, install, security; opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; 13-skill with/without A/B [09:10]-[10:55])
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다; #42 [03:29], #38 [05:52], #33 [07:58], #24 [11:50], #14 [15:57])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; 13-skill with/without A/B [09:10]-[10:55])
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks; #42 [03:29], #38 [05:52], #33 [07:58], #24 [11:50], #14 [15:57])

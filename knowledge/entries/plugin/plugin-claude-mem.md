@@ -3,7 +3,7 @@ id: plugin-claude-mem
 type: plugin
 title: claude-mem (thedotmack) - persistent session memory
 summary: "Captures tool activity during sessions, compresses it with AI and injects relevant context into future sessions; local DB + search."
-keywords_ko: [클로드멤, 메모리, 장기기억, 세션기억, 컨텍스트]
+keywords: [claude-mem, memory, long-term memory, session memory, remember context, remember previous sessions, persistent memory, past session context, claude forgets, capture session activity, next session]
 tags:
   activity: [meta, coding]
   object: [claude-code]
@@ -42,5 +42,5 @@ relevant prior context; search tools/web viewer to query history. Works with Cla
 
 ## Sources
 - https://github.com/thedotmack/claude-mem
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; wizard [06:38]-[07:18], re-enacted screens)
-- https://www.youtube.com/watch?v=XJILzLeuAfg (에알남/보스턴빌더, 2026-11-25; influencer; npx installer + trial/payment screen [15:46]-[17:45])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; wizard [06:38]-[07:18], re-enacted screens)
+- https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; influencer; npx installer + trial/payment screen [15:46]-[17:45])

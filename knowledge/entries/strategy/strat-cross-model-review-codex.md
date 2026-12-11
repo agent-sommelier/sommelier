@@ -3,7 +3,7 @@ id: strat-cross-model-review-codex
 type: strategy
 title: Cross-model review - have Codex or Gemini review Claude's plan and diffs
 summary: A different model reviews Claude's plan or diff cold (no transcript) to break same-model sycophancy; can be wired as a blocking Stop hook.
-keywords_ko: [교차검증, 코덱스리뷰, 세컨드오피니언, 다른모델, 코드리뷰, 계획검토]
+keywords: [cross-check, codex review, second opinion, another model, code review, plan review, gemini review, cross-model review, another model review, sycophancy]
 tags:
   activity: [code-review, testing]
   object: [codebase, github]
@@ -26,7 +26,7 @@ last_verified: 2026-12-11
   4. JSON verdict approve/comment/block; `block` -> exit 2 so Claude must address findings; fail closed on errors.
 - Plan review variant: send the plan to Codex before approving plan mode.
 - Where models disagree is where the human should read the code.
-- Parallel multi-lens variant (UI work, 허드 AI): "not the model that built it - launch three <other-vendor> subagents
+- Parallel multi-lens variant (UI work, Heodeu AI): "not the model that built it - launch three <other-vendor> subagents
   at once, reviewing separately for 1) real bugs/exception handling 2) mobile layout/usability 3) AI-looking copy or
   design; merge into one table", then fix. An orchestrator app (tool-t3-code) does this without scripting `codex exec`
   (strat-multi-vendor-orchestration). Design judging with a score bar: strat-blind-critic-subagent.
@@ -46,4 +46,4 @@ last_verified: 2026-12-11
 - https://zackproser.com/blog/codex-reviews-claudes-diffs
 - https://trailofbits.com/skills/second-opinion/
 - https://www.mindstudio.ai/blog/openai-codex-plugin-claude-code-cross-provider-review
-- https://www.youtube.com/watch?v=DIOWx683NdU (허드 AI, 2026-12-08; parallel lenses [07:27]-[08:25])
+- https://www.youtube.com/watch?v=DIOWx683NdU (Heodeu AI, 2026-12-08; parallel lenses [07:27]-[08:25])

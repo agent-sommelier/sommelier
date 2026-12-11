@@ -3,7 +3,7 @@ id: feat-cowork-record-a-skill
 type: feature
 title: "Cowork 'Record a skill': demonstrate a task on screen, Claude writes the skill"
 summary: "Cowork + > Record a skill: record screen + narration doing a task; Claude makes a reusable skill (Mac desktop, Pro/Max/Team, Jul 21 2026)."
-keywords_ko: [스킬녹화, 화면녹화, 녹화, 코워크, 시연, 스킬만들기, 녹화해서자동화]
+keywords: [record a skill, screen recording, record my screen, demonstrate task, cowork, make a skill, show claude how, demonstrate a task, teach by demonstration, skill from recording, learn my steps, show on screen, watch me do]
 tags:
   activity: [automation, meta]
   object: [claude-app, desktop]

@@ -3,7 +3,7 @@ id: src-mcpmarket
 type: source
 title: MCP Market (mcpmarket.com) leaderboards and daily lists
 summary: "Third-party MCP directory: top-100 leaderboard by GitHub stars plus daily new-server lists; good for spotting risers, noisy otherwise."
-keywords_ko: [MCP마켓, MCP순위, 리더보드, 인기MCP]
+keywords: [mcp market, mcp ranking, leaderboard, popular mcp, mcpmarket, mcp leaderboard, popular mcp servers, new mcp servers]
 tags:
   activity: [meta, research]
   object: [claude-code]

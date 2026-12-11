@@ -3,7 +3,7 @@ id: mcp-supabase
 type: mcp
 title: Supabase MCP (official)
 summary: "Official Supabase MCP: manage projects, run SQL, migrations, edge functions, logs, docs search; supports read_only and project scoping."
-keywords_ko: [수파베이스, 데이터베이스, 포스트그레스, 백엔드]
+keywords: [supabase, database, postgres, backend, supabase database, supabase project, edge functions, supabase migrations, supabase sql, supabase backend]
 tags:
   activity: [backend, coding]
   object: [database]

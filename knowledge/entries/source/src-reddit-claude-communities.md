@@ -3,7 +3,7 @@ id: src-reddit-claude-communities
 type: source
 title: Reddit r/ClaudeAI and r/ClaudeCode top posts
 summary: Largest practitioner forums for Claude Code tips and workflows; check weekly top posts for new patterns and broken practices.
-keywords_ko: [레딧, 커뮤니티, 클로드코드팁, 사용후기, 트렌드]
+keywords: [reddit, community, claude code tips, user reviews, trends, claudeai subreddit, claudecode subreddit, claude subreddit, community tips, user experiences]
 tags:
   activity: [meta, research]
   object: [claude-code]

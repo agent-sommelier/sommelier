@@ -3,7 +3,7 @@ id: plugin-ruflo
 type: plugin
 title: Ruflo (ex claude-flow, ruvnet) - multi-agent swarm harness
 summary: "Swarm orchestration harness: agents, hooks, vector memory and an MCP server for coordinating many Claude Code agents."
-keywords_ko: [루플로, 클로드플로우, 스웜, 멀티에이전트, 오케스트레이션]
+keywords: [ruflo, claude-flow, swarm, multi-agent, orchestration, agent swarm, swarm orchestration, vector memory]
 tags:
   activity: [coding, automation, ai-engineering]
   object: [claude-code, codebase]

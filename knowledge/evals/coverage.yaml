@@ -9,97 +9,97 @@
 # weekly job researches the first 2 flagged cells (MAINTENANCE step 2f).
 # Changing this file needs a local session (the weekly guard blocks evals/**).
 planning:
-  method: {q: [PRD 기획서 잘 쓰는 방법 알려줘, how should I write a product spec PRD], expect: [plugin-product-management, skill-pocock-to-spec, strat-interview-driven-spec]}
-  execute: {q: [기능 요구사항 정리해서 로드맵 만들어줘, turn feature requests into a sprint plan], expect: [plugin-product-management]}
-  compare: {q: [기획서 작성 스킬 여러 개 비교해줘, compare spec writing tools like spec kit], expect: [tool-spec-kit, strat-spec-driven-development-files]}
-  verify: {q: [기획서 빈틈 인터뷰로 검토해줘, grill me on my spec to find gaps], expect: [skill-pocock-grill-me, strat-interview-driven-spec]}
+  method: {q: [how should I write a product spec PRD], expect: [plugin-product-management, skill-pocock-to-spec, strat-interview-driven-spec]}
+  execute: {q: [turn feature requests into a sprint plan], expect: [plugin-product-management]}
+  compare: {q: [compare spec writing tools like spec kit], expect: [tool-spec-kit, strat-spec-driven-development-files]}
+  verify: {q: [grill me on my spec to find gaps], expect: [skill-pocock-grill-me, strat-interview-driven-spec]}
 design:
-  method: {q: [랜딩페이지 디자인 방향 먼저 잡고 싶어, pick a design direction for a landing page], expect: [strat-five-line-design-direction]}
-  execute: {q: [대시보드 UI 디자인 예쁘게 만들어줘, build a polished dashboard UI], expect: [skill-impeccable, skill-anthropic-frontend-design, skill-anthropic-dataviz]}
-  compare: {q: [프론트엔드 디자인 스킬 뭐가 나은지 비교, compare frontend design skills impeccable], expect: [skill-impeccable, skill-anthropic-frontend-design, skill-taste-skill]}
-  verify: {q: [AI가 만든 티 나는 디자인 검수해줘, review a UI for accessibility and AI slop], expect: [strat-ai-ui-tells-checklist, skill-unslop, plugin-design]}
+  method: {q: [pick a design direction for a landing page], expect: [strat-five-line-design-direction]}
+  execute: {q: [build a polished dashboard UI], expect: [skill-impeccable, skill-anthropic-frontend-design, skill-anthropic-dataviz]}
+  compare: {q: [compare frontend design skills impeccable], expect: [skill-impeccable, skill-anthropic-frontend-design, skill-taste-skill]}
+  verify: {q: [review a UI for accessibility and AI slop], expect: [strat-ai-ui-tells-checklist, skill-unslop, plugin-design]}
 architecture:
-  method: {q: [새 서비스 아키텍처 설계 방법 ADR, how to design system architecture with an ADR], expect: [plugin-engineering]}
-  execute: {q: [코드베이스 구조 개선 리팩토링 해줘, 낯선 레거시 코드베이스 구조 파악하기, understand an unfamiliar codebase quickly], expect: [skill-pocock-improve-codebase-architecture, strat-codebase-onboarding]}
-  compare: {q: [모놀리스 마이크로서비스 중 아키텍처 선택, compare architecture options and tradeoffs], expect: [plugin-engineering, skill-pocock-improve-codebase-architecture]}
-  verify: {q: [설계 문서 아키텍처 리뷰 받기, review an architecture design document], expect: [plugin-engineering, plugin-feature-dev]}
+  method: {q: [how to design system architecture with an ADR], expect: [plugin-engineering]}
+  execute: {q: [refactor and improve the codebase structure, understand an unfamiliar codebase quickly], expect: [skill-pocock-improve-codebase-architecture, strat-codebase-onboarding]}
+  compare: {q: [compare architecture options and tradeoffs], expect: [plugin-engineering, skill-pocock-improve-codebase-architecture]}
+  verify: {q: [review an architecture design document], expect: [plugin-engineering, plugin-feature-dev]}
 coding:
-  method: {q: [TDD로 새 기능 개발하는 워크플로우, test driven development workflow with claude], expect: [strat-tdd-failing-tests-first, skill-pocock-tdd]}
-  execute: {q: [이 PR 코드 리뷰 꼼꼼히 해줘, review this pull request for bugs], expect: [feat-code-review, plugin-pr-review-toolkit]}
-  compare: {q: [코드 리뷰 플러그인 도구 비교, compare code review plugins and tools], expect: [feat-code-review, plugin-pr-review-toolkit, skill-pocock-code-review]}
-  verify: {q: [버그 원인 체계적으로 디버깅해줘, find the root cause of a bug systematically], expect: [skill-superpowers-systematic-debugging, skill-pocock-diagnosing-bugs]}
+  method: {q: [test driven development workflow with claude], expect: [strat-tdd-failing-tests-first, skill-pocock-tdd]}
+  execute: {q: [review this pull request for bugs], expect: [feat-code-review, plugin-pr-review-toolkit]}
+  compare: {q: [compare code review plugins and tools], expect: [feat-code-review, plugin-pr-review-toolkit, skill-pocock-code-review]}
+  verify: {q: [find the root cause of a bug systematically], expect: [skill-superpowers-systematic-debugging, skill-pocock-diagnosing-bugs]}
 backend-devops:
-  method: {q: [백엔드 서버 프로덕션 배포 방법, deploy a backend server to production], expect: [tool-app-deploy-platforms]}
-  execute: {q: [GitHub Actions CI에서 클로드 실행하기, run claude in a github actions ci pipeline], expect: [feat-github-actions]}
-  compare: {q: [배포 호스팅 서비스 비교 vercel cloudflare, compare hosting platforms for deploying an app], expect: [tool-app-deploy-platforms]}
-  verify: {q: [배포 전 체크리스트 롤백 계획 확인, pre deploy checklist and rollback plan], expect: [plugin-engineering]}
+  method: {q: [deploy a backend server to production], expect: [tool-app-deploy-platforms]}
+  execute: {q: [run claude in a github actions ci pipeline], expect: [feat-github-actions]}
+  compare: {q: [compare hosting platforms for deploying an app], expect: [tool-app-deploy-platforms]}
+  verify: {q: [pre deploy checklist and rollback plan], expect: [plugin-engineering]}
 ai-app:
-  method: {q: [클로드 API로 챗봇 앱 만들기, build a chatbot app on the claude api], expect: [skill-anthropic-claude-api, strat-agent-layer-choice]}
-  execute: {q: [에이전트 SDK로 툴 쓰는 에이전트 만들기, build an agent with the agent sdk tool runner], expect: [feat-headless-agent-sdk, strat-agent-layer-choice]}
-  compare: {q: [managed agents와 agent sdk 중 뭐 쓸지, choose between messages api agent sdk and managed agents], expect: [strat-agent-layer-choice]}
-  verify: {q: [LLM 앱 프롬프트 회귀 평가 만들기, set up regression evals for an llm app], expect: [strat-llm-app-evals]}
+  method: {q: [build a chatbot app on the claude api], expect: [skill-anthropic-claude-api, strat-agent-layer-choice]}
+  execute: {q: [build an agent with the agent sdk tool runner], expect: [feat-headless-agent-sdk, strat-agent-layer-choice]}
+  compare: {q: [choose between messages api agent sdk and managed agents], expect: [strat-agent-layer-choice]}
+  verify: {q: [set up regression evals for an llm app], expect: [strat-llm-app-evals]}
 video-parsing:
-  method: {q: [유튜브 강의 영상 노트로 요약하기, turn a youtube lecture into notes], expect: [strat-video-to-notes-transcript-frames, skill-youtube-watch]}
-  execute: {q: [유튜브 영상 자막 대본 추출해줘, extract the transcript from a youtube video], expect: [skill-youtube-full, skill-youtube-watch, mcp-youtube-transcript]}
-  compare: {q: [유튜브 영상 읽는 도구 비교, compare youtube transcript tools and skills], expect: [skill-youtube-watch, skill-youtube-full, mcp-youtube-transcript]}
-  verify: {q: [영상 화면 슬라이드 내용 놓치지 않게 확인, make sure on screen slides in a video are not missed], expect: [skill-youtube-watch, strat-video-to-notes-transcript-frames]}
+  method: {q: [turn a youtube lecture into notes], expect: [strat-video-to-notes-transcript-frames, skill-youtube-watch]}
+  execute: {q: [extract the transcript from a youtube video], expect: [skill-youtube-full, skill-youtube-watch, mcp-youtube-transcript]}
+  compare: {q: [compare youtube transcript tools and skills], expect: [skill-youtube-watch, skill-youtube-full, mcp-youtube-transcript]}
+  verify: {q: [make sure on screen slides in a video are not missed], expect: [skill-youtube-watch, strat-video-to-notes-transcript-frames]}
 video-production:
-  method: {q: [유튜브 영상 편집 워크플로우 클로드로, video editing workflow with claude], expect: [strat-video-production-pipeline, strat-staged-claude-video-edit]}
-  execute: {q: [쇼츠 영상에 한글 자막 입히기, burn korean subtitles into a short video, 유튜브 썸네일 만들고 업로드 자동화], expect: [strat-video-production-pipeline, tool-ffmpeg, tool-youtube-data-api]}
-  compare: {q: [영상 생성 도구 비교 remotion hyperframes, compare code based video generation tools], expect: [skill-hyperframes, skill-remotion-best-practices]}
-  verify: {q: [자막 싱크 음량 업로드 전 검수, check caption timing and audio loudness before upload], expect: [strat-video-production-pipeline, tool-ffmpeg]}
+  method: {q: [video editing workflow with claude], expect: [strat-video-production-pipeline, strat-staged-claude-video-edit]}
+  execute: {q: [burn korean subtitles into a short video, make a youtube thumbnail and automate the upload], expect: [strat-video-production-pipeline, tool-ffmpeg, tool-youtube-data-api]}
+  compare: {q: [compare code based video generation tools], expect: [skill-hyperframes, skill-remotion-best-practices]}
+  verify: {q: [check caption timing and audio loudness before upload], expect: [strat-video-production-pipeline, tool-ffmpeg]}
 sns:
-  method: {q: [인스타그램 콘텐츠 성장 전략 세우기, instagram content strategy that improves every week], expect: [strat-sns-self-improving-content-loop, strat-content-repurposing-skill-chain]}
-  execute: {q: [인스타 카드뉴스 이미지 만들어서 올리기, create instagram carousel card news images, 인스타 캐러셀 자동 포스팅 설정], expect: [strat-sns-card-news-pipeline, mcp-canva]}
-  compare: {q: [SNS 예약 포스팅 도구 비교해줘, compare social media scheduling tools], expect: [tool-sns-automation-apis, tool-postiz]}
-  verify: {q: [인스타 게시물 성과 지표 확인하고 개선, check instagram post performance insights and engagement], expect: [strat-instagram-own-insights, mcp-instagram-graph]}
+  method: {q: [instagram content strategy that improves every week], expect: [strat-sns-self-improving-content-loop, strat-content-repurposing-skill-chain]}
+  execute: {q: [create instagram carousel card news images, set up automatic instagram carousel posting], expect: [strat-sns-card-news-pipeline, mcp-canva]}
+  compare: {q: [compare social media scheduling tools], expect: [tool-sns-automation-apis, tool-postiz]}
+  verify: {q: [check instagram post performance insights and engagement], expect: [strat-instagram-own-insights, mcp-instagram-graph]}
 data:
-  method: {q: [데이터 분석 결과 검증하는 방법, a data analysis workflow that verifies numbers], expect: [strat-data-analysis-compute-verify]}
-  execute: {q: [엑셀 데이터 분석해서 차트 만들어줘, analyze a spreadsheet and make charts], expect: [skill-anthropic-xlsx, skill-anthropic-dataviz]}
-  compare: {q: [차트 시각화 도구 뭐가 좋은지 비교, compare chart visualization skills], expect: [skill-anthropic-dataviz, skill-antv-chart-visualization]}
-  verify: {q: [분석 숫자 맞는지 다시 검증해줘, double check the numbers in an analysis notebook], expect: [strat-data-analysis-compute-verify]}
+  method: {q: [a data analysis workflow that verifies numbers], expect: [strat-data-analysis-compute-verify]}
+  execute: {q: [analyze a spreadsheet and make charts], expect: [skill-anthropic-xlsx, skill-anthropic-dataviz]}
+  compare: {q: [compare chart visualization skills], expect: [skill-anthropic-dataviz, skill-antv-chart-visualization]}
+  verify: {q: [double check the numbers in an analysis notebook], expect: [strat-data-analysis-compute-verify]}
 docs-slides:
-  method: {q: [발표 자료 덱 만드는 순서, workflow for building a presentation deck], expect: [skill-anthropic-pptx, skill-ppt-master]}
-  execute: {q: [피피티 슬라이드 10장 발표 자료 만들어줘, make a ten slide pptx presentation deck], expect: [skill-anthropic-pptx]}
-  compare: {q: [문서 작성 스킬 docx pdf 비교, compare document skills docx pdf google docs], expect: [skill-anthropic-docs, skill-anthropic-docx, skill-anthropic-pdf]}
-  verify: {q: [슬라이드 렌더링 글자 넘침 검수, render slides and check text overflow], expect: [skill-anthropic-pptx]}
+  method: {q: [workflow for building a presentation deck], expect: [skill-anthropic-pptx, skill-ppt-master]}
+  execute: {q: [make a ten slide pptx presentation deck], expect: [skill-anthropic-pptx]}
+  compare: {q: [compare document skills docx pdf google docs], expect: [skill-anthropic-docs, skill-anthropic-docx, skill-anthropic-pdf]}
+  verify: {q: [render slides and check text overflow], expect: [skill-anthropic-pptx]}
 automation:
-  method: {q: [반복 작업 자동화 파이프라인 만들기, automate a recurring job with headless claude], expect: [strat-headless-cron-pipelines, feat-headless-agent-sdk]}
-  execute: {q: [매주 월요일 자동 실행 예약 작업, schedule a weekly recurring task], expect: [feat-scheduled-tasks-cloud, feat-scheduled-tasks-desktop, feat-cowork-scheduled-tasks]}
-  compare: {q: [자동화 플랫폼 n8n zapier 비교, compare integration platforms n8n zapier make], expect: [mcp-n8n, mcp-zapier]}
-  verify: {q: [자동화 결과 훅으로 검사하기, quality gate hooks for automated runs], expect: [strat-stop-hook-quality-gate, feat-hooks]}
+  method: {q: [automate a recurring job with headless claude], expect: [strat-headless-cron-pipelines, feat-headless-agent-sdk]}
+  execute: {q: [schedule a weekly recurring task], expect: [feat-scheduled-tasks-cloud, feat-scheduled-tasks-desktop, feat-cowork-scheduled-tasks]}
+  compare: {q: [compare integration platforms n8n zapier make], expect: [mcp-n8n, mcp-zapier]}
+  verify: {q: [quality gate hooks for automated runs], expect: [strat-stop-hook-quality-gate, feat-hooks]}
 research:
-  method: {q: [주제 깊게 딥리서치 하는 방법, deep research workflow with cited sources], expect: [skill-anthropic-deep-research]}
-  execute: {q: [웹 검색 MCP 붙여서 자료 찾기, add a web search mcp server], expect: [mcp-web-search-apis, mcp-exa, feat-web-search-fetch]}
-  compare: {q: [검색 도구 exa tavily perplexity 비교, compare web search apis for agents], expect: [mcp-web-search-apis, mcp-exa]}
-  verify: {q: [AI 주장 과장 출처 검증하기, fact check claims against primary sources], expect: [strat-vet-ai-showcase-claims]}
+  method: {q: [deep research workflow with cited sources], expect: [skill-anthropic-deep-research]}
+  execute: {q: [add a web search mcp server], expect: [mcp-web-search-apis, mcp-exa, feat-web-search-fetch]}
+  compare: {q: [compare web search apis for agents], expect: [mcp-web-search-apis, mcp-exa]}
+  verify: {q: [fact check claims against primary sources], expect: [strat-vet-ai-showcase-claims]}
 korean:
-  method: {q: [영어 문서 한국어로 번역 현지화, translate and localize an app into korean], expect: [strat-korean-translation-localization]}
-  execute: {q: [한국어 글 AI 티 안 나게 다듬기, make korean writing sound natural not ai, 윈도우 터미널 한글 인코딩 깨짐 고치기], expect: [skill-im-not-ai, strat-windows-korean-utf8]}
-  compare: {q: [한국 서비스 연동 스킬 비교, korean services skills kakao naver], expect: [skill-k-skill]}
-  verify: {q: [번역 결과 자연스러운지 용어 검수, review a korean translation for natural wording and terminology], expect: [strat-korean-translation-localization, skill-im-not-ai]}
+  method: {q: [translate and localize an app into korean], expect: [strat-korean-translation-localization]}
+  execute: {q: [make korean writing sound natural not ai, fix garbled hangul encoding in the windows terminal], expect: [skill-im-not-ai, strat-windows-korean-utf8]}
+  compare: {q: [korean services skills kakao naver], expect: [skill-k-skill]}
+  verify: {q: [review a korean translation for natural wording and terminology], expect: [strat-korean-translation-localization, skill-im-not-ai]}
 cost-usage:
-  method: {q: [클로드 토큰 비용 줄이는 방법, reduce claude code token cost], expect: [strat-cost-reduction-checklist]}
-  execute: {q: [클로드 코드 토큰 사용량 확인하기, check claude code token usage per session], expect: [tool-ccusage, skill-anthropic-explain-usage, tool-ccstatusline]}
-  compare: {q: [작업별 모델 선택 비용 비교, compare model choice by cost and quality], expect: [strat-model-split-build-vs-polish, feat-advisor-tool]}
-  verify: {q: [요금제 사용량 한도 확인하기, check plan usage limits and resets], expect: [feat-usage-costs-limits]}
+  method: {q: [reduce claude code token cost], expect: [strat-cost-reduction-checklist]}
+  execute: {q: [check claude code token usage per session], expect: [tool-ccusage, skill-anthropic-explain-usage, tool-ccstatusline]}
+  compare: {q: [compare model choice by cost and quality], expect: [strat-model-split-build-vs-polish, feat-advisor-tool]}
+  verify: {q: [check plan usage limits and resets], expect: [feat-usage-costs-limits]}
 security:
-  method: {q: [에이전트 권한 신뢰 경계 설계, design agent permissions and trust layers], expect: [strat-agent-trust-layers, feat-permission-modes]}
-  execute: {q: [샌드박스 안에서 명령 실행하게 설정, run bash commands inside a sandbox], expect: [feat-sandbox-bash]}
-  compare: {q: [권한 모드 yolo allowlist 비교, compare permission modes allowlist auto mode], expect: [feat-permission-modes, strat-permission-allowlist-sandbox-yolo]}
-  verify: {q: [시크릿 키 유출 프롬프트 인젝션 점검, scan for leaked secrets and prompt injection], expect: [strat-secrets-handling, strat-vet-third-party-skills]}
+  method: {q: [design agent permissions and trust layers], expect: [strat-agent-trust-layers, feat-permission-modes]}
+  execute: {q: [run bash commands inside a sandbox], expect: [feat-sandbox-bash]}
+  compare: {q: [compare permission modes allowlist auto mode], expect: [feat-permission-modes, strat-permission-allowlist-sandbox-yolo]}
+  verify: {q: [scan for leaked secrets and prompt injection], expect: [strat-secrets-handling, strat-vet-third-party-skills]}
 knowledge:
-  method: {q: [개인 지식베이스 구조 설계하기, design a personal knowledge base structure], expect: [strat-kb-llm-maintained-wiki, strat-kb-controlled-vocabulary]}
-  execute: {q: [옵시디언 볼트로 위키 만들기, build a wiki in an obsidian vault with claude], expect: [strat-obsidian-llm-wiki, skill-obsidian-skills]}
-  compare: {q: [노트 도구 notion obsidian 비교, compare note taking tools notion obsidian], expect: [skill-obsidian-skills, mcp-notion]}
-  verify: {q: [지식베이스 검색 품질 평가하기, evaluate retrieval quality of a knowledge base], expect: [strat-kb-usage-telemetry-evals]}
+  method: {q: [design a personal knowledge base structure], expect: [strat-kb-llm-maintained-wiki, strat-kb-controlled-vocabulary]}
+  execute: {q: [build a wiki in an obsidian vault with claude], expect: [strat-obsidian-llm-wiki, skill-obsidian-skills]}
+  compare: {q: [compare note taking tools notion obsidian], expect: [skill-obsidian-skills, mcp-notion]}
+  verify: {q: [evaluate retrieval quality of a knowledge base], expect: [strat-kb-usage-telemetry-evals]}
 productivity:
-  method: {q: [받은 메일 정리 답장 초안 워크플로우, gmail inbox triage and draft replies], expect: [strat-email-triage-draft-replies]}
-  execute: {q: [오늘 일정 메일 아침 브리핑 만들어줘, morning brief from calendar and mail], expect: [skill-anthropic-morning]}
-  compare: {q: [회의록 녹음 정리 도구 비교, compare meeting notes transcription tools], expect: [mcp-meeting-notes-connectors]}
-  verify: {q: [메일 보내기 전 사람 확인 받기, human approval before sending an email], expect: [strat-human-gate-irreversible-actions, strat-email-triage-draft-replies]}
+  method: {q: [gmail inbox triage and draft replies], expect: [strat-email-triage-draft-replies]}
+  execute: {q: [morning brief from calendar and mail], expect: [skill-anthropic-morning]}
+  compare: {q: [compare meeting notes transcription tools], expect: [mcp-meeting-notes-connectors]}
+  verify: {q: [human approval before sending an email], expect: [strat-human-gate-irreversible-actions, strat-email-triage-draft-replies]}
 claude-setup:
-  method: {q: [새 스킬 직접 만드는 방법, how to write and test a new agent skill], expect: [skill-anthropic-skill-creator, strat-anthropic-skill-authoring]}
-  execute: {q: [저장할 때마다 포맷 훅 설정해줘, 사내 API 감싸는 MCP 서버 만들기, 병렬 서브에이전트 워크트리로 나눠 작업], expect: [feat-hooks, skill-anthropic-mcp-builder, feat-subagents, feat-worktrees]}
-  compare: {q: [스킬 MCP 플러그인 중 뭐로 만들지, choose between a skill an mcp server or a plugin], expect: [strat-cli-skills-vs-mcp-choice]}
-  verify: {q: [만든 스킬 제대로 동작하는지 평가, evaluate whether a skill triggers and works], expect: [skill-anthropic-skill-creator, feat-plugin-eval]}
+  method: {q: [how to write and test a new agent skill], expect: [skill-anthropic-skill-creator, strat-anthropic-skill-authoring]}
+  execute: {q: [set up a hook that formats on every save, build an mcp server that wraps our internal api, split work across parallel subagents in worktrees], expect: [feat-hooks, skill-anthropic-mcp-builder, feat-subagents, feat-worktrees]}
+  compare: {q: [choose between a skill an mcp server or a plugin], expect: [strat-cli-skills-vs-mcp-choice]}
+  verify: {q: [evaluate whether a skill triggers and works], expect: [skill-anthropic-skill-creator, feat-plugin-eval]}

@@ -3,7 +3,7 @@ id: skill-excalidraw-diagram
 type: skill
 title: excalidraw-diagram-skill (Cole Medin)
 summary: "Generates Excalidraw diagrams that argue visually, with a Playwright render loop so the agent checks and fixes its own layout."
-keywords_ko: [다이어그램, 엑스칼리드로우, 도식화, 아키텍처그림, 순서도]
+keywords: [diagram, excalidraw, sketch diagram, architecture drawing, flowchart, hand-drawn diagram, whiteboard diagram, visual argument]
 tags:
   activity: [writing, architecture, design]
   object: [diagram]

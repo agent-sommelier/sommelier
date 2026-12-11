@@ -3,7 +3,7 @@ id: strat-agent-readable-artifact-formats
 type: strategy
 title: Choose agent-readable formats so Claude can drive the tool
 summary: "Prefer text/code representations (JSON song files, C++ over Blueprints, Blender via Python, SVG) so the agent can read, diff and edit them."
-keywords_ko: [언리얼, 텍스트포맷, 블렌더파이썬, JSON, 도구조종, 블루프린트, 부분재렌더, 시간함수]
+keywords: [unreal, text format, blender python, json, drive the tool, blueprint, partial rerender, time function, agent readable, unreal blueprint, svg instead, editable by agent, json song, file format]
 tags:
   activity: [architecture, creative-coding, automation]
   object: [codebase, 3d]
@@ -44,6 +44,6 @@ An agent is only as capable as the representation it can read and write. Design 
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #40, #36, #27, #24, #10, #33, #43)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #40 [05:00], #36 [06:41], #27 [10:46], #24 [11:50], #10 [18:19], bonus renderAt [25:43])
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; 13-skill with/without A/B; Blender crate [08:57]-[10:55])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; 13-skill with/without A/B; Blender crate [08:57]-[10:55])

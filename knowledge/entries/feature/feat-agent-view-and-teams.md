@@ -3,7 +3,7 @@ id: feat-agent-view-and-teams
 type: feature
 title: Agent view, background sessions, agent teams and cross-session messaging
 summary: "Run many Claude sessions in parallel: claude agents / --bg dashboard (preview), agent teams with a lead (experimental), session messaging."
-keywords_ko: [에이전트뷰, 백그라운드세션, 에이전트팀, 병렬세션, 세션간메시지, 멀티에이전트]
+keywords: [agent view, background sessions, agent teams, parallel sessions, cross-session messaging, multi-agent, background session, team lead, session dashboard, sessions dashboard, in the background, watch sessions, monitor sessions]
 tags:
   activity: [coding, meta]
   object: [claude-code, codebase]
@@ -49,4 +49,4 @@ last_verified: 2026-12-11
 - https://code.claude.com/docs/en/agent-teams.md
 - https://code.claude.com/docs/en/whats-new/2026-w32
 - https://www.youtube.com/watch?v=EuOg5f_Egns (Claude monthly 2026-11-23; desktop sidebar [03:22])
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; zone 6 [06:36]-[07:21])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; zone 6 [06:36]-[07:21])

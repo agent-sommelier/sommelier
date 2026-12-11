@@ -3,7 +3,7 @@ id: feat-computer-use
 type: feature
 title: Computer use (desktop control) in Claude Code and Desktop
 summary: "Claude screenshots and clicks/types in native apps you approve; CLI on macOS 14+, Desktop on macOS + Windows; background mode on macOS 15+."
-keywords_ko: [컴퓨터사용, 데스크톱제어, 화면제어, 데스크톱앱, 클릭, 앱조작, 직접조작, 조작]
+keywords: [computer use, desktop control, screen control, control desktop apps, click buttons, operate apps, control my mac, native apps, operate desktop apps, mouse and keyboard, desktop applications, screenshot and click, clicking]
 tags:
   activity: [automation, testing]
   object: [claude-code, mobile-app, claude-app]

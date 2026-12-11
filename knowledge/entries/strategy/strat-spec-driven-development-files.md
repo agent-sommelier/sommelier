@@ -3,7 +3,7 @@ id: strat-spec-driven-development-files
 type: strategy
 title: Spec-driven development with persisted spec plan and task files
 summary: Persist spec -> plan -> tasks as reviewed markdown files (Spec Kit / cc-sdd / BMAD) instead of an ephemeral plan-mode plan.
-keywords_ko: [스펙주도개발, SDD, 스펙킷, 작업분해, 계획파일, 슈퍼파워]
+keywords: [spec-driven development, sdd, spec kit, task breakdown, plan file, superpowers, spec plan tasks, cc-sdd, persisted plan]
 tags:
   activity: [planning, coding, architecture]
   object: [codebase, github]

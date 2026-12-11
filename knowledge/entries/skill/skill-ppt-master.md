@@ -3,7 +3,7 @@ id: skill-ppt-master
 type: skill
 title: PPT Master (hugohe3)
 summary: "Turns documents or topics into native, editable PowerPoint decks with real shapes, animations, data charts, narration and custom templates."
-keywords_ko: [PPT, 파워포인트, 발표자료, 슬라이드제작, 프레젠테이션]
+keywords: [ppt, powerpoint, presentation, make slides, slide deck, ppt master, editable powerpoint, document to slides, slides with animations, native pptx]
 tags:
   activity: [presentation, document-processing]
   object: [slides, pdf]

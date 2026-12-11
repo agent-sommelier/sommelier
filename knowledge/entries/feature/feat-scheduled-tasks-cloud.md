@@ -3,7 +3,7 @@ id: feat-scheduled-tasks-cloud
 type: feature
 title: "Cloud scheduled tasks (formerly Routines)"
 summary: "Saved prompt + repos + connectors that run on Anthropic cloud by cron, one-off time, HTTP API or GitHub events; create via /schedule."
-keywords_ko: [클라우드예약, 루틴, 예약작업, 스케줄, 크론, 깃허브트리거, 자동화]
+keywords: [cloud schedule, routines, scheduled task, schedule, cron, github trigger, automation, every morning, nightly]
 tags:
   activity: [automation, devops]
   object: [claude-code, github]

@@ -3,7 +3,7 @@ id: skill-hallmark
 type: skill
 title: Hallmark (Nutlope) - theme-first anti-slop web design skill
 summary: "Anti-AI-slop design: pick 1 of 3 themes, build, sloplint; A/B cafe site: AI tells 4 -> 0, real photos, cheaper than taste-skill (1 run)"
-keywords_ko: [홈페이지디자인, 웹디자인, 테마선택, 테마, 홈페이지, AI티제거, 할마크]
+keywords: [homepage design, web design, choose theme, theme, homepage, remove ai look, hallmark, website theme, sloplint, anti-slop website]
 tags:
   activity: [design, frontend]
   object: [web-ui]
@@ -34,4 +34,4 @@ Node 18+. Browser checks need `npm i -g puppeteer-core` and Chrome; static check
 
 ## Sources
 - https://github.com/Nutlope/hallmark (README install, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [12:20]-[12:35], [13:07])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [12:20]-[12:35], [13:07])

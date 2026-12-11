@@ -3,7 +3,7 @@ id: feat-btw-side-chat
 type: feature
 title: "/btw side questions: ask about the session without adding to its context"
 summary: "/btw <question> answers from the conversation so far without adding anything back; no tools, runs while Claude works, cheap on a warm cache."
-keywords_ko: [사이드챗, 곁가지질문, 잠깐질문, 질문, 컨텍스트오염, 컨텍스트, 비티더블유]
+keywords: [side chat, side question, quick question, btw, context pollution, tangent, ask while working, off topic question]
 tags:
   activity: [meta, coding]
   object: [claude-code]

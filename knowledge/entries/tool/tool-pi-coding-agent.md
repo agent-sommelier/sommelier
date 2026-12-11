@@ -3,7 +3,7 @@ id: tool-pi-coding-agent
 type: tool
 title: Pi - minimal, extensible multi-provider coding-agent CLI
 summary: "Minimal agent harness (pi CLI, SDK, RPC), switchable tool sets, many model providers; used for harness ablations: bash-only vs default."
-keywords_ko: [파이, 파이에이전트, 미니멀에이전트, 하네스실험, 코딩에이전트, 오픈소스에이전트]
+keywords: [pi, pi agent, minimal agent, harness experiments, coding agent, open source agent, pi coding agent, pi cli, harness ablation study, multi-provider cli, bare bones harness, bash only, minimal harness]
 tags:
   activity: [ai-engineering, coding]
   object: [codebase]

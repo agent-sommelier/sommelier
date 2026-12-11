@@ -3,7 +3,7 @@ id: skill-logo-design
 type: skill
 title: logo-design-skill - logo with a shippable brand kit
 summary: "Logo skill shipping a usable kit: small-size variant, favicons, app icons, web manifest, mockups, guidelines; A/B big, ~3.6x time/4.6x cost"
-keywords_ko: [로고, 로고디자인, 로고제작, 파비콘, 브랜드키트, 앱아이콘, 브랜딩]
+keywords: [logo, logo design, make a logo, favicon, brand kit, app icon, branding]
 tags:
   activity: [design]
   object: [image, web-ui]
@@ -34,4 +34,4 @@ Python needed. Manual install: copy `skills/logo-design` into `~/.claude/skills/
 
 ## Sources
 - https://github.com/kaankiziltug/logo-design-skill (README install, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [06:01]-[07:20])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [06:01]-[07:20])

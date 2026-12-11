@@ -3,7 +3,7 @@ id: mcp-deepl
 type: mcp
 title: DeepL MCP server (official)
 summary: "Official DeepL MCP: translate text/docs, rephrase, glossaries, formality; local npx needs an API key, remote server uses DeepL sign-in."
-keywords_ko: [딥엘, 번역, 기계번역, 용어집, 문서번역, 번역API, 번역기]
+keywords: [deepl, translation, machine translation, glossary, document translation, translation api, translator, translate document, formality, rephrase text, deepl api, consistent terminology, translate a manual]
 tags:
   activity: [translation]
   object: [korean, docx]

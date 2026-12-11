@@ -62,7 +62,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   design-discussion, prd, tdd, structure-outline, implement-outline, iterate-implementation, subagents, prose.md,
   show-me.md, workflow-choice.md, workflow.md); repo files fetched  Confidence: high (repo text), med (name "crispy")
   Proposed entry: (update) rewrite What with the 2026 phases + "neutral research questions" rule + precedence; keep the
-  40-60% context guidance; add source https://github.com/humanlayer/skills; keywords_ko add 연구질문, 설계토론, 구조개요
+  40-60% context guidance; add source https://github.com/humanlayer/skills; keywords_ko add research questions, design discussion, structure outline
 
 - [NEW] skill — humanlayer `rpi` skill (install line)
   What: `npx skills add humanlayer/skills --skill rpi`; then `/rpi <task>` or a step: `/rpi research how X connects to Y`,
@@ -70,7 +70,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   Description is "Only use when the user explicitly invokes this skill by name" (manual-only). Works in Codex as `$rpi`.
   Evidence: [29:16-30:13] f_00046; repo README  Confidence: high
   Proposed entry: id=skill-humanlayer-rpi, tags a:coding a:planning a:architecture o:codebase t:skill t:subagent
-  t:context-management t:planning-mode, keywords_ko [리서치플랜구현, RPI, 연구질문, PRD, 기술설계, 단계별구현, 컨텍스트엔지니어링],
+  t:context-management t:planning-mode, keywords_ko [research plan implement, RPI, research questions, PRD, technical design, step-by-step implementation, context engineering],
   summary "HumanLayer /rpi skill: neutral research questions -> research -> design/PRD/TDD -> outline -> phase-by-phase
   implement, docs in .agents/artifacts, fresh context per phase."
 
@@ -84,7 +84,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   scheduled workflow). Install pattern: `npx skills add humanlayer/skills --skill <name>`.
   Evidence: [29:43-30:13] f_00046 (show-me, visual-pr folders visible); README fetched  Confidence: high (existence), low (quality, not demoed)
   Proposed entry: id=skill-humanlayer-visual-pr (show-me + visual-pr), tags a:code-review a:writing o:github o:diagram
-  t:skill t:artifact, keywords_ko [PR설명, 시각적PR, 리뷰어용요약, 다이어그램설명, 쇼미], summary "HumanLayer skills: /visual-pr
+  t:skill t:artifact, keywords_ko [PR description, visual PR, reviewer summary, diagram explanation, show me], summary "HumanLayer skills: /visual-pr
   writes PRs with a visual outline for reviewers; /show-me explains code with diagrams and small HTML artifacts."
   Alternative: skill-visual-explainer (similar HTML explainer). improve-claude-md -> mention under strat-lean-claude-md-agents-import as "watch".
 
@@ -100,8 +100,8 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   "on a cron, send a message to $AGENT; webhooks - if a PR review comes in with requested changes, send to $AGENT")
   Confidence: high (architecture), med (transfer to Claude Code is my mapping)
   Proposed entry: id=strat-orchestrator-workstream-delegation, tags a:coding a:automation a:planning o:codebase o:github
-  t:subagent t:cloud-session t:scheduling t:context-management, keywords_ko [오케스트레이터, 위임, 작업흐름, 공유폴더,
-  에이전트관리, 장기프로젝트, 매니저에이전트], summary "One always-on coordinator per work stream: briefs workers, routes by machine
+  t:subagent t:cloud-session t:scheduling t:context-management, keywords_ko [orchestrator, delegation, workstream, shared folder,
+  agent management, long-term project, manager agent], summary "One always-on coordinator per work stream: briefs workers, routes by machine
   description, shared folder as truth, proposes automations; human mostly talks to it." alternatives:
   feat-cloud-sessions-projects, strat-anthropic-agent-and-tool-design, feat-dynamic-workflows.
 
@@ -121,7 +121,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   Claude Code mapping: feat-ship-steward (/steward watches one PR), auto-merge, scheduled task or `/loop 15m`.
   Evidence: [26:37-27:08], [28:29-28:38], [30:25-30:55]; f_00054 (automation text)  Confidence: high
   Proposed entry: id=strat-agent-pr-wip-limit, tags a:code-review a:devops a:automation o:github t:scheduling t:verification,
-  keywords_ko [PR제한, 동시PR, 자동머지, 드래프트승격, 리뷰병목, 머지자동화], summary "Agents keep <=2 PRs open, promote drafts
+  keywords_ko [PR limit, concurrent PRs, auto-merge, draft promotion, review bottleneck, merge automation], summary "Agents keep <=2 PRs open, promote drafts
   into free slots, and a 15-min automation auto-merges approved green PRs and unsticks stalled checks."
   (Alternative: fold into feat-ship-steward Notes.)
 
@@ -136,7 +136,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   Evidence: [18:14-19:22] f_00026; [39:27-42:00] f_00062-f_00065; [47:52-49:20] f_00074/f_00075  Confidence: high (practice),
   Factory UI itself is product-specific
   Proposed entry: id=strat-human-readable-agent-prs, tags a:code-review o:github o:codebase t:verification t:artifact,
-  keywords_ko [PR리뷰, 리뷰가능성, 워크스루, 의미단위diff, 검증영상, 리뷰병목, 사람이읽기쉬운], summary "For agent PRs: product
+  keywords_ko [PR review, reviewability, walkthrough, semantic-unit diff, verification video, review bottleneck, human-readable], summary "For agent PRs: product
   change, then code map, then diff ordered DB->API->UI, plus a video/screenshot validation; summary points to files to read."
   Tools: skill-humanlayer-visual-pr, skill-visual-explainer.
 
@@ -156,7 +156,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   and edge cases but not architecture quality (human must stay in touch with the architecture — "lights off" software
   factories fail).
   Evidence: [43:45-46:43] f_00068-f_00071; [47:57-48:19]  Confidence: high (claims), med (effect sizes: none given)
-  Proposed entry: (update) add "review-comment mining automation" and the no-useEffect example; keywords_ko add 린트규칙자동화, 리뷰코멘트
+  Proposed entry: (update) add "review-comment mining automation" and the no-useEffect example; keywords_ko add lint rule automation, review comments
 
 - [NEW] tool — Oxlint (Rust-based JS/TS linter) + agent-pattern rule sets
   What: Recommended for any TypeScript repo used with agents ("unreasonable effectiveness"); Factory publishes an open-source
@@ -164,8 +164,8 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   rules against ~100 recurring agent anti-patterns; a JS plugin lets you write a rule in natural language (uncertain).
   Repo names not shown on screen -> look up before adding.
   Evidence: [43:52-45:37] (spelled "O-X-L-I-N-T ... ox as in oxide")  Confidence: med (tool), low (repo names/plugin)
-  Proposed entry: id=tool-oxlint, tags a:coding a:code-review o:codebase t:static-analysis, keywords_ko [린터, 옥스린트,
-  타입스크립트린트, 정적분석, 린트규칙, 에이전트패턴금지], summary "Fast Rust linter for JS/TS; encode recurring agent mistakes as
+  Proposed entry: id=tool-oxlint, tags a:coding a:code-review o:codebase t:static-analysis, keywords_ko [linter, oxlint,
+  TypeScript lint, static analysis, lint rules, agent pattern ban], summary "Fast Rust linter for JS/TS; encode recurring agent mistakes as
   rules so agents self-correct; pairs with rule+skill migrations." alternatives: tool-ast-grep, ESLint.
 
 - [UPDATE strat-parallel-sessions-worktrees] strategy — Why worktrees stop scaling: ports, inter-service wiring, memory, measurement noise -> one cloud sandbox per agent
@@ -177,7 +177,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   collisions. Complements Lydia Hallie's "cloud sessions instead of worktrees" with the concrete failure modes.
   Evidence: [51:50-54:44] f_00079-f_00082; [33:12-34:11] f_00052/f_00053 (environment: last built, build duration 7m 6s,
   238 setup lines); [01:00:49-01:01:01]  Confidence: high
-  Proposed entry: (update) add "When not (scale > ~5 or services with ports): use cloud sandboxes"; keywords_ko add 포트충돌, 클라우드샌드박스
+  Proposed entry: (update) add "When not (scale > ~5 or services with ports): use cloud sandboxes"; keywords_ko add port conflict, cloud sandbox
 
 - [NEW] strategy — Fragment a giant prompt into small recurring loops (spec-sync automation)
   What: Instead of one huge prompt for a long project, run tiny loops: e.g. once a day compare what's been built with the spec;
@@ -187,7 +187,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   Evidence: [49:53-51:34] f_00076-f_00078; [19:22-20:27] f_00027 (Automations slide: "Every weekday at 9am UTC, summarize the
   open TODO comments in the repo and post the summary here")  Confidence: high
   Proposed entry: id=strat-small-loops-spec-sync, tags a:automation a:planning o:codebase o:github t:scheduling,
-  keywords_ko [스펙동기화, 작은루프, 반복자동화, 스펙드리프트, 정기점검], summary "Replace one giant prompt with small triggered
+  keywords_ko [spec sync, small loop, repetition automation, spec drift, periodic check], summary "Replace one giant prompt with small triggered
   loops: daily spec-vs-code check, PR conflict fixer, TODO digest; humans settle surfaced decisions." alternatives:
   feat-scheduled-tasks-cloud, feat-loop-goal, strat-spec-driven-development-files. (Could also be an UPDATE to
   strat-spec-driven-development-files.)
@@ -199,7 +199,7 @@ C. Throughput control: WIP limit of 2 open PRs ("stop thrashing all the review b
   the app</target><body>this sucks</body></comment>...</prd-review>`. Teammates can send their comment blocks too.
   Evidence: [37:53-38:21] f_00059/f_00060 (XML on screen)  Confidence: high
   Proposed entry: id=strat-html-doc-inline-review, tags a:planning a:writing o:web-ui t:artifact t:prompting,
-  keywords_ko [문서리뷰, 인라인코멘트, PRD검토, HTML문서, 피드백루프], summary "Agent publishes a spec as static HTML with
+  keywords_ko [document review, inline comments, PRD review, HTML document, feedback loop], summary "Agent publishes a spec as static HTML with
   localStorage comments; reviewers copy comments as XML and paste them back as precise, anchored feedback."
   Related: feat-artifacts (claude.ai artifacts have native comments — prefer those when available).
 

@@ -3,7 +3,7 @@ id: mcp-elevenlabs
 type: mcp
 title: ElevenLabs MCP (hosted, official) - TTS narration and voice tools
 summary: "Official hosted ElevenLabs MCP (OAuth) for text-to-speech narration and voice agents; the old local elevenlabs-mcp repo is archived."
-keywords_ko: [일레븐랩스, TTS, 음성합성, 나레이션, 더빙, 보이스오버, 목소리, AI성우]
+keywords: [elevenlabs, tts, text to speech, narration, dubbing, voiceover, ai voice, voice agent]
 tags:
   activity: [video-production, sns-management]
   object: [audio, youtube]

@@ -19,7 +19,7 @@ Transcript is Whisper: "Cloud Code" = Claude Code, "Quad" = Claude, "dips" = dif
   Evidence: [04:45-05:11] f_00041 (post text, "news.ycombinator.com/item?id=498400..." truncated)  Confidence: med-high
   (quote is a screenshot of a third-party X post relaying an HN comment; wording consistent with Boris's style)
   Proposed entry: (update) feat-permission-modes Notes: "plan mode = system reminder, not a tool restriction; Boris (Sep
-  2026): not needed with Fable/Opus 5.5 when the goal is clear"; keywords_ko add 플랜모드불필요, 계획모드
+  2026): not needed with Fable/Opus 5.5 when the goal is clear"; keywords_ko add plan mode unnecessary, planning mode
 
 - [UPDATE strat-spec-prompt-priorities-done-condition] strategy — One big brief instead of tiny steps: goal / constraints / definition of done / context Claude can't see
   What: Old advice "break work into small easy-to-review steps" is outdated for Opus 5.5/Fable; give everything up front.
@@ -29,7 +29,7 @@ Transcript is Whisper: "Cloud Code" = Claude Code, "Quad" = Claude, "dips" = dif
   last quarter and it throttled our own internal jobs, so this has to be scoped per user."
   Adds the 4th element "context Claude can't infer: why, decisions made, what failed before" + a good worked example.
   Evidence: [03:24-04:45] f_00037-f_00039  Confidence: high
-  Proposed entry: (update) add the 4-part brief and example; keywords_ko add 브리프, 한번에지시, 작업지시서
+  Proposed entry: (update) add the 4-part brief and example; keywords_ko add brief, one-shot instruction, work order
 
 - [UPDATE feat-permission-modes] feature — Auto mode fallback thresholds and Claude-apps rollout
   What: If the classifier blocks 3 actions in a row or 20 in one session, Claude Code falls back to asking you. Checkpoints
@@ -81,8 +81,8 @@ Transcript is Whisper: "Cloud Code" = Claude Code, "Quad" = Claude, "dips" = dif
   with a waveform.
   Evidence: [02:41-03:04] sheet_003 frame 7 ("Listening..." in Desktop composer)  Confidence: med (command spoken, not shown typed;
   verify on code.claude.com — no ontology entry mentions voice input)
-  Proposed entry: id=feat-voice-mode, tags a:meta a:planning o:claude-code t:prompting, keywords_ko [음성모드, 음성입력,
-  말로지시, 받아쓰기, 보이스], summary "/voice enables push-to-talk (hold Space) in Claude Code; talking a task through adds
+  Proposed entry: id=feat-voice-mode, tags a:meta a:planning o:claude-code t:prompting, keywords_ko [voice mode, voice input,
+  instruct by speaking, dictation, voice], summary "/voice enables push-to-talk (hold Space) in Claude Code; talking a task through adds
   the why/tried/worries context typed prompts omit."
 
 - [KNOWN feat-worktrees / strat-parallel-sessions-worktrees] feature — Desktop app: Cmd+N new session + Worktree toggle -> isolated worktree per session (~5 agents on one repo)
@@ -108,7 +108,7 @@ Transcript is Whisper: "Cloud Code" = Claude Code, "Quad" = Claude, "dips" = dif
   new, cheap heuristic for which MCPs/connectors to add (the deprecated entry is about token cost; this is about relevance).
   Evidence: [10:04-10:23] f_00084; best-practices doc "Connect the tools Claude needs" (sheet_007 frame 3: "turning off the
   ones you don't need" is official wording)  Confidence: med
-  Proposed entry: (update) feat-mcp-connectors "When to use": add "tool-audit day" heuristic; keywords_ko 도구감사, 커넥터선정
+  Proposed entry: (update) feat-mcp-connectors "When to use": add "tool-audit day" heuristic; keywords_ko tool audit, connector selection
 
 - [KNOWN feat-scheduled-tasks-cloud] feature — Scheduled tasks (formerly routines): prompt + repos + connectors on Anthropic cloud; schedule / API / GitHub-event triggers
   What: Her examples: PR-review task on PR open (reads diff, runs tests, comments) and a daily priorities briefing. On-screen

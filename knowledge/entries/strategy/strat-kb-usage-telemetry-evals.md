@@ -3,7 +3,7 @@ id: strat-kb-usage-telemetry-evals
 type: strategy
 title: Measure KB adoption and retrieval quality with logs and evals
 summary: "Log every KB touch and skill call via hooks, compute consult rate per session, and keep a recall@k eval built from real user queries."
-keywords_ko: [측정, 사용로그, 평가, 리콜, 채택률, 텔레메트리]
+keywords: [measure, usage logs, evaluation, recall, adoption rate, telemetry, recall at k, retrieval eval, consult rate, measure retrieval]
 tags:
   activity: [ai-engineering, testing]
   object: [knowledge-base, claude-code]

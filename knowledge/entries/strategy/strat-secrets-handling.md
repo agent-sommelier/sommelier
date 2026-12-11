@@ -3,7 +3,7 @@ id: strat-secrets-handling
 type: strategy
 title: Keep secrets out of prompts, repos and logs (agent era)
 summary: "Secrets in env/secret stores, never chat or committed files; deny-read .env, scan with gitleaks + GitHub push protection, rotate on leak."
-keywords_ko: [시크릿, 비밀키, 비밀번호, API키, 키유출, 환경변수, 깃히스토리, 토큰관리]
+keywords: [secrets, secret key, password, api key, key leak, environment variables, git history, token management, .env, leaked key, secret scanning, gitleaks, rotate keys, pasted token]
 tags:
   activity: [security, devops]
   object: [github, codebase]

@@ -63,7 +63,7 @@ Level 4 — Scale it like Anthropic
   CLAUDE.md records a deliberate migration away from the existing code). Pair with "escalate the discrepancy".
   Evidence: [03:17]-[03:44], f_00024 (arXiv page), f_00025 (`~/.claude/CLAUDE.md  # Precedence` box), f_00026.  Confidence: med (paper real per screen; numbers partly blurred)
   Proposed entry: id=strat-code-wins-over-stale-instructions, tags a:coding a:meta o:claude-code o:codebase t:memory t:prompting,
-  keywords_ko [오래된지침, 지침충돌, 코드우선, 클로드엠디충돌, 스테일, 규칙우선순위], summary "Global CLAUDE.md line 'when instructions
+  keywords_ko [stale instructions, instruction conflict, code first, CLAUDE.md conflict, stale, rule priority], summary "Global CLAUDE.md line 'when instructions
   and existing code disagree, the code wins' + flag the conflict; paper: agents noticed stale rules 79/80 yet obeyed them."
 
 - [UPDATE strat-rewind-instead-of-correcting] strategy — context rot from own failed attempts
@@ -101,7 +101,7 @@ Level 4 — Scale it like Anthropic
   their own retention, and a pre-v2.1.240 behavior difference (blurred).
   Evidence: [04:52]-[05:15], f_00035 (docs cleanupPeriodDays), f_00036 (settings.json); [15:20] f_00124.  Confidence: high
   Proposed entry: id=strat-mine-session-history-for-rules, tags a:meta o:claude-code t:memory t:context-management,
-  keywords_ko [세션기록, 대화기록보존, 반복설명, 세션로그분석, 클린업기간, 회고], summary "Set cleanupPeriodDays (default 30) higher, then have
+  keywords_ko [session history, keep conversation history, repeated explanations, session log analysis, cleanup period, retrospective], summary "Set cleanupPeriodDays (default 30) higher, then have
   Claude scan past sessions for things you keep re-explaining and turn them into skills or CLAUDE.md rules."
 
 - [NEW] strategy — divergent plans + persona review panel ("roast room")
@@ -110,7 +110,7 @@ Level 4 — Scale it like Anthropic
   customer at all (catches what your bubble misses); use for business ideas, copy, launches.
   Evidence: [05:55]-[06:13], [10:40]-[10:55] f_00083 "Your review panel".  Confidence: med (practitioner habit)
   Proposed entry: id=strat-persona-review-panel-divergent-plans, tags a:planning a:product a:writing o:claude-code t:subagent t:prompting,
-  keywords_ko [리뷰패널, 페르소나검토, 회의론자, 경쟁자관점, 여러계획비교, 아이디어검증, 로스트룸], summary "Generate 3 plans from different angles
+  keywords_ko [review panel, persona review, skeptic, competitor view, compare multiple plans, idea validation, roast room], summary "Generate 3 plans from different angles
   and pick by odds of success; review with subagent personas - ideal customer, skeptic, competitor, non-customer."
 
 - [NEW] strategy — multi-account break-in test for vibe-coded apps
@@ -120,7 +120,7 @@ Level 4 — Scale it like Anthropic
   subagents check 20 performance items (images to WebP/AVIF etc.). Only on your own app/test accounts.
   Evidence: [10:55]-[11:12], f_00085 (tweet), f_00086 (prompt "Launch 3 subagents logged in as user A, user B, and an admin.").  Confidence: med
   Proposed entry: id=strat-adversarial-multi-account-security-test, tags a:security a:testing a:coding o:web-app t:subagent t:verification,
-  keywords_ko [보안점검, 권한우회, 침투테스트, 멀티계정, 바이브코딩보안, 데이터유출, 공격시뮬레이션], summary "Have subagents log in as user A, user B
+  keywords_ko [security check, permission bypass, penetration test, multi-account, vibe coding security, data leak, attack simulation], summary "Have subagents log in as user A, user B
   and admin and try cross-account reads/escalation on your own app; require proof per hole, then fix all at once."
 
 - [NEW] strategy — "find the implicit state machines" prompt
@@ -129,7 +129,7 @@ Level 4 — Scale it like Anthropic
   ... without breaking anything." Surfaces bugs in unplanned modes (loading, half-way through checkout, idle).
   Evidence: [11:12]-[11:29], f_00088 (tweet), f_00089.  Confidence: med (viral prompt, no eval)
   Proposed entry: id=strat-implicit-state-machine-audit, tags a:coding a:refactoring a:debugging o:codebase t:prompting,
-  keywords_ko [상태머신, 암묵적상태, 엣지케이스, 리팩터링프롬프트, UX개선, 버그찾기], summary "One-shot audit prompt: find every implicit state machine
+  keywords_ko [state machine, implicit state, edge cases, refactoring prompt, UX improvement, bug hunting], summary "One-shot audit prompt: find every implicit state machine
   (loading, half-done checkout...) and improve them for UX, DX and agents without breaking behavior."
 
 - [NEW] strategy — vet third-party skills before installing
@@ -137,8 +137,8 @@ Level 4 — Scale it like Anthropic
   instructions or URLs it points to, then rebuild a clean version yourself. Best skills come from a real run: do the
   task once, then "turn this into a skill".
   Evidence: [11:59]-[12:15].  Confidence: high (sound practice; partially covered by skill-anthropic-skill-creator)
-  Proposed entry: id=strat-vet-third-party-skills, tags a:security a:meta o:claude-code t:skills, keywords_ko [스킬검증, 스킬보안,
-  프롬프트인젝션, 외부스킬, 설치전검토, 악성스킬], summary "Before installing a downloaded skill, have Claude read it and flag hidden instructions or
+  Proposed entry: id=strat-vet-third-party-skills, tags a:security a:meta o:claude-code t:skills, keywords_ko [skill vetting, skill security,
+  prompt injection, external skills, pre-install review, malicious skills], summary "Before installing a downloaded skill, have Claude read it and flag hidden instructions or
   external URLs; prefer rebuilding a clean version from your own successful run."
 
 - [NEW] strategy — Home Repo (one folder for everything)
@@ -148,7 +148,7 @@ Level 4 — Scale it like Anthropic
   Home Repo Pattern" (aihero, ~Nov 2026).
   Evidence: [12:58]-[13:27], f_00104 (Pocock page), f_00105 (folder tree).  Confidence: med
   Proposed entry: id=strat-home-repo-pattern, tags a:meta a:automation o:claude-code o:codebase t:memory t:skills,
-  keywords_ko [홈레포, 개인레포, 단일폴더, AI운영체제, 설정동기화, 스킬저장소], summary "Keep skills, settings, wiki and projects in one git 'home repo'
+  keywords_ko [home repo, personal repo, single folder, AI operating system, settings sync, skill repository], summary "Keep skills, settings, wiki and projects in one git 'home repo'
   with an AGENTS.md map to other repos; sync across machines; keep client data separate."
 
 - [NEW] strategy (minor) — "No, you go do it"

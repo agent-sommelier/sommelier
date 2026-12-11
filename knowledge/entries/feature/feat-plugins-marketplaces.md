@@ -3,7 +3,7 @@ id: feat-plugins-marketplaces
 type: feature
 title: Claude Code Plugins and Marketplaces
 summary: "/plugin installs bundles of skills, agents, hooks, mods, MCP servers from marketplaces; official marketplace is claude-plugins-official."
-keywords_ko: [플러그인, 마켓플레이스, 플러그인설치, 플러그인만들기, 플러그인배포, 팀원, 팀공유, distribute]
+keywords: [plugin, marketplace, install plugin, make a plugin, publish plugin, teammates, share with team, distribute, plugins, plugin bundle]
 tags:
   activity: [meta]
   object: [claude-code]
@@ -42,7 +42,7 @@ marketplace (`claude-community`) must be added. Everything else is third-party.
   for /reload-plugins"); v2.1.337 already did this for installs from another terminal or a SessionStart hook.
   Videos and READMEs that say "run /reload-plugins after installing" (e.g. Nov 2026 skill A/B video, unslop README)
   describe older versions; `/reload-plugins` still exists for manual reloads.
-- Popular pattern: paste "<github url> 설치해 줘" and let Claude install it; review the repo first. Verify effect with
+- Popular pattern: paste "<github url> install this" and let Claude install it; review the repo first. Verify effect with
   strat-ab-test-skill-before-adoption before keeping a plugin enabled.
 
 ## vs alternatives

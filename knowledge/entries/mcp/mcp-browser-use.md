@@ -3,7 +3,7 @@ id: mcp-browser-use
 type: mcp
 title: Browser Use (plugin / MCP)
 summary: "Browser Use gives Claude a real browser - your Chrome or a Browser Use Cloud browser - for task-level web automation; partner plugin."
-keywords_ko: [브라우저유즈, 웹자동화, 브라우저에이전트, 클라우드브라우저]
+keywords: [browser use, browser automation, browser agent, cloud browser, browser-use, ai browser agent, browser use cloud, automate website tasks, multi step flow, online booking, fill web forms]
 tags:
   activity: [automation, research]
   object: [browser]

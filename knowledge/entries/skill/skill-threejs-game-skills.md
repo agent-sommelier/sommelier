@@ -3,7 +3,7 @@ id: skill-threejs-game-skills
 type: skill
 title: threejs-game-skills - 10-skill three.js browser game pipeline
 summary: "10 skills via /threejs-game-director: TS/Vite scaffold, VFX, UI, Playwright playtests, QA shots; A/B: same gameplay, better eng, ~2x cost"
-keywords_ko: [웹게임, 쓰리js게임, 게임개발, 브라우저게임, 게임QA, 플레이테스트]
+keywords: [web game, threejs game, game development, browser game, game qa, playtest, three.js game, vite game, game vfx]
 tags:
   activity: [game-dev, creative-coding, testing]
   object: [3d, browser]
@@ -35,4 +35,4 @@ into one 54k-line lib file. Verdict small; 2x time, 1.9x cost.
 
 ## Sources
 - https://github.com/majidmanzarpour/threejs-game-skills (README install, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [02:56]-[04:10])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [02:56]-[04:10])

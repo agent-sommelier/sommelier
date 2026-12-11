@@ -3,7 +3,7 @@ id: tool-orca
 type: tool
 title: Orca (stablyai) - fleet manager for agent CLIs
 summary: "Desktop, mobile and remote app that runs a fleet of coding agents (Claude Code, Codex...) on your own subscriptions; very new."
-keywords_ko: [오르카, 병렬에이전트, 멀티세션, 모바일제어, 오케스트레이션]
+keywords: [orca, parallel agents, multi-session, mobile control, orchestration, agent fleet, fleet of agents, agent cli fleet, coding agent fleet, own subscriptions, agents side by side, agents from phone]
 tags:
   activity: [coding, meta]
   object: [claude-code, mobile-app]
@@ -34,8 +34,8 @@ worktrees, editor panels, plugin catalog, iOS/Android remote control.
 - tool-t3-code (96k): unit of work = conversation thread / approval / PR, models switchable mid-thread.
 - Herdr (no entry, repo not verified): unit = terminal session, with state detection and remote reattach.
 - All three are free OSS control planes; Orca's unit is a per-task git worktree with integrated review
-  (browser/diff/editor). Subscriptions, APIs and remote compute cost extra (AI research summary shown by 허드 AI).
+  (browser/diff/editor). Subscriptions, APIs and remote compute cost extra (AI research summary shown by Heodeu AI).
 
 ## Sources
 - https://github.com/stablyai/orca
-- https://www.youtube.com/watch?v=DIOWx683NdU (허드 AI, 2026-12-08; comparison [10:10]-[11:06])
+- https://www.youtube.com/watch?v=DIOWx683NdU (Heodeu AI, 2026-12-08; comparison [10:10]-[11:06])

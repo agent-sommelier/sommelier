@@ -3,7 +3,7 @@ id: feat-mcp-connectors
 type: feature
 title: MCP servers and claude.ai connectors in Claude Code
 summary: "Connect external tools via MCP (claude mcp add, scopes local/project/user) or claude.ai connectors; tool search keeps many tools cheap."
-keywords_ko: [MCP, 커넥터, 외부도구연결, 도구추가, 연동, 서버연결, 도구감사, 커넥터선정]
+keywords: [mcp, connector, connect external tools, add tools, integration, mcp server, tool audit, choose connectors, add mcp, claude mcp add, connect external service, mcp scope, tool search, internal tool]
 tags:
   activity: [automation, ai-engineering]
   object: [claude-code, claude-app]

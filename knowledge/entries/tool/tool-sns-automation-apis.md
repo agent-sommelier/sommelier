@@ -3,7 +3,7 @@ id: tool-sns-automation-apis
 type: tool
 title: "SNS automation APIs: Blotato (publish/DM), TwitterAPI.io (X data), Scrape Creators (social data)"
 summary: "Paid SNS APIs: Blotato posts to 11 platforms + IG/FB comment-to-DM; TwitterAPI.io reads X; Scrape Creators scrapes public social data."
-keywords_ko: [블로타토, 예약포스팅, SNS예약, 댓글DM, 인스타DM, 트위터API, 경쟁계정분석, SNS스크래핑]
+keywords: [blotato, scheduled posting, social scheduling, comment dm, instagram dm, twitter api, competitor accounts, social scraping, comment to dm, twitterapi, x data, scrape creators, auto dm, social data api]
 tags:
   activity: [sns-management, automation, research]
   object: [instagram, social-media, web-data]

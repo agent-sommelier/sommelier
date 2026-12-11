@@ -3,7 +3,7 @@ id: strat-anthropic-claude-code-best-practices
 type: strategy
 title: "Anthropic's official Claude Code best practices (2026 edition)"
 summary: "Give Claude a pass/fail check, short CLAUDE.md, enforce musts via hooks, use effort not shouting, /clear between tasks, fresh-context review"
-keywords_ko: [베스트프랙티스, 모범사례, 클로드코드활용법, 공식가이드, 작업방식, 검증, 루프밖, 자율세션]
+keywords: [best practices, claude code tips, official guide, workflow, verification, unattended session, autonomous session, official best practices, official tips, claude code habits, pass fail check]
 tags:
   activity: [meta, coding]
   object: [claude-code]
@@ -72,5 +72,5 @@ risk: typo/docs/lint -> none once green, most changes -> one reviewer, riskiest 
 - https://claude.dev/blog/unhobbling-agent-harnesses/
 - https://www.youtube.com/watch?v=Jz4QT0vH-MU (Eric Tech 2026-11-22; pass/fail lists for business tasks [03:54]-[04:22])
 - https://www.youtube.com/watch?v=nT_oMAIZ3P4 (RoboNuggets 2026-11-24; re-narrates the Lydia Hallie talk, docs "Change a default" [01:40])
-- https://www.youtube.com/watch?v=GWydKZ8udfo (직장인 AI 실전 공략 2026-11-28, Korean narration of the Nov 25 page, checked against the doc: no errors; stop-doing table [01:19]-[07:00], interview->spec [11:20], evidence [12:18]-[14:20], Esc/rewind/clear [14:42]-[15:58])
+- https://www.youtube.com/watch?v=GWydKZ8udfo (Office Worker AI Playbook 2026-11-28, Korean narration of the Nov 25 page, checked against the doc: no errors; stop-doing table [01:19]-[07:00], interview->spec [11:20], evidence [12:18]-[14:20], Esc/rewind/clear [14:42]-[15:58])
 - https://www.youtube.com/watch?v=vlfCjWuv4es (Lydia Hallie, "Rethinking Claude Code Best Practices", AI Engineer 2026-11-12; thesis [01:56], CLAUDE.md [03:19], checkpoints [10:43], hooks [12:20], review tiers [14:37], orchestrator [15:10], recap [16:35])

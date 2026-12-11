@@ -3,7 +3,7 @@ id: feat-dynamic-workflows
 type: feature
 title: Dynamic workflows (Workflow tool, ultracode, /deep-research)
 summary: "Claude writes a JS script orchestrating dozens-hundreds of subagents with cross-checking; resumable; ultracode keyword or /effort ultracode."
-keywords_ko: [워크플로우, 울트라코드, 딥리서치, 대규모마이그레이션, 코드감사, 멀티에이전트, 오케스트레이션]
+keywords: [workflow tool, ultracode, deep research, large migration, code audit, multi-agent, orchestration, dynamic workflows, codebase-wide audit, hundreds of subagents, fan out, resumable]
 tags:
   activity: [coding, research, code-review, automation]
   object: [claude-code, codebase]

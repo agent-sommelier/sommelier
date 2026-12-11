@@ -3,7 +3,7 @@ id: strat-handoff-doc-fresh-session
 type: strategy
 title: Handoff document plus fresh session instead of riding auto-compaction
 summary: "One topic per session; near ~60-85% context have Claude write HANDOFF.md (goal, state, next steps) and continue in a fresh session."
-keywords_ko: [핸드오프, 컨텍스트관리, 새세션, 자동압축, 인수인계, 토큰절약]
+keywords: [handoff, context management, new session, auto compact, handover document, save tokens, handoff doc, handoff.md, fresh session, context running out, continue later, losing details, instead of compaction, compaction loses]
 tags:
   activity: [meta, coding]
   object: [claude-code]

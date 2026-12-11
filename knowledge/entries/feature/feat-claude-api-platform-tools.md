@@ -3,7 +3,7 @@ id: feat-claude-api-platform-tools
 type: feature
 title: "Claude API toolbox: server tools, client tools and API features (when to use each)"
 summary: "API building blocks: web search/fetch, code execution, tool search, MCP connector, memory tool, structured outputs, Files, batch, caching."
-keywords_ko: [클로드API, API기능, 웹검색툴, 구조화출력, 배치API, 인용, 파일API, 서버툴]
+keywords: [claude api, api features, web search tool, structured output, batch api, citations, files api, server tools, structured outputs, memory tool]
 tags:
   activity: [ai-engineering]
   object: [claude-api]

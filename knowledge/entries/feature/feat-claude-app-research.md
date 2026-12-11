@@ -3,7 +3,7 @@ id: feat-claude-app-research
 type: feature
 title: claude.ai Research (multi-search cited reports)
 summary: "claude.ai Research: chained web/connector searches for minutes -> cited report; paid plans; state conditions and 'mark unverified'."
-keywords_ko: [리서치, 리서치 기능, 클로드 리서치, 조사, 웹조사, 출처, 자료조사, 지원사업찾기]
+keywords: [research mode, claude research, web research, cited report, sources, find grants, claude.ai research, multi source search]
 tags:
   activity: [research]
   object: [claude-app, web-data]

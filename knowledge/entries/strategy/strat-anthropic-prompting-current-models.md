@@ -3,7 +3,7 @@ id: strat-anthropic-prompting-current-models
 type: strategy
 title: "Anthropic: prompting best practices for Claude 5.x models"
 summary: "Be explicit with reasons, XML structure, effort instead of emphasis, no 'show your reasoning' text; bare end_turn in loops = report."
-keywords_ko: [프롬프트, 프롬프팅, 프롬프트작성법, 지시문, 공식프롬프트가이드, 오퍼스프롬프트, 야심차게, 소유권문장]
+keywords: [prompting, write prompts, prompt guide, prompt tips, opus prompting, system prompt, ambitious prompt, write a prompt, xml tags, prompt best practices, how to prompt, caps emphasis, prompt claude, all caps]
 tags:
   activity: [ai-engineering, writing]
   object: [claude-api, claude-code]

@@ -3,7 +3,7 @@ id: feat-scheduled-tasks-desktop
 type: feature
 title: Desktop (local) scheduled tasks
 summary: Claude Desktop starts a fresh local session on a schedule with your files and MCP tools; runs only while app open and PC awake.
-keywords_ko: [예약작업, 스케줄, 데스크톱예약, 정기실행, 매일실행, 매주, 정기리포트, 로컬예약]
+keywords: [scheduled task, schedule, desktop schedule, run daily, run weekly, recurring report, local schedule, desktop scheduled task, local scheduled task, every day, schedule locally, daily at, this pc, local mcp]
 tags:
   activity: [automation]
   object: [claude-code, claude-app]

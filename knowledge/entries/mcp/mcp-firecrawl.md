@@ -3,7 +3,7 @@ id: mcp-firecrawl
 type: mcp
 title: Firecrawl MCP
 summary: "Scrape, crawl, map and search the web into clean Markdown/JSON; handles JS-heavy pages. Hosted API key required."
-keywords_ko: [파이어크롤, 크롤링, 스크래핑, 웹수집, 마크다운변환, 웹사이트크롤링, 페이지수집, 긁어오기]
+keywords: [firecrawl, crawling, scraping, web scraping, markdown conversion, crawl website, scrape pages, scrape website, website to markdown, crawl site, js heavy pages]
 tags:
   activity: [research, automation]
   object: [web-data]

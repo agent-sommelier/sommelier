@@ -3,7 +3,7 @@ id: mcp-github
 type: mcp
 title: GitHub MCP Server (official)
 summary: "GitHub's official MCP: issues, PRs, reviews, Actions, code search, security alerts via remote OAuth or local Docker with a PAT."
-keywords_ko: [깃허브, 이슈, PR, 풀리퀘스트, 깃허브액션]
+keywords: [github, github issues, pr, pull request, github actions, github mcp, pull requests, github api, security alerts, github code search, repo search]
 tags:
   activity: [coding, code-review, devops]
   object: [github]

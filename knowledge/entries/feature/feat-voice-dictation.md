@@ -3,7 +3,7 @@ id: feat-voice-dictation
 type: feature
 title: Voice dictation (/voice, hold or tap Space to speak)
 summary: "/voice: push-to-talk (hold Space) or tap mode; speech transcribed live into the prompt; free of usage limits; needs a claude.ai login."
-keywords_ko: [음성모드, 음성입력, 말로지시, 받아쓰기, 보이스, 음성, 마이크, 보이스모드]
+keywords: [voice mode, voice input, speak instructions, dictation, voice, microphone, speak my prompt, push to talk, talk to claude]
 tags:
   activity: [meta, planning]
   object: [claude-code, audio]

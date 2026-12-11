@@ -3,7 +3,7 @@ id: strat-stop-hook-quality-gate
 type: strategy
 title: "Stop-hook quality gate: run the tests before Claude may finish (exit 2 on failure)"
 summary: "Stop hook runs tests before Claude may finish; exit 2 on failure (exit 1 won't block); guard with stop_hook_active. Layered gates: pending."
-keywords_ko: [스톱훅, 품질게이트, 테스트강제, 완료조건, 무한루프방지, 훅, 종료코드, 린트]
+keywords: [stop hook, quality gate, enforce tests, done condition, prevent infinite loop, exit code, lint, tests before finish, exit 2, block finish, stop_hook_active]
 tags:
   activity: [testing, automation]
   object: [codebase]

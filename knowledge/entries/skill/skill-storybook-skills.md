@@ -3,7 +3,7 @@ id: skill-storybook-skills
 type: skill
 title: Storybook skills (component-docs, write-stories, test-stories, ui-review)
 summary: "Storybook 11's own agent skills + AGENTS.md workflow: reuse components, write and test stories, UI review; vendor's pick over its MCP."
-keywords_ko: [스토리북, 스토리북스킬, 스토리작성, 컴포넌트재사용, 디자인시스템, UI리뷰]
+keywords: [storybook, write stories, reuse components, design system, ui review, storybook skills, test stories, component docs]
 tags:
   activity: [frontend, design, testing]
   object: [web-ui]

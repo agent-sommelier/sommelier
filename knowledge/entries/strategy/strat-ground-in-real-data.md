@@ -3,7 +3,7 @@ id: strat-ground-in-real-data
 type: strategy
 title: Ground generated content in real data and annotate deviations
 summary: "For factual or scientific visuals feed real datasets, timelines or photos, and have the output label where it departs from reality."
-keywords_ko: [사실검증, 실제데이터, 과학적, 역사자료, 고증, 과학시각화, MediaPipe, PDB]
+keywords: [fact check, real data, scientific accuracy, historical sources, historical accuracy, scientific visualization, mediapipe, pdb, factual visuals, real dataset, label deviations]
 tags:
   activity: [research, creative-coding, data-analysis, video-production]
   object: [web-ui]
@@ -40,5 +40,5 @@ Models invent plausible facts (years, dimensions, history). Supply the truth ins
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #32, #29, #20, #9, #5, #3 card text, #2)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #32 [08:22], #29 [10:00], #20 [13:47], #5 [20:34], #3 [21:30], #2 [21:53], limits [26:14])

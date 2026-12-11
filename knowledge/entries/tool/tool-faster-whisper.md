@@ -3,7 +3,7 @@ id: tool-faster-whisper
 type: tool
 title: faster-whisper (and whisper.cpp) - local speech-to-text
 summary: "Local Whisper transcription: faster-whisper (CTranslate2, GPU/CPU, Python) or whisper.cpp (C++, no Python); for videos without captions."
-keywords_ko: [위스퍼, 음성인식, 받아쓰기, STT, 자막생성, 전사, 팟캐스트, 텍스트변환]
+keywords: [whisper, speech recognition, transcription, stt, generate subtitles, podcast, speech to text, faster-whisper, transcribe audio, whisper.cpp]
 tags:
   activity: [video-parsing]
   object: [youtube, audio]
@@ -28,7 +28,7 @@ last_verified: 2026-12-11
 - If captions exist, fetching them is far cheaper.
 
 ## Pros / Cons
-- + Free, offline, Korean supported (large-v3 / turbo models best for 한국어).
+- + Free, offline, Korean supported (large-v3 / turbo models best for Korean).
 - - Large models need GPU/VRAM; CPU transcription of long videos is slow.
 
 ## vs alternatives

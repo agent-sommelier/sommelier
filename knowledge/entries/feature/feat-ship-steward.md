@@ -3,7 +3,7 @@ id: feat-ship-steward
 type: feature
 title: "/ship, /steward, PR Steward and Claude Approvals (Claude Ship)"
 summary: "/ship commits, pushes, opens PR, reviews it, watches CI/comments up to 7 days; /steward only watches; Approvals = policy-based PR approvals."
-keywords_ko: [배포준비, PR생성, 풀리퀘스트, CI감시, 자동수정, 승인정책, 쉽]
+keywords: [ship, ready to ship, create pr, pull request, watch ci, auto fix, approval policy, steward, open a pr, claude approvals]
 tags:
   activity: [code-review, devops, automation]
   object: [github]

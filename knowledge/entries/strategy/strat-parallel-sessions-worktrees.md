@@ -3,7 +3,7 @@ id: strat-parallel-sessions-worktrees
 type: strategy
 title: Run several Claude sessions in parallel - one worktree or checkout each
 summary: "3-5 local sessions, each in its own git worktree (claude -w) or checkout, numbered tabs and needs-input notifications; you review and steer."
-keywords_ko: [병렬세션, 워크트리, 동시작업, 멀티세션, 탭, 알림, 포트충돌, 클라우드샌드박스]
+keywords: [parallel sessions, worktree, concurrent work, multi-session, tabs, notification, port conflict, cloud sandbox, several sessions, multiple sessions, many tabs, sessions in parallel, needs input notification, sessions at once]
 tags:
   activity: [coding, meta]
   object: [codebase, github]

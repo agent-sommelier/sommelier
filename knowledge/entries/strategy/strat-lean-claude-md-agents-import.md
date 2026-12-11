@@ -3,7 +3,7 @@ id: strat-lean-claude-md-agents-import
 type: strategy
 title: Lean CLAUDE.md with pointers and AGENTS.md import
 summary: "Keep CLAUDE.md under ~200 lines of non-obvious context; details to linked docs/skills, musts to hooks, shared content via @AGENTS.md."
-keywords_ko: [클로드md, 지침파일, 점진적공개, 에이전트md, 메모리정리, 짧게]
+keywords: [claude.md, instruction file, progressive disclosure, agents.md, clean up memory, keep it short, lean claude.md, claude.md too long, shorten claude.md, import agents.md]
 tags:
   activity: [meta, writing]
   object: [claude-code, codebase]
@@ -78,5 +78,5 @@ Community consensus in 2026 (Reddit roundups, marmelab, ykdojo, guides):
 - https://arxiv.org/abs/2602.11988 (Gloaguen et al., Evaluating AGENTS.md)
 - https://www.youtube.com/watch?v=jz9mcLTkeUc (Parker Prompts, 2026-11-17; paper [03:40]-[03:53], template [04:09]-[04:56])
 - https://www.youtube.com/watch?v=0RF9ml43ups (Nate Herk, 2026-11-22; routing map [07:33])
-- https://www.youtube.com/watch?v=Pe0JfLJMvik (카일스쿨, 2026-11-18, Korean non-developer lesson 3; six rules [23:46]-[25:59], own CLAUDE.md [09:21]-[10:25], length [21:00]-[21:08])
+- https://www.youtube.com/watch?v=Pe0JfLJMvik (Kyle School, 2026-11-18, Korean non-developer lesson 3; six rules [23:46]-[25:59], own CLAUDE.md [09:21]-[10:25], length [21:00]-[21:08])
 - https://github.com/humanlayer/skills (improve-claude-md)

@@ -3,7 +3,7 @@ id: feat-memory-claude-md
 type: feature
 title: "CLAUDE.md, .claude/rules and auto memory"
 summary: "Instructions loaded every session (CLAUDE.md, path-scoped .claude/rules) + Claude-written auto memory; AGENTS.md only as fallback."
-keywords_ko: [클로드엠디, 메모리, 지침파일, 규칙, 자동메모리, 프로젝트지침, AGENTS.md, 전역설정]
+keywords: [claude.md, memory, instruction file, rules, auto memory, project instructions, agents.md, global settings, remember this, always remember, claude rules, rules file, coding conventions, every session]
 tags:
   activity: [meta]
   object: [claude-code, codebase]
@@ -49,9 +49,10 @@ last_verified: 2026-12-11
   files over 4 MiB are skipped; oversized subdirectory CLAUDE.md / path-scoped rules are truncated (Claude gets the
   start plus a note to Read the rest). `@imports` organise but don't reduce context.
 - Editing CLAUDE.md mid-session keeps the prompt cache; changes load on /clear, /compact or restart.
-- Korean teaching framing (Kyle School): CLAUDE.md = 업무 수칙 read at every clock-in, skill = 업무 매뉴얼 opened per task,
-  prompt = what you say; global `~/.claude/CLAUDE.md` (전역) loads before the project file. Loop: if you say the same
-  thing twice, "CLAUDE.md에 추가해줘", then verify in a new conversation (edits load on /clear, /compact or restart).
+- Korean teaching framing (Kyle School): CLAUDE.md = "work rules" read at every clock-in, skill = "work manual"
+  opened per task, prompt = what you say; global `~/.claude/CLAUDE.md` loads before the project file. Loop: if you say
+  the same thing twice, say "add this to CLAUDE.md", then verify in a new conversation (edits load on /clear, /compact
+  or restart).
 
 ## vs alternatives
 - feat-skills: on-demand procedures. feat-hooks: deterministic enforcement.
@@ -66,4 +67,4 @@ last_verified: 2026-12-11
 - https://www.youtube.com/watch?v=jz9mcLTkeUc (Parker Prompts, 2026-11-17; docs on screen [03:09]-[03:16])
 - https://code.claude.com/docs/en/settings-reference.md (autoMemoryEnabled)
 - https://www.youtube.com/watch?v=Jz4QT0vH-MU (Eric Tech 2026-11-22; /memory toggle, one fact one place [04:44]-[05:50])
-- https://www.youtube.com/watch?v=Pe0JfLJMvik (카일스쿨, 2026-11-18, Korean non-developer lesson 3; [05:04]-[13:27])
+- https://www.youtube.com/watch?v=Pe0JfLJMvik (Kyle School, 2026-11-18, Korean non-developer lesson 3; [05:04]-[13:27])

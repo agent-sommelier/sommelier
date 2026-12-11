@@ -3,7 +3,7 @@ id: skill-harness
 type: skill
 title: Harness (revfactory) agent-team meta-skill
 summary: "Meta-skill that designs a domain-specific agent team: defines specialized subagents and generates the skills they use."
-keywords_ko: [에이전트팀, 멀티에이전트, 하네스, 스킬생성]
+keywords: [agent team, multi-agent, harness, generate skills, agent team design, domain agent team, generate subagents, team of specialists]
 tags:
   activity: [meta, ai-engineering]
   object: [claude-code]

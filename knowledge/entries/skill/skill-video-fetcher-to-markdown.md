@@ -3,7 +3,7 @@ id: skill-video-fetcher-to-markdown
 type: skill
 title: video-fetcher-to-markdown (JimmySadek)
 summary: "Turns YouTube, Instagram, TikTok and X video links into Obsidian-ready Markdown notes: captions or local Whisper, frames, timestamps."
-keywords_ko: [영상노트, 유튜브요약, 인스타릴스, 틱톡, 옵시디언, 자막추출]
+keywords: [video notes, youtube summary, instagram reels, tiktok, obsidian, extract subtitles, video to markdown, tiktok video, instagram reel notes, x video, video to obsidian]
 tags:
   activity: [video-parsing, writing]
   object: [youtube, instagram, social-media, obsidian]

@@ -3,7 +3,7 @@ id: skill-academic-research-skills
 type: skill
 title: Academic Research Skills (Imbad0202)
 summary: "Staged academic pipeline: literature research, writing, simulated peer review, revision and finalization with citation checks."
-keywords_ko: [논문, 학술연구, 문헌조사, 논문작성, 피어리뷰, 연구]
+keywords: [paper, academic research, literature review, write a paper, peer review, research, academic paper, thesis, citation check, research paper]
 tags:
   activity: [research, writing]
   object: [pdf]

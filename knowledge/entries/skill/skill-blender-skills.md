@@ -3,7 +3,7 @@ id: skill-blender-skills
 type: skill
 title: blender-skills (EL4CTEO) - Blender workflows with QA checks
 summary: "Blender 5.x agent skills via bpy (modeling, UVs, PBR, baking, rigging, export, asset QA); A/B: z-fighting defects median 22 -> 0, ~2.2x cost"
-keywords_ko: [블렌더, 블렌더스킬, 3D모델링, 게임에셋, FBX, 3D에셋]
+keywords: [blender, blender skills, 3d modeling, game assets, fbx, 3d assets, uv unwrap, pbr textures, rigging, fbx export]
 tags:
   activity: [creative-coding, game-dev]
   object: [3d]
@@ -35,4 +35,4 @@ Needs Blender 5.2+ (repo targets 5.3).
 
 ## Sources
 - https://github.com/EL4CTEO/blender-skills (README install, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [08:57]-[10:49])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [08:57]-[10:49])

@@ -3,7 +3,7 @@ id: feat-claude-in-office-apps
 type: feature
 title: Claude inside existing apps (Google Workspace, Word, Adobe/Box, Chrome side panel)
 summary: "Claude inside files you have: Google Docs/Sheets/Slides sidebar (beta), Word tracked changes, Adobe/Box in Claude, Chrome side panel."
-keywords_ko: [구글문서, 구글시트, 구글슬라이드, 워드, 변경추적, 어도비, 박스, 기존파일]
+keywords: [google docs, google sheets, google slides, microsoft word, track changes, adobe, box, existing files, google docs sidebar, sheets sidebar, claude in word, claude in sheets, chrome side panel, inside my files]
 tags:
   activity: [document-processing, writing, data-analysis]
   object: [docx, spreadsheet, slides, browser, claude-app]
@@ -41,4 +41,4 @@ last_verified: 2026-12-11
 - https://claude.com/resources/articles/interactive-connectors-full-tool
 - https://www.youtube.com/watch?v=EuOg5f_Egns (Claude monthly 2026-11-23; interactive connectors [02:42]-[03:04])
 - https://claude.com/changelog/chrome-side-panel-is-cowork
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; map zone 3 [03:21]-[04:24])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; map zone 3 [03:21]-[04:24])

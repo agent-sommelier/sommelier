@@ -3,7 +3,7 @@ id: tool-youtube-data-api
 type: tool
 title: YouTube Data API v3 (official upload, metadata, captions, thumbnails)
 summary: "Google's official API to upload videos, set titles/descriptions, captions and custom thumbnails on your own channel; OAuth, quota-limited."
-keywords_ko: [유튜브업로드, 유튜브API, 업로드, 자동업로드, 썸네일등록, 자막업로드, 유튜브]
+keywords: [youtube upload, youtube api, upload video, auto upload, set thumbnail, upload captions, youtube, youtube data api, video title description]
 tags:
   activity: [video-production, automation, sns-management]
   object: [youtube]

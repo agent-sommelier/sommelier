@@ -75,8 +75,8 @@ All 26 frames were read; slides are fully legible at 1280px, no extra grabs need
   is the official tool for API harnesses.
   Evidence: [02:52-05:42], [15:00] f_00007, f_00025. Confidence: high (as advice); numbers are Gemini-only.
   Proposed entry: id=strat-harness-subtraction-per-model, tags a:meta a:ai-engineering o:claude-code o:claude-api
-  t:context-management t:memory t:model-selection, keywords_ko [하네스정리, 하네스축소, 모델업그레이드, 지침정리,
-  클로드md정리, 도구줄이기, 덜어내기], summary "When a new model ships, delete one harness layer (rules, tools,
+  t:context-management t:memory t:model-selection, keywords_ko [harness cleanup, harness shrink, model upgrade, instruction cleanup,
+  CLAUDE.md cleanup, fewer tools, subtracting], summary "When a new model ships, delete one harness layer (rules, tools,
   skills) and re-run evals; models absorb planning/todo/file tools, so extra scaffolding costs tokens."
 
 - [UPDATE strat-lean-claude-md-agents-import] strategy — Turn-0 context budget numbers + re-audit trigger
@@ -97,8 +97,8 @@ All 26 frames were read; slides are fully legible at 1280px, no extra grabs need
   each task more than once (he ran once and flags noise).
   Evidence: [07:15-09:07] f_00012-f_00014, [13:10] f_00023. Confidence: high (method), med (numbers).
   Proposed entry: id=strat-measure-tokens-per-solved-task, tags a:ai-engineering a:testing a:meta o:usage-cost
-  o:claude-code t:verification t:context-management, keywords_ko [토큰효율, 작업당토큰, 비용측정, 하네스평가, 캐시적중,
-  에발, 평가], summary "Evaluate harness/setup changes by tokens, cache hit and $ per solved task, not only accuracy:
+  o:claude-code t:verification t:context-management, keywords_ko [token efficiency, tokens per task, cost measurement, harness evaluation, cache hit,
+  eval, evaluation], summary "Evaluate harness/setup changes by tokens, cache hit and $ per solved task, not only accuracy:
   same-score harnesses differed 39% in tokens and 2.3x in cost."
 
 - [NEW] strategy — Batch mechanical multi-file edits into one script call (and search before reading)
@@ -111,7 +111,7 @@ All 26 frames were read; slides are fully legible at 1280px, no extra grabs need
   -class) gain little (0.95-1.7x).
   Evidence: [02:04] f_00004, [10:44-13:08] f_00018-f_00021. Confidence: med.
   Proposed entry: id=strat-scripted-batch-edits, tags a:coding o:codebase
-  t:context-management t:prompting, keywords_ko [일괄수정, 대량수정, 스크립트편집, 이름변경, 토큰절약, 리네임],
+  t:context-management t:prompting, keywords_ko [bulk edit, mass edit, script editing, renaming, token saving, rename],
   summary "For repetitive multi-file edits have Claude write one assert-guarded script + one combined lint/test command
   instead of per-file edits: ~3x fewer tokens on strong models; commit first (no rewind)."
 
@@ -128,7 +128,7 @@ All 26 frames were read; slides are fully legible at 1280px, no extra grabs need
   Ctrl+O shows the code. Use for repeated edits across many files, filtered searches, parallel independent commands.
   Evidence: video [13:58] f_00024 (concept); docs page (facts). Confidence: high (docs).
   Proposed entry: id=feat-code-mode, tags a:coding a:meta o:claude-code t:context-management t:mcp t:hooks
-  t:permissions, keywords_ko [코드모드, 코드실행, 도구호출묶기, REPL, 일괄도구호출, 토큰절약], summary "Experimental
+  t:permissions, keywords_ko [code mode, code execution, bundling tool calls, REPL, batch tool calls, token saving], summary "Experimental
   CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1: Claude writes JS that chains many tool/MCP calls in one step and returns only the
   needed output; v2.1.323+, terminal only."
 
@@ -161,7 +161,7 @@ All 26 frames were read; slides are fully legible at 1280px, no extra grabs need
   adding. Relevance: low for Claude users (alternative harness), useful only for harness experiments across models.
   Evidence: [09:14] f_00016. Confidence: low (identity), high (name/version on screen).
   Proposed entry: id=tool-pi-coding-agent (status watch), tags a:ai-engineering a:coding o:codebase t:cli,
-  keywords_ko [파이, 미니멀에이전트, 하네스실험, 코딩에이전트], summary "Minimal open coding-agent CLI with switchable
+  keywords_ko [Pi, minimal agent, harness experiments, coding agent], summary "Minimal open coding-agent CLI with switchable
   tool sets and many model providers; used for harness ablations (bash-only vs default tools)."
 
 - [NEW] anti-pattern — Judging a harness/setup by accuracy alone; tool-per-action harnesses with one edit per turn

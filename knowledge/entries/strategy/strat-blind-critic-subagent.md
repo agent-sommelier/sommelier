@@ -3,7 +3,7 @@ id: strat-blind-critic-subagent
 type: strategy
 title: Blind critic subagent - the builder never grades its own work
 summary: A fresh subagent that sees only outputs (screenshots/renders + reference) returns numeric fixes until only minor issues remain.
-keywords_ko: [비평가, 스크린샷검증, 블라인드리뷰, 진짜찾기, 진짜처럼, 눈가림, 건틀릿, gauntlet]
+keywords: [critic, screenshot verification, blind review, spot the fake, look real, blinded, gauntlet, blind critic, critic subagent, grade own work, fresh eyes, numeric fixes, compare to reference]
 tags:
   activity: [testing, design, creative-coding]
   object: [web-ui]
@@ -61,7 +61,7 @@ strat-cross-model-review-codex). Packaged as skill-cook.
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit of the same video, 2026-12-11: #37, #39, #9, #8 card details)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #37 [06:06], template 2-1 [09:02], #9 and #8 [18:47]-[19:41], template 5 [22:50])
 - https://www.youtube.com/watch?v=EYzW3slyG24 (Chase AI, 2026-12-07; builder/checker [11:58]-[12:23])
 - https://www.youtube.com/watch?v=-bv2xKQzZio (AI LABS, 2026-11-12; score-bar judges [11:50]-[12:51])

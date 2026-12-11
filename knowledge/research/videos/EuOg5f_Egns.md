@@ -26,8 +26,8 @@ Links in description: anthropic.com/claude-fable-and-mythos-5-2, claude.com/reso
   skip the cache in sync.ts?") without polluting the working context.
   Evidence: [03:22-03:36] extra/euo/e203.jpg, e207.jpg, e214.jpg  Confidence: high (shown in Claude Code on desktop; CLI
   availability not stated)
-  Proposed entry: id=feat-btw-side-chat, tags a:meta a:coding o:claude-code t:context-management, keywords_ko [사이드챗,
-  곁가지질문, 잠깐질문, 컨텍스트오염방지, btw], summary "/btw opens a side chat that reads the whole conversation but adds
+  Proposed entry: id=feat-btw-side-chat, tags a:meta a:coding o:claude-code t:context-management, keywords_ko [side chat,
+  tangent question, quick question, avoid context pollution, btw], summary "/btw opens a side chat that reads the whole conversation but adds
   nothing back; ask quick questions without polluting the main session's context." (Could also be a bullet in
   feat-context-compaction.)
 
@@ -44,7 +44,7 @@ Links in description: anthropic.com/claude-fable-and-mythos-5-2, claude.com/reso
   "Not now / Send"). Waitlist; Pro, Max, Ultra in the US first.
   Evidence: [00:32-01:08] extra/euo/e036-e064.jpg, sheet_001 frame 2  Confidence: high
   Proposed entry: id=feat-claude-duet, tags a:automation a:planning o:mobile-app o:web-ui t:cloud-session t:scheduling,
-  keywords_ko [듀엣, 선제적에이전트, 아침브리핑, 비서, 개인비서, 알림], summary "Claude Duet (research preview): proactive
+  keywords_ko [Duet, proactive agent, morning briefing, assistant, personal assistant, notifications], summary "Claude Duet (research preview): proactive
   agent app that briefs you each morning, watches connected apps, runs tasks on its own VM and asks before sensitive actions."
 
 - [NEW] feature — Claude Meetings (beta)
@@ -52,8 +52,8 @@ Links in description: anthropic.com/claude-fable-and-mythos-5-2, claude.com/reso
   items, builds docs/whiteboards live on request; afterwards notes + board are on the meeting's page. Stores transcript,
   summary and screen descriptions, never audio. Beta on Team and Enterprise.
   Evidence: [01:28-01:58] sheet_001 frame 3, extra/euo/e095.jpg, e105.jpg  Confidence: high
-  Proposed entry: id=feat-claude-meetings, tags a:planning a:writing o:web-ui t:artifact, keywords_ko [회의록, 미팅,
-  구글밋, 회의노트, 액션아이템, 회의참석], summary "Claude joins Google Meet as a visible participant, writes notes/action
+  Proposed entry: id=feat-claude-meetings, tags a:planning a:writing o:web-ui t:artifact, keywords_ko [meeting minutes, meeting,
+  Google Meet, meeting notes, action items, meeting attendance], summary "Claude joins Google Meet as a visible participant, writes notes/action
   items and builds docs or boards live; transcript+summary kept, never audio; beta Team/Enterprise."
 
 - [NEW] feature — Claude Whiteboards and Claude Sheets (beta); in-chat creatable types now Docs, Slides, Design, Whiteboards, Sheets
@@ -62,7 +62,7 @@ Links in description: anthropic.com/claude-fable-and-mythos-5-2, claude.com/reso
   Both join Docs, Slides and Design (from September) as things made in any conversation with no file upload.
   Evidence: [01:58-02:27] extra/euo/e125.jpg, e135.jpg, e140.jpg  Confidence: high
   Proposed entry: id=feat-claude-native-docs-sheets-boards, tags a:writing a:planning a:data-analysis a:presentation
-  o:web-ui t:artifact, keywords_ko [화이트보드, 시트, 스프레드시트, 문서, 슬라이드, 협업편집], summary "claude.ai native
+  o:web-ui t:artifact, keywords_ko [whiteboard, sheet, spreadsheet, document, slides, collaborative editing], summary "claude.ai native
   editable types: Docs, Slides, Design (Sep 2026), Whiteboards and Sheets (beta Nov 2026) - made in chat, co-edited live."
   Note for the ontology: this changes default tool choice for docs/sheets/decks in claude.ai (vs .docx/.xlsx/.pptx skills,
   which remain for file deliverables).
@@ -70,15 +70,15 @@ Links in description: anthropic.com/claude-fable-and-mythos-5-2, claude.com/reso
 - [NEW] feature — Claude Data (formerly Claude Dashboards), GA
   What: Connects to where numbers live (e.g. data warehouse) and turns them into a "data story" or a narrated video. Out of beta.
   Evidence: [02:27-02:42] extra/euo/e152.jpg  Confidence: high
-  Proposed entry: id=feat-claude-data, tags a:data-analysis a:presentation o:web-ui t:mcp, keywords_ko [클로드데이터,
-  대시보드, 데이터웨어하우스, 데이터스토리, 분석], summary "Claude Data (ex-Dashboards, GA Nov 2026): connect a data
+  Proposed entry: id=feat-claude-data, tags a:data-analysis a:presentation o:web-ui t:mcp, keywords_ko [Claude Data,
+  dashboard, data warehouse, data story, analysis], summary "Claude Data (ex-Dashboards, GA Nov 2026): connect a data
   warehouse and get data stories or narrated videos."
 
 - [UPDATE feat-mcp-connectors] feature — Interactive connectors (full apps beside the conversation)
   What: Connected apps can open in full beside the conversation (partners Adobe, Atlassian, Box first); you edit yourself or
   ask Claude, approving each action as it goes (uses your signed-in account). Rolling out on web and desktop, all plans.
   Evidence: [02:42-03:04] extra/euo/e162.jpg (Adobe, Atlassian, Box tiles), e175.jpg  Confidence: high
-  Proposed entry: add "interactive connectors" bullet; keywords_ko 인터랙티브커넥터, 앱패널
+  Proposed entry: add "interactive connectors" bullet; keywords_ko interactive connectors, app panel
 
 - [NEW, low priority] feature — Mobile upgrades
   What: iPad/iPhone: what Claude makes opens beside the chat; iOS/Android: switch between multiple accounts (Personal/Work)
@@ -90,8 +90,8 @@ Links in description: anthropic.com/claude-fable-and-mythos-5-2, claude.com/reso
   What: Connect bank and card accounts (read-only; Claude cannot move or invest money; unlink any time) and ask about
   spending in plain language. Beta on Pro, Max, Ultra in the US.
   Evidence: [03:36-04:00] extra/euo/e228.jpg  Confidence: high
-  Proposed entry: id=feat-personal-finance, tags a:data-analysis o:web-ui t:mcp, keywords_ko [가계부, 지출분석, 개인재무,
-  은행연동], summary "Read-only bank/card connection in Claude for spending questions (beta, US Pro/Max/Ultra)."
+  Proposed entry: id=feat-personal-finance, tags a:data-analysis o:web-ui t:mcp, keywords_ko [household budget, spending analysis, personal finance,
+  bank linking], summary "Read-only bank/card connection in Claude for spending questions (beta, US Pro/Max/Ultra)."
 
 ## Outdated / superseded claims
 - "Claude Dashboards" name -> now "Claude Data" (out of beta). [02:27]

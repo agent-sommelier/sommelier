@@ -3,7 +3,7 @@ id: mcp-zapier
 type: mcp
 title: Zapier MCP (official) - actions across 10,000+ apps
 summary: "Hosted Zapier MCP: Claude runs actions in 10,000+ apps with Zapier-managed OAuth; plugin in claude-plugins-official; consumes Zapier tasks."
-keywords_ko: [재피어, 자피어, 재피어자동화, 앱연동, 워크플로우, 노코드, 연동]
+keywords: [zapier, zapier automation, app integration, workflow, no-code, integration, zap, zapier mcp, connect apps, 10000 apps, app actions, airtable, send a message, add a row]
 tags:
   activity: [automation]
   object: [google-workspace, slack, notion]

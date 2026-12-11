@@ -3,7 +3,7 @@ id: strat-slash-command-precomputed-context
 type: strategy
 title: Slash commands or skills with inline bash to precompute context
 summary: "Turn repeated workflows (commit-push-pr, release, triage) into commands/skills whose inline bash gathers git state before Claude starts."
-keywords_ko: [슬래시커맨드, 커스텀명령, 반복작업, 커밋PR, 스킬화]
+keywords: [slash command, custom command, repetitive task, commit and pr, turn into skill, commit-push-pr, inline bash, release command, turn into command, precomputed context]
 tags:
   activity: [automation, coding]
   object: [claude-code, github]

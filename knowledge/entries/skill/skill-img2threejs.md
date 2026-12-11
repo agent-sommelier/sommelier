@@ -3,7 +3,7 @@ id: skill-img2threejs
 type: skill
 title: img2threejs - reference photo to procedural three.js model
 summary: "Rebuilds a reference-photo object as code-only, part-by-part three.js model w/ quality gates; A/B: much closer to photo, ~4x time, ~5x cost"
-keywords_ko: [사진3D, 이미지3D변환, 쓰리js, 3D모델, 게임소품, 3D에셋, 사진으로3D]
+keywords: [photo to 3d, image to 3d, threejs, 3d model, game props, 3d asset, three.js model, reference photo, procedural model]
 tags:
   activity: [creative-coding, game-dev]
   object: [3d, web-ui]
@@ -39,4 +39,4 @@ Needs Python + Node; installer links the skill into every agent it finds (check 
 
 ## Sources
 - https://github.com/img2threejs/img2threejs (README install, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [01:07]-[02:50])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [01:07]-[02:50])

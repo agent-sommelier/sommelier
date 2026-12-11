@@ -3,7 +3,7 @@ id: tool-llm-observability
 type: tool
 title: "LLM observability: Langfuse, Arize Phoenix, Braintrust"
 summary: "Trace, log and evaluate LLM/agent apps: Langfuse (OSS, self-host, Claude Agent SDK guide), Phoenix (ELv2), Braintrust (hosted)."
-keywords_ko: [관측성, 트레이싱, 로깅, 랭퓨즈, LLM모니터링, 추적, 프롬프트로그]
+keywords: [observability, tracing, logging, langfuse, llm monitoring, tracking, prompt logs, phoenix, braintrust, llm tracing, trace agent, log every call, trace calls, agent sdk tracing]
 tags:
   activity: [ai-engineering, testing]
   object: [claude-api]

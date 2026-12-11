@@ -3,7 +3,7 @@ id: strat-adversarial-multi-account-security-test
 type: strategy
 title: Multi-account break-in test for your own app (user A, user B, admin subagents)
 summary: "Subagents log in as user A, user B and admin, try cross-account reads and privilege escalation on your own app; proof per hole, then fix"
-keywords_ko: [보안점검, 권한우회, 침투테스트, 멀티계정, 바이브코딩보안, 데이터유출, 공격시뮬레이션, 보안테스트]
+keywords: [security check, permission bypass, penetration test, multi-account, vibe coding security, data leak, attack simulation, security test, pentest, privilege escalation, cross-account access, hack my app, idor, another user]
 tags:
   activity: [security, testing, coding]
   object: [web-ui, codebase]

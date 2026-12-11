@@ -3,7 +3,7 @@ id: skill-ponytail
 type: skill
 title: Ponytail - minimal-code ("laziest senior dev") skill
 summary: "Makes Claude reuse what exists before writing code (7-rung ladder); A/B: same 20/20 hidden tests, 116 -> 52 changed lines, less time/cost"
-keywords_ko: [포니테일, 코드줄이기, 간결, 간결한코드, 코드다이어트, 과잉구현, 최소구현, 코드량]
+keywords: [ponytail, reduce code, minimal code, concise code, overengineering, minimal implementation, less code, over-engineered, reuse existing code, smaller diff, minimum code, too much code, reuse what exists, small changes]
 tags:
   activity: [coding, code-review]
   object: [codebase]
@@ -48,7 +48,7 @@ Install only from DietrichGebert/ponytail or npm `@dietrichgebert/ponytail` (aut
 
 ## Sources
 - https://github.com/DietrichGebert/ponytail (README, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [16:10]-[17:22])
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; README benchmark [03:38]-[04:25])
-- https://www.youtube.com/watch?v=XJILzLeuAfg (에알남/보스턴빌더, 2026-11-25; influencer; toggle + -10% third-party claim [05:52]-[08:30])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [16:10]-[17:22])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; README benchmark [03:38]-[04:25])
+- https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; influencer; toggle + -10% third-party claim [05:52]-[08:30])
 - https://www.youtube.com/watch?v=jz9mcLTkeUc (Parker Prompts, 2026-11-17; [12:19]-[12:55])

@@ -3,7 +3,7 @@ id: feat-effort-levels
 type: feature
 title: "Effort levels and model selection in Claude Code (/effort, /model)"
 summary: "Effort low|medium|high|xhigh|max steers thinking depth/cost on adaptive-thinking models; prefer it over 'think harder'; /model picks alias."
-keywords_ko: [노력수준, 이펙트, 사고깊이, 모델선택, 모델변경, 울트라씽크, 추론강도]
+keywords: [effort level, thinking depth, model selection, switch model, ultrathink, reasoning effort, change model, xhigh, max effort]
 tags:
   activity: [meta, coding]
   object: [claude-code, claude-api]
@@ -76,5 +76,5 @@ last_verified: 2026-12-11
 - https://www.youtube.com/watch?v=C33hJGt-ySg (Claude, "Fable 5.2 or Opus?" 2026-11-11; [00:12]-[00:43])
 - https://youtu.be/5xOdW1uoqLg (#48 [01:14]-[01:27], #47 [01:37]-[01:55], #11 [17:22]-[17:28], bonus [25:43])
 - https://code.claude.com/docs/en/prompt-caching.md (Changing effort level)
-- https://www.youtube.com/watch?v=GWydKZ8udfo (직장인 AI 실전 공략 2026-11-28; five levels, Opus 5.5 default medium, when high/low/max [04:36]-[06:30])
+- https://www.youtube.com/watch?v=GWydKZ8udfo (Office Worker AI Playbook 2026-11-28; five levels, Opus 5.5 default medium, when high/low/max [04:36]-[06:30])
 - https://www.youtube.com/watch?v=4d6OK7IGdBU (Ben AI, 2026-11-10; effort optimizer [04:53]-[06:16])

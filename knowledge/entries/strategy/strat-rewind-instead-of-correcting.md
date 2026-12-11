@@ -3,7 +3,7 @@ id: strat-rewind-instead-of-correcting
 type: strategy
 title: Rewind or restart a failed attempt instead of arguing in the same context
 summary: "When Claude goes wrong, /rewind to the last good point or /clear with a better prompt; corrections in a polluted context compound errors."
-keywords_ko: [되돌리기, 리와인드, 재시작, 클리어, 실패처리, 포크]
+keywords: [rewind, undo, restart, clear, failed attempt, fork, start over, went wrong, wrong direction, try again, polluted context, restart session, keeps failing, my corrections]
 tags:
   activity: [meta, coding]
   object: [claude-code]

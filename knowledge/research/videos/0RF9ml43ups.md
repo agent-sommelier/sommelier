@@ -52,8 +52,8 @@ Creator's own commentary/claims (practitioner, unverified):
   Evidence: [02:12-04:33], f_00027 (article para), f_00036 ("NEVER ADD OR REMOVE TOOLS MID-SESSION"), Thariq blog
   Apr 30 2026  Confidence: high (official source on screen; exact numbers may shift per model, as Nate notes)
   Proposed entry: id=strat-prompt-cache-friendly-sessions, tags a:meta a:coding / o:claude-code o:usage-cost o:claude-api
-  / t:context-management t:model-selection, keywords_ko [프롬프트캐시, 캐시, 캐시적중, 모델변경, 토큰절약, 사용량한도,
-  비용절감, 세션중모델전환], summary "Prompt cache is prefix-matched and per model: set model and tools before the first
+  / t:context-management t:model-selection, keywords_ko [prompt cache, cache, cache hit, model change, token saving, usage limit,
+  cost reduction, mid-session model switch], summary "Prompt cache is prefix-matched and per model: set model and tools before the first
   message, then only append; mid-session model/tool switches re-bill the whole context."
 - [NEW] strategy — Offload cheap side tasks to a cheaper-model subagent instead of switching the main model
   What: if a small task suits Haiku/Sonnet, say "use a haiku subagent to summarize these files"; the subagent has its
@@ -73,7 +73,7 @@ Creator's own commentary/claims (practitioner, unverified):
   ≈ $0.08 to keep warm. Not published as a repo (built by prompting Claude). Evidence: [04:47-05:21], extra t_293,
   t_301  Confidence: med  Proposed entry: merge with Ben AI "Cache Clock" as one entry id=strat-cache-ttl-keepwarm-mod
   (see 4d6OK7IGdBU notes); tags a:meta / o:claude-code o:usage-cost / t:hooks t:context-management, keywords_ko
-  [캐시타이머, 캐시유지, 캐시만료, 웜캐시, 상태표시줄, 모드], summary "Show prompt-cache TTL countdown and re-write
+  [cache timer, keep cache, cache expiry, warm cache, status line, mod], summary "Show prompt-cache TTL countdown and re-write
   cost; ping before expiry when you'll return to a big session - keep-warm costs cents, a cold rewrite dollars."
 - [UPDATE feat-context-compaction] feature — One task per session; /clear between tasks, /compact at sub-task boundaries
   What: already covered; video adds the Brad Abrams data point (Claude Code cache hit rate typically 90%+, yet a whole
@@ -101,7 +101,7 @@ Creator's own commentary/claims (practitioner, unverified):
   them; creator: trim skills shorter/less specific over time, keep only taste/non-inferable rules. Evidence: [09:05-09:37],
   f_00074 (YC page "Boris Cherny: We Cut 80% of Claude Code's Prompt", Startup School 2026)  Confidence: med (quote
   relayed, interview not played)  Proposed entry: id=strat-prune-skills-on-model-upgrade, tags a:meta / o:claude-code /
-  t:skill t:memory t:context-management, keywords_ko [스킬정리, 스킬삭제, 새모델, 지침줄이기, 규칙과잉, 클로드md정리],
+  t:skill t:memory t:context-management, keywords_ko [skill cleanup, skill removal, new model, trim instructions, too many rules, CLAUDE.md cleanup],
   summary "On each new model generation, A/B your skills and CLAUDE.md rules against no-skill runs; delete what the model
   now does natively, keep taste and non-inferable facts."
 - [UPDATE feat-memory-claude-md] feature — /doctor now audits context cost, not just install health

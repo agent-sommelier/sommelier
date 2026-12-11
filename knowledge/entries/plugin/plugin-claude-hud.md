@@ -3,7 +3,7 @@ id: plugin-claude-hud
 type: plugin
 title: claude-hud (jarrodwatts) - statusline HUD plugin
 summary: "Plugin statusline showing context usage, active tools, running subagents and todo progress live in Claude Code."
-keywords_ko: [상태표시줄, 스테이터스라인, 컨텍스트사용량, HUD]
+keywords: [status line, statusline, context usage, hud, claude-hud, live context usage, active subagents, todo progress, context meter]
 tags:
   activity: [meta]
   object: [claude-code, usage-cost]

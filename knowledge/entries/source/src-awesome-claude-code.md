@@ -3,7 +3,7 @@ id: src-awesome-claude-code
 type: source
 title: awesome-claude-code and GitHub topic searches
 summary: "Curated list of Claude Code skills, hooks, commands, statuslines and tools (60k stars) plus gh star searches for trending repos."
-keywords_ko: [어썸클로드코드, 큐레이션, 트렌드, 깃허브스타]
+keywords: [awesome claude code, curated list, trends, github stars, awesome list, trending repos]
 tags:
   activity: [meta, research]
   object: [claude-code, github]

@@ -3,7 +3,7 @@ id: plugin-superpowers
 type: plugin
 title: Superpowers (obra) - agentic skills methodology
 summary: "Most-installed Claude Code plugin: auto-triggering brainstorm -> plan -> TDD -> subagent execution -> review skills; dev workflow backbone"
-keywords_ko: [슈퍼파워, 개발방법론, TDD, 계획, 브레인스토밍, 워크플로우]
+keywords: [superpowers, development methodology, tdd, planning, brainstorming, workflow, obra, brainstorm plan tdd, structured dev process, subagent execution, methodology plugin, dev methodology, popular methodology]
 tags:
   activity: [coding, planning, testing, debugging, code-review]
   object: [codebase]
@@ -48,4 +48,4 @@ skill-superpowers-verification-before-completion, skill-superpowers-writing-skil
 
 ## Sources
 - https://github.com/obra/superpowers ; Claude plugin directory rank #1 (cache 2026-12-10)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; 13-skill with/without A/B; [14:46]-[16:05])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; 13-skill with/without A/B; [14:46]-[16:05])

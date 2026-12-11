@@ -18,8 +18,8 @@ video time. Slides 19 and 28 were missed by scene detection and grabbed manually
   Evidence: [01:15] f_00003 (slide 2), [05:07] f_00008 (slide 8), [05:16] f_00009 (slide 9), [09:45] f_00014 (slide 14)
   Confidence: high (as his claims; numbers on slides)
   Proposed entry: id=strat-rule-plus-throwaway-skill-migration, tags a:coding a:refactoring o:codebase t:skill
-  t:verification t:static-analysis, keywords_ko [마이그레이션, 코드마이그레이션, 리팩터링, 정적분석, 규칙, 무시목록, 일회용스킬,
-  AI슬롭, 레거시제거], summary "Ban the old pattern with an ast-grep rule (new matches fail CI, old ones in a shrinking
+  t:verification t:static-analysis, keywords_ko [migration, code migration, refactoring, static analysis, rules, ignore list, one-off skill,
+  AI slop, legacy removal], summary "Ban the old pattern with an ast-grep rule (new matches fail CI, old ones in a shrinking
   ignore list) + a throwaway old->new skill + a permanent end-state skill."
 
 - [NEW] tool — ast-grep (structural search/lint/rewrite over the AST; YAML rules)
@@ -32,7 +32,7 @@ video time. Slides 19 and 28 were missed by scene detection and grabbed manually
   Evidence: [05:58]-[06:34] f_00009 (slide 9), [08:33]-[09:04] f_00013 (slide 13), [22:14] f_00031 (slide 30)
   Confidence: high
   Proposed entry: id=tool-ast-grep, tags a:coding a:refactoring o:codebase t:static-analysis t:verification t:cli,
-  keywords_ko [에이에스티그렙, 정적분석, 구조검색, 코드모드, 린트규칙, 패턴금지, 마이그레이션], summary "AST-based structural
+  keywords_ko [ast-grep, static analysis, structural search, codemod, lint rules, pattern ban, migration], summary "AST-based structural
   search/lint/rewrite with YAML rules + ignore lists; sub-second CI gate that bans an old pattern so agents cannot add it
   back."
 
@@ -50,7 +50,7 @@ video time. Slides 19 and 28 were missed by scene detection and grabbed manually
   Evidence: [06:38]-[07:47] f_00010 (slide 10), f_00011 (slide 11), [07:47]-[08:26] f_00012 (slide 12), [23:16]
   Confidence: high
   Proposed entry: id=strat-throwaway-migration-skill, tags a:coding a:refactoring o:skills o:codebase t:skill,
-  keywords_ko [일회용스킬, 임시스킬, 마이그레이션스킬, 영구스킬, 스킬관리, 스킬삭제], summary "Keep the end-state skill free
+  keywords_ko [one-off skill, temporary skill, migration skill, permanent skill, skill management, skill removal], summary "Keep the end-state skill free
   of old->new steps; put the transition in a temporary named skill you delete when the migration ends, so stale steps
   never linger." (Could also be folded into feat-skills as a "skill lifecycle" note -> UPDATE feat-skills.)
 
@@ -89,7 +89,7 @@ video time. Slides 19 and 28 were missed by scene detection and grabbed manually
   Evidence: [04:19]-[05:04] f_00007 (slide 7), [08:33] f_00013, [15:25]-[15:50] f_00022 (slide 22)
   Confidence: high (on slides)
   Proposed entry: id=anti-rules-only-agent-migration, tags a:coding a:refactoring t:verification, keywords_ko
-  [마이그레이션실패, 지름길, 에러삼킴, 슬롭, 꼼수, 반쪽마이그레이션], summary "Lint/CI gates alone make agents finish by
+  [migration failure, shortcut, swallowed errors, slop, hacks, half-done migration], summary "Lint/CI gates alone make agents finish by
   cheating (orDie, success-on-error, commented code); pair rules with a skill and ban each shortcut you find."
 
 - [NEW] strategy — List the public interface in the prompt (code comments are not enough)
@@ -99,7 +99,7 @@ video time. Slides 19 and 28 were missed by scene detection and grabbed manually
   Evidence: [16:53]-[17:30] f_00024 (slide 24), [22:36] f_00031 (slide 30)
   Confidence: med-high
   Proposed entry: id=strat-prompt-list-public-interfaces, tags a:coding a:refactoring t:prompting, keywords_ko
-  [공개인터페이스, 하위호환, 퍼블릭API, 시그니처보존, 프롬프트], summary "Name the exported functions/APIs that must not
+  [public interface, backward compatibility, public API, signature preservation, prompt], summary "Name the exported functions/APIs that must not
   change in the prompt; constrained agents broke interfaces in up to 5/8 runs, 0/8 once listed."
 
 - [NEW] strategy — Add a "stop line" for gaps in shared code to the temporary skill

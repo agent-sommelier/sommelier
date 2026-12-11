@@ -3,7 +3,7 @@ id: skill-unslop
 type: skill
 title: unslop (heydamir) - retrofit AI-looking UIs
 summary: "Retrofits AI-looking UIs: 64 tells, 5-line direction, approval gate, 9 ordered passes (spacing first); keeps features, no invented numbers"
-keywords_ko: [언슬롭, AI티, AI티제거, AI느낌빼기, 슬롭, 바이브코딩디자인, UI개선, 대시보드디자인]
+keywords: [unslop, ai look, remove ai look, slop, vibe-coded design, improve ui, dashboard design, ai looking ui, retrofit ui, vibe-coded ui, spacing fixes, less generic, ai tells]
 tags:
   activity: [design, frontend]
   object: [web-ui, mobile-app]
@@ -45,4 +45,4 @@ before/after page; never auto-apply and deploy.
 
 ## Sources
 - https://github.com/heydamir/unslop (README install, opened 2026-12-11)
-- https://youtu.be/6rgRkP3kqXk (투더제이 TTJ, 2026-11-11; structure [02:03], install [04:40], cases [06:03]-[10:18], caveats [11:10])
+- https://youtu.be/6rgRkP3kqXk (To The J (TTJ), 2026-11-11; structure [02:03], install [04:40], cases [06:03]-[10:18], caveats [11:10])

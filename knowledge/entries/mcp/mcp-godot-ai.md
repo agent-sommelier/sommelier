@@ -3,7 +3,7 @@ id: mcp-godot-ai
 type: mcp
 title: Godot AI - MCP server and editor add-on for Godot
 summary: "Claude drives the Godot 4.7+ editor, runs and screenshots the game; A/B: prevents occasional layout breaks at ~1.1-1.3x cost; telemetry on."
-keywords_ko: [고도, 고도엔진, 게임엔진, 고도MCP, 게임엔진연결, 게임개발]
+keywords: [godot, godot engine, game engine, godot mcp, game development, godot game, gdscript, game editor, godot project, platformer, game level]
 tags:
   activity: [game-dev]
   object: [game-engine]
@@ -36,4 +36,4 @@ never looked at the screen and 1/3 runs had the title/pause menu glued to the le
 
 ## Sources
 - https://github.com/hi-godot/godot-ai (README install/telemetry, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; [04:24]-[05:50])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [04:24]-[05:50])

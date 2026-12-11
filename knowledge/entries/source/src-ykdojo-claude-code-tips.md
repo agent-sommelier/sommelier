@@ -3,7 +3,7 @@ id: src-ykdojo-claude-code-tips
 type: source
 title: ykdojo/claude-code-tips - continuously updated 45+ tips repo
 summary: "Actively maintained practitioner tips (handoff, half-clone, worktrees, auto mode, remote control) plus a dx plugin; tracks versions."
-keywords_ko: [클로드코드팁, 팁모음, 깃허브, 활용법]
+keywords: [claude code tips, tips collection, github, usage tips, ykdojo, tips repo, power user tips, tips and tricks]
 tags:
   activity: [meta]
   object: [claude-code, github]

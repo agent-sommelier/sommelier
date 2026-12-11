@@ -3,7 +3,7 @@ id: feat-claude-app-create-surfaces
 type: feature
 title: "claude.ai create surfaces: Docs, Slides, Design, Sheets, Whiteboards, Claude Data"
 summary: "claude.ai makes Docs, Slides, Designs (all plans, Oct 8 2026), Sheets/Whiteboards (beta), Claude Data (Nov 10); viewer/commenter/editor."
-keywords_ko: [클로드독스, 클로드슬라이드, 클로드디자인, 클로드시트, 화이트보드, 클로드데이터, 대시보드, 공유권한]
+keywords: [claude docs, claude slides, claude design, claude sheets, whiteboard, claude data, dashboard, sharing permissions, claude.ai slides, collaborative sheet, editor permissions]
 tags:
   activity: [writing, presentation, design, data-analysis]
   object: [claude-app, slides, spreadsheet, diagram]
@@ -45,6 +45,6 @@ last_verified: 2026-12-11
 - https://claude.com/resources/articles/sheets-whiteboards-data
 - https://support.claude.com/en/articles/9547008-share-artifacts
 - https://claude.com/changelog/claude-design-has-moved-into-claude
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; map zone 2 [02:12]-[03:06])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; map zone 2 [02:12]-[03:06])
 - https://www.youtube.com/watch?v=EuOg5f_Egns (Claude monthly 2026-11-23; Whiteboards/Sheets [01:58]-[02:27], Claude Data GA [02:27]-[02:42])
 - https://www.youtube.com/watch?v=Z2alL7ve3bg (Greenkokki AI, 2026-11-14; Docs/Slides/Data [06:43]-[12:20], Design System [17:35]-[19:06])

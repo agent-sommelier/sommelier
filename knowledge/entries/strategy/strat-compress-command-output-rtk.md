@@ -3,7 +3,7 @@ id: strat-compress-command-output-rtk
 type: strategy
 title: Compress noisy shell output before it reaches context (rtk)
 summary: A PreToolUse hook rewrites Bash commands through rtk so git/test/build output is condensed; claims 60-90% token savings on command output.
-keywords_ko: [토큰절약, 출력압축, rtk, 로그줄이기, 비용절감]
+keywords: [save tokens, compress output, rtk, reduce logs, cut costs, noisy output, long logs, trim command output, verbose test output]
 tags:
   activity: [meta]
   object: [claude-code]

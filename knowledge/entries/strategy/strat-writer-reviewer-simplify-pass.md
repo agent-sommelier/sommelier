@@ -3,7 +3,7 @@ id: strat-writer-reviewer-simplify-pass
 type: strategy
 title: Writer and reviewer split - run simplify and review before your own review
 summary: "After Claude writes code, a fresh-context reviewer (/code-review, /simplify, reviewer subagent) finds and fixes issues before a human looks."
-keywords_ko: [작성자리뷰어, 셀프리뷰, 단순화, 코드리뷰, 리뷰분리]
+keywords: [writer reviewer, self review, simplify, code review, separate review, simplify code, fresh context review, reviewer pass]
 tags:
   activity: [code-review, coding]
   object: [codebase, github]

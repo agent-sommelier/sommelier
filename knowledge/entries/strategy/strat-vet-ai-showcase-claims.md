@@ -3,7 +3,7 @@ id: strat-vet-ai-showcase-claims
 type: strategy
 title: Vet viral AI showcase claims before adopting a technique
 summary: "Before copying a viral AI build, check reproducibility, hidden prep/cost, prompt-vs-result mismatch, other tools' share, factual accuracy."
-keywords_ko: [검증, 과장, 쇼케이스, 재현성, 숨은비용, 출처확인, 바이럴, 신뢰도]
+keywords: [verify claims, exaggeration, showcase, reproducibility, hidden costs, check sources, viral, credibility, viral claims, too good, hidden cost, viral demo]
 tags:
   activity: [research, meta]
   object: [knowledge-base, social-media]
@@ -45,5 +45,5 @@ Also flag: promo posts by tool vendors, hype wording ("Rockstar 8 years vs Fable
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit of all 50 works with badges and caveats, 2026-12-11)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16; badges on work cards, #30 [09:37], #8 hype flag [18:47]-[19:44],
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; badges on work cards, #30 [09:37], #8 hype flag [18:47]-[19:44],
   numbers [23:21], limits [26:14]-[26:44])

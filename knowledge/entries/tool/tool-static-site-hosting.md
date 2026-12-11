@@ -3,7 +3,7 @@ id: tool-static-site-hosting
 type: tool
 title: Publishing a static site from Claude Code (Netlify, Vercel, Cloudflare, GitHub Pages, Hostinger)
 summary: "Static HTML/CSS hosts Claude deploys to by prompt: Netlify and Vercel MCP, Cloudflare wrangler, GitHub Pages, Hostinger plugin."
-keywords_ko: [웹사이트배포, 홈페이지게시, 호스팅, 사이트공개, 도메인연결, 정적사이트, 넷리파이, 버셀]
+keywords: [deploy website, publish homepage, hosting, publish site, connect domain, static site, netlify, vercel, github pages, hostinger]
 tags:
   activity: [devops, frontend]
   object: [web-ui, github]

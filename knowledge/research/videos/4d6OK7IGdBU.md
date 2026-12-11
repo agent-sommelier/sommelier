@@ -20,8 +20,8 @@ party's zip is a trust decision; prefer rebuilding the idea yourself with the pl
   accuracy-critical work or switch the reader to Sonnet. Evidence: [01:46-04:47], sheet_001 frames 7-9, extra t_80
   ("Mod listens to: File read", "Haiku in the background")  Confidence: med (demo on screen; numbers self-reported)
   Proposed entry: id=strat-cheap-model-preread-large-tool-results, tags a:meta a:automation / o:claude-code o:usage-cost
-  / t:hooks t:subagent t:context-management, keywords_ko [입력라우터, 큰파일요약, 하이쿠요약, 커넥터결과줄이기,
-  토큰절약, 비용절감, 모드], summary "Mod/hook routes file reads and MCP results over ~2k tokens through Haiku (plus
+  / t:hooks t:subagent t:context-management, keywords_ko [input router, big file summary, Haiku summary, shrink connector results,
+  token saving, cost reduction, mod], summary "Mod/hook routes file reads and MCP results over ~2k tokens through Haiku (plus
   junk-field stripping) so the main model gets notes + path; claims ~75% cost cut." Related: strat-compress-command-
   output-rtk (same idea for Bash output), feat-subagents (manual version: ask a haiku subagent to read).
 - [NEW] plugin/mod — "Effort Optimizer" (Ben AI): Sonnet suggests the right effort level per prompt
@@ -51,7 +51,7 @@ party's zip is a trust decision; prefer rebuilding the idea yourself with the pl
   Evidence: [08:54-10:11], extra t_595 (panel text), sheet_002 frame 7 ("up to 40x when the chat is cold")
   Confidence: med-high (matches ontology: Opus 5.5 cache read 5%)  Proposed entry: id=strat-cache-ttl-keepwarm-mod
   (shared with Nate Herk's cache-keeper, 0RF9ml43ups), tags a:meta / o:claude-code o:usage-cost / t:hooks
-  t:context-management, keywords_ko [캐시타이머, 캐시유지, 캐시만료, 웜캐시, 캐시클락, 토큰절약], summary "Show prompt-
+  t:context-management, keywords_ko [cache timer, keep cache, cache expiry, warm cache, cache clock, token saving], summary "Show prompt-
   cache TTL (1h subscription / 5m API) after each reply; optional keep-warm ping before expiry when you'll come back -
   cents vs a full cold rewrite."
 - [UPDATE strat-handoff-doc-fresh-session] plugin/mod — "Handoff" (Ben AI): prompt to move to a fresh chat at 250k tokens
@@ -67,8 +67,8 @@ party's zip is a trust decision; prefer rebuilding the idea yourself with the pl
   ~1,200 -> ~300 tokens per screenshot; website review: 48 screenshots 58k -> 14k tokens (~75% less), $0.68 -> $0.17 on
   Opus. Evidence: [11:58-13:09], sheet_003 frame 2 ("640 x 360")  Confidence: med (image token cost ~ pixels/750, so
   quartering pixels ≈ 1/4 tokens is plausible)  Proposed entry: id=strat-downscale-browser-screenshots, tags a:testing
-  a:automation / o:browser o:claude-code o:usage-cost / t:browser-automation t:hooks, keywords_ko [스크린샷축소, 브라우저
-  토큰, 이미지토큰, 브라우저자동화비용, 토큰절약], summary "Hook/mod halves browser screenshots (1280x720 -> 640x360)
+  a:automation / o:browser o:claude-code o:usage-cost / t:browser-automation t:hooks, keywords_ko [screenshot shrink, browser
+  tokens, image tokens, browser automation cost, token saving], summary "Hook/mod halves browser screenshots (1280x720 -> 640x360)
   before Claude reads them: ~4x fewer image tokens; plain code, no model call." Check vs feat-browser-chrome and
   playwright-cli (snapshots to disk) as alternatives.
 - [NEW] plugin/mod — "Switchboard" (Ben AI) + `/savings` command
@@ -79,8 +79,8 @@ party's zip is a trust decision; prefer rebuilding the idea yourself with the pl
   What: bundle of the above; install by dropping the zip into Claude and saying "install these mods for me"; follow-up
   video "9 more Claude mods I use" https://www.youtube.com/watch?v=bTqizdva04g. Evidence: description, [01:34-01:43]
   Confidence: high (existence) / low (quality unknown, not reviewed)  Proposed entry: id=plugin-benai-token-saving-mods,
-  status watch, tags a:meta / o:claude-code o:usage-cost / t:plugin t:hooks, keywords_ko [토큰절약모드, 벤AI, 모드팩,
-  비용절감, 하이쿠라우팅], summary "Practitioner mod pack: Haiku input router, effort optimizer, subagent model selector,
+  status watch, tags a:meta / o:claude-code o:usage-cost / t:plugin t:hooks, keywords_ko [token saving mode, Ben AI, mod pack,
+  cost reduction, Haiku routing], summary "Practitioner mod pack: Haiku input router, effort optimizer, subagent model selector,
   cache clock, handoff at 250k, screenshot shrinker; claims 42-75% savings. Closed zip - review code first."
 - [KNOWN feat-mods] feature — Mods = event-listening plugins buildable by prompting Claude; can call a second model.
   Evidence: [00:37-01:34]

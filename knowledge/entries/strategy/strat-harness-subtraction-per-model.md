@@ -3,7 +3,7 @@ id: strat-harness-subtraction-per-model
 type: strategy
 title: Subtract harness layers on every model upgrade; measure tokens per solved task
 summary: "On each new model, delete one harness layer (rules/tools/skills) and re-run evals; judge by tokens and $ per solved task, not just accuracy."
-keywords_ko: [하네스, 하네스정리, 덜어내기, 새모델, 모델업그레이드, 도구줄이기, 토큰효율, 작업당토큰]
+keywords: [harness, simplify harness, remove harness layers, new model, model upgrade, fewer tools, token efficiency, tokens per task, new model released, fewer rules, harness ablation, trim agent setup, tokens per solved task, trim harness]
 tags:
   activity: [meta, ai-engineering, testing]
   object: [claude-code, claude-api, usage-cost]

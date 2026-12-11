@@ -3,7 +3,7 @@ id: src-mcp-registry
 type: source
 title: Official MCP Registry (registry.modelcontextprotocol.io)
 summary: "The MCP project's official server registry with a REST API; canonical list of published MCP servers and their packages/remotes."
-keywords_ko: [MCP레지스트리, MCP목록, 공식레지스트리, 커넥터찾기]
+keywords: [mcp registry, mcp list, official registry, find connectors, find mcp server, mcp server list, search mcp servers]
 tags:
   activity: [meta, research]
   object: [claude-code]

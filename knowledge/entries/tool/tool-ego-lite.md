@@ -3,7 +3,7 @@ id: tool-ego-lite
 type: tool
 title: ego lite (citrolabs) - agent browser with your logged-in state
 summary: "Free Chromium for agents; imports Chrome/Edge logins into separate task Spaces, doesn't take your mouse; vendor: faster than agent-browser."
-keywords_ko: [에고, 에고브라우저, 에이전트브라우저, 로그인유지, 브라우저자동화, 로그인브라우저]
+keywords: [ego, ego browser, agent browser, stay logged in, browser automation, logged-in browser, ego lite, browser spaces]
 tags:
   activity: [automation, testing]
   object: [browser]

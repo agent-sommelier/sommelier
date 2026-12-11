@@ -3,7 +3,7 @@ id: skill-antv-chart-visualization
 type: skill
 title: AntV chart-visualization skills (official)
 summary: "Official AntV (Ant Group) skills to turn data into charts, graphs and infographics with G2, G6, GPT-Vis and Infographic."
-keywords_ko: [차트, 시각화, 그래프, 인포그래픽, 데이터시각화]
+keywords: [chart, visualization, graph, infographic, data visualization, antv, g2, g6, chart library, network graph]
 tags:
   activity: [data-analysis, design]
   object: [diagram, web-ui]

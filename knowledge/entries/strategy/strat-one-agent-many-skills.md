@@ -3,7 +3,7 @@ id: strat-one-agent-many-skills
 type: strategy
 title: One general agent plus skills instead of a fleet of role agents
 summary: "One general agent + domain skills beats per-job agents or CEO/CTO role-play org charts; split only by model strength or independent work."
-keywords_ko: [에이전트대신스킬, 단일에이전트, 멀티에이전트, 역할놀이, 에이전트여러개, 스킬중심, 노하우, 회사구조]
+keywords: [skills over agents, single agent, multi-agent, role play, multiple agents, skill-centric, know-how, company structure, one agent, role agents, ceo cto agents, org chart agents, agent company]
 tags:
   activity: [meta, ai-engineering, planning]
   object: [claude-code]
@@ -22,7 +22,7 @@ Slide: models = processors, agents = OS, skills = applications.
 Practice:
 - Don't create a new project folder + CLAUDE.md + memory per "agent"; keep one agent and add/improve skills, starting
   with the most-used ones.
-- Anti-pattern (허드 AI, Dec 2026): forcing a company org chart (CEO/CTO/PM agents) onto the sequential stages of one
+- Anti-pattern (Heodeu AI, Dec 2026): forcing a company org chart (CEO/CTO/PM agents) onto the sequential stages of one
   job - every hand-off leaks context and quality drops.
 - Splitting does pay when it follows model strengths (strat-multi-vendor-orchestration), truly independent work
   (feat-subagents, file ownership), or heavy reading you want out of the main context.
@@ -42,4 +42,4 @@ Practice:
 ## Sources
 - https://ai.engineer/talks/agent-skills (talk page, checked 2026-12-11)
 - https://www.youtube.com/watch?v=S2bgAvhOync (Eric Tech, 2026-11-26; recap [00:00]-[02:38], [10:17]; detail in research/videos/S2bgAvhOync.md)
-- https://www.youtube.com/watch?v=DIOWx683NdU (허드 AI, 2026-12-08; role-play anti-pattern [11:15]-[12:18]; detail in research/videos/DIOWx683NdU.md)
+- https://www.youtube.com/watch?v=DIOWx683NdU (Heodeu AI, 2026-12-08; role-play anti-pattern [11:15]-[12:18]; detail in research/videos/DIOWx683NdU.md)

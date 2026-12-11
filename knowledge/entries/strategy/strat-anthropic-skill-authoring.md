@@ -3,7 +3,7 @@ id: strat-anthropic-skill-authoring
 type: strategy
 title: "Anthropic: Agent Skills authoring best practices"
 summary: "Evals first; third-person what+when description; SKILL.md <500 lines, one-level refs; scripts for deterministic steps; test all models."
-keywords_ko: [스킬작성, 스킬설계, 스킬만들기, 스킬가이드, 설명문작성, 스킬평가, 스킬, 새스킬]
+keywords: [write a skill, skill authoring, make a skill, skill guide, skill description, skill eval, new skill, skill best practices, skill.md structure, skill writing guide, skill guidelines]
 tags:
   activity: [ai-engineering, writing, meta]
   object: [claude-code, claude-api]

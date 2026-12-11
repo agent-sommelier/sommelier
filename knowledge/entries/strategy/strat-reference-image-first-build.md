@@ -3,7 +3,7 @@ id: strat-reference-image-first-build
 type: strategy
 title: Reference image first then build exactly that
 summary: "Generate or pick a target image (or style examples) first, then ask Claude to recreate it exactly in code and only point out what looks off."
-keywords_ko: [레퍼런스, 이미지먼저, 시안, 스타일고정, 참고이미지, 따라만들기, 첨부한그림, 참고그림]
+keywords: [reference image, image first, mockup, lock style, copy this design, attached image, reference picture, mockup first, match this image, recreate this screenshot, style reference]
 tags:
   activity: [design, frontend, creative-coding]
   object: [web-ui]
@@ -59,7 +59,7 @@ words to request the change.
 - strat-spec-prompt-priorities-done-condition: text spec with numbers; prefer when behaviour/performance matter more than look. Combine both.
 
 ## Sources
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #47 [01:37], template 1-1 [04:30], #23 [12:10], template 3-3 [13:13], #18 [14:34], template 4-2 [17:45], anatomy [24:21])
 - https://code.claude.com/docs/en/best-practices (give Claude images/screenshots as targets)
 - https://www.youtube.com/watch?v=dSBMdZtIsnk (Metics Media, 2026-11-20; [20:27]-[22:28])

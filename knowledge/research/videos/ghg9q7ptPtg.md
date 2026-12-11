@@ -13,7 +13,7 @@ and may miss bugs, security vulnerabilities, or other issues."
   add more once you trust findings. Team/Enterprise only. Ontology has the GitHub app but not the Claude Ship admin path
   or the production-bug default focus; it ties feat-code-review to feat-ship-steward (Claude Ship umbrella).
   Evidence: [06:31-06:48] extra/ghg/g393.jpg, g400.jpg; sheet_006 frame 2  Confidence: high
-  Proposed entry: (update) add admin path + REVIEW.md steering + rollout; keywords_ko 클로드십, 리뷰설정, REVIEW.md
+  Proposed entry: (update) add admin path + REVIEW.md steering + rollout; keywords_ko Claude ship, review settings, REVIEW.md
 
 - [UPDATE feat-code-review] feature — How it works: finder agents + verifier agents with consensus; severity-ranked output
   What: Several agents check each PR. Finder agents search through different "lenses"; verifier agents check each finding:
@@ -37,7 +37,7 @@ and may miss bugs, security vulnerabilities, or other issues."
   (avoid overfitting to your own evals).
   Evidence: [02:24-03:48] sheet_002/003; [05:23-05:43]; [05:58-06:16] (lessons recap)  Confidence: high
   Proposed entry: id=strat-review-system-eval-metrics, tags a:code-review a:testing a:ai-engineering o:codebase o:github
-  t:verification t:subagent, keywords_ko [리뷰평가, 리뷰품질측정, 인시던트, 리뷰봇튜닝, 오탐, 리뷰라운드], summary "Tune
+  t:verification t:subagent, keywords_ko [review evaluation, review quality measurement, incident, review bot tuning, false positives, review rounds], summary "Tune
   AI code review with an eval of past incident bugs, the share of findings acted on, and rounds-to-pass; change one thing
   at a time."
 

@@ -3,7 +3,7 @@ id: strat-interview-driven-spec
 type: strategy
 title: Let Claude interview you into a spec then build in a fresh session
 summary: "Start from a one-line SPEC.md; Claude asks 20-60 questions via AskUserQuestion, writes the spec; a new session implements it."
-keywords_ko: [인터뷰, 질문받기, 요구사항정리, 스펙작성, 기획, PRD]
+keywords: [interview me, ask me questions, clarify requirements, write spec, planning, prd, spec.md, spec interview, requirements interview]
 tags:
   activity: [planning, coding, writing]
   object: [claude-code]

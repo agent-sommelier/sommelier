@@ -20,8 +20,8 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   an invoice agent to scan env vars and exfil keys through an allowed domain; the agent works around errors.
   Evidence: [06:00]-[07:20] f_00009/f_00010; [10:48] f_00016 ("Four layers"); [13:30] f_00019. Confidence: high
   Proposed entry: id=strat-agent-trust-four-layers, tags a:security a:ai-engineering a:automation o:claude-code
-  o:claude-api t:permissions t:hooks t:verification, keywords_ko [에이전트신뢰, 권한설계, 에이전트보안, 위임, 감시,
-  프롬프트인젝션, 피해범위], summary "Trust agents via 4 layers - model, bound, watch, respond - and grow or shrink each
+  o:claude-api t:permissions t:hooks t:verification, keywords_ko [agent trust, permission design, agent security, delegation, monitoring,
+  prompt injection, blast radius], summary "Trust agents via 4 layers - model, bound, watch, respond - and grow or shrink each
   agent's permissions from evidence (Anthropic, AIE Nov 2026)."
 
 - [NEW] strategy — "Design for appropriate trust, not greater trust": six settings from too open to too tight
@@ -38,8 +38,8 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   cost/turn limits per run (`--max-turns`, budget caps). Under-trust is also a failure (agent never gets off the ground).
   Evidence: [14:21]-[15:35] f_00021, extra/_uyN-ie7L9g/t920.jpg. Confidence: high (slide text)
   Proposed entry: id=strat-appropriate-trust-six-settings, tags a:security a:meta o:claude-code t:permissions
-  t:subagent t:mcp, keywords_ko [적정신뢰, 최소권한, 권한설정, 읽기허용쓰기확인, 네트워크제한, 신뢰할수없는입력,
-  예산한도], summary "Per agent set 6 knobs to 'appropriate': reads run/writes ask, needed hosts only, narrow key, reader
+  t:subagent t:mcp, keywords_ko [appropriate trust, least privilege, permission settings, allow reads confirm writes, network restriction, untrusted input,
+  budget limit], summary "Per agent set 6 knobs to 'appropriate': reads run/writes ask, needed hosts only, narrow key, reader
   separate from actor, read-only memory, budget sized to run."
 
 - [NEW] strategy — Base policy + human-signed ceiling + per-session policy that grows/shrinks (promote on use, shrink on disuse)
@@ -53,7 +53,7 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   review permission changes as a git diff; demote a tool back to `ask` after one bad session.
   Evidence: [16:30]-[18:45] f_00023-f_00026 (slide "Change the bounds on use and a clean record"). Confidence: high
   Proposed entry: id=strat-permission-base-ceiling-grow-shrink, tags a:security a:meta a:automation o:claude-code
-  t:permissions t:hooks, keywords_ko [권한상한, 기본권한, 권한승격, 권한축소, 허용목록관리, 증거기반권한],
+  t:permissions t:hooks, keywords_ko [permission ceiling, default permissions, permission escalation, permission reduction, allowlist management, evidence-based permissions],
   summary "Give each kind of agent a base and a human-signed ceiling; promote permissions after clean sessions, shrink
   unused ones, review changes as a diff."
 
@@ -75,7 +75,7 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   Evidence: [19:44]-[20:06], [21:32]-[22:40] extra t1195.jpg, t1295.jpg, f_00030. Cookbook:
   https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review (from description). Confidence: high
   Proposed entry: id=strat-offline-session-audit, tags a:security a:code-review a:automation o:claude-code t:verification
-  t:subagent t:headless, keywords_ko [세션감사, 사후점검, 로그검토, 정책위반탐지, 에이전트감시, 트랜스크립트검토],
+  t:subagent t:headless, keywords_ko [session audit, post-hoc check, log review, policy violation detection, agent monitoring, transcript review],
   summary "Besides live checks, have a checker agent read every finished session against its policy and send a ranked
   list of violations to a human."
 
@@ -91,7 +91,7 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   Evidence: [15:35]-[16:30] f_00022; [20:52]-[21:30] f_00029; extra t1180.jpg; [23:27]-[24:56] f_00033-f_00034.
   Confidence: med-high (slides; not demoed)
   Proposed entry: id=feat-claude-managed-agents, tags a:ai-engineering a:security a:automation o:claude-api t:permissions
-  t:subagent, keywords_ko [매니지드에이전트, 호스팅에이전트, 도구정책, 키보관, 샌드박스, 에이전트인프라],
+  t:subagent, keywords_ko [managed agents, hosted agents, tool policy, key storage, sandbox, agent infrastructure],
   summary "Anthropic-hosted stateful agents: per-tool always_ask/auto/always_allow, your code approves paused calls,
   key vault injected at egress, MCP tunnels, self-hosted sandboxes."
 
@@ -101,7 +101,7 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   model. Runs in addition to Anthropic's own online probes/classifiers.
   Evidence: [20:07]-[20:56] f_00028/f_00029. Confidence: med (named product, no docs shown)
   Proposed entry: id=feat-inference-hooks-enterprise, tags a:security a:compliance o:claude-enterprise t:hooks
-  t:permissions, keywords_ko [추론훅, 엔터프라이즈, 웹훅검사, 데이터유출방지, DLP, 요청차단], summary "Claude Enterprise
+  t:permissions, keywords_ko [inference hooks, enterprise, webhook inspection, data leak prevention, DLP, request blocking], summary "Claude Enterprise
   webhook on every request before the model and tools run; your server returns allow/deny (e.g. block card numbers)."
 
 - [NEW] tool — OpenShell policy quickstart (anthropics/claude-quickstarts)
@@ -112,7 +112,7 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   Promote and shrink (as a diff a person reads).
   Evidence: [16:40]-[19:05] f_00026. Confidence: high (repo path on slide; not verified online)
   Proposed entry: id=tool-openshell-policy-quickstart, tags a:security a:ai-engineering a:devops o:claude-api
-  t:permissions t:sandbox, keywords_ko [오픈셸, 샌드박스정책, 정책YAML, 권한상한, 퀵스타트], summary "Anthropic quickstart:
+  t:permissions t:sandbox, keywords_ko [OpenShell, sandbox policy, policy YAML, permission ceiling, quickstart], summary "Anthropic quickstart:
   YAML base/ceiling policies (domains, paths, methods, executables) for Managed Agents on NVIDIA OpenShell, Docker demo."
 
 - [NEW] feature — OpenTelemetry (OTEL) export of agent traces from the Claude dashboard
@@ -122,7 +122,7 @@ t1180.jpg (tool-policy types), t1195.jpg (online vs offline checks), t1295.jpg (
   ontology only mentions OTel inside feat-headless-agent-sdk.
   Evidence: [22:43]-[23:16] f_00031/f_00032. Confidence: med (scope - CMA vs all API - not stated precisely)
   Proposed entry: id=feat-otel-agent-traces, tags a:devops a:security a:monitoring o:claude-api o:claude-code t:observability,
-  keywords_ko [오픈텔레메트리, 트레이스, 모니터링, 관측성, 알림, 센트리], summary "Send Claude agent traces (model/tool
+  keywords_ko [OpenTelemetry, trace, monitoring, observability, alerts, Sentry], summary "Send Claude agent traces (model/tool
   calls, GenAI OTEL conventions) to Sentry or any OTEL backend from the dashboard and alert on anomalies."
 
 - [UPDATE skill-anthropic-claude-api] skill — `/claude-api managed-agents-secure`

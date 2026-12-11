@@ -3,7 +3,7 @@ id: tool-yt-dlp
 type: tool
 title: yt-dlp - video/audio/subtitle downloader
 summary: "De-facto CLI to download video, audio, subtitles and metadata from YouTube and 1000+ sites; base layer for video parsing pipelines."
-keywords_ko: [유튜브다운로드, 영상다운로드, 자막추출, 오디오추출, yt-dlp]
+keywords: [youtube download, download video, extract subtitles, extract audio, yt-dlp, download youtube, download subtitles, mp3 from youtube, video with subtitles, download this video, save video]
 tags:
   activity: [video-parsing, research]
   object: [youtube, instagram]

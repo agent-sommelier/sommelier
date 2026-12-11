@@ -3,7 +3,7 @@ id: mcp-memory
 type: mcp
 title: Memory MCP (reference knowledge-graph server)
 summary: "Reference MCP server storing entities, relations and observations in a local JSON knowledge graph for cross-session recall."
-keywords_ko: [메모리, 지식그래프, 장기기억, 엔티티]
+keywords: [memory, knowledge graph, long-term memory, entities, memory mcp, knowledge graph memory, entities and relations, cross-session recall, remember across sessions, local knowledge graph]
 tags:
   activity: [meta]
   object: [claude-code]

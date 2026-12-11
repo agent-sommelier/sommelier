@@ -3,7 +3,7 @@ id: strat-deprecated-skip-permissions-on-host
 type: strategy
 title: Outdated - run --dangerously-skip-permissions on your main machine
 summary: "Habitual YOLO mode on the host to avoid prompts; replaced by auto mode + allowlists, and by containers/sandbox for unattended runs."
-keywords_ko: [욜로모드, 권한무시, 위험, 구식, 폐기]
+keywords: [yolo mode, skip permissions, dangerous mode, outdated, deprecated, dangerously-skip-permissions, no permission prompts, yolo on host, main machine, yolo on my machine, is yolo safe]
 tags:
   activity: [security, meta]
   object: [claude-code]

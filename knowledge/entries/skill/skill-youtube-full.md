@@ -3,7 +3,7 @@ id: skill-youtube-full
 type: skill
 title: youtube-full (TranscriptAPI / ZeroPointRepo)
 summary: "YouTube toolkit via TranscriptAPI.com: transcripts, video/channel search, channel browsing, playlists; needs API key."
-keywords_ko: [유튜브, 유튜브자막, 스크립트추출, 유튜브검색, 채널분석, 영상요약]
+keywords: [youtube, youtube transcript, extract transcript, youtube search, channel analysis, video summary, youtube-full, transcriptapi, search youtube, youtube channel, playlist, creator lookup]
 tags:
   activity: [video-parsing, research]
   object: [youtube]

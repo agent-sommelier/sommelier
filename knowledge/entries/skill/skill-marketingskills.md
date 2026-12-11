@@ -3,7 +3,7 @@ id: skill-marketingskills
 type: skill
 title: Marketing Skills (Corey Haines)
 summary: "50+ marketing skills: CRO, copywriting, copy-editing, SEO/AI-SEO audits, social content, ads, email, launch, pricing, analytics."
-keywords_ko: [마케팅, 카피라이팅, SEO, 전환율, 광고, 소셜콘텐츠, 그로스]
+keywords: [marketing, copywriting, seo, conversion rate, ads, social content, growth, cro, ad copy, email marketing, ai seo]
 tags:
   activity: [sns-management, writing, data-analysis]
   object: [web-ui, social-media, instagram]
@@ -36,10 +36,10 @@ Install selectively (`--skill cro copywriting`); the plugin route (`marketing-sk
 the repo's marketplace.json) installs all 53 and adds many trigger descriptions (strat-lean-installed-skill-set).
 Demo: a one-line brief (ebook title + 30-40s office-worker readers) gave 3 headlines with reasons; small believable
 numbers beat big income promises.
-Korean e-commerce use: product detail-page copy (상세페이지) and Meta ad scripts; it fixes the target's worry first.
+Korean e-commerce use: product detail-page copy and Meta ad scripts; it fixes the target's worry first.
 The AI has never met your customers - paste real reviews and customer inquiries before asking for copy.
 
 ## Sources
 - https://github.com/coreyhaines31/marketingskills ; https://www.shareuhack.com/en/tools/claude-skills-ranking
-- https://www.youtube.com/watch?v=4vMut4ZEUoY (온크트리, 2026-12-08; [05:18]-[06:06])
-- https://www.youtube.com/watch?v=XJILzLeuAfg (에알남/보스턴빌더, 2026-11-25; influencer; plugin install + headline demo [10:43]-[12:22])
+- https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; [05:18]-[06:06])
+- https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; influencer; plugin install + headline demo [10:43]-[12:22])

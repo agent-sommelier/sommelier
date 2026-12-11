@@ -3,7 +3,7 @@ id: strat-code-wins-over-stale-instructions
 type: strategy
 title: "'The code wins' precedence line for stale CLAUDE.md / AGENTS.md"
 summary: "User CLAUDE.md line: if instructions and existing code disagree, code wins and flag the conflict; paper: agents obeyed stale rules."
-keywords_ko: [오래된지침, 지침충돌, 코드우선, 클로드엠디충돌, 스테일, 규칙우선순위, 클로드엠디, 지침]
+keywords: [stale instructions, conflicting instructions, code wins, claude.md conflict, stale, rule precedence, claude.md, outdated claude.md, instructions conflict, conflicting rules, stale agents.md, docs disagree, trust the code, code disagree]
 tags:
   activity: [coding, meta]
   object: [claude-code, codebase]

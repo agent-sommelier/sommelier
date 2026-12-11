@@ -3,7 +3,7 @@ id: feat-sandbox-bash
 type: feature
 title: "Bash sandbox (/sandbox): OS-enforced file and network limits for shell commands"
 summary: "OS-level sandbox for Bash commands + children: read/write path limits, host allowlist via proxy; file tools, MCP and hooks stay outside."
-keywords_ko: [샌드박스, 격리실행, 네트워크제한, 파일접근제한, 공급망공격, 의존성공격, 시크릿보호, 비밀키]
+keywords: [sandbox, isolated execution, network restriction, file access limits, supply chain attack, dependency attack, protect secrets, secret keys, sandbox bash, restrict network, network allowlist, isolate commands, malicious package]
 tags:
   activity: [security, meta, coding]
   object: [claude-code]

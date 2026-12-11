@@ -3,7 +3,7 @@ id: feat-checkpointing-rewind
 type: feature
 title: "Checkpoints and /rewind"
 summary: "Every prompt checkpoints Claude's file edits; /rewind (Esc Esc) restores code, conversation or both, or summarizes from a point."
-keywords_ko: [체크포인트, 되돌리기, 리와인드, 실행취소, 복구, 언두]
+keywords: [checkpoint, rewind, undo, restore, revert changes, roll back, undo changes, undo edits, restore code, go back]
 tags:
   activity: [coding, debugging]
   object: [claude-code]

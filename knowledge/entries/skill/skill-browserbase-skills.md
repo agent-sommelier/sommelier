@@ -3,7 +3,7 @@ id: skill-browserbase-skills
 type: skill
 title: Browserbase skills (official)
 summary: "Vendor skills for cloud browsers: natural-language browse, fetch, search, and ui-test that adversarially tests a diff in a real browser."
-keywords_ko: [클라우드브라우저, 브라우저자동화, 웹스크래핑, UI테스트]
+keywords: [cloud browser, browser automation, web scraping, ui testing, browserbase, remote browser, ui test diff, adversarial ui test, headless cloud browser, hosted browsers, browserbase browsers, fetch pages]
 tags:
   activity: [automation, testing, research]
   object: [browser]

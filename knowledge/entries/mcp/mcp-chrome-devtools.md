@@ -3,7 +3,7 @@ id: mcp-chrome-devtools
 type: mcp
 title: Chrome DevTools MCP (Google)
 summary: "Official Google Chrome DevTools MCP: control/inspect live Chrome - performance traces, network, console, screenshots; --slim = fewer tools."
-keywords_ko: [크롬개발자도구, 디버깅, 성능분석, 크롬, 네트워크]
+keywords: [chrome devtools, debugging, performance profiling, chrome, network requests, devtools, performance trace, network tab, console logs, slow page, inspect page, debug frontend]
 tags:
   activity: [debugging, frontend, testing]
   object: [browser, web-ui]
@@ -44,4 +44,4 @@ file sizes and could not time the page. Verdict small; slightly less time and co
 
 ## Sources
 - https://github.com/ChromeDevTools/chrome-devtools-mcp (README telemetry flag, opened 2026-12-11)
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; 13-skill with/without A/B; [13:16]-[14:37])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; 13-skill with/without A/B; [13:16]-[14:37])

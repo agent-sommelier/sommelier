@@ -3,7 +3,7 @@ id: plugin-gstack
 type: plugin
 title: gstack (Garry Tan) - ship/QA harness
 summary: "Skills for shipping agent-written code: review, QA, destructive-command guard, PRs carrying their own evidence. Fast-growing, new."
-keywords_ko: [지스택, 배포, QA, 검증, 코드리뷰]
+keywords: [gstack, deploy, qa, verification, code review, garry tan, ship code, destructive command guard, pr evidence, garry tans, qa pass, ship with evidence]
 tags:
   activity: [code-review, testing, devops]
   object: [github, codebase]

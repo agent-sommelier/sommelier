@@ -345,18 +345,36 @@ def main_selftest(args):
         rc, out = _run([launcher, "eval"], env_nolog)
         ok("eval gate (main + held-out)", rc == 0, out[-600:])
 
+        # i18n hook (SCHEMA "Languages"): a personal language pack plus per-entry keywords in another script let a
+        # short request in that language hint its entry. Hangul is written as escapes: the repo itself stays English.
+        pl = tmp / "personal-i18n"
+        (pl / "i18n" / "ko").mkdir(parents=True)
+        (pl / "i18n" / "ko" / "lang.json").write_text(json.dumps({"suffixes": ["\ud574\uc918"]}), encoding="utf-8")
+        (pl / "taxonomy.yaml").write_text("entries:\n  strat-meeting-notes-action-items: {keywords: "
+                                          "[\ud68c\uc758\ub85d, \uc815\ub9ac]}\n", encoding="utf-8")
+        short = "\ud68c\uc758\ub85d \uc815\ub9ac\ud574\uc918"      # a 7-syllable request: "tidy up the meeting notes"
+        i18n_env = dict(env_nolog, ONTOLOGY_PERSONAL=str(pl), ONTOLOGY_NO_PERSONAL="")
+        rc, out = _run([launcher, "suggest"], i18n_env, stdin=json.dumps({"session_id": "selftest-i18n",
+                                                                          "prompt": short}))
+        ok("i18n: personal pack + keywords give a short Hangul request its hint", rc == 0
+           and "strat-meeting-notes-action-items" in out, out[-400:])
+        rc, out = _run([launcher, "suggest"], dict(env_nolog, ONTOLOGY_NO_PERSONAL="1"),
+                       stdin=json.dumps({"session_id": "selftest-i18n-2", "prompt": short}))
+        ok("i18n: without the personal layer the common layer has no Hangul words", rc == 0
+           and "strat-meeting-notes-action-items" not in out, out[-400:])
+
         # hook round trip: SessionStart logging, prompt hint with the build-request approach line, find self-logging,
         # PostToolUse touch on an entry read; all under the throwaway home
         sid = "selftest-0001"
         rc, out = _run([launcher, "session"], env, stdin=json.dumps({"session_id": sid, "source": "startup",
                                                                       "cwd": str(tmp)}))
         ok("hook: session", rc == 0, out)
-        prompt = "three.js 웹게임 만들고 직접 실행해서 화면 확인하면서 고쳐줘"
+        prompt = "build a three.js web game, run it yourself and fix it while checking the screen"
         rc, out = _run([launcher, "suggest"], env, stdin=json.dumps({"session_id": sid, "prompt": prompt,
                                                                       "cwd": str(tmp)}))
         ok("hook: suggest prints a hint and the approach line", rc == 0 and "ONTOLOGY HINT" in out
            and "strat-task-start-playbook" in out, out[-500:])
-        rc, out = _run([launcher, "find", "블렌더", "3D", "장면", "blender"], dict(env, CLAUDE_CODE_SESSION_ID=sid))
+        rc, out = _run([launcher, "find", "blender", "3D", "scene"], dict(env, CLAUDE_CODE_SESSION_ID=sid))
         ok("find", rc == 0 and " -> " in out, out[-300:])
         entry = Path(ROOT, "entries", "strategy", "strat-task-start-playbook.md")
         rc, out = _run([launcher, "touch"], env, stdin=json.dumps({"session_id": sid, "tool_name": "Read",
@@ -383,10 +401,10 @@ def main_selftest(args):
         (yh / ".claude" / "ontology-usage" / logname).write_text(
             "".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
         rc, out = _run([launcher, "doctor"], dict(env_nolog, ONTOLOGY_HOME=str(yh)))
-        young = [ln for ln in out.splitlines() if "세션" in ln and ("부족" in ln or "조회" in ln)]
-        ok("doctor: young install -> [참고] not enough data", rc == 0 and any(
-            ln.startswith("[참고] 아직 데이터가 부족합니다") for ln in young)
-           and not any(ln.startswith("[주의]") and "조회" in ln for ln in out.splitlines()), "\n".join(young))
+        young = [ln for ln in out.splitlines() if "session" in ln and ("not enough" in ln or "lookup" in ln)]
+        ok("doctor: young install -> [NOTE] not enough data", rc == 0 and any(
+            ln.startswith("[NOTE] not enough data yet") for ln in young)
+           and not any(ln.startswith("[WARN]") and "lookup" in ln for ln in out.splitlines()), "\n".join(young))
         # ... and an old log from before self-logging began does not count against the window
         oh = tmp / "older"
         (oh / ".claude" / "ontology-state").mkdir(parents=True)
@@ -396,8 +414,8 @@ def main_selftest(args):
         (oh / ".claude" / "ontology-usage" / logname).write_text(
             "".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
         rc, out = _run([launcher, "doctor"], dict(env_nolog, ONTOLOGY_HOME=str(oh)))
-        ok("doctor: sessions before telemetry_since are not counted", "아직 데이터가 부족합니다 (0일, 세션 0개)" in out,
-           "\n".join(ln for ln in out.splitlines() if "세션" in ln))
+        ok("doctor: sessions before telemetry_since are not counted", "not enough data yet (0 days, 0 sessions)" in out,
+           "\n".join(ln for ln in out.splitlines() if "session" in ln))
 
         # export-common: copies the common layer, regenerates INDEX/CORE without personal data, leak scan passes
         dest = tmp / "export"

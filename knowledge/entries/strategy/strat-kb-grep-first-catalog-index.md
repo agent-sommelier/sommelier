@@ -3,7 +3,7 @@ id: strat-kb-grep-first-catalog-index
 type: strategy
 title: Grep-first catalog index instead of a vector DB
 summary: "For agent KBs under ~1-2k notes, keep a generated one-line-per-note catalog and let the agent grep it; add BM25 before embeddings."
-keywords_ko: [지식베이스, 인덱스, 검색, 그렙, 벡터DB, 임베딩, 카탈로그]
+keywords: [knowledge base, index, keyword search, grep, vector db, embeddings, catalog, catalog index, grep index, bm25, no vector db, note catalog, keyword index]
 tags:
   activity: [ai-engineering, meta]
   object: [knowledge-base, claude-code]
@@ -36,7 +36,7 @@ the entry point, like Karpathy's `index.md` or an `llms.txt` file list. Claude C
 - strat-kb-llm-maintained-wiki: same retrieval idea plus an LLM that ingests, cross-links and lints pages.
 
 ## Notes
-- Teach the exact grep call: regex alternation (`design|디자인|landing`), case-insensitive, with a result cap.
+- Teach the exact grep call: regex alternation (`design|<Korean term>|landing`), case-insensitive, with a result cap.
   A space-separated pattern is matched literally and silently returns nothing.
 - Keep lines short (<=300 chars) and do not expand ubiquitous tags into every line, or every grep matches all.
 - Results inlined in the conversation beat results written to files (arXiv 2605.15184).

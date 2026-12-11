@@ -3,7 +3,7 @@ id: plugin-pr-review-toolkit
 type: plugin
 title: pr-review-toolkit and code-review (Anthropic official)
 summary: "Official PR review plugins: specialist agents for comments, tests, error handling, types, simplify; code-review posts multi-agent reviews"
-keywords_ko: [코드리뷰, PR리뷰, 풀리퀘스트, 리뷰에이전트]
+keywords: [code review, pr review, pull request, review agent, pr-review-toolkit, pr review agents, error handling review, type design review, multi-agent review, silent failures, github pr]
 tags:
   activity: [code-review, testing]
   object: [github, codebase]

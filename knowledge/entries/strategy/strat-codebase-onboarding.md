@@ -3,7 +3,7 @@ id: strat-codebase-onboarding
 type: strategy
 title: "Understand an unfamiliar or legacy codebase fast"
 summary: "Official recipe: overview prompt, then narrow; Explore subagents per area; /init a CLAUDE.md map; LSP plugin or Serena for symbols."
-keywords_ko: [코드베이스, 온보딩, 레거시, 구조파악, 코드이해, 저장소분석, 레포, 전체구조]
+keywords: [codebase, onboarding, legacy code, understand structure, understand code, repo analysis, repo, overall structure, understand codebase, unfamiliar codebase, new repo, explain this repo, codebase overview, how this works]
 tags:
   activity: [architecture, coding, research]
   object: [codebase]

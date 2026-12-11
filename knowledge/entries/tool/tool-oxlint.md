@@ -3,7 +3,7 @@ id: tool-oxlint
 type: tool
 title: Oxlint - fast Rust linter for JS/TS (encode agent mistakes as rules)
 summary: "Rust JS/TS linter (~890 rules, claims 50-100x faster than ESLint); cheap enough to run per edit so agents self-correct against strict rules."
-keywords_ko: [린터, 옥스린트, 타입스크립트린트, 자바스크립트린트, 정적분석, 린트규칙, 에이전트패턴금지, ESLint대체]
+keywords: [linter, oxlint, typescript lint, javascript lint, static analysis, lint rules, ban agent patterns, eslint alternative, eslint, fast linter]
 tags:
   activity: [coding, code-review, frontend]
   object: [codebase]

@@ -3,7 +3,7 @@ id: skill-anthropic-frontend-design
 type: skill
 title: frontend-design (Anthropic official)
 summary: "Official short skill pushing distinctive, non-generic UI: commit to an aesthetic direction, typography, motion, avoid AI-slop defaults."
-keywords_ko: [프론트엔드디자인, 디자인, 웹디자인, UI, 랜딩페이지]
+keywords: [frontend design, web design, ui design, landing page, website design, distinctive ui, beautiful website, typography]
 tags:
   activity: [design, frontend]
   object: [web-ui]
@@ -44,4 +44,4 @@ gone; still identical repeated cards and 0 real photos). Sets fonts/colours firs
 
 ## Sources
 - https://github.com/anthropics/skills ; https://skills.sh/
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; 13-skill with/without A/B; [11:09]-[12:00], [12:41]-[12:56])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; 13-skill with/without A/B; [11:09]-[12:00], [12:41]-[12:56])

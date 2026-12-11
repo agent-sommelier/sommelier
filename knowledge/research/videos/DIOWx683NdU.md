@@ -1,4 +1,4 @@
-# 클로드·코덱스·제미나이 한 팀으로 굴리는 법 (feat. T3 Code) — 허드 AI (2026-12-08, 13:31, 59,790 views) — https://www.youtube.com/watch?v=DIOWx683NdU
+# "How to run Claude, Codex and Gemini as one team (feat. T3 Code)" (Korean video) — Heodeu AI (2026-12-08, 13:31, 59,790 views) — https://www.youtube.com/watch?v=DIOWx683NdU
 Trust: practitioner (Korean creator who pays for ChatGPT, Gemini and Claude; real working screens; uploaded Korean
 captions). Signal 3/5: five concrete orchestration patterns with real prompts and one skill shown. Model preferences
 are subjective; no measurements beyond "faster, more tokens". Prompts and the skill's full text are on
@@ -19,7 +19,7 @@ Compared tools: **Herdr**, **Orca**.
   connection free for up to 3 hosts. tool-orca lists t3code (about 96k stars) only as a similar-niche note.
   Evidence: [02:58]-[04:09], f_00005-f_00009, f_00034. Confidence: high (on screen); stars and remote-host claim unverified.
   Proposed entry: id=tool-t3-code, status watch, tags a:coding a:meta o:claude-code t:subagent t:model-selection,
-  keywords_ko [T3코드, 티쓰리코드, 멀티에이전트, 코덱스, 제미나이, 안티그래비티, 컨트롤플레인, 남은사용량],
+  keywords_ko [T3 Code, T-three Code, multi-agent, Codex, Gemini, Antigravity, control plane, remaining usage],
   summary "Free MIT app running Claude Code, Codex, Antigravity (and more) in one thread UI; switch models mid-thread,
   cross-provider subagents, per-provider usage meter."
 
@@ -27,7 +27,7 @@ Compared tools: **Herdr**, **Orca**.
   What: Orchestration means one AI calling another inside one workflow, not you hopping between chat windows. Patterns:
   1. **Good-listener lead, strong-executor worker**: the lead (Gemini Neon) understands intent well and writes the brief;
      the worker (GPT-6.2-Astra subagent) is strong but literal and frustrating to talk to directly. Prompt ends "...
-     GPT-6.2-Astra한테 구현 맡겨 줘". The lead summarises the result, so you don't open the subagent. Seen: the worker
+     hand the implementation to GPT-6.2-Astra". The lead summarises the result, so you don't open the subagent. Seen: the worker
      added features not asked for [04:13]-[05:52], f_00010-f_00014.
   2. **Meta-prompting handoff**: "Don't create the threads yet, write the prompts first", then spawn new threads with
      different models. The X post went to GPT 6.2 Sol Extra High, the Shorts script to Opus 5.5 High, prompts carried
@@ -46,8 +46,8 @@ Compared tools: **Herdr**, **Orca**.
   handing off context that doesn't need it burns tokens fast [12:20]-[12:46].
   Evidence: as cited. Confidence: med (no measurements)
   Proposed entry: id=strat-multi-vendor-orchestration, tags a:coding a:meta a:planning o:claude-code t:subagent
-  t:model-selection t:prompting, keywords_ko [오케스트레이션, 멀티모델, 클로드코덱스제미나이, 모델분업, 남는토큰,
-  교차검수, 메타프롬프팅, 위임], summary "Lead model briefs other vendors' models: implement, meta-prompt handoff,
+  t:model-selection t:prompting, keywords_ko [orchestration, multi-model, Claude Codex Gemini, model division of labor, leftover tokens,
+  cross-review, meta-prompting, delegation], summary "Lead model briefs other vendors' models: implement, meta-prompt handoff,
   cross-model parallel review, file-split parallel work, delegation skills; use for strengths and idle quota."
 
 - [NEW] skill — codex-research (author's own; text at hyunseob.me/orchestration)
@@ -68,7 +68,7 @@ Compared tools: **Herdr**, **Orca**.
   tokens are wasted.
   Evidence: [09:24]-[11:08], f_00029-f_00034. Confidence: high (skill text on screen)
   Proposed entry: id=skill-codex-research, status watch, tags a:research a:meta o:claude-code t:skill t:subagent
-  t:context-management t:model-selection, keywords_ko [코덱스리서치, 리서치위임, 자료조사위임, 컨텍스트격리, 교차벤더],
+  t:context-management t:model-selection, keywords_ko [Codex research, research delegation, delegated fact-finding, context isolation, cross-vendor],
   summary "Routing skill: deep research always goes to an isolated Codex (latest Sol, ultra) agent; rules per receiving
   agent, no hardcoded model IDs, no silent fallback."
 
@@ -85,7 +85,7 @@ Compared tools: **Herdr**, **Orca**.
   (persona-based), which fits only when its artefacts carry the context.
   Evidence: [11:15]-[12:18]. Confidence: med (opinion; earlier video youtu.be/O_hDTzkByG0)
   Proposed entry: id=anti-roleplay-agent-org-chart (or fold into strat-anthropic-agent-and-tool-design Notes), tags
-  a:meta a:planning t:subagent, keywords_ko [역할놀이, 멀티에이전트, CEO에이전트, 회사구조, 페이퍼클립],
+  a:meta a:planning t:subagent, keywords_ko [role-play, multi-agent, CEO agent, company structure, Paperclip],
   summary "Don't split one job's stages into CEO/CTO-style role agents; context leaks at each hand-off. Split by model
   strength or truly independent tasks."
 
@@ -114,5 +114,5 @@ Compared tools: **Herdr**, **Orca**.
 - Copy-pasting AI-written prompts between chat windows is superseded by in-app thread handoff (T3 Code `@` threads).
 
 ## Notable quotes (<=15 words each, at most 2)
-- "말귀를 잘 알아듣는 모델이 ... 일을 잘하는 모델한테 일을 대신 맡긴다" [12:02]
-- "굳이 꼭 쪼갤 필요 없는 거를 ... 쪼개서 쓰면 토큰이 빨리 닳을 수밖에 없거든요" [12:27]
+- "the model that understands you well ... hands the work to the model that works well" [12:02]
+- "if you split things that don't need splitting ... tokens will inevitably burn fast" [12:27]

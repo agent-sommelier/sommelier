@@ -3,7 +3,7 @@ id: skill-humanlayer-show-me
 type: skill
 title: HumanLayer show-me and visual-pr skills (visual code explanations, visual PR outlines)
 summary: "/show-me explains current code topic via call trees, pseudocode, file trees or small HTML artifact; /visual-pr writes a visual PR outline"
-keywords_ko: [코드설명, 시각적설명, 콜트리, 다이어그램, 코드이해, 쇼미, PR설명, 시각적PR]
+keywords: [explain code, visual explanation, call tree, diagram, understand code, show me, pr description, visual pr, explain this code, pseudocode, code walkthrough]
 tags:
   activity: [coding, code-review, writing]
   object: [codebase, github, diagram]

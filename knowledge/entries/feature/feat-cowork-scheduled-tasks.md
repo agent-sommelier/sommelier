@@ -3,7 +3,7 @@ id: feat-cowork-scheduled-tasks
 type: feature
 title: Cowork on web/mobile and scheduled tasks that run with your devices off
 summary: "Cowork on web, desktop and phone (Jul 2026, Max first); scheduled tasks run in cloud with devices off, notify phone when done or blocked."
-keywords_ko: [코워크, 예약작업, 맡기기, 매주반복, 폰알림, 컴퓨터꺼져도, 장부정리, 반복업무]
+keywords: [cowork, scheduled task, delegate work, weekly recurring, phone notification, computer off, bookkeeping, recurring work, cowork mobile, cowork on web, devices off]
 tags:
   activity: [automation, data-analysis]
   object: [claude-app, mobile-app]
@@ -37,5 +37,5 @@ Example: every Monday 08:30 - unanswered Gmail inquiries of the last 7 days + th
 ## Sources
 - https://claude.com/changelog/cowork-on-web-and-mobile
 - https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; map zone 4 [04:27]-[05:22])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; map zone 4 [04:27]-[05:22])
 - https://www.youtube.com/watch?v=Z2alL7ve3bg (Greenkokki AI, 2026-11-14; Scheduled walkthrough [20:47]-[22:08])

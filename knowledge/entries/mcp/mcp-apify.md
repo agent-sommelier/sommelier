@@ -3,7 +3,7 @@ id: mcp-apify
 type: mcp
 title: Apify MCP - thousands of ready-made scrapers
 summary: "Official Apify MCP: run Apify Store Actors (Instagram, TikTok, YouTube, Google Maps scrapers, crawlers) from Claude; pay per use."
-keywords_ko: [아피파이, 스크래핑, 인스타크롤링, 데이터수집, 액터]
+keywords: [apify, scraping, instagram crawling, data collection, apify actor, ready-made scraper, instagram scraper, tiktok scraper, google maps scraper, scrape reviews]
 tags:
   activity: [research, sns-management, data-analysis]
   object: [web-data, instagram, youtube]

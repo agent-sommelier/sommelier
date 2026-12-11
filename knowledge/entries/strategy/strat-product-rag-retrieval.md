@@ -3,7 +3,7 @@ id: strat-product-rag-retrieval
 type: strategy
 title: Retrieval (RAG) for a Claude-powered product
 summary: "Product docs RAG: hybrid BM25 + embeddings, contextual chunks, rerank, pass results as search_result blocks for citations; eval it."
-keywords_ko: [RAG, 검색증강, 임베딩, 벡터DB, 문서검색, 사내문서, 챗봇, 리랭킹]
+keywords: [rag, retrieval augmented, embeddings, vector db, document search, internal docs, chatbot, reranking, retrieval augmented generation, vector database, hybrid search, internal docs chatbot]
 tags:
   activity: [ai-engineering, architecture]
   object: [claude-api, database]

@@ -3,7 +3,7 @@ id: src-claude-youtube-official
 type: source
 title: "Official Claude YouTube channel and Anthropic conference talks (monthly recaps, explainers)"
 summary: "Anthropic's own videos: monthly 'Everything new in Claude', feature explainers (Code Review, model choice) and staff talks at AI Engineer."
-keywords_ko: [유튜브, 클로드채널, 공식영상, 월간업데이트, 앤트로픽, 신기능, 발표]
+keywords: [youtube, claude channel, official videos, monthly update, anthropic, new features, announcement, claude youtube channel, everything new, monthly recap, anthropic talks, feature explainer]
 tags:
   activity: [meta, research]
   object: [youtube, claude-code]

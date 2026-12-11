@@ -3,7 +3,7 @@ id: tool-graphify
 type: tool
 title: Graphify - local knowledge graph of a codebase for coding agents
 summary: "Local AST knowledge graph of code, SQL, configs, docs; Claude queries it via /graphify or MCP instead of opening file after file."
-keywords_ko: [그래피파이, 코드지도, 지식그래프, 코드베이스맵, 코드베이스, 대형프로젝트, 파일탐색, 토큰절약]
+keywords: [graphify, code map, knowledge graph, codebase map, codebase, large project, file exploration, save tokens, code knowledge graph, ast graph, codebase graph, query graph, index code, file after file]
 tags:
   activity: [coding, research, architecture]
   object: [codebase, knowledge-base]

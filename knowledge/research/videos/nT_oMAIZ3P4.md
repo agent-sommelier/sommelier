@@ -55,7 +55,7 @@ section shown at [01:50], extra/nT/t115.jpg) + the settings docs deny example ([
   bootstrap prompt exists. Add as "Bootstrap prompt" to strat-human-gate-irreversible-actions (or
   strat-permission-allowlist-sandbox-yolo).
   Evidence: [06:32-06:43] extra/nT/t395.jpg  Confidence: high (prompt on screen; creator-authored, Anthropic-derived logic)
-  Proposed entry: (update) keywords_ko add 신뢰계층, 권한인터뷰, 되돌릴수있나
+  Proposed entry: (update) keywords_ko add trust tiers, permission interview, is it reversible
 
 - [KNOWN strat-spec-prompt-priorities-done-condition / strat-writer-reviewer-simplify-pass] strategy — Done-definition + per-task check + show output + separate reviewer agent (prompt template)
   What: Example prompt on screen: "make the Orchard Lane client report for november - what done looks like for this task is:

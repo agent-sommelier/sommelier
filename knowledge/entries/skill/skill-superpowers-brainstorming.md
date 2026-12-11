@@ -3,7 +3,7 @@ id: skill-superpowers-brainstorming
 type: skill
 title: brainstorming + writing-plans (obra/superpowers)
 summary: "Auto-triggered Socratic design session before any new work, saved as a design doc, then a bite-sized implementation plan."
-keywords_ko: [브레인스토밍, 설계, 계획수립, 기획, 슈퍼파워]
+keywords: [brainstorming, architecture planning, write a plan, planning, superpowers, brainstorm, design doc, writing-plans, socratic, bite-sized plan]
 tags:
   activity: [planning, architecture]
   object: [codebase]

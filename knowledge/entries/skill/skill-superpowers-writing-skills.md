@@ -3,7 +3,7 @@ id: skill-superpowers-writing-skills
 type: skill
 title: writing-skills (obra/superpowers)
 summary: "Superpowers meta-skill that writes new skills test-first: baseline failure with a subagent, write skill, re-test, close loopholes."
-keywords_ko: [스킬만들기, 스킬작성, 슈퍼파워]
+keywords: [write a skill, make a skill, skill writing, superpowers, writing-skills, test-first skill, skill tdd, harden skill, close loopholes, superpowers skill, subagent baseline, skill test first, baseline test]
 tags:
   activity: [meta]
   object: [claude-code]

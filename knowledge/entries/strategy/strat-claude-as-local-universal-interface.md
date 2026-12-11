@@ -3,7 +3,7 @@ id: strat-claude-as-local-universal-interface
 type: strategy
 title: Claude Code as a universal interface to your computer and personal tools
 summary: "Use Claude Code for local chores - ffmpeg edits, Whisper transcripts, CSV analysis, disk cleanup - and to build small personal CLIs."
-keywords_ko: [컴퓨터작업, 파일정리, 개인도구, 영상편집, CSV분석, PC자동화]
+keywords: [computer tasks, file cleanup, personal tools, video editing, csv analysis, pc automation, local chores, disk cleanup, clean up downloads, personal cli, convert files, rename photos, computer chores, not just coding]
 tags:
   activity: [automation, data-analysis, document-processing]
   object: [claude-code]

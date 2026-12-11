@@ -3,7 +3,7 @@ id: strat-layout-contract-file-ownership
 type: strategy
 title: Layout contract file plus one-file-per-subagent ownership
 summary: Main agent writes one layout/spec contract and blocks out the whole; each subagent edits only its own file and reads numbers from it.
-keywords_ko: [서브에이전트분업, 레이아웃파일, 파일소유, 병렬작업, 에이전트여러개, 서브에이전트여러개, 매니저에이전트, 미리보기렌더]
+keywords: [subagent division, layout file, file ownership, parallel work, multiple agents, multiple subagents, manager agent, preview render, layout contract, file per subagent, subagents conflict, spec contract, parallel subagents editing]
 tags:
   activity: [architecture, creative-coding, coding]
   object: [codebase]
@@ -57,6 +57,6 @@ Also seen: Fable 5.2 directing Opus 5.5 subagents with shared files marked do-no
 
 ## Sources
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #42 full diagram and rules, #27, #14, #18, #23)
-- https://youtu.be/5xOdW1uoqLg (사장님은 말만 합니다, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
+- https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #42 [03:29], template 1-2 [04:30], #27 [10:46], #14 [15:57]-[16:05], template 4-1 [17:45])
 - https://addyosmani.com/blog/claude-code-agent-teams/ (assign each worker its own set of files)

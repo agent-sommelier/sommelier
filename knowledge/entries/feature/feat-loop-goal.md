@@ -3,7 +3,7 @@ id: feat-loop-goal
 type: feature
 title: "/loop (in-session recurring prompts) and /goal (work until condition met)"
 summary: "/loop 5m <prompt> repeats in the open session (cron tools, 1-min min); /goal <condition> keeps Claude working until an evaluator says done."
-keywords_ko: [루프, 반복실행, 폴링, 목표, 완료조건, 계속작업, 자동반복]
+keywords: [loop, repeat prompt, polling, goal, done condition, keep working, auto repeat, every few minutes, keep checking, keep working until, until condition met]
 tags:
   activity: [automation, coding]
   object: [claude-code]

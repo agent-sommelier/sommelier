@@ -3,7 +3,7 @@ id: tool-gsd-core
 type: tool
 title: GSD Core (Get Shit Done, moved to open-gsd)
 summary: "Meta-prompting and context-engineering workflow (phases, plans, fresh-context subagents); original gsd-build repo archived, now open-gsd."
-keywords_ko: [GSD, 겟싯던, 컨텍스트엔지니어링, 스펙주도, 단계별개발]
+keywords: [gsd, get shit done, context engineering, spec-driven, phased development, open-gsd, meta prompting, meta prompting framework, fresh context subagents, phases]
 tags:
   activity: [planning, coding]
   object: [codebase]

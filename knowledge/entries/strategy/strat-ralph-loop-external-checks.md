@@ -3,7 +3,7 @@ id: strat-ralph-loop-external-checks
 type: strategy
 title: Ralph loop - rerun a fixed prompt until external checks pass
 summary: Feed the same PROMPT.md to Claude in a loop until tests/linters pass; good for mechanical migrations and costly otherwise.
-keywords_ko: [랄프루프, 반복실행, 자율루프, 장시간실행, 자동반복, 밤새, 통과할때까지, 끝날때까지]
+keywords: [ralph loop, repeat execution, autonomous loop, long run, auto repeat, overnight, until tests pass, until done, rerun until green, loop until green, mechanical migration, overnight run, prompt.md loop, tests pass]
 tags:
   activity: [automation, coding]
   object: [codebase]

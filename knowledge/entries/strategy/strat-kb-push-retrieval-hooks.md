@@ -3,7 +3,7 @@ id: strat-kb-push-retrieval-hooks
 type: strategy
 title: Push knowledge into sessions with hooks instead of relying on recall
 summary: "Instructions to consult a KB are followed only most of the time; a UserPromptSubmit hook injecting top matches makes lookup deterministic."
-keywords_ko: [검색훅, 자동주입, 프롬프트훅, 지침무시, 강제, 세션시작]
+keywords: [retrieval hook, auto inject, prompt hook, ignored instructions, enforce, session start, userpromptsubmit, inject context, ignores instructions, knowledge injection]
 tags:
   activity: [ai-engineering, meta]
   object: [knowledge-base, claude-code]
@@ -39,7 +39,7 @@ run by the harness every time. Two cheap patterns:
 
 ## Notes
 - Prefer `command` hooks (deterministic) over `prompt`/`agent` hooks (another model decides).
-- Match KB terms as substrings of the prompt (term-in-prompt), which tolerates Korean particles (디자인을).
+- Match KB terms as substrings of the prompt (term-in-prompt), which tolerates Korean particles attached to a noun.
 - Dedupe per session (remember already-shown ids in a temp file keyed by session_id).
 - CLAUDE.md imports outside the working dir are skipped in Cowork desktop sessions; a SessionStart hook is a backup.
 

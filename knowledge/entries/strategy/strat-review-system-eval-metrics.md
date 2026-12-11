@@ -3,7 +3,7 @@ id: strat-review-system-eval-metrics
 type: strategy
 title: "Tune an AI code reviewer with three numbers: incident-bug recall, action rate, rounds-to-pass"
 summary: "Measure AI review by recall on past incident bugs, share of findings acted on, review rounds until pass; change one thing at a time."
-keywords_ko: [리뷰평가, 리뷰품질, 리뷰봇, 리뷰봇튜닝, 오탐, 인시던트, 리뷰라운드, 코드리뷰]
+keywords: [review evaluation, review quality, review bot, tune review bot, false positives, incident, review rounds, code review, ai reviewer, tune reviewer, incident recall, code reviewer, reviewer good, evaluate reviewer]
 tags:
   activity: [code-review, testing, ai-engineering]
   object: [codebase, github]

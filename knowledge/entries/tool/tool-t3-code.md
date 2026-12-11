@@ -3,7 +3,7 @@ id: tool-t3-code
 type: tool
 title: T3 Code (pingdotgg) - one thread UI for Claude Code, Codex and more
 summary: "Free MIT app: Claude Code, Codex, Antigravity+ in one thread UI; switch model mid-thread, cross-provider subagents, per-provider usage."
-keywords_ko: [T3코드, 티쓰리코드, 멀티에이전트, 코덱스, 제미나이, T3 코드, 남은사용량, 멀티모델]
+keywords: [t3 code, multi-agent, codex, gemini, remaining usage, multi-model, multi-agent ui, one thread, switch model mid-thread, multi-provider, same thread, switch providers, single ui, claude code and codex]
 tags:
   activity: [coding, meta]
   object: [claude-code, usage-cost]
@@ -38,4 +38,4 @@ Google Antigravity; it uses your own subscriptions.
 
 ## Sources
 - https://github.com/pingdotgg/t3code (checked 2026-12-11)
-- https://www.youtube.com/watch?v=DIOWx683NdU (허드 AI, 2026-12-08; [02:58]-[04:09], comparison [10:10]-[11:06]; detail in research/videos/DIOWx683NdU.md)
+- https://www.youtube.com/watch?v=DIOWx683NdU (Heodeu AI, 2026-12-08; [02:58]-[04:09], comparison [10:10]-[11:06]; detail in research/videos/DIOWx683NdU.md)

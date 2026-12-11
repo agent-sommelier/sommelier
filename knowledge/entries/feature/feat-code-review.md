@@ -3,7 +3,7 @@ id: feat-code-review
 type: feature
 title: "Code review: /code-review, ultrareview and GitHub Code Review"
 summary: "/code-review [low..max] reviews diff/PR locally; /code-review ultra = verified multi-agent cloud review; Team/Ent GitHub app reviews PRs."
-keywords_ko: [코드리뷰, 리뷰, 울트라리뷰, PR리뷰, 버그찾기, 풀리퀘스트검토, 클로드십, 리뷰설정]
+keywords: [code review, ultrareview, pr review, find bugs, pull request review, review settings, claude ship, review my pr, review diff, review before merge, github code review, cloud review, multi agent review, deep review]
 tags:
   activity: [code-review, testing, security]
   object: [github, codebase, claude-code]
@@ -46,7 +46,7 @@ last_verified: 2026-12-11
 - `/rewind` doesn't undo background `--fix` edits; use git.
 - Stop Claude auto-starting reviews: `skillOverrides: {"code-review": "user-invocable-only"}`.
 - Before deploying a site, also run `/security-review` and ask Claude to try reading another user's data in your own
-  app (practitioner tip "올리기 전, 클로드에게 뚫어 보게", https://youtu.be/FXmf7Du3564 [06:27]).
+  app (practitioner tip "before you upload it, have Claude try to break in", https://youtu.be/FXmf7Du3564 [06:27]).
 
 ## vs alternatives
 - feat-ship-steward: wraps commit/push/PR + review + CI watch. feat-dynamic-workflows: custom audit fan-outs.

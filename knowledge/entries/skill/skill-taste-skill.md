@@ -3,7 +3,7 @@ id: skill-taste-skill
 type: skill
 title: Taste Skill (Leonxlnx) anti-slop art direction
 summary: "Gives coding agents taste: art direction, reference images and a browser screenshot loop to escape generic AI-looking frontends."
-keywords_ko: [디자인감각, 아트디렉션, 프론트엔드, 랜딩페이지, 디자인]
+keywords: [design taste, art direction, frontend, landing page, anti-slop, taste skill, reference images, generic frontend, premium look, visual iteration]
 tags:
   activity: [design, frontend]
   object: [web-ui]
@@ -43,5 +43,5 @@ inspected the page in a browser 3 times. Slowest and costliest: 3.1x time, 6x co
 
 ## Sources
 - https://github.com/Leonxlnx/taste-skill ; https://www.shareuhack.com/en/tools/claude-skills-ranking
-- https://youtu.be/fuNsKrTZTEQ (사장님은 말만 합니다, 2026-11-25; 13-skill with/without A/B; [12:01]-[12:20], [13:07])
+- https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; 13-skill with/without A/B; [12:01]-[12:20], [13:07])
 - https://www.youtube.com/watch?v=-bv2xKQzZio (AI LABS, 2026-11-12; author + Cook [00:00]-[00:20], [12:53]; detail in research/videos/-bv2xKQzZio.md)

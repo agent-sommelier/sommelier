@@ -3,7 +3,7 @@ id: tool-app-deploy-platforms
 type: tool
 title: "Deploying apps with a backend: Vercel, Cloudflare Workers, Fly.io/Render, Docker, dev containers"
 summary: "Full-stack hosts for Claude: Vercel (Next.js, MCP), Cloudflare Workers + D1, Fly.io/Render via Dockerfile; dev containers for local runs."
-keywords_ko: [배포, 서버배포, 백엔드배포, 도커, 클라우드플레어, 버셀, 호스팅, 서버]
+keywords: [deploy, server deploy, backend deploy, docker, cloudflare, vercel, hosting, deploy app, backend hosting, cloudflare workers, fly.io, render.com]
 tags:
   activity: [devops, backend]
   object: [web-ui, database, github]

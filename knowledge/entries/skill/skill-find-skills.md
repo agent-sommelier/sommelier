@@ -3,7 +3,7 @@ id: skill-find-skills
 type: skill
 title: find-skills (Vercel Labs)
 summary: "Meta-skill that searches the skills.sh ecosystem via npx skills find/add when the user asks for a capability."
-keywords_ko: [스킬찾기, 스킬검색, 스킬설치, 스킬추천]
+keywords: [find skills, search skills, install skills, recommend skills, find a skill, skill search, skill for this, install a skill, find-skills, is there a skill, any skill for, skill exists]
 tags:
   activity: [meta]
   object: [claude-code]

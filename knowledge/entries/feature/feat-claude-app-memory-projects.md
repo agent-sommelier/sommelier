@@ -3,7 +3,7 @@ id: feat-claude-app-memory-projects
 type: feature
 title: "claude.ai memory by topic and Projects as one conversation"
 summary: "claude.ai Settings > Memory: edit/delete memory by topic, sensitive topics opt-in (Aug 2026); redesigned Projects run sub-threads (beta)."
-keywords_ko: [메모리설정, 기억관리, 주제별기억, 민감주제, 프로젝트, 클로드앱메모리, 기억삭제]
+keywords: [memory settings, manage memory, memory by topic, sensitive topics, project, claude app memory, delete memory, claude.ai memory, forget this, project threads, claude.ai projects, sub threads, projects redesign]
 tags:
   activity: [meta]
   object: [claude-app]
@@ -33,4 +33,4 @@ last_verified: 2026-12-11
 ## Sources
 - https://claude.com/resources/articles/claudes-memory-works-everywhere-and-you-decide-whats-in-it
 - https://claude.com/resources/articles/projects-redesigned
-- https://youtu.be/FXmf7Du3564 (혼잡스, 2026-11-20; map zone 1 [01:39]-[02:08])
+- https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20; map zone 1 [01:39]-[02:08])
