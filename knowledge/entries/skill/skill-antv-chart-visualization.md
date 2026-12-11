@@ -24,7 +24,7 @@ antv-x6-editor, icon-retrieval.
 - skill-k-dense-scientific-skills (matplotlib/seaborn/plotly): Python static/interactive charts; prefer in notebooks.
 - skill-visual-explainer: HTML explainer pages with tables/diagrams.
 - Claude apps' built-in `dataviz` skill / artifacts cover simple charts without install.
-- skill-anthropic-dataviz: official chart-design skill already installed on the user's machine; use it first, AntV only for its specific renderers.
+- skill-anthropic-dataviz: official chart-design skill, often already available (check the skill listing); use it first, AntV only for its specific renderers.
 
 ## Notes
 `watch`: vendor-official, active, small adoption; some docs Chinese-first. Some chart skills call AntV's rendering service.

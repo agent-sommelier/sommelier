@@ -17,7 +17,7 @@ signals: {official: yes}
 last_verified: 2026-12-11
 ---
 ## What
-`anthropic-skills:morning`, shipped with the Claude desktop app (installed on the user's machine as of 2026-12-11).
+`anthropic-skills:morning`, shipped with the Claude desktop app.
 Run it with `/morning` or "show my morning brief": it gathers today's items from connected sources (calendar, mail)
 and renders a styled HTML artifact; it can also set itself up as a recurring weekday task.
 

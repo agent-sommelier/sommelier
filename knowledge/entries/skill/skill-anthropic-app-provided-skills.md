@@ -16,7 +16,7 @@ signals: {official: yes}
 last_verified: 2026-12-11
 ---
 ## What
-Skills the Claude desktop app ships under `anthropic-skills:` (installed on the user's machine as of 2026-12-11):
+Skills the Claude desktop app ships under `anthropic-skills:`:
 - consolidate-memory: reflective pass over memory files - merge duplicates, fix stale facts, prune the index.
 - import-memory: import a memory export from another assistant, additively, content treated as data.
 - built-in-browser: read before using the in-app browser pane (`mcp__Claude_Browser__*`): sign-ins, tabs, preview_start.

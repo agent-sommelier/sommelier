@@ -16,8 +16,8 @@ signals: {official: no}
 last_verified: 2026-12-11
 ---
 ## What
-`yt_watch.py <URL>`: yt-dlp download, transcript from uploaded captions or faster-whisper (large-v3 on the local
-RTX 4070 Ti), ffmpeg scene detection -> frames + 3x3 contact sheets, and an `index.md` timeline interleaving
+`yt_watch.py <URL>`: yt-dlp download, transcript from uploaded captions or faster-whisper (large-v3 on a local
+GPU if available), ffmpeg scene detection -> frames + 3x3 contact sheets, and an `index.md` timeline interleaving
 transcript lines with frame markers. Handles live streams from start to now (`--live-record` fallback).
 
 ## Local status

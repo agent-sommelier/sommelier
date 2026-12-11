@@ -18,7 +18,7 @@ last_verified: 2026-12-11
 ## What
 `anthropic-skills:google-workspace`: guidance for the Google Drive/Docs/Sheets/Slides connectors when a task makes,
 edits, formats, copies, renames, moves or trashes a Google file, including a docs.google.com link with a one-line fix.
-Needs the Google Drive connector authorized in Claude. Installed on the user's machine as of 2026-12-11.
+Needs the Google Drive connector authorized in Claude.
 
 ## When to use / not
 - Use: the deliverable must live in the user's Google Drive.

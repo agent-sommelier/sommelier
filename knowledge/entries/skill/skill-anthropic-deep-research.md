@@ -21,7 +21,7 @@ last_verified: 2026-12-11
 markets, literature) AND a synthesized narrative report. It fans out research subagents, so it needs the Agent/Task
 tool; without one, research directly. Uses whatever search tools the session has (built-in WebSearch/WebFetch, MCPs,
 connected knowledge bases).
-Installed on the user's machine as of 2026-12-11 (session skill listing) - usable now in Claude Code and Cowork.
+Check your session's skill listing: if it is there, it works in Claude Code and Cowork.
 
 ## When to use / not
 - Use: multi-source desk research inside Claude Code/Cowork when you want the report as a file or follow-up work.

@@ -18,7 +18,7 @@ signals: {stars: 37839, last_commit: 2026-12-09, official: yes}
 last_verified: 2026-12-11
 ---
 ## What
-Skills (`product-management:<name>`), installed on the user's machine as of 2026-12-11:
+Skills (`product-management:<name>`):
 write-spec (PRD from a problem statement: goals, non-goals, user stories by persona, P0/P1/P2 requirements with
 acceptance criteria, metrics), roadmap-update
 (Now/Next/Later, reprioritize), sprint-planning (capacity, P0 vs stretch), competitive-brief, metrics-review,

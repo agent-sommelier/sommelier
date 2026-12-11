@@ -18,7 +18,7 @@ last_verified: 2026-12-11
 ---
 ## What
 `anthropic-skills:explain-usage`: triggered by "explain my usage", "where did my tokens go"; produces a usage
-breakdown of this session with one chart in plain language. Installed on the user's machine as of 2026-12-11.
+breakdown of this session with one chart in plain language.
 
 ## When to use / not
 - Use: a quick, readable answer about the current session.

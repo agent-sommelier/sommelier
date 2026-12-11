@@ -22,7 +22,7 @@ line of chart code, picking colors, building KPI tiles or laying out a dashboard
 SVG, matplotlib/plotly/d3/Recharts, PNG, or Slack. Teaches a design-system-agnostic method: chart-form heuristic,
 color formula with a runnable validator, mark specs, interaction rules; default palette in `references/palette.md`
 (swap for your brand). When a first-party doc connector renders live charts, it says to hand over the rows, not a PNG.
-Installed on the user's machine as of 2026-12-11 (session skill listing) - usable now, nothing to install.
+Check your session's skill listing: if it is there, nothing to install.
 
 ## When to use / not
 - Use: every chart or dashboard, whatever the library; pair with strat-data-analysis-compute-verify for the numbers.

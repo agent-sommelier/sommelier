@@ -17,7 +17,7 @@ signals: {stars: 37839, last_commit: 2026-12-09, official: yes}
 last_verified: 2026-12-11
 ---
 ## What
-Skills (invoke as `engineering:<name>`), installed on the user's machine as of 2026-12-11:
+Skills (invoke as `engineering:<name>`):
 - architecture: write/evaluate an ADR (Kafka vs SQS-style choices, trade-offs, consequences).
 - system-design: design services, APIs, data models, service boundaries.
 - code-review: security, performance, correctness review of a diff or PR.

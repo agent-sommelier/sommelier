@@ -17,7 +17,7 @@ signals: {stars: 37839, last_commit: 2026-12-09, official: yes}
 last_verified: 2026-12-11
 ---
 ## What
-Skills (`design:<name>`), installed on the user's machine as of 2026-12-11:
+Skills (`design:<name>`):
 design-critique (usability, hierarchy, consistency from a screenshot/Figma link), design-system (audit naming and
 hardcoded values, document variants), design-handoff (tokens, props, states, breakpoints, edge cases),
 accessibility-review (WCAG 2.1 AA: contrast, keyboard, touch targets, screen readers), ux-copy (microcopy, errors,

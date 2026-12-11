@@ -21,7 +21,7 @@ last_verified: 2026-12-11
 threads) for reports, proposals, resumes, letters, policies, guides. Exports to Word, PDF, Markdown or Google Docs, so
 "I need a file to send" is not a reason to pick .docx. Flow: call the connector guide first, create the doc with
 headings only, then fill it.
-Installed on the user's machine as of 2026-12-11 (session skill listing and connector present).
+Available when it appears in your session's skill listing and the connector is connected.
 
 ## When to use / not
 - Use: any document meant to be kept, shared, commented on, printed or signed.
