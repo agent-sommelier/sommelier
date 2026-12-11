@@ -1,0 +1,38 @@
+{
+  "name": "sommelier",
+  "displayName": "sommelier",
+  "version": "0.1.0",
+  "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared, weekly-refreshed knowledge base; your choices, rules and logs stay in your own folder.",
+  "author": {
+    "name": "agent-sommelier",
+    "url": "https://github.com/agent-sommelier"
+  },
+  "homepage": "https://github.com/agent-sommelier/sommelier",
+  "repository": "https://github.com/agent-sommelier/sommelier",
+  "keywords": ["skills", "plugins", "mcp", "recommendation", "knowledge-base", "korean"],
+  "engines": {
+    "claude-code": ">=2.1.323"
+  },
+  "network": {
+    "hosts": ["github.com", "raw.githubusercontent.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"]
+  },
+  "userConfig": {
+    "python": {
+      "type": "string",
+      "title": "Python command",
+      "description": "Interpreter the hooks run (3.9+). macOS/Linux: python3. Windows: the full path of python.exe (python3 there is usually the Microsoft Store stub) or py. The setup skill finds the right value.",
+      "default": "python3"
+    },
+    "root": {
+      "type": "directory",
+      "title": "Personal folder",
+      "description": "Where your choices, rules, logs and the downloaded knowledge live. Empty = ~/sommelier (Windows, macOS) or ~/.local/share/sommelier (Linux). Never inside the plugin folder."
+    },
+    "hints": {
+      "type": "boolean",
+      "title": "Prompt hints",
+      "description": "Show up to 3 matching entries under prompts that start a new kind of work (off = lookups only when Claude decides to).",
+      "default": true
+    }
+  }
+}

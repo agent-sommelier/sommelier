@@ -204,7 +204,10 @@ job never edits an existing proposal (new evidence goes into the weekly report).
 - Personal paths: everything under `personal/` and `~/.claude/ontology-state/` (config.json, per-session state)
   belongs to this user. Never part of `export-common`.
 - `~/.claude/ontology-state/config.json` — optional `{"root": "<repo dir>"}`. Repo root order (onto.py
-  `resolve_root`, session_start.sh): env `ONTOLOGY_ROOT` > config.json > the scripts' own checkout.
+  `resolve_root`): env `ONTOLOGY_ROOT` > config.json > the scripts' own checkout.
+- Plugin layout (docs/plugin.md): the plugin sets `ONTOLOGY_ROOT=<root>/common` (the knowledge release) and
+  `ONTOLOGY_PERSONAL=<root>/personal`; logs and state go to `<root>/logs` and `<root>/state/<host>`. Entry paths in
+  `check` and `find` keep the `personal/...` form for personal files.
 - `evals/queries.txt` — retrieval self-test queries with expected ids (`onto.py eval`; the weekly job may append).
   `evals/heldout.txt` — 24 queries never used for tuning, gated with their own floors (`heldout` in thresholds.json);
   nobody edits them to make a change pass. grep@15 (INDEX grep path) is reported, not gated.

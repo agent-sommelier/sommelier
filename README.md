@@ -4,8 +4,8 @@ A shared, weekly-refreshed knowledge base of ways to work with Claude: skills, p
 features, models, external tools and working strategies. It comes with a small engine that ranks entries for the task
 at hand, so a Claude Code session can pick a skill, tool or approach without reading the whole collection.
 
-Status: preview. The engine plugin (one-step install) is not published yet. What works today is manual lookup from a
-checkout or a downloaded zip.
+Status: preview. The plugin works from a local checkout (validated with `claude plugin validate`, installed and
+removed in a throwaway config); the GitHub repo and the first knowledge release are not published yet.
 
 ## Who it is for
 
@@ -16,32 +16,49 @@ checkout or a downloaded zip.
 
 | Layer | Where | Who changes it |
 |---|---|---|
-| Engine | `plugin/` (stdlib-only Python in `plugin/scripts/`, the `ontology` skill, the `CORE.md` template) | Maintainer only, as versioned releases. Updates need your action. |
+| Engine | `plugin/`: the Claude Code plugin `sommelier` (stdlib-only Python in `plugin/scripts/`, hooks, the skills `sommelier:recommend` and `sommelier:setup`, the `CORE.md` template) | Maintainer only, as versioned releases. Updates need your action. |
 | Shared knowledge | `knowledge/` (entries, tag taxonomy, retrieval evals, research notes, generated `INDEX.md`) | The weekly research job and the maintainer. Data only: no code runs from here. |
-| Personal | A folder on your machine, never in this repo: your adoptions, rules, decisions, personal entries and evals, usage logs | Only you. |
+| Personal | A folder on your machine (`~/sommelier`; Linux `~/.local/share/sommelier`), never in this repo or the plugin folder: your adoptions, rules, decisions, personal entries and evals, usage logs | Only you. |
 
-Other folders: `docs/` (entry schema, the weekly procedure, the OS matrix), `.github/workflows/` (CI).
+Other folders: `docs/` (entry schema, the weekly procedure, the OS matrix, the plugin design and the docs it rests
+on, the migration from the manual setup), `tests/` (fresh-user simulation), `.github/workflows/` (CI, releases).
 
 ## Install
 
-- Plugin (coming, Phase 3): `/plugin marketplace add` this repo, then install the engine plugin. Installing it is your
-  consent to its hooks; engine updates stay manual.
-- Manual (now): clone the repo, or download the zip from GitHub (no account needed), then run a lookup:
+Needs Claude Code 2.1.323+ and Python 3.9+ (standard library only). In a terminal:
 
-  ```
-  python plugin/scripts/onto.py find landing page design      # Windows
-  python3 plugin/scripts/onto.py find landing page design     # macOS / Linux
-  ```
+```
+claude plugin marketplace add agent-sommelier/sommelier
+claude plugin install sommelier@sommelier                         # macOS / Linux (uses python3)
+claude plugin install sommelier@sommelier --config python=py      # Windows (python.org launcher)
+```
 
-  Python 3.11 or newer, standard library only. The engine finds `knowledge/` next to `plugin/`; set `ONTOLOGY_ROOT`
-  to point it elsewhere. `find` writes a small lookup log under `~/.claude/ontology-usage/` on your machine; set
-  `ONTOLOGY_NO_LOG=1` to turn that off.
+or inside Claude Code: `/plugin install sommelier --marketplace agent-sommelier/sommelier`. Then restart Claude Code
+and say "온톨로지 설치해줘" (or "set up sommelier"): the `sommelier:setup` skill checks Python, asks where your personal
+folder goes, downloads the knowledge, runs a health check and asks five short onboarding questions. Every step that
+writes something is shown first and runs only after your yes. Installing the plugin is consent to its three hooks
+(session start, prompt hints, read logging; all local). Knowledge updates arrive by themselves at most once a day;
+engine updates stay manual (`claude plugin update sommelier@sommelier`).
+
+Remove: say "온톨로지 삭제해줘" (removes what setup created, backs up first, keeps your personal folder), then
+`claude plugin uninstall sommelier@sommelier` and `claude plugin marketplace remove sommelier`.
 
 ### Without GitHub
 
-Git and a GitHub account are optional. The repo is meant to be public, so the zip download and (later) the weekly
-knowledge tarball work without signing in. Back up your personal folder with any folder sync if you want it on
-several machines.
+Git and a GitHub account are optional. Download the zip of this repo (Code → Download ZIP, no account needed), unzip
+it, then `claude plugin marketplace add <unzipped folder>` and install as above. Knowledge updates are plain HTTPS
+downloads of public release files. Back up your personal folder with any folder sync if you want it on several
+machines (or let setup make it a private GitHub repo, if you have an account).
+
+### Manual lookup (no plugin)
+
+```
+python plugin/scripts/onto.py find landing page design      # Windows
+python3 plugin/scripts/onto.py find landing page design     # macOS / Linux
+```
+
+The engine finds `knowledge/` next to `plugin/`; set `ONTOLOGY_ROOT` to point it elsewhere and `ONTOLOGY_NO_LOG=1` to
+turn off the small local lookup log.
 
 ## Weekly research
 
@@ -63,9 +80,12 @@ python -P plugin/scripts/onto.py selftest   # network-free: check, eval, hook ro
 python -P plugin/scripts/onto.py check      # entries, links, taxonomy
 python -P plugin/scripts/onto.py index      # rebuild knowledge/INDEX.md (unchanged entries leave it as is)
 python -P plugin/scripts/onto.py eval       # retrieval quality gate (main and held-out sets)
+python tests/fresh_user_sim.py              # plugin: setup, hooks, find, update, uninstall in a throwaway HOME
+claude plugin validate .                    # marketplace + plugin manifests
 ```
 
-Use `python3` instead of `python` on macOS and Linux. CI runs the same commands on Windows, macOS and Linux.
+Use `python3` instead of `python` on macOS and Linux. CI runs the same commands on Windows, macOS and Linux (`-P` needs
+Python 3.11+ for these maintainer commands; the plugin itself runs with `-I` on 3.9+).
 
 ## License
 
@@ -74,11 +94,20 @@ Not decided yet; see `LICENSE-TBD.md`. Until a license is added, no reuse rights
 ## 한국어 빠른 시작
 
 Claude와 일하는 방법(스킬, 플러그인, MCP, 기본 기능, 모델, 도구, 작업 전략)을 매주 갱신하는 공통 지식 베이스입니다.
-작업에 맞는 항목을 골라 주는 작은 엔진이 함께 들어 있습니다.
+새 작업을 시작할 때 알맞은 항목을 찾아 비교해 주고, 내가 고른 것은 내 PC의 개인 폴더에 기억합니다.
 
-1. Python 3.11 이상을 설치합니다 (Windows: `python`, macOS/Linux: `python3`).
-2. 이 저장소를 내려받습니다. `git clone` 또는 GitHub의 Code → Download ZIP (계정 없이 가능).
-3. 압축을 푼 폴더에서 조회합니다: `python plugin/scripts/onto.py find 랜딩페이지 디자인 landing design`
-4. 한 번에 설치되는 플러그인은 준비 중입니다(3단계). 그때까지는 위처럼 직접 조회만 할 수 있습니다.
+1. Python 3.9 이상을 설치합니다. Windows는 python.org 설치 파일(설치 화면에서 "Add python.exe to PATH" 체크),
+   macOS/Linux는 대개 이미 있습니다(`python3 --version`으로 확인).
+2. 터미널에서 플러그인을 설치합니다(위 Install 참고). Windows는 `--config python=py`를 붙입니다.
+3. Claude Code를 다시 시작하고 "온톨로지 설치해줘"라고 말합니다. 나머지는 Claude가 하나씩 물어보며 진행합니다.
 
+GitHub 계정이 없어도 됩니다: ZIP으로 내려받아 `claude plugin marketplace add <압축 푼 폴더>`로 설치할 수 있습니다.
 개인 데이터(내 선택, 규칙, 결정, 사용 기록)는 이 저장소에 들어가지 않고 내 PC에만 남습니다.
+
+### Claude에게: 설치 절차 (사용자가 "온톨로지 설치해줘" / "sommelier 설치"라고 했을 때)
+
+- 플러그인이 아직 없으면(`/sommelier:setup` 스킬이 안 보이면): 사용자에게 위 2단계 명령을 보여 주고, 승인을 받은
+  뒤 실행하거나 사용자가 직접 실행하게 합니다. Windows에서는 `python3`가 Microsoft Store 가짜 실행 파일인 경우가
+  많으니 `--config python=py`(또는 python.exe 절대 경로)를 씁니다. 설치 뒤 재시작이 필요하다고 알립니다.
+- 플러그인이 있으면: `sommelier:setup` 스킬을 따릅니다(사전 점검 → 개인 폴더 위치 → 미리보기 → 승인 → 설정 →
+  진단 → 온보딩 질문 5개). `~/.claude` 설정 파일은 직접 고치지 않습니다.

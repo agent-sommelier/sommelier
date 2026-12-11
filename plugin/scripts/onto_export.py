@@ -28,10 +28,11 @@ EXPORT_KNOWLEDGE = ("entries", "taxonomy.yaml", "sources.md", "evals/queries.txt
                     "evals/thresholds.json", "evals/coverage.yaml", "research/eval_brief.md",
                     "research/integrate_brief.md", "research/video_brief.md", "research/video-queue.md",
                     "research/videos")
-EXPORT_ENGINE = ("scripts", "skill", "CORE.md")
-EXPORT_DOCS = (("SCHEMA.md", "SCHEMA.md"), ("MAINTENANCE.md", "MAINTENANCE.md"), ("evals/os-matrix.md", "os-matrix.md"))
-EXPORT_TOP = (".gitattributes", ".gitignore")
-EXPORT_SKIP = re.compile(r"(?:^|/)(?:__pycache__|\.pytest_cache)(?:/|$)|\.pyc$|\.tmp$|(?:^|/)\.DS_Store$")
+EXPORT_ENGINE = ("scripts", "skills", "skill", "CORE.md", ".claude-plugin", "hooks")   # skill/: flat (old) layout
+EXPORT_DOCS = (("SCHEMA.md", "SCHEMA.md"), ("MAINTENANCE.md", "MAINTENANCE.md"), ("evals/os-matrix.md", "os-matrix.md"),
+               ("docs/plugin.md", "plugin.md"), ("docs/migration.md", "migration.md"))
+EXPORT_TOP = (".gitattributes", ".gitignore", ".claude-plugin")
+EXPORT_SKIP = re.compile(r"(?:^|/)(?:__pycache__|\.pytest_cache|\.git)(?:/|$)|\.pyc$|\.tmp$|(?:^|/)\.DS_Store$")
 ROOT_PLACEHOLDER = "<ontology-root>"
 
 
@@ -97,7 +98,8 @@ def main_export_common(args):
         print("export-common: index failed in the export")
         return 1
     fwd = str(dest).replace("\\", "/")
-    for rel in ("plugin/CORE.md", "knowledge/INDEX.md", "plugin/skill/ontology/SKILL.md"):
+    for rel in ("plugin/CORE.md", "knowledge/INDEX.md", "plugin/skill/ontology/SKILL.md",
+                "plugin/skills/recommend/SKILL.md"):
         p = dest / rel
         if p.exists():
             t = p.read_text(encoding="utf-8")
@@ -153,12 +155,51 @@ def _git(args):
         return ""
 
 
-def leak_patterns():
+def common_identities():
+    """The COMMON repo's own public identity (its GitHub owner/org), read from the plugin and marketplace manifests
+    of the tree being scanned: `owner.name` in .claude-plugin/marketplace.json, `author.name` and the github.com
+    owner in plugin/.claude-plugin/plugin.json. These names are meant to appear in the public files (install lines,
+    manifests, the commit author), so they are not leak terms. A personal tree (the flat personal repo) has no such
+    manifests, so its owner stays a leak term; and a name that equals this PC's user or host name is never allowed."""
+    top = os.path.dirname(ENGINE) if os.path.normcase(os.path.abspath(ENGINE)) != os.path.normcase(
+        os.path.abspath(ROOT)) else ROOT
+    names = set()
+    for p, keys in ((Path(top, ".claude-plugin", "marketplace.json"), ("owner",)),
+                    (Path(ENGINE, ".claude-plugin", "plugin.json"), ("author",))):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for k in keys:
+            if isinstance(d.get(k), dict) and d[k].get("name"):
+                names.add(str(d[k]["name"]))
+        for k in ("homepage", "repository"):
+            m = re.search(r"github\.com/([A-Za-z0-9-]+)", str(d.get(k) or ""))
+            if m:
+                names.add(m.group(1))
+    personal = {str(v).lower() for v in (os.environ.get("USERNAME"), os.environ.get("USER"), Path.home().name, host())
+                if v}
+    return {n.lower() for n in names if len(n) >= 3 and n.lower() not in personal}
+
+
+def _allowed_identity(label, t, allowed):
+    t = t.strip().lower()
+    if label in ("repo owner", "git user.name"):
+        return t in allowed
+    if label == "git user.email":
+        m = re.fullmatch(r"(?:\d+\+)?([a-z0-9-]+)@users\.noreply\.github\.com", t)
+        return bool(m) and m.group(1) in allowed
+    return False
+
+
+def leak_patterns(git=None, allowed=None):
     pats = []
+    git = git or _git
+    allowed = common_identities() if allowed is None else allowed
 
     def term(label, t, word=True):
         t = str(t or "").strip()
-        if len(t) < 3:
+        if len(t) < 3 or _allowed_identity(label, t, allowed):
             return
         rx = re.escape(t)
         pats.append((label, re.compile(r"(?<![A-Za-z0-9])" + rx + r"(?![A-Za-z0-9])" if word else rx, re.I)))
@@ -171,9 +212,9 @@ def leak_patterns():
     for v in {os.environ.get("USERNAME"), os.environ.get("USER"), Path.home().name}:
         if v and v.lower() not in GENERIC_HOST_PARTS | {"root", "runner", "user"}:
             term("user name", v)
-    term("git user.name", _git(["config", "user.name"]))
-    term("git user.email", _git(["config", "user.email"]), word=False)
-    m = re.search(r"github\.com[:/]+([^/\s]+)/", _git(["remote", "get-url", "origin"]))
+    term("git user.name", git(["config", "user.name"]))
+    term("git user.email", git(["config", "user.email"]), word=False)
+    m = re.search(r"github\.com[:/]+([^/\s]+)/", git(["remote", "get-url", "origin"]))
     if m:
         term("repo owner", m.group(1))
     for r in {ROOT, ENGINE}:
@@ -320,6 +361,54 @@ def main_selftest(args):
         hits = leak_scan(planted, [])
         ok("leak scan catches email, session id, local paths", {h.split(":")[0] for h in hits} >=
            {"LEAK email", "LEAK session id", "LEAK local path"} and len(hits) >= 4, "\n".join(hits))
+
+        # the common repo's own owner/org is allowed (manifests, install lines, commit author); a personal owner is not
+        ident = tmp / "ident"
+        ident.mkdir()
+        (ident / "a.md").write_text("claude plugin marketplace add agent-sommelier/sommelier\n"
+                                    "author agent-sommelier@users.noreply.github.com\nsee github.com/someone-personal/x\n",
+                                    encoding="utf-8")
+        fake = {"config user.name": "someone-personal", "config user.email": "someone-personal@users.noreply.github.com",
+                "remote get-url": "https://github.com/someone-personal/notes.git"}
+        pats = leak_patterns(git=lambda a: fake.get(" ".join(a[:2]), ""), allowed={"agent-sommelier"})
+        hits = leak_scan(ident, pats)
+        ok("leak scan: common org allowed, personal owner still a leak", any("someone-personal" in h for h in hits)
+           and not any("agent-sommelier" in h for h in hits), "\n".join(hits))
+        pats = leak_patterns(git=lambda a: {"config user.name": "agent-sommelier",
+                                            "remote get-url": "https://github.com/agent-sommelier/sommelier.git"}
+                             .get(" ".join(a[:2]), ""), allowed={"agent-sommelier"})
+        ok("leak scan: common repo identity yields no owner term", not any(
+            lbl in ("repo owner", "git user.name") for lbl, _ in pats), str([lbl for lbl, _ in pats][:8]))
+        top = Path(ENGINE).parent
+        if (top / ".claude-plugin" / "marketplace.json").exists():
+            ok("common identities read from the manifests", "agent-sommelier" in common_identities(),
+               str(common_identities()))
+
+    # plugin layout (design-v2 B3): manifests, exec-form hooks with the PowerShell matcher, namespaced skills
+    pl = Path(ENGINE)
+    if (pl / ".claude-plugin" / "plugin.json").exists():
+        try:
+            man = json.loads((pl / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+            hooks = json.loads((pl / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+        except (OSError, ValueError, KeyError) as e:
+            man, hooks = {}, {}
+            ok("plugin manifests parse", False, str(e))
+        ok("plugin.json: name, version, userConfig python/root/hints", man.get("name") == "sommelier" and
+           man.get("version") and {"python", "root", "hints"} <= set(man.get("userConfig") or {}))
+        cmds = [h for ev in hooks.values() for g in ev for h in g.get("hooks", [])]
+        ok("hooks: 3 events, exec form (args), PostToolUse matcher has PowerShell",
+           set(hooks) == {"SessionStart", "UserPromptSubmit", "PostToolUse"} and cmds and all(
+               isinstance(h.get("args"), list) and h.get("command") == "${user_config.python}" for h in cmds)
+           and "PowerShell" in hooks["PostToolUse"][0].get("matcher", "").split("|"))
+        names = set()
+        for f in (pl / "skills").glob("*/SKILL.md"):
+            m = re.search(r"(?m)^name: (\S+)", f.read_text(encoding="utf-8"))
+            names.add(m.group(1) if m else "?")
+        ok("skills: recommend, setup", names == {"recommend", "setup"}, str(names))
+        top = pl.parent
+        if (top / "knowledge").is_dir() and (top / ".git").exists():
+            hits = [h for h in leak_scan(top) if not re.match(r"LEAK [^:]+: knowledge/research/raw/", h)]
+            ok("leak scan of this checkout (what a push would publish)", not hits, "\n".join(hits[:20]))
     failed = [n for n, c in results if not c]
     print(f"selftest: {len(results) - len(failed)}/{len(results)} passed" + (f"; failed: {', '.join(failed)}"
                                                                               if failed else ""))

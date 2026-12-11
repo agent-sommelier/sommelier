@@ -1,0 +1,16 @@
+{
+  "name": "sommelier",
+  "owner": {
+    "name": "agent-sommelier"
+  },
+  "description": "sommelier: a shared, weekly-refreshed guide to Claude skills, plugins, MCP servers, features, models, tools and working strategies, with a small engine that recommends the right one for the task at hand.",
+  "plugins": [
+    {
+      "name": "sommelier",
+      "source": "./plugin",
+      "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared knowledge base, remembering your own choices locally.",
+      "category": "productivity",
+      "tags": ["skills", "plugins", "mcp", "recommendation", "knowledge-base"]
+    }
+  ]
+}

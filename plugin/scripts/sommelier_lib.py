@@ -1,0 +1,1339 @@
+"""sommelier plugin layer (design-v2 B3, B4, B6, B9-B11): hooks, setup, doctor, knowledge update, uninstall.
+
+Loaded by sommelier.py. The ranking engine itself is onto_lib.py (shared with the flat layout); this file only maps the
+plugin's folders onto it and adds what a plugin user needs. Standard library only, Python 3.9+, same code on Windows,
+macOS and Linux (no shell, no git, no bash; paths via os.path; every file is UTF-8 with LF).
+
+Personal root (userConfig `root`, else a per-OS default; never inside the plugin folder, which updates replace):
+  <root>/common/          the extracted knowledge release (entries/, taxonomy.yaml, evals/, INDEX.md); replaced as a
+                          whole by `update`; the previous one is kept as common.prev/ for rollback
+  <root>/common.lock      {"release", "sha256", "fetched_at", "source", "engine"}
+  <root>/personal/        the user's layer: config.json, choices.yaml, rules/, decisions/, entries/, evals/,
+                          taxonomy.yaml, proposals/, prefs.json (never touched by update; uninstall keeps it)
+  <root>/logs/            <host>.jsonl usage log, inventory/<host>.md (local, gitignored)
+  <root>/state/<host>/    per-PC hook state: session snapshots, corpus cache, maint.json (gitignored)
+  <root>/.sommelier-install.json   what setup created (uninstall removes only that)
+
+Commands (all accept `--root <dir>` first; the hooks read the root from CLAUDE_PLUGIN_OPTION_ROOT):
+  hook session-start|prompt|tool     the plugin's SessionStart / UserPromptSubmit / PostToolUse hooks (never fail)
+  find|mode|adopt|check|eval|stats|coverage ...   the engine's commands on <root>/common + <root>/personal
+  setup [--check] [--dry-run] [--offline] [--source S] [--tarball F --sha256 H] [--python P] [--use-existing]
+  onboard --work a,b --language ko --hints on|off --install-reminder on|off --github yes|no [--rule language]
+  configure [--python P] [--root R] [--dry-run]    save plugin options through `claude plugin configure` (after a yes)
+  doctor [--python P]                read-only health check, Korean
+  update [--source S] [--tarball F --sha256 H [--tag T]] [--force]   fetch, verify and swap the knowledge release
+  uninstall [--yes] [--purge-logs] [--delete-personal <root path again>]   dry run unless --yes; backup first
+  pack-knowledge <outdir> [--from <knowledge dir>] [--tag T]   build knowledge.tar.gz + LATEST (release.yml, tests)
+  paths | core                       print the resolved paths (JSON) | the CORE text the SessionStart hook injects
+Test knobs: SOMMELIER_UPDATE_SOURCE (a local release folder), SOMMELIER_FOREGROUND=1 (session start runs its daily
+maintenance in the foreground), SOMMELIER_ROOT (root when no option is set), ONTOLOGY_HOST (host name).
+"""
+import json
+import os
+import re
+import sys
+import time
+
+PLUGIN_ID = "sommelier@sommelier"
+COMMON_REPO = "agent-sommelier/sommelier"
+DEFAULT_SOURCE = "github:" + COMMON_REPO
+SKILL_RECOMMEND, SKILL_SETUP = "sommelier:recommend", "sommelier:setup"
+SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+PLUGIN_DIR = os.path.dirname(SCRIPTS)
+ONTO_PY = os.path.join(SCRIPTS, "onto.py")
+SELF_PY = os.path.join(SCRIPTS, "sommelier.py")
+MIN_PY = (3, 9)
+MIN_CLAUDE = (2, 1, 323)            # `engines` in plugin.json (docs: requires Claude Code v2.1.323 or later)
+UPDATE_EVERY = 20 * 3600            # knowledge check at most once a day (a little less, so a daily start catches it)
+INVENTORY_EVERY = 86400
+DOCTOR_EVERY = 7 * 86400            # background usage findings at most once a week
+STALE_DAYS = 21                     # a release older than this is a NOTICE in every session
+LOCK_STALE = 15 * 60
+MAX_DOWNLOAD = 30 * 1024 * 1024
+MAX_FILE = 2 * 1024 * 1024
+MAX_TOTAL = 40 * 1024 * 1024
+MAX_FILES = 5000
+TEXT_EXT = (".md", ".yaml", ".yml", ".txt", ".json")
+_TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+_SHA = re.compile(r"[0-9a-f]{64}")
+_WIN_RESERVED = re.compile(r"(?i)^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$")
+GITIGNORE_LINES = ("common/", "common.prev/", "common.new/", "common.lock", "logs/", "state/", "*.tmp")
+WORK_DOMAINS = ("planning", "design", "architecture", "coding", "backend-devops", "ai-app", "video-parsing",
+                "video-production", "sns", "data", "docs-slides", "automation", "research", "korean", "cost-usage",
+                "security", "knowledge", "productivity", "claude-setup")
+LANG_NAMES = {"ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Chinese"}
+
+
+# ---------------------------------------------------------------- small helpers
+def fwd(p):
+    return str(p).replace("\\", "/")
+
+
+def _q(p):
+    """A path for a command line shown to the model: forward slashes, quoted when it has spaces or shell chars."""
+    s = fwd(p)
+    return f'"{s}"' if re.search(r"[\s'\"&();|<>$`]", s) else s
+
+
+def _read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            v = json.load(fh)
+        return v if isinstance(v, type(default)) else default
+    except (OSError, ValueError):
+        return default
+
+
+def _write_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    os.replace(tmp, path)
+
+
+def _write_text(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def _vtuple(s):
+    return tuple(int(x) for x in re.findall(r"\d+", str(s or ""))[:3]) or (0,)
+
+
+def plugin_version():
+    return _read_json(os.path.join(PLUGIN_DIR, ".claude-plugin", "plugin.json"), {}).get("version", "0")
+
+
+def host():
+    """Same rule as onto_lib.host(): ONTOLOGY_HOST > COMPUTERNAME > network name without domain."""
+    h = os.environ.get("ONTOLOGY_HOST") or os.environ.get("COMPUTERNAME")
+    if not h:
+        import platform
+        h = (platform.node() or "local").split(".")[0]
+    return re.sub(r"[^A-Za-z0-9_-]", "-", h)[:64] or "local"
+
+
+def option(name):
+    """A plugin userConfig value as Claude Code exports it to hooks (CLAUDE_PLUGIN_OPTION_<KEY>); an unsubstituted
+    `${user_config.x}` placeholder counts as unset."""
+    v = (os.environ.get("CLAUDE_PLUGIN_OPTION_" + name.upper()) or "").strip()
+    return "" if v.startswith("${") else v
+
+
+def default_root():
+    """Per-OS default for the personal root: ~/sommelier on Windows and macOS (a visible folder the user can open and
+    back up), $XDG_DATA_HOME/sommelier (default ~/.local/share/sommelier) on Linux."""
+    h = os.path.expanduser("~")
+    if sys.platform.startswith("linux"):
+        return os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(h, ".local", "share"), "sommelier")
+    return os.path.join(h, "sommelier")
+
+
+def resolve_root(arg=None):
+    """(root, source): --root > plugin option `root` > env SOMMELIER_ROOT > the per-OS default."""
+    for src, v in (("--root", arg), ("plugin option", option("root")), ("SOMMELIER_ROOT", os.environ.get("SOMMELIER_ROOT"))):
+        v = (v or "").strip()
+        if v and not v.startswith("${"):
+            return os.path.abspath(os.path.expanduser(v)), src
+    return default_root(), "default"
+
+
+class Paths:
+    def __init__(self, root):
+        self.root = root
+        self.common = os.path.join(root, "common")
+        self.prev = os.path.join(root, "common.prev")
+        self.new = os.path.join(root, "common.new")
+        self.lock = os.path.join(root, "common.lock")
+        self.personal = os.path.join(root, "personal")
+        self.logs = os.path.join(root, "logs")
+        self.state = os.path.join(root, "state", host())
+        self.manifest = os.path.join(root, ".sommelier-install.json")
+        self.maint = os.path.join(self.state, "maint.json")
+        self.config = os.path.join(self.personal, "config.json")
+
+
+def engine_env(P, common=None):
+    return {"ONTOLOGY_ROOT": common or P.common, "ONTOLOGY_PERSONAL": P.personal, "ONTOLOGY_STATE": P.state,
+            "ONTOLOGY_USAGE_DIR": P.logs, "ONTOLOGY_INVENTORY_DIR": os.path.join(P.logs, "inventory"),
+            "ONTOLOGY_SKILL_REF": SKILL_RECOMMEND}
+
+
+_ENGINE = []
+
+
+def engine(P):
+    """onto_lib loaded in this process with the plugin layout (it reads its folders from the environment at import)."""
+    if _ENGINE:
+        return _ENGINE[0]
+    os.environ.update(engine_env(P))
+    os.environ.pop("ONTOLOGY_NO_PERSONAL", None)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("onto_lib", os.path.join(SCRIPTS, "onto_lib.py"))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["onto_lib"] = mod
+    dwb, sys.dont_write_bytecode = sys.dont_write_bytecode, False
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = dwb
+    _ENGINE.append(mod)
+    return mod
+
+
+def run_child(P, args, common=None, extra=None, timeout=600, stdin=""):
+    """The engine (onto.py) as a child process on the plugin layout: (exit code, output)."""
+    import subprocess
+    env = dict(os.environ)
+    env.update(engine_env(P, common))
+    env["ONTOLOGY_NO_LOG"] = "1"
+    env.pop("ONTOLOGY_NO_PERSONAL", None)
+    env.update(extra or {})
+    try:
+        p = subprocess.run([sys.executable, "-I", ONTO_PY] + [str(a) for a in args], input=stdin,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
+                           timeout=timeout, cwd=P.root if os.path.isdir(P.root) else None)
+        return p.returncode, p.stdout + p.stderr
+    except Exception as e:                       # timeout, missing interpreter: report, never raise
+        return 99, f"{type(e).__name__}: {e}"
+
+
+def config(P):
+    return _read_json(P.config, {})
+
+
+class Lock:
+    """Cross-platform lock file (O_CREAT|O_EXCL) holding pid and time; a lock older than LOCK_STALE is taken over."""
+
+    def __init__(self, P, name):
+        self.path = os.path.join(P.state, name + ".lock")
+        self.held = False
+
+    def __enter__(self):
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        for _ in range(2):
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(f"{os.getpid()} {int(time.time())}\n")
+                self.held = True
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - os.path.getmtime(self.path) > LOCK_STALE:
+                        os.remove(self.path)
+                        continue
+                except OSError:
+                    pass
+                return self
+        return self
+
+    def __exit__(self, *exc):
+        if self.held:
+            try:
+                os.remove(self.path)
+            except OSError:
+                pass
+
+
+# ---------------------------------------------------------------- hooks
+def _hook_input():
+    try:
+        return json.loads(sys.stdin.read() or "{}")
+    except Exception:
+        return {}
+
+
+def _with_stdin(data, fn):
+    import io
+    old = sys.stdin
+    sys.stdin = io.StringIO(json.dumps(data))
+    try:
+        return fn()
+    finally:
+        sys.stdin = old
+
+
+def hints_on(P):
+    if option("hints").lower() in ("false", "0", "no", "off"):
+        return False
+    return config(P).get("hints", True) is not False
+
+
+def recover(P):
+    """A crash between the two renames of a swap leaves no common/: put the previous release back."""
+    if not os.path.isdir(P.common) and os.path.isdir(P.prev):
+        try:
+            os.replace(P.prev, P.common)
+        except OSError:
+            pass
+
+
+def lookup_command(P):
+    return f"{_q(sys.executable)} {_q(SELF_PY)} --root {_q(P.root)}"
+
+
+def render_core(P, E=None):
+    """CORE.md with the user's always-on rules and the lookup command for this PC (design-v2 A7: about 1 KB)."""
+    try:
+        t = open(os.path.join(PLUGIN_DIR, "CORE.md"), encoding="utf-8").read()
+    except OSError:
+        return ""
+    rules = []
+    rdir = os.path.join(P.personal, "rules")
+    if os.path.isdir(rdir):
+        parse = (E or engine(P)).parse_frontmatter
+        for f in sorted(os.listdir(rdir)):
+            if f.endswith(".md"):
+                try:
+                    fm = parse(open(os.path.join(rdir, f), encoding="utf-8").read()) or {}
+                except OSError:
+                    continue
+                if fm.get("type") == "rule" and fm.get("always") == "yes" and fm.get("status") == "active":
+                    rules.append(f"- [{fm.get('id')}] {fm.get('summary', '')}")
+    block = "\n".join(rules) or "- (none yet)"
+    t = re.sub(r"<!-- BEGIN RULES -->\n.*?\n<!-- END RULES -->", lambda m: block, t, flags=re.S)
+    cmd = lookup_command(P)
+    t = re.sub(r"python \S+?/scripts/onto\.py", lambda m: cmd, t)
+    extra = [f"Lookup command above is this PC's (Bash; in PowerShell put `& ` in front when it starts with a quote). "
+             f"Personal folder: {fwd(P.personal)} (rules/, decisions/, entries/, choices.yaml, proposals/)."]
+    if config(P).get("install_reminder", True) is not False:
+        extra.append("Before installing any skill, plugin, MCP server or package, run the lookup first and tell the "
+                     "user in one Korean line if the knowledge base already covers that need.")
+    return t.rstrip() + "\n" + "\n".join(extra) + "\n"
+
+
+def _proposals_pending(P):
+    d = os.path.join(P.personal, "proposals")
+    out = []
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".md"):
+                try:
+                    if re.search(r"(?m)^status: pending\s*$", open(os.path.join(d, f), encoding="utf-8").read()):
+                        out.append(f[:-3])
+                except OSError:
+                    pass
+    return out
+
+
+def collect_notices(P, consume):
+    """NOTICE lines for this session. Blocking problems repeat every session; one-off news is consumed only by a
+    session the user opens (startup/resume), not by compaction or /clear."""
+    now = time.time()
+    out = []
+    lock = _read_json(P.lock, {})
+    st = _read_json(P.maint, {})
+    changed = False
+    age = (now - float(lock.get("fetched_at") or 0)) / 86400 if lock else None
+    if age is not None and age > STALE_DAYS:
+        out.append(f"- 지식 릴리스 {lock.get('release')}가 {int(age)}일 지났습니다 (업데이트가 계속 실패하거나 오프라인). "
+                   f"사용자가 원하면 `{SKILL_SETUP}` 스킬로 진단하세요.")
+    up = st.get("update") or {}
+    if up.get("status") in ("fail", "hold") and not up.get("shown"):
+        out.append(f"- 지식 업데이트를 적용하지 않았습니다: {up.get('msg', '')} (현재 릴리스 {lock.get('release', '없음')} 유지). "
+                   "Mention it in one line.")
+        if consume:
+            up["shown"], changed = True, True
+    eng = st.get("engine") or {}
+    latest = eng.get("latest")
+    if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400:
+        out.append(f"- sommelier 엔진 v{latest} 있음 (현재 v{plugin_version()}). 업데이트는 사용자가 원할 때만: "
+                   f"/plugin → sommelier → Update, 또는 승인 후 `claude plugin update {PLUGIN_ID}` (다음 세션부터 적용).")
+        if consume:
+            eng["notified_at"], changed = now, True
+    doc = st.get("doctor") or {}
+    if doc.get("lines") and not doc.get("shown"):
+        out.append("- 사용 점검: " + "; ".join(doc["lines"][:3]) + f" (자세히: `{SKILL_SETUP}` 진단)")
+        if consume:
+            doc["shown"], changed = True, True
+    props = _proposals_pending(P)
+    today = time.strftime("%Y-%m-%d")
+    if props and st.get("proposals_day") != today:
+        out.append(f"- 결정을 기다리는 개인 제안 {len(props)}건 (예: {', '.join(props[:3])}). 개수만 말하고 검토를 제안하세요 "
+                   f"(`{SKILL_RECOMMEND}`).")
+        if consume:
+            st["proposals_day"], changed = today, True
+    if changed:
+        st["update"], st["engine"], st["doctor"] = up, eng, doc
+        try:
+            _write_json(P.maint, st)
+        except OSError:
+            pass
+    return out
+
+
+NOTICE_HEAD = ("ONTOLOGY NOTICE (tell the user in Korean, 1-3 lines, at the start of your first reply, then continue "
+               "with their request):")
+
+
+def maintenance_due(P):
+    st = _read_json(P.maint, {})
+    now = time.time()
+    return (now - float(st.get("update_at") or 0) > UPDATE_EVERY or now - float(st.get("inventory_at") or 0)
+            > INVENTORY_EVERY or now - float(st.get("doctor_at") or 0) > DOCTOR_EVERY)
+
+
+def spawn_maintenance(P):
+    """Run `maintain` without delaying the session: a detached child (no console window on Windows, its own session
+    on POSIX). SOMMELIER_FOREGROUND=1 runs it inline (tests)."""
+    if os.environ.get("SOMMELIER_FOREGROUND") == "1":
+        cmd_maintain(P)
+        return
+    import subprocess
+    kw = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL,
+          "close_fds": True, "cwd": P.root}
+    if os.name == "nt":
+        kw["creationflags"] = 0x00000008 | 0x00000200 | 0x08000000   # DETACHED | NEW_PROCESS_GROUP | NO_WINDOW
+    else:
+        kw["start_new_session"] = True
+    try:
+        subprocess.Popen([sys.executable, "-I", SELF_PY, "--root", P.root, "maintain"], **kw)
+    except OSError:
+        pass
+
+
+def hook_session_start(P):
+    data = _hook_input()
+    recover(P)
+    if not os.path.isdir(os.path.join(P.common, "entries")):
+        print(NOTICE_HEAD)
+        print(f"- sommelier 플러그인은 켜져 있지만 개인 폴더 설정이 끝나지 않았습니다 ({fwd(P.root)}). 사용자에게 한 줄로 "
+              f"알리고, 원하면 `{SKILL_SETUP}` 스킬로 설정을 진행하세요 (\"온톨로지 설치해줘\").")
+        return 0
+    E = engine(P)
+    try:
+        _with_stdin(data, E.cmd_session)          # usage line + this session's INDEX snapshot (upgrade notices)
+    except Exception:
+        pass
+    print(render_core(P, E))
+    source = str(data.get("source") or "")
+    notices = collect_notices(P, consume=source in ("", "startup", "resume"))
+    if notices:
+        print(NOTICE_HEAD)
+        print("\n".join(notices))
+    if maintenance_due(P):
+        spawn_maintenance(P)
+    return 0
+
+
+def hook_prompt(P):
+    data = _hook_input()
+    if not hints_on(P) or not os.path.isdir(os.path.join(P.common, "entries")):
+        return 0
+    E = engine(P)
+    _with_stdin(data, E.cmd_suggest)
+    return 0
+
+
+def hook_tool(P):
+    data = _hook_input()
+    if not os.path.isdir(os.path.join(P.common, "entries")):
+        return 0
+    E = engine(P)
+    _with_stdin(data, E.cmd_touch)
+    return 0
+
+
+def cmd_hook(P, args):
+    fn = {"session-start": hook_session_start, "prompt": hook_prompt, "tool": hook_tool}.get(args[0] if args else "")
+    if not fn:
+        print("usage: sommelier.py hook session-start|prompt|tool", file=sys.stderr)
+        return 0
+    try:
+        fn(P)
+    except Exception:
+        pass                                      # a hook never fails the session
+    return 0
+
+
+# ---------------------------------------------------------------- background maintenance
+def quick_findings(P):
+    """Weekly usage findings worth one NOTICE line (design-v2 B7/B11): dead telemetry, ignored hints, unresearched
+    gaps, rule growth, old personal proposals. Empty when there is not enough data."""
+    E = engine(P)
+    out = []
+    try:
+        now = time.time()
+        start = max(now - E.USAGE_WINDOW_DAYS * 86400, E.telemetry_since() or 0)
+        recs = E.load_usage([E.usage_path()]) if os.path.exists(E.usage_path()) else []
+        started = {r.get("sid") for r in recs if r.get("event") == "session" and (r.get("ts") or 0) >= start}
+        s = E.usage_summary([r for r in recs if r.get("sid") in started], start)
+        if s["users"] >= 5 and (now - start) / 86400 >= 3:
+            if s["consulted"] == 0:
+                out.append(f"최근 사용자 세션 {s['users']}개에서 조회가 한 번도 없음")
+            elif s["hints"] >= 5 and s["followed"] == 0:
+                out.append(f"힌트 {s['hints']}회 뒤 조회가 없음 (힌트가 맞지 않을 수 있음)")
+        miss = [r for r in s["misses"]] if s else []
+        if len(miss) >= 3:
+            ex = ", ".join(sorted({(r.get("q") or "")[:30] for r in miss[-5:]})[:2])
+            out.append(f"못 찾은 조회 {len(miss)}건 (예: {ex}): 조사할지 물어보기")
+    except Exception:
+        pass
+    rdir = os.path.join(P.personal, "rules")
+    if os.path.isdir(rdir) and len([f for f in os.listdir(rdir) if f.endswith(".md")]) > 5:
+        out.append("규칙이 5개를 넘음 (매 세션 비용 증가)")
+    d = os.path.join(P.personal, "proposals")
+    old = [p for p in _proposals_pending(P) if time.time() - os.path.getmtime(os.path.join(d, p + ".md")) > 28 * 86400]
+    if old:
+        out.append(f"4주 넘게 대기 중인 제안 {len(old)}건")
+    return out
+
+
+def cmd_maintain(P):
+    with Lock(P, "maint") as lk:
+        if not lk.held:
+            return 0
+        st = _read_json(P.maint, {})
+        now = time.time()
+        if now - float(st.get("update_at") or 0) > UPDATE_EVERY:
+            res = do_update(P, quiet=True)
+            st = _read_json(P.maint, {})
+            st["update_at"] = now
+            if res.get("status") != "same":
+                st["update"] = res
+            if res.get("engine"):
+                st.setdefault("engine", {})["latest"] = res["engine"]
+            _write_json(P.maint, st)
+        if now - float(st.get("inventory_at") or 0) > INVENTORY_EVERY:
+            try:
+                engine(P).cmd_inventory()
+            except Exception:
+                pass
+            st["inventory_at"] = now
+            _write_json(P.maint, st)
+        if now - float(st.get("doctor_at") or 0) > DOCTOR_EVERY:
+            lines = quick_findings(P)
+            st["doctor"] = {"lines": lines, "shown": False, "at": now} if lines else {}
+            st["doctor_at"] = now
+            _write_json(P.maint, st)
+    return 0
+
+
+# ---------------------------------------------------------------- knowledge release: fetch, verify, extract, swap
+def _https_get(url, limit=MAX_DOWNLOAD, timeout=30):
+    import urllib.request
+    if not url.startswith("https://"):
+        raise ValueError(f"HTTPS only: {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "sommelier-update"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:      # noqa: S310 (https checked above)
+        if not r.geturl().startswith("https://"):
+            raise ValueError("redirected off HTTPS")
+        data = r.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError(f"larger than {limit // (1024 * 1024)} MB")
+    return data
+
+
+def source_of(P, arg=None):
+    return arg or os.environ.get("SOMMELIER_UPDATE_SOURCE") or config(P).get("update_source") or DEFAULT_SOURCE
+
+
+def parse_latest(text):
+    """LATEST: one line `<tag> <sha256> [engine=<version>]` (comments with #)."""
+    for ln in text.splitlines():
+        ln = ln.split("#", 1)[0].strip()
+        if not ln:
+            continue
+        parts = ln.split()
+        if len(parts) >= 2 and _TAG.fullmatch(parts[0]) and _SHA.fullmatch(parts[1].lower()):
+            eng = next((p[len("engine="):] for p in parts[2:] if p.startswith("engine=")), "")
+            return parts[0], parts[1].lower(), eng
+        break
+    raise ValueError("LATEST is not `<tag> <sha256> [engine=<version>]`")
+
+
+def read_release(src):
+    """(tag, sha256, engine version, tarball bytes) from a source: `github:<owner>/<repo>` (LATEST on main, the
+    tarball attached to the release; unauthenticated HTTPS) or a local folder holding LATEST and knowledge.tar.gz."""
+    if src.startswith("github:"):
+        repo = src[len("github:"):]
+        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
+            raise ValueError(f"bad source {src}")
+        tag, sha, eng = parse_latest(_https_get(f"https://raw.githubusercontent.com/{repo}/main/knowledge/LATEST",
+                                                64 * 1024).decode("utf-8"))
+        data = _https_get(f"https://github.com/{repo}/releases/download/{tag}/knowledge.tar.gz")
+        return tag, sha, eng, data
+    d = os.path.abspath(os.path.expanduser(src))
+    if not os.path.isdir(d):
+        raise ValueError(f"source not found: {src}")
+    tag, sha, eng = parse_latest(open(os.path.join(d, "LATEST"), encoding="utf-8").read())
+    with open(os.path.join(d, "knowledge.tar.gz"), "rb") as fh:
+        data = fh.read(MAX_DOWNLOAD + 1)
+    if len(data) > MAX_DOWNLOAD:
+        raise ValueError("tarball too large")
+    return tag, sha, eng, data
+
+
+def _safe_rel(name):
+    """`knowledge/<path>` -> <path> when it is a plain, portable relative path; else None."""
+    n = name[2:] if name.startswith("./") else name
+    if not n.startswith("knowledge/") or "\\" in n or ":" in n:
+        return None
+    rel = n[len("knowledge/"):]
+    parts = rel.split("/")
+    if not rel or any(p in ("", ".", "..") or p != p.strip() or p.endswith(".") or _WIN_RESERVED.match(p)
+                      or re.search(r"[\x00-\x1f<>\"|?*]", p) for p in parts):
+        return None
+    return rel
+
+
+def safe_extract(data, dest):
+    """Extract a knowledge tarball into dest: regular files only (no links, devices or absolute/.. paths), only
+    under knowledge/, text extensions only, valid UTF-8, size and count caps. Raises ValueError on anything else."""
+    import io
+    import tarfile
+    try:
+        tf = tarfile.open(fileobj=io.BytesIO(data), mode="r:gz")
+    except (tarfile.TarError, OSError) as e:
+        raise ValueError(f"not a gzip tarball ({e})")
+    total, count = 0, 0
+    with tf:
+        for m in tf:
+            if m.isdir():
+                continue
+            if not m.isfile():
+                raise ValueError(f"not a regular file: {m.name}")
+            rel = _safe_rel(m.name)
+            if rel is None:
+                raise ValueError(f"path outside knowledge/ or not portable: {m.name}")
+            base = rel.rsplit("/", 1)[-1]
+            if base.startswith("."):
+                continue                                  # .gitkeep and other dotfiles carry nothing
+            if not rel.lower().endswith(TEXT_EXT):
+                raise ValueError(f"not a text file type: {rel}")
+            if m.size > MAX_FILE:
+                raise ValueError(f"file too large: {rel}")
+            total += m.size
+            count += 1
+            if total > MAX_TOTAL or count > MAX_FILES:
+                raise ValueError("release too large")
+            raw = tf.extractfile(m).read(MAX_FILE + 1)
+            try:
+                raw.decode("utf-8")
+            except UnicodeDecodeError:
+                raise ValueError(f"not UTF-8: {rel}")
+            out = os.path.join(dest, *rel.split("/"))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(out, "wb") as fh:
+                fh.write(raw)
+    for need in ("entries", "taxonomy.yaml"):
+        if not os.path.exists(os.path.join(dest, need)):
+            raise ValueError(f"release has no {need}")
+    return count
+
+
+def _rmtree(p):
+    import shutil
+    import stat
+
+    def onerr(func, path, _exc):
+        try:
+            os.chmod(path, stat.S_IWRITE)
+            func(path)
+        except OSError:
+            pass
+    if os.path.isdir(p):
+        shutil.rmtree(p, onerror=onerr)
+
+
+def _replace_retry(a, b, tries=5):
+    for i in range(tries):
+        try:
+            os.replace(a, b)
+            return
+        except PermissionError:                       # Windows: a reader holds a file open for a moment
+            if i == tries - 1:
+                raise
+            time.sleep(0.4)
+
+
+def swap_in(P):
+    """common.new -> common, keeping the old one as common.prev (two renames; recover() repairs a crash between)."""
+    _rmtree(P.prev)
+    if os.path.isdir(P.common):
+        _replace_retry(P.common, P.prev)
+    try:
+        _replace_retry(P.new, P.common)
+    except OSError:
+        if os.path.isdir(P.prev) and not os.path.isdir(P.common):
+            os.replace(P.prev, P.common)
+        raise
+
+
+def gate(P):
+    """check on the new release + personal layer; eval relative to the current release: a release the user's
+    personal layer passes now but fails afterwards is held. Returns (ok, reason, eval note)."""
+    rc, out = run_child(P, ["check"], common=P.new)
+    if rc:
+        return False, "check: " + (out.strip().splitlines() or ["failed"])[-1][:160], ""
+    rc_new, out_new = run_child(P, ["eval"], common=P.new)
+    if rc_new == 0:
+        return True, "", ""
+    if os.path.isdir(os.path.join(P.common, "entries")):
+        rc_cur, _ = run_child(P, ["eval"], common=P.common)
+        if rc_cur == 0:
+            return False, "eval: " + ([ln for ln in out_new.splitlines() if "EVAL GATE" in ln] or ["failed"])[0][:200], ""
+    return True, "", "eval below the floors with the personal layer (also before this release); applied anyway"
+
+
+def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, quiet=False):
+    """Fetch, verify, gate and swap a knowledge release. Never touches personal/. Returns a result dict."""
+    res = {"status": "fail", "at": int(time.time()), "shown": False}
+    if not os.path.isdir(P.root):
+        res["msg"] = f"root missing: {fwd(P.root)}"
+        return res
+    with Lock(P, "update") as lk:
+        if not lk.held:
+            res.update(status="same", msg="another update is running")
+            return res
+        recover(P)
+        cur = _read_json(P.lock, {})
+        try:
+            if tarball:
+                with open(tarball, "rb") as fh:
+                    data = fh.read(MAX_DOWNLOAD + 1)
+                if not sha or not _SHA.fullmatch(sha.lower()):
+                    raise ValueError("--tarball needs --sha256 <64 hex>")
+                src, eng = "file", ""
+                tag = tag or time.strftime("local-%Y%m%d%H%M%S")
+                sha = sha.lower()
+            else:
+                src = source_of(P, source)
+                tag, sha, eng, data = read_release(src)
+            res.update(release=tag, engine=eng,
+                       source="local folder" if src != "file" and os.path.isdir(os.path.expanduser(src)) else src)
+            if not force and cur.get("release") == tag and cur.get("sha256") == sha and \
+                    os.path.isdir(os.path.join(P.common, "entries")):
+                res.update(status="same", msg=f"already on {tag}")
+                return res
+            import hashlib
+            got = hashlib.sha256(data).hexdigest()
+            if got != sha:
+                raise ValueError(f"sha256 mismatch (expected {sha[:12]}…, got {got[:12]}…)")
+            _rmtree(P.new)
+            n = safe_extract(data, P.new)
+            ok, why, note = gate(P)
+            if not ok:
+                _rmtree(P.new)
+                res.update(status="hold", msg=f"{tag}: {why}")
+                return res
+            swap_in(P)
+            _write_json(P.lock, {"release": tag, "sha256": sha, "fetched_at": int(time.time()), "source": res["source"],
+                                 "engine": eng, "files": n})
+            res.update(status="ok", prev=cur.get("release", ""), msg=f"{tag} ({n} files)" + (f"; {note}" if note else ""))
+            try:
+                engine(P)                                       # drop a stale corpus cache (signature changes anyway)
+            except Exception:
+                pass
+            return res
+        except Exception as e:
+            _rmtree(P.new)
+            res["msg"] = f"{type(e).__name__}: {e}"[:300]
+            return res
+
+
+def cmd_update(P, args):
+    a = _args(args, ("--source", "--tarball", "--sha256", "--tag"), ("--force",))
+    res = do_update(P, a.get("--source"), a.get("--tarball"), a.get("--sha256"), a.get("--tag"), a.get("--force"))
+    st = _read_json(P.maint, {})
+    st["update_at"] = time.time()
+    res["shown"] = True                                         # the user sees this output
+    if res.get("status") != "same":
+        st["update"] = res
+    if res.get("engine"):
+        st.setdefault("engine", {})["latest"] = res["engine"]
+    if os.path.isdir(P.root):
+        _write_json(P.maint, st)
+    label = {"ok": "적용", "same": "최신 상태", "hold": "보류 (이전 릴리스 유지)", "fail": "실패 (이전 릴리스 유지)"}[res["status"]]
+    print(f"지식 업데이트: {label}: {res.get('msg', '')}")
+    eng = res.get("engine")
+    if eng and _vtuple(eng) > _vtuple(plugin_version()):
+        print(f"엔진(플러그인) v{eng} 있음 (현재 v{plugin_version()}): 업데이트는 사용자 승인 후 /plugin 또는 "
+              f"`claude plugin update {PLUGIN_ID}`")
+    return 0 if res["status"] in ("ok", "same") else 1
+
+
+def cmd_pack(P, args):
+    """Build knowledge.tar.gz (deterministic: sorted, mtime 0, no owner), its sha256 and LATEST from a knowledge
+    folder (default: the checkout's knowledge/ next to plugin/)."""
+    import gzip
+    import hashlib
+    import io
+    import tarfile
+    a = _args(args, ("--from", "--tag"), ())
+    if not a["_"]:
+        print("usage: sommelier.py pack-knowledge <outdir> [--from <knowledge dir>] [--tag k-YYYY-Www]")
+        return 2
+    out = os.path.abspath(a["_"][0])
+    src = os.path.abspath(a.get("--from") or os.path.join(os.path.dirname(PLUGIN_DIR), "knowledge"))
+    if not os.path.isdir(os.path.join(src, "entries")):
+        print(f"no knowledge folder at {fwd(src)}")
+        return 2
+    import datetime
+    iso = datetime.date.today().isocalendar()
+    tag = a.get("--tag") or f"k-{iso[0]}-W{iso[1]:02d}"
+    if not _TAG.fullmatch(tag):
+        print(f"bad tag {tag}")
+        return 2
+    files = []
+    for dp, dns, fns in os.walk(src):
+        dns[:] = sorted(d for d in dns if d not in ("raw", "__pycache__") and not d.startswith("."))
+        for f in sorted(fns):
+            rel = os.path.relpath(os.path.join(dp, f), src).replace("\\", "/")
+            if f.startswith(".") or rel == "LATEST" or not f.lower().endswith(TEXT_EXT):
+                continue
+            files.append(rel)
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz:
+        with tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tf:
+            for rel in files:
+                data = open(os.path.join(src, *rel.split("/")), "rb").read()
+                ti = tarfile.TarInfo("knowledge/" + rel)
+                ti.size, ti.mtime, ti.mode, ti.uid, ti.gid, ti.uname, ti.gname = len(data), 0, 0o644, 0, 0, "", ""
+                tf.addfile(ti, io.BytesIO(data))
+    blob = buf.getvalue()
+    sha = hashlib.sha256(blob).hexdigest()
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "knowledge.tar.gz"), "wb") as fh:
+        fh.write(blob)
+    _write_text(os.path.join(out, "knowledge.sha256"), f"{sha}  knowledge.tar.gz\n")
+    _write_text(os.path.join(out, "LATEST"), f"{tag} {sha} engine={plugin_version()}\n")
+    print(f"{tag}: {len(files)} files, {len(blob)} bytes, sha256 {sha} -> {fwd(out)}")
+    return 0
+
+
+# ---------------------------------------------------------------- prerequisites, setup, onboarding, configure
+def probe_python(cmd):
+    """Can `cmd` (the `python` option: a name on PATH or an absolute path) run the plugin? Detects the Windows
+    Microsoft Store stub (an App Execution Alias that prints a message and exits 9009). -> dict."""
+    import shutil
+    import subprocess
+    cmd = (cmd or "").strip()
+    if not cmd or cmd.startswith("${"):
+        return {"ok": False, "cmd": cmd, "reason": "설정되지 않음"}
+    exe = cmd if os.path.isabs(cmd) and os.path.exists(cmd) else shutil.which(cmd)
+    if not exe:
+        return {"ok": False, "cmd": cmd, "reason": "찾을 수 없음 (PATH에 없음)"}
+    try:
+        p = subprocess.run([exe, "-I", "-c", "import sys;print('%d.%d.%d' % sys.version_info[:3]);print(sys.executable)"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
+    except (OSError, subprocess.SubprocessError) as e:
+        return {"ok": False, "cmd": cmd, "path": exe, "reason": f"실행 실패 ({type(e).__name__})"}
+    text = p.stdout + p.stderr
+    if p.returncode == 9009 or "Microsoft Store" in text or (p.returncode and "windowsapps" in exe.lower()):
+        return {"ok": False, "cmd": cmd, "path": exe, "reason": "Microsoft Store 바로가기(가짜 python)", "stub": True}
+    lines = p.stdout.split()
+    if p.returncode or not lines:
+        return {"ok": False, "cmd": cmd, "path": exe, "reason": f"종료 코드 {p.returncode}"}
+    ver = _vtuple(lines[0])
+    real = lines[1] if len(lines) > 1 else exe
+    if ver < MIN_PY:
+        return {"ok": False, "cmd": cmd, "path": real, "version": lines[0],
+                "reason": f"Python {lines[0]}: {MIN_PY[0]}.{MIN_PY[1]} 이상 필요"}
+    return {"ok": True, "cmd": cmd, "path": real, "version": lines[0]}
+
+
+def recommended_python():
+    """The value to store in the `python` option: python3 where it works (macOS, Linux), else the absolute path of
+    the interpreter running now (Windows: python.org installs have no python3.exe; `python3` is the Store stub)."""
+    if os.name != "nt" and probe_python("python3").get("ok"):
+        return "python3"
+    return fwd(sys.executable)
+
+
+def _claude_version():
+    import shutil
+    import subprocess
+    exe = shutil.which("claude")
+    if not exe:
+        return None, None
+    try:
+        p = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=30)
+        return exe, (re.search(r"\d+\.\d+\.\d+", p.stdout) or [None])[0]
+    except (OSError, subprocess.SubprocessError):
+        return exe, None
+
+
+def _writable(path):
+    probe = path
+    while probe and not os.path.exists(probe):
+        nxt = os.path.dirname(probe)
+        if nxt == probe:
+            break
+        probe = nxt
+    return bool(probe) and os.access(probe, os.W_OK)
+
+
+def prereqs(P, a, show=True):
+    """[(ok, blocking, text)] for setup --check (design-v2 B9 step 1)."""
+    rows = []
+    v = sys.version_info
+    rows.append((v[:2] >= MIN_PY, True, f"Python {v[0]}.{v[1]}.{v[2]} ({fwd(sys.executable)})"
+                 + ("" if v[:2] >= MIN_PY else f": {MIN_PY[0]}.{MIN_PY[1]} 이상 필요")))
+    opt = a.get("--python") or option("python")
+    if opt and not opt.startswith("${"):
+        pr = probe_python(opt)
+        rows.append((pr["ok"], True, f"플러그인 설정 python = {opt}: " + (f"정상 (Python {pr.get('version')})" if pr["ok"]
+                                                                       else pr["reason"])))
+    rec = recommended_python()
+    rows.append((True, False, f"권장 python 설정값: {rec}"))
+    rows.append((_writable(P.root), True, f"개인 폴더 {fwd(P.root)} 쓰기 가능" if _writable(P.root)
+                 else f"개인 폴더 {fwd(P.root)}에 쓸 수 없음"))
+    src = source_of(P, a.get("--source"))
+    if a.get("--offline") or a.get("--tarball") or not src.startswith("github:"):
+        rows.append((True, False, "인터넷 확인 생략 (오프라인/로컬 릴리스)"))
+    else:
+        try:
+            _https_get("https://github.com", 2 * 1024 * 1024, timeout=10)
+            rows.append((True, True, "github.com 연결 정상 (지식 업데이트에 필요)"))
+        except Exception as e:
+            rows.append((False, True, f"github.com 연결 실패 ({type(e).__name__}): 지식을 받을 수 없음"))
+    import shutil
+    rows.append((True, False, "git 있음 (선택 사항)" if shutil.which("git") else "git 없음 (선택 사항: 없어도 동작)"))
+    exe, cv = _claude_version()
+    if exe and cv:
+        good = _vtuple(cv) >= MIN_CLAUDE
+        rows.append((good, False, f"Claude Code {cv}" + ("" if good else
+                    f": {'.'.join(map(str, MIN_CLAUDE))} 이상 필요 (플러그인이 로드되지 않음)")))
+    else:
+        rows.append((True, False, "claude 명령 없음 (데스크톱 앱 등): 플러그인 설정은 /plugin 메뉴에서"))
+    if show:
+        for ok, blocking, text in rows:
+            print(f"[{'정상' if ok else ('막힘' if blocking else '주의')}] {text}")
+    return rows
+
+
+PERSONAL_README = """# sommelier 개인 폴더
+
+이 폴더는 당신만의 설정입니다. 공통 지식(common/)과 달리 업데이트로 바뀌지 않고, 삭제(uninstall)해도 지워지지 않습니다.
+
+- `config.json`: 온보딩 답변(작업 종류, 언어, 힌트, 설치 알림, GitHub 백업)
+- `rules/`: 규칙 (매 세션 따르는 것; `always: yes`만 세션에 주입)
+- `decisions/`: 결정 (특정 상황에서 지난번에 고른 것)
+- `choices.yaml`: 채택/거절 기록
+- `entries/`: 내가 조사해 추가한 항목
+- `evals/`: 내 조회 평가 질문, 작업 종류 가중치
+- `proposals/`: 나에게 온 제안 (결정 대기)
+
+백업: 이 `personal/` 폴더만 복사하면 됩니다 (OneDrive 같은 폴더 동기화나 비공개 git 저장소도 가능).
+"""
+
+
+def _manifest(P):
+    return _read_json(P.manifest, {"created": [], "gitignore_added": [], "version": 1})
+
+
+def cmd_setup(P, args):
+    a = _args(args, ("--source", "--tarball", "--sha256", "--tag", "--python"),
+              ("--check", "--dry-run", "--offline", "--use-existing", "--no-update"))
+    print(f"sommelier 설정 (개인 폴더: {fwd(P.root)}; 플러그인 v{plugin_version()})")
+    rows = prereqs(P, a)
+    blocked = [t for ok, b, t in rows if b and not ok]
+    if a.get("--check"):
+        print("결과: " + ("통과" if not blocked else f"막힘 {len(blocked)}건 (위 [막힘] 항목을 먼저 해결)"))
+        return 1 if blocked else 0
+    if blocked:
+        print("설정을 멈춥니다: [막힘] 항목을 먼저 해결하세요. Python 설치: https://www.python.org/downloads/ "
+              "(Windows: 설치 화면에서 'Add python.exe to PATH' 선택; macOS: python.org 설치 파일 또는 "
+              "`xcode-select --install`; Linux: 배포판 패키지 python3)")
+        return 1
+    existing = os.path.isdir(P.root) and any(os.scandir(P.root))
+    if existing and not (os.path.isdir(P.personal) or os.path.exists(P.manifest) or a.get("--use-existing")):
+        print(f"멈춤: {fwd(P.root)} 는 비어 있지 않은 다른 폴더입니다. 새 폴더를 고르거나, 이 폴더를 쓰려면 --use-existing")
+        return 1
+    plan = []
+    for d in (P.root, P.personal, *(os.path.join(P.personal, s) for s in
+                                    ("rules", "decisions", "entries", "evals", "proposals")), P.logs, P.state):
+        if not os.path.isdir(d):
+            plan.append(("dir", d))
+    readme = os.path.join(P.personal, "README.md")
+    if not os.path.exists(readme):
+        plan.append(("file", readme))
+    if not os.path.exists(P.config):
+        plan.append(("file", P.config))
+    gi = os.path.join(P.root, ".gitignore")
+    have = open(gi, encoding="utf-8").read().splitlines() if os.path.exists(gi) else []
+    add = [ln for ln in GITIGNORE_LINES if ln not in have]
+    if add:
+        plan.append(("gitignore", gi))
+    print("할 일:")
+    for kind, p in plan:
+        print(f"  - {'폴더 만들기' if kind == 'dir' else '파일 만들기' if kind == 'file' else '.gitignore에 줄 추가 ' + ', '.join(add)}:"
+              f" {fwd(p)}")
+    print(f"  - 공통 지식 받기: {fwd(source_of(P, a.get('--source')) if not a.get('--tarball') else a['--tarball'])}"
+          + (" (생략)" if a.get("--no-update") else ""))
+    print("  - ~/.claude 설정 파일은 건드리지 않습니다 (훅은 플러그인에 들어 있음)")
+    if a.get("--dry-run"):
+        print("(미리보기: 아무것도 바꾸지 않았습니다)")
+        return 0
+    man = _manifest(P)
+    for kind, p in plan:
+        if kind == "dir":
+            os.makedirs(p, exist_ok=True)
+            man["created"].append(fwd(os.path.relpath(p, P.root)) + "/" if p != P.root else "./")
+        elif p == readme:
+            _write_text(p, PERSONAL_README)
+            man["created"].append("personal/README.md")
+        elif p == P.config:
+            _write_json(p, {"created": time.strftime("%Y-%m-%d"), "language": "ko", "hints": True,
+                            "install_reminder": True, "github_backup": False, "work": []})
+            man["created"].append("personal/config.json")
+        else:
+            with open(gi, "a", encoding="utf-8", newline="\n") as fh:
+                if have and have[-1].strip():
+                    fh.write("\n")
+                fh.write("# sommelier (local, not synced)\n" + "\n".join(add) + "\n")
+            man["gitignore_added"] += add
+            if not have:
+                man["created"].append(".gitignore")
+    man["setup_at"] = time.strftime("%Y-%m-%d %H:%M")
+    man["created"] = sorted(set(man["created"]))
+    _write_json(P.manifest, man)
+    if not a.get("--no-update"):
+        res = do_update(P, a.get("--source"), a.get("--tarball"), a.get("--sha256"), a.get("--tag"))
+        res["shown"] = True
+        st = _read_json(P.maint, {})
+        st["update_at"], st["update"] = time.time(), res
+        _write_json(P.maint, st)
+        print(f"공통 지식: {res['status']}: {res.get('msg', '')}")
+        if res["status"] not in ("ok", "same"):
+            return 1
+    print("다음: 진단(doctor), 그리고 온보딩 질문 5개.")
+    nxt = []
+    rec = recommended_python()
+    opt = a.get("--python") or option("python")
+    if not opt or opt.startswith("${") or not probe_python(opt)["ok"]:
+        nxt.append(f"python 설정값을 {rec} 로 저장")
+    if P.root != default_root() and option("root") != P.root:
+        nxt.append(f"root 설정값을 {fwd(P.root)} 로 저장")
+    if nxt:
+        print("플러그인 설정 필요 (사용자 승인 후 `sommelier.py configure` 실행, 또는 /plugin → sommelier → Configure): "
+              + "; ".join(nxt))
+    return 0
+
+
+def cmd_onboard(P, args):
+    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--rule"), ())
+    if not os.path.isdir(P.personal):
+        print("먼저 setup을 실행하세요")
+        return 1
+    cfg = config(P)
+    yes = ("on", "yes", "true", "1", "y")
+    if a.get("--work") is not None:
+        work = [w.strip() for w in a["--work"].split(",") if w.strip()]
+        bad = [w for w in work if w not in WORK_DOMAINS]
+        if bad:
+            print(f"모르는 작업 종류: {', '.join(bad)} (가능: {', '.join(WORK_DOMAINS)})")
+            return 2
+        cfg["work"] = work
+        cov = os.path.join(P.personal, "evals", "coverage.yaml")
+        if work and not os.path.exists(cov):
+            _write_text(cov, "# Personal coverage weights (onboarding): 3 = main work. Cells: common evals/coverage.yaml\n"
+                        + "".join(f"{w}:\n  weight: 3\n" for w in work))
+    if a.get("--language"):
+        cfg["language"] = a["--language"]
+    if a.get("--hints"):
+        cfg["hints"] = a["--hints"].lower() in yes
+    if a.get("--install-reminder"):
+        cfg["install_reminder"] = a["--install-reminder"].lower() in yes
+    if a.get("--github"):
+        cfg["github_backup"] = a["--github"].lower() in yes
+    cfg["onboarded"] = time.strftime("%Y-%m-%d")
+    _write_json(P.config, cfg)
+    print(f"저장: {fwd(P.config)}")
+    if a.get("--rule") == "language":
+        lang = cfg.get("language", "ko")
+        name = LANG_NAMES.get(lang, lang)
+        p = os.path.join(P.personal, "rules", "rule-answer-language.md")
+        _write_text(p, f"""---
+id: rule-answer-language
+type: rule
+title: Answer the user in {name}
+summary: Every reply, question, report or summary shown to the user is in {name}; internal notes may stay in English.
+keywords_ko: [언어, 답변, 한국어, 보고]
+tags:
+  activity: [meta]
+  object: [claude-code]
+  technique: [prompting]
+status: active
+always: yes
+applies_when: every session
+last_verified: {time.strftime('%Y-%m-%d')}
+---
+## What
+The user chose this during sommelier onboarding ({time.strftime('%Y-%m-%d')}).
+""")
+        print(f"규칙 저장: {fwd(p)}")
+    elif a.get("--rule"):
+        print(f"모르는 규칙 템플릿: {a['--rule']} (가능: language)")
+        return 2
+    rc, out = run_child(P, ["check"])
+    print("check: " + (out.strip().splitlines() or [""])[0])
+    return rc
+
+
+def cmd_configure(P, args):
+    """Save plugin options with `claude plugin configure <id> --values-stdin` (docs: plugins/cli-reference). Run only
+    after the user's yes; prints the manual route when the claude command is not on PATH."""
+    import shutil
+    import subprocess
+    a = _args(args, ("--python", "--root"), ("--dry-run",))
+    vals = {k: a[f"--{k}"] for k in ("python", "root") if a.get(f"--{k}")}
+    if not vals:
+        print("usage: sommelier.py configure [--python P] [--root R] [--dry-run]")
+        return 2
+    if "python" in vals and not probe_python(vals["python"])["ok"]:
+        print(f"멈춤: python={vals['python']} 로는 실행할 수 없습니다 ({probe_python(vals['python'])['reason']})")
+        return 1
+    payload = json.dumps(vals, ensure_ascii=False)
+    exe = shutil.which("claude")
+    if a.get("--dry-run") or not exe:
+        print(("claude 명령이 없어 직접 설정해야 합니다: /plugin → sommelier → Configure 에서 " if not exe else "실행할 명령: ")
+              + (", ".join(f"{k} = {v}" for k, v in vals.items()) if not exe else
+                 f"echo '{payload}' | claude plugin configure {PLUGIN_ID} --values-stdin"))
+        return 0 if exe or a.get("--dry-run") else 1
+    p = subprocess.run([exe, "plugin", "configure", PLUGIN_ID, "--values-stdin"], input=payload, text=True,
+                       capture_output=True, encoding="utf-8", errors="replace", timeout=120)
+    print((p.stdout + p.stderr).strip())
+    if p.returncode == 0:
+        print("Claude Code를 다시 시작하면 적용됩니다.")
+    return p.returncode
+
+
+# ---------------------------------------------------------------- doctor (plugin layout)
+def cmd_doctor(P, args):
+    a = _args(args, ("--python",), ())
+    ok, warn, note = "[정상]", "[주의]", "[참고]"
+    issues = [0]
+
+    def say(tag, text, fix=None):
+        print(f"{tag} {text}")
+        if fix:
+            issues[0] += 1
+            for ln in fix.splitlines():
+                print(f"       → {ln}")
+
+    print("sommelier 진단 (읽기 전용: 아무것도 바꾸지 않습니다. → 줄은 사용자가 승인하면 적용할 수정안)")
+    v = sys.version_info
+    say(ok if v[:2] >= MIN_PY else warn, f"Python {v[0]}.{v[1]}.{v[2]} ({fwd(sys.executable)})",
+        None if v[:2] >= MIN_PY else "Python 3.9 이상 설치: https://www.python.org/downloads/")
+    opt = a.get("--python") or option("python")
+    if opt and not opt.startswith("${"):
+        pr = probe_python(opt)
+        say(ok if pr["ok"] else warn, f"훅이 쓰는 python 설정 = {opt}: " + (f"Python {pr.get('version')}" if pr["ok"]
+                                                                        else pr["reason"]),
+            None if pr["ok"] else f"python 설정값을 {recommended_python()} 로 저장 (sommelier.py configure --python ...)")
+    root, src = P.root, ROOT_SRC[0]
+    say(ok if os.path.isdir(root) else warn, f"개인 폴더 {fwd(root)} (출처: {src})",
+        None if os.path.isdir(root) else "설정(setup)을 먼저 실행")
+    lock = _read_json(P.lock, {})
+    if not os.path.isdir(os.path.join(P.common, "entries")):
+        say(warn, "공통 지식 없음", "sommelier.py update (인터넷 필요)")
+    else:
+        age = (time.time() - float(lock.get("fetched_at") or 0)) / 86400
+        say(ok if age <= STALE_DAYS else warn, f"공통 지식 {lock.get('release', '?')} ({int(age)}일 전 받음, 파일 "
+            f"{lock.get('files', '?')}개, 출처 {lock.get('source', '?')})",
+            None if age <= STALE_DAYS else "sommelier.py update 로 다시 받기 (실패하면 아래 업데이트 기록 확인)")
+    st = _read_json(P.maint, {})
+    up = st.get("update") or {}
+    if up.get("status") in ("fail", "hold"):
+        say(warn, f"마지막 업데이트 {up['status']}: {up.get('msg', '')}", "sommelier.py update 로 다시 시도")
+    hooks = _read_json(os.path.join(PLUGIN_DIR, "hooks", "hooks.json"), {}).get("hooks", {})
+    events = {e: g for e, g in hooks.items()}
+    missing = [e for e in ("SessionStart", "UserPromptSubmit", "PostToolUse") if e not in events]
+    matcher = ""
+    for g in events.get("PostToolUse", []):
+        matcher = g.get("matcher", "")
+    pw = "PowerShell" in matcher.split("|")
+    say(ok if not missing and pw else warn, "플러그인 훅: " + (", ".join(events) or "없음")
+        + f" (PostToolUse matcher {matcher or '-'})", None if not missing and pw else "플러그인을 다시 설치")
+    say(ok if hints_on(P) else note, "힌트 " + ("켜짐" if hints_on(P) else "꺼짐 (설정 hints 또는 personal/config.json)"))
+    if os.path.isdir(os.path.join(P.common, "entries")):
+        rc, out = run_child(P, ["check"])
+        say(ok if rc == 0 else warn, "check (공통 + 개인): " + (out.strip().splitlines() or ["?"])[0][:140],
+            None if rc == 0 else "개인 항목(personal/)의 문제를 고치기: sommelier.py check -v")
+        import subprocess
+        t0 = time.time()
+        try:
+            env = dict(os.environ, ONTOLOGY_NO_LOG="1")
+            env["CLAUDE_PLUGIN_OPTION_ROOT"] = P.root
+            subprocess.run([sys.executable, "-I", SELF_PY, "hook", "prompt"], capture_output=True, timeout=30, env=env,
+                           input=json.dumps({"session_id": "doctor-latency", "prompt": "랜딩페이지 디자인 만들어줘"}).encode())
+            ms = int((time.time() - t0) * 1000)
+            say(ok if ms < 400 else note, f"프롬프트 훅 지연 {ms} ms (목표 200 ms 내외; 첫 실행은 캐시 생성으로 느릴 수 있음)")
+        except Exception as e:
+            say(warn, f"프롬프트 훅 실행 실패: {type(e).__name__}")
+    legacy = []
+    for name in ("settings.json", "settings.local.json"):
+        sp = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude"), name)
+        try:
+            txt = open(sp, encoding="utf-8").read()
+        except OSError:
+            continue
+        if re.search(r"onto\.py (?:suggest|touch)|session_start\.sh", txt):
+            legacy.append(name)
+    if legacy:
+        say(note, f"예전 수동 훅이 {', '.join(legacy)}에 남아 있음: 플러그인과 함께 켜져 있으면 힌트가 두 번 나옵니다",
+            "docs/migration.md 의 절차로 예전 훅 제거 (설정 변경: 사용자 승인 후)")
+    if os.path.isdir(os.path.join(P.root, ".git")):
+        import shutil
+        say(note, "개인 폴더가 git 저장소입니다" + ("" if shutil.which("git") else " (git 명령 없음)"))
+    if os.path.isdir(os.path.join(P.common, "entries")):
+        import runpy
+        E = engine(P)
+        try:
+            if not os.path.exists(E.usage_path()):
+                say(note, "아직 사용 기록 없음 (새 설치라면 정상: 다음 세션부터 쌓입니다)")
+            else:
+                g = runpy.run_path(os.path.join(SCRIPTS, "onto_doctor.py"), init_globals=vars(E))
+                g["usage_section"](say, ok, warn)
+        except Exception as e:
+            say(note, f"사용 기록 분석 생략 ({type(e).__name__})")
+        say(ok, f"선택 모드: {'매번 묻기(ask)' if E.choice_mode() == 'ask' else '자동(auto)'}")
+    print(f"요약: 수정 제안 {issues[0]}건" + (" (모두 사용자 승인 후에만 적용)" if issues[0] else " - 문제 없음"))
+    return 0
+
+
+# ---------------------------------------------------------------- uninstall
+def cmd_uninstall(P, args):
+    """Remove only what setup and the hooks created: common/, common.prev/, common.lock, state/, the install
+    manifest, the .gitignore lines setup added, setup's own README/config if unchanged; logs/ only with --purge-logs;
+    personal/ only with --delete-personal <the same root path>. Backup zip first. Dry run without --yes."""
+    import zipfile
+    a = _args(args, ("--delete-personal",), ("--yes", "--purge-logs"))
+    if not os.path.isdir(P.root):
+        print(f"개인 폴더 없음: {fwd(P.root)} (지울 것이 없습니다)")
+        return 0
+    delete_personal = bool(a.get("--delete-personal"))
+    if delete_personal and os.path.normcase(os.path.abspath(os.path.expanduser(a["--delete-personal"]))) \
+            != os.path.normcase(P.root):
+        print("멈춤: --delete-personal 뒤에 개인 폴더 경로를 한 번 더 정확히 적어야 합니다")
+        return 2
+    man = _manifest(P)
+    # the install record stays until the personal folder goes too: a later full removal still knows what setup made
+    remove = [p for p in (P.common, P.prev, P.new, P.lock, os.path.join(P.root, "state"))
+              + ((P.manifest,) if delete_personal else ()) if os.path.exists(p)]
+    if a.get("--purge-logs") and os.path.isdir(P.logs):
+        remove.append(P.logs)
+    if delete_personal and os.path.isdir(P.personal):
+        remove.append(P.personal)
+    backup = [p for p in remove if p in (P.logs, P.personal)]
+    print("sommelier 제거 (" + ("실행" if a.get("--yes") else "미리보기: 아무것도 지우지 않음") + ")")
+    for p in remove:
+        print(f"  - 지움: {fwd(p)}")
+    if man.get("gitignore_added"):
+        print(f"  - .gitignore에서 setup이 넣은 줄 제거: {', '.join(man['gitignore_added'])}")
+    print(f"  - 유지: {fwd(P.personal)}" if not delete_personal else "  - 개인 폴더도 지움 (백업 후)")
+    if not a.get("--purge-logs") and os.path.isdir(P.logs):
+        print(f"  - 유지: {fwd(P.logs)} (지우려면 --purge-logs)")
+    print(f"  - 플러그인 자체: 사용자 승인 후 `claude plugin uninstall {PLUGIN_ID}` 와 "
+          "`claude plugin marketplace remove sommelier` (또는 /plugin 메뉴). ~/.claude 설정은 이 명령이 바꾸지 않습니다")
+    if not a.get("--yes"):
+        return 0
+    if backup:
+        zp = os.path.join(os.path.dirname(P.root), f"sommelier-backup-{time.strftime('%Y%m%d-%H%M%S')}.zip")
+        with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+            for b in backup:
+                for dp, _, fns in os.walk(b):
+                    for f in fns:
+                        full = os.path.join(dp, f)
+                        z.write(full, os.path.relpath(full, P.root))
+        print(f"백업: {fwd(zp)}")
+    for p in remove:
+        if os.path.isdir(p):
+            _rmtree(p)
+        else:
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    gi = os.path.join(P.root, ".gitignore")
+    if man.get("gitignore_added") and os.path.exists(gi):
+        keep = [ln for ln in open(gi, encoding="utf-8").read().splitlines()
+                if ln not in man["gitignore_added"] and ln != "# sommelier (local, not synced)"]
+        if any(ln.strip() for ln in keep):
+            _write_text(gi, "\n".join(keep).rstrip() + "\n")
+        elif ".gitignore" in man.get("created", []):
+            os.remove(gi)
+    # setup's own folders, now empty, go too (never a folder with the user's files in it)
+    for rel in sorted(man.get("created", []), key=len, reverse=True):
+        if rel.endswith("/") and rel != "./":
+            d = os.path.join(P.root, rel.rstrip("/"))
+            try:
+                if os.path.isdir(d) and not os.listdir(d):
+                    os.rmdir(d)
+            except OSError:
+                pass
+    try:
+        if not os.listdir(P.root) and ("./" in man.get("created", []) or delete_personal):
+            os.rmdir(P.root)
+            print(f"빈 개인 폴더도 지움: {fwd(P.root)}")
+    except OSError:
+        pass
+    print("완료. 남은 것: " + (", ".join(sorted(os.listdir(P.root))) if os.path.isdir(P.root) else "없음"))
+    return 0
+
+
+# ---------------------------------------------------------------- main
+def _args(args, valued, flags):
+    out = {"_": []}
+    i = 0
+    while i < len(args):
+        x = args[i]
+        if x in valued and i + 1 < len(args):
+            out[x] = args[i + 1]
+            i += 2
+            continue
+        if x in flags:
+            out[x] = True
+        else:
+            out["_"].append(x)
+        i += 1
+    return out
+
+
+ROOT_SRC = ["default"]
+PASS_THROUGH = {"find", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
+
+
+def main(argv):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
+    root_arg = None
+    if len(argv) >= 2 and argv[0] == "--root":
+        root_arg, argv = argv[1], argv[2:]
+    root, ROOT_SRC[0] = resolve_root(root_arg)
+    P = Paths(root)
+    cmd, args = (argv[0] if argv else "--help"), argv[1:]
+    if cmd == "hook":
+        return cmd_hook(P, args)
+    if cmd in PASS_THROUGH:
+        recover(P)
+        if not os.path.isdir(os.path.join(P.common, "entries")):
+            print(f"공통 지식이 없습니다 ({fwd(P.common)}): 먼저 `sommelier.py setup` (또는 update)")
+            return 1
+        E = engine(P)
+        return E.main(["onto.py", cmd] + args) or 0
+    fn = {"setup": cmd_setup, "onboard": cmd_onboard, "configure": cmd_configure, "doctor": cmd_doctor,
+          "update": cmd_update, "uninstall": cmd_uninstall, "pack-knowledge": cmd_pack,
+          "maintain": lambda P_, a_: cmd_maintain(P_)}.get(cmd)
+    if fn:
+        return fn(P, args)
+    if cmd == "paths":
+        print(json.dumps({"root": fwd(P.root), "root_source": ROOT_SRC[0], "common": fwd(P.common),
+                          "personal": fwd(P.personal), "logs": fwd(P.logs), "state": fwd(P.state),
+                          "plugin": fwd(PLUGIN_DIR), "python": fwd(sys.executable), "version": plugin_version()},
+                         ensure_ascii=False, indent=1))
+        return 0
+    if cmd == "core":
+        print(render_core(P))
+        return 0
+    print(__doc__)
+    return 0

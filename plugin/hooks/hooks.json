@@ -1,0 +1,43 @@
+{
+  "description": "sommelier: SessionStart injects the core instructions and notices and starts the daily knowledge check in the background; UserPromptSubmit prints up to 3 matching entries; PostToolUse (async) logs reads of the knowledge base. Exec form: no shell on any OS.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python}",
+            "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "session-start"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python}",
+            "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "prompt"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Skill|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python}",
+            "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py", "hook", "tool"],
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+# Knowledge release: packs knowledge/ into knowledge.tar.gz (deterministic), publishes it as a GitHub release asset,
+# then commits knowledge/LATEST ("<tag> <sha256> engine=<plugin version>"). Installed plugins read LATEST from
+# raw.githubusercontent.com once a day, download the asset over HTTPS, verify the sha256, check it against the
+# user's personal layer and swap it in (plugin/scripts/sommelier_lib.py, design-v2 B4). Order matters: the asset
+# exists before LATEST names it, so a client never sees a tag without its tarball.
+#
+# Run it by hand (Actions -> release -> Run workflow) after the weekly knowledge merge, or call it from that job.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (default k-YYYY-Www of today; add -2, -3 for a second release in a week)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ONTOLOGY_ROOT: ${{ github.workspace }}/knowledge
+      ONTOLOGY_HOME: ${{ runner.temp }}/onto-home
+      ONTOLOGY_NO_LOG: "1"
+      ONTOLOGY_NO_PERSONAL: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: gate (check, eval)
+        run: |
+          python3 -P plugin/scripts/onto.py check
+          python3 -P plugin/scripts/onto.py eval
+
+      - name: pack
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          tag="${TAG_INPUT:-k-$(date -u +%G)-W$(date -u +%V)}"
+          python3 -I plugin/scripts/sommelier.py pack-knowledge "$RUNNER_TEMP/rel" --tag "$tag"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
+      - name: publish the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "$RUNNER_TEMP/rel/knowledge.tar.gz" "$RUNNER_TEMP/rel/knowledge.sha256" \
+            --title "knowledge $TAG" --notes "Knowledge release $TAG (sha256 in knowledge.sha256)."
+
+      - name: commit knowledge/LATEST
+        run: |
+          cp "$RUNNER_TEMP/rel/LATEST" knowledge/LATEST
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge/LATEST
+          git commit -m "knowledge: release $TAG"
+          git push

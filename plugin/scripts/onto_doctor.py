@@ -40,6 +40,40 @@ def _matcher_covers(matcher, tool):
         return tool in matcher.split("|")
 
 
+def usage_section(say, ok, warn):
+    """Consult rate, hint follow-through and misses from this PC's raw usage log (also used by the plugin doctor)."""
+    # usage (this PC's raw log): the window starts at the later of USAGE_WINDOW_DAYS ago and the moment `find` began
+    # logging its own lookups, and only sessions that started inside it count; subagent/unattended sessions are not
+    # users (older engines logged no lookups, so earlier sessions would all read as "never consulted")
+    now = time.time()
+    tsince = telemetry_since()
+    start = max(now - USAGE_WINDOW_DAYS * 86400, tsince or 0)
+    if not os.path.exists(usage_path()):
+        say(warn, "사용 기록 없음 (훅이 아직 실행되지 않았거나 기록 폴더에 쓸 수 없음)",
+            "위의 훅 항목을 먼저 확인")
+    else:
+        recs = load_usage([usage_path()])
+        started = {r.get("sid") for r in recs if r.get("event") == "session" and (r.get("ts") or 0) >= start}
+        s = usage_summary([r for r in recs if r.get("sid") in started], start)
+        n, days = s["users"], max(0.0, (now - start) / 86400)
+        line = (f"최근 {days:.0f}일 (기록 시작 이후): 사용자 세션 {n}개 · 조회한 세션 {s['consulted']}개"
+                f" ({s['consulted'] / (n or 1):.0%}) · 조회 {s['lookups']}회 (세션당 {s['lookups'] / (n or 1):.1f})"
+                f" · 힌트 {s['hints']}회 중 후속 조회 {s['followed']}회 · 못 찾음/약함 "
+                f"{s['results'].get('miss', 0) + s['results'].get('weak', 0)}회")
+        if n < DOCTOR_MIN_SESSIONS or days < DOCTOR_MIN_DAYS:
+            say("[참고]", f"아직 데이터가 부족합니다 ({days:.0f}일, 세션 {n}개)")
+        elif s["consulted"] == 0:
+            say(warn, line, "조회 기록이 한 번도 남지 않았습니다. 대개 기록 경로 문제입니다: 훅 matcher(PowerShell 포함)와 "
+                            "CORE.md 가져오기를 확인하세요 (조회가 필요 없는 작업만 했다면 정상입니다)")
+        elif s["hints"] >= 5 and s["followed"] == 0:
+            say(warn, line, "힌트 뒤에 이어진 조회가 없습니다. 힌트가 맞지 않았을 수 있으니, 방해되면 해당 항목을 rejected로 "
+                            "두거나 키워드를 좁히세요")
+        else:
+            say(ok, line)
+        if len(s["misses"]) >= 5:
+            say("[참고]", f"못 찾은/약한 조회 {len(s['misses'])}건: 주간 작업이 별칭·태그를 보강합니다 (onto.py stats 로 확인)")
+
+
 def cmd_doctor():
     """Read-only health check in Korean. Never changes settings or files; prints fixes for the user to approve."""
     import shutil
@@ -81,6 +115,14 @@ def cmd_doctor():
         say("[참고]", f"실행 중인 스크립트는 다른 체크아웃({SCRIPT_ROOT.replace(os.sep, '/')})에 있습니다: "
             "그 코드가 위 저장소의 데이터를 읽습니다")
 
+    if not os.path.exists(os.path.join(ENGINE, "scripts", "session_start.sh")):
+        # plugin layout (the common repo): the hooks and skills ship with the plugin; the plugin's own doctor checks
+        # them, the personal folder and the knowledge release
+        say("[참고]", "플러그인 구성: 훅·스킬은 sommelier 플러그인에 들어 있습니다. 전체 진단은 "
+            f"python {ENGINE_FWD}/scripts/sommelier.py doctor")
+        usage_section(say, ok, warn)
+        print(f"요약: 수정 제안 {issues}건" + (" (모두 사용자 승인 후에만 적용)" if issues else " - 문제 없음"))
+        return 0
     # hooks (read-only parse of the user's settings files)
     cmds, read_err = [], []
     for name in ("settings.json", "settings.local.json"):
@@ -135,36 +177,7 @@ def cmd_doctor():
             f"다음 세션 시작 때 자동으로 복사됩니다. 지금 하려면: cp \"{src_sk.replace(os.sep, '/')}\" "
             f"\"{dst_sk.replace(os.sep, '/')}\"")
 
-    # usage (this PC's raw log): the window starts at the later of USAGE_WINDOW_DAYS ago and the moment `find` began
-    # logging its own lookups, and only sessions that started inside it count; subagent/unattended sessions are not
-    # users (older engines logged no lookups, so earlier sessions would all read as "never consulted")
-    now = time.time()
-    tsince = telemetry_since()
-    start = max(now - USAGE_WINDOW_DAYS * 86400, tsince or 0)
-    if not os.path.exists(usage_path()):
-        say(warn, "사용 기록 없음 (훅이 아직 실행되지 않았거나 기록 폴더에 쓸 수 없음)",
-            "위의 훅 항목을 먼저 확인")
-    else:
-        recs = load_usage([usage_path()])
-        started = {r.get("sid") for r in recs if r.get("event") == "session" and (r.get("ts") or 0) >= start}
-        s = usage_summary([r for r in recs if r.get("sid") in started], start)
-        n, days = s["users"], max(0.0, (now - start) / 86400)
-        line = (f"최근 {days:.0f}일 (기록 시작 이후): 사용자 세션 {n}개 · 조회한 세션 {s['consulted']}개"
-                f" ({s['consulted'] / (n or 1):.0%}) · 조회 {s['lookups']}회 (세션당 {s['lookups'] / (n or 1):.1f})"
-                f" · 힌트 {s['hints']}회 중 후속 조회 {s['followed']}회 · 못 찾음/약함 "
-                f"{s['results'].get('miss', 0) + s['results'].get('weak', 0)}회")
-        if n < DOCTOR_MIN_SESSIONS or days < DOCTOR_MIN_DAYS:
-            say("[참고]", f"아직 데이터가 부족합니다 ({days:.0f}일, 세션 {n}개)")
-        elif s["consulted"] == 0:
-            say(warn, line, "조회 기록이 한 번도 남지 않았습니다. 대개 기록 경로 문제입니다: 훅 matcher(PowerShell 포함)와 "
-                            "CORE.md 가져오기를 확인하세요 (조회가 필요 없는 작업만 했다면 정상입니다)")
-        elif s["hints"] >= 5 and s["followed"] == 0:
-            say(warn, line, "힌트 뒤에 이어진 조회가 없습니다. 힌트가 맞지 않았을 수 있으니, 방해되면 해당 항목을 rejected로 "
-                            "두거나 키워드를 좁히세요")
-        else:
-            say(ok, line)
-        if len(s["misses"]) >= 5:
-            say("[참고]", f"못 찾은/약한 조회 {len(s['misses'])}건: 주간 작업이 별칭·태그를 보강합니다 (onto.py stats 로 확인)")
+    usage_section(say, ok, warn)
 
     # state files
     sd = state_dir()

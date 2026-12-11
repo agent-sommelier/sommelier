@@ -3,7 +3,8 @@
 # Interpreter name: each OS uses the name it provides. Windows installs Python as `python` (there is no `python3`
 # outside the Microsoft Store alias); macOS and most Linux distributions ship only `python3`. setup-python puts the
 # requested version first on PATH under those names, so `matrix.py` is `python` on Windows and `python3` elsewhere.
-# The engine needs Python 3.11+ (`-P` keeps a stray module in the working folder from being imported).
+# The maintainer commands below use `-P` (Python 3.11+). The plugin's hooks use `-I` instead, so users need only
+# Python 3.9+; the plugin-sim job runs the fresh-user simulation on all three OSes and once on Python 3.9.
 #
 # Paths: the engine runs from plugin/ and reads the data in knowledge/ (ONTOLOGY_ROOT). The home folder is a
 # throwaway one, logging is off and no personal layer exists, so nothing outside the checkout is read or written.
@@ -62,7 +63,42 @@ jobs:
         run: ${{ matrix.py }} -P plugin/scripts/onto.py index
 
       - name: generated files are committed as generated
-        run: git diff --exit-code -- knowledge/INDEX.md plugin/CORE.md plugin/skill/ontology/SKILL.md
+        run: git diff --exit-code -- knowledge/INDEX.md plugin/CORE.md plugin/skills/recommend/SKILL.md
 
       - name: eval (main and held-out sets)
         run: ${{ matrix.py }} -P plugin/scripts/onto.py eval
+
+  plugin-sim:
+    # Fresh-user simulation of the plugin (tests/fresh_user_sim.py): a throwaway HOME / USERPROFILE /
+    # CLAUDE_CONFIG_DIR, the hooks run exactly as plugin/hooks/hooks.json declares them (exec form, no shell), then
+    # setup -> doctor -> onboard -> session start -> prompt hint -> find -> update from a local release (plus a
+    # corrupted and a path-traversal tarball) -> uninstall. No network, no GitHub account, no claude CLI needed.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            py: python
+            version: "3.12"
+          - os: macos-latest
+            py: python3
+            version: "3.12"
+          - os: ubuntu-latest
+            py: python3
+            version: "3.12"
+          - os: ubuntu-latest
+            py: python3
+            version: "3.9"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.version }}
+
+      - name: fresh-user simulation (Python ${{ matrix.version }})
+        run: ${{ matrix.py }} -I tests/fresh_user_sim.py
