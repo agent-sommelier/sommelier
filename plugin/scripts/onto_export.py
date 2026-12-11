@@ -51,7 +51,7 @@ def _export_plan(dest):
 # Only files git tracks are exported (security review round 6, M1: the working tree also holds untracked notes, and a
 # UTF-16 file written by PowerShell 5.1 was copied without being scanned). Only these file types are exported; the
 # leak scan refuses any other type and any file that is not UTF-8.
-EXPORT_EXT = (".md", ".yaml", ".yml", ".txt", ".json", ".py", ".sh")
+EXPORT_EXT = (".md", ".yaml", ".yml", ".txt", ".json", ".py", ".sh", ".html")
 EXPORT_NAMES = (".gitkeep", ".gitignore", ".gitattributes", "LATEST", "LICENSE")
 
 
