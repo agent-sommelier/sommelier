@@ -11,9 +11,9 @@ There is no personal data here and none reaches you: users' choices, rules, deci
 their own personal folders (design-v2 B2). Do not ask for them and do not write anything user-specific.
 
 ## Status (2026-12-12)
-- Weekly flow in this repo: a cloud scheduled task (Opus, WebSearch/WebFetch, Monday 07:00 KST) runs the routine
+- Weekly flow in this repo: a cloud scheduled task (Opus, WebSearch/WebFetch, Saturday 07:00 KST) runs the routine
   prompt in the appendix (the same text alone: `docs/routine-prompt.txt`) and pushes only `weekly/YYYY-MM-DD[-N]`.
-  `.github/workflows/merge-weekly.yml` (Monday 00:13 UTC = 09:13 KST, and by hand from main) judges each weekly
+  `.github/workflows/merge-weekly.yml` (Saturday 00:13 UTC = 09:13 KST, and by hand from main) judges each weekly
   branch with main's own `.github/scripts/merge_weekly.py` and a copy of main's engine, never the branch's scripts:
   fast-forward of main, `onto.py guard --branch --split` (the allowlist below), then `check`, `index` (INDEX.md must
   already match), `eval` (main's queries, thresholds and metrics) and `leak-scan`. Pass: main is pushed to the branch
@@ -151,7 +151,7 @@ For open lines in `knowledge/research/video-queue.md` (up to 5 per sitting): rea
   file, or commit LATEST by hand after option (a).
 
 ## Appendix: routine prompt (mirror)
-The cloud scheduled task (model Opus; tools WebSearch/WebFetch; Monday 07:00 KST; this repository) must contain exactly
+The cloud scheduled task (model Opus; tools WebSearch/WebFetch; Saturday 07:00 KST; this repository) must contain exactly
 this prompt, so every procedure change happens here, reviewed in git. `docs/routine-prompt.txt` holds the same text
 alone for pasting; change both in the same commit.
 

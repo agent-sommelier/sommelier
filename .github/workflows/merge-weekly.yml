@@ -1,7 +1,7 @@
 # merge-weekly: moves main to a checked `weekly/YYYY-MM-DD[-N]` branch, then asks for a knowledge release.
 #
-# Flow (docs/MAINTENANCE.md): the weekly cloud routine (Monday 07:00 KST) researches, edits knowledge/ only and pushes
-# ONLY its weekly branch. This workflow runs about two hours later (Monday 00:13 UTC = 09:13 KST) and on demand:
+# Flow (docs/MAINTENANCE.md): the weekly cloud routine (Saturday 07:00 KST) researches, edits knowledge/ only and pushes
+# ONLY its weekly branch. This workflow runs about two hours later (Saturday 00:13 UTC = 09:13 KST) and on demand:
 #   validate (contents: read, no token kept): main's own checkout runs .github/scripts/merge_weekly.py, which judges
 #     each weekly branch (oldest first, at most 3) with main's copy of the engine, never the branch's scripts:
 #     fast-forward of main, linear history, `onto.py guard --branch --split` (allowlist, caps, tripwires), then
@@ -20,7 +20,7 @@ name: merge-weekly
 
 on:
   schedule:
-    - cron: "13 0 * * 1"
+    - cron: "13 0 * * 6"
   workflow_dispatch:
     inputs:
       dry_run:
