@@ -26,11 +26,12 @@ Maintenance
                                                    metrics as JSON; --baseline: gate relative to saved metrics)
   python scripts/onto.py coverage [--thin] [-v]    domain x need cells from evals/coverage.yaml (--thin: flagged
                                                    cells only, highest-weight domains first)
-  python scripts/onto.py guard <base> [<head>] [--main] [--branch] [--fork-ok <file>]
+  python scripts/onto.py guard <base> [<head>] [--main] [--branch] [--split] [--fork-ok <file>]
                                                    exit 1 unless base...head stays inside the weekly allowlist
                                                    (--main: incoming origin/main, also allows other hosts' sync files;
                                                    --branch: also require linear history on a main commit, or on
-                                                   a commit listed in --fork-ok: ones this PC published as pc-main)
+                                                   a commit listed in --fork-ok: ones this PC published as pc-main;
+                                                   --split: the common repo (root = <repo>/knowledge/, SPLIT_ALLOW)
   python scripts/onto.py repos                     `owner/repo id1,id2` for every GitHub repo (weekly health check)
   python scripts/onto.py stale [--n 15]            this week's deep re-verification list: adopted/trial first, then
                                                    the oldest last_verified, vendor entries before strategies on
@@ -2148,6 +2149,19 @@ MAIN_EXTRA = re.compile(r"personal/inventory/[A-Za-z0-9_-]+\.md|personal/usage/[
                         r"|personal/lookup-log\.md"
                         r"|inventory/[A-Za-z0-9_-]+\.md|feedback/usage/[A-Za-z0-9_-]+\.jsonl|feedback/lookup-log\.md",
                         re.ASCII)                       # second line: the pre-overlay paths (older PCs)
+# The common repo (split layout, `guard --split`; root = <repo>/knowledge/): paths relative to knowledge/. Everything
+# outside knowledge/ (plugin/ = engine, hooks, skills, CORE template, release-keys; .github/; docs/; tests/; LICENSE;
+# README; CLAUDE.md; dotfiles) is never allowed, nor knowledge/LATEST (release.yml), knowledge/LICENSE,
+# evals/heldout.txt, thresholds.json, coverage.yaml or research/*_brief.md. No feedback/ or inventory/ (users'
+# feedback arrives as GitHub issues) and no proposals/: knowledge changes are automatic, and behaviour-change ideas
+# (CORE, skills, engine, hooks, schema) go into the report's 구조 개선 제안 section as decision cards. A proposals/
+# folder would also ship in every release and switch `check` to resolving entries' `pending_proposal` ids there.
+SPLIT_ALLOW = re.compile(
+    r"entries/(?:" + "|".join(f"{d}/{p}" for d, p in KNOWLEDGE_DIRS.items()) + r")-[a-z0-9][a-z0-9.-]*\.md"
+    r"|reports/[0-9]{4}-W[0-9]{2}\.md"
+    r"|research/videos/[A-Za-z0-9_-]+\.md|research/video-queue\.md"
+    r"|evals/queries\.txt"
+    r"|INDEX\.md|sources\.md|taxonomy\.yaml", re.ASCII)
 _APPEND_ONLY = ("evals/queries.txt", "feedback/lookup-log.md", "personal/lookup-log.md")
 _OVERRIDE_NOTE = re.compile(r"\boverride\s+dec-")
 
@@ -2247,7 +2261,8 @@ def _key_values(text, keys):
 
 
 def _tree_paths(ref):
-    return [p for p in _git("ls-tree", "-r", "-z", "--name-only", ref).split("\0") if p]
+    # --full-tree: repo-relative paths even when ROOT is a subfolder (split layout: <repo>/knowledge/)
+    return [p for p in _git("ls-tree", "-r", "-z", "--full-tree", "--name-only", ref).split("\0") if p]
 
 
 def _casefold_names(paths):
@@ -2520,9 +2535,13 @@ def history_problems(base, head, fork_ok=()):
     return problems
 
 
-def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=()):
+def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=(), prefix=""):
     """What base...head (changes on head since the merge-base) does outside the weekly allowlist. The sync calls it on
-    the branch (with branch=True: history rules too) and again on the merged result (`HEAD <merged sha>`)."""
+    the branch (with branch=True: history rules too) and again on the merged result (`HEAD <merged sha>`).
+    prefix="knowledge/": the common repo's split layout (SPLIT_ALLOW below the prefix, nothing outside it)."""
+    if prefix and main:
+        raise RuntimeError("--split and --main do not combine")
+    allow = SPLIT_ALLOW if prefix else WEEKLY_ALLOW
     problems = history_problems(base, head, fork_ok) if branch else []
     mb = _git("merge-base", base, head).strip()
     raw = _git("diff", "--raw", "--no-renames", "--no-abbrev", "-z", mb, head).split("\0")
@@ -2549,7 +2568,7 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=()):
             problems.append(f"{c[1]}: {size[c[5]] // 1024} KB (another PC's sync file may be at most "
                             f"{MAIN_EXTRA_MAX_BYTES // 1024} KB)")
     if not main:
-        new_reports = [c[1] for c in changes if c[0] == "A" and c[1].startswith("reports/")]
+        new_reports = [c[1] for c in changes if c[0] == "A" and c[1].startswith(prefix + "reports/")]
         if len(new_reports) > MAX_NEW_REPORTS:
             problems.append(f"(update): adds {len(new_reports)} reports; a weekly update adds at most "
                             f"{MAX_NEW_REPORTS} (reports/YYYY-Www.md for its own week)")
@@ -2557,13 +2576,18 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=()):
     names = _casefold_names(_tree_paths(mb) + head_tree + _tree_paths(base))
     decided = _decided_ids(base) | _decided_ids(mb)
     todo = []
-    for st, path, old_mode, new_mode, old_sha, new_sha in changes:
-        why = _unportable(path)
+    for st, full, old_mode, new_mode, old_sha, new_sha in changes:
+        why = _unportable(full)
         if why:
-            problems.append(f"{path}: unportable path: {why}")
+            problems.append(f"{full}: unportable path: {why}")
             continue
-        allowed = WEEKLY_ALLOW.fullmatch(path) or (main and MAIN_EXTRA.fullmatch(path))
-        parts = path.split("/")
+        if not full.startswith(prefix):
+            problems.append(f"{full}: protected path outside {prefix} ({st}; engine, plugin, workflows, docs and "
+                            "licences are the maintainer's)")
+            continue
+        path = full[len(prefix):]                   # == full in the flat layout
+        allowed = allow.fullmatch(path) or (main and MAIN_EXTRA.fullmatch(path))
+        parts = full.split("/")
         clash = [sub for sub in ("/".join(parts[:k]) for k in range(1, len(parts) + 1))
                  if len(names.get(sub.casefold(), ())) > 1]
         if clash:
@@ -2571,69 +2595,82 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=()):
             continue
         if not allowed:
             kind = "protected path" if _protected_casefold(path) else "path outside the weekly allowlist"
-            problems.append(f"{path}: {kind} ({st})")
+            problems.append(f"{full}: {kind} ({st})")
             continue
         if st != "D" and new_mode != "100644":
-            problems.append(f"{path}: mode {new_mode} (only regular non-executable files are allowed)")
+            problems.append(f"{full}: mode {new_mode} (only regular non-executable files are allowed)")
             continue
         if st == "D":
-            problems.append(f"{path}: deletes a file")
+            problems.append(f"{full}: deletes a file")
             continue
         if path.startswith("entries/") and size.get(new_sha, 0) > MAX_ENTRY_BYTES:
-            problems.append(f"{path}: {size[new_sha] // 1024} KB entry (at most {MAX_ENTRY_BYTES // 1024} KB)")
+            problems.append(f"{full}: {size[new_sha] // 1024} KB entry (at most {MAX_ENTRY_BYTES // 1024} KB)")
             continue
         if main and MAIN_EXTRA.fullmatch(path) and _own_sync_file(path):
             problems.append(f"{path}: this PC's own sync file, changed elsewhere (only this PC writes it)")
             continue
         todo.append((st, path, old_sha, new_sha))
-    head_set = set(head_tree)
+    head_set = {p[len(prefix):] for p in head_tree if p.startswith(prefix)}
     blobs = _cat([s for c in todo for s in ((c[2],) if c[0] != "A" else ()) + (c[3],)]
-                 + [f"{base}:{c[1]}" for c in todo if c[1].startswith("entries/")])
+                 + [f"{base}:{prefix}{c[1]}" for c in todo if c[1].startswith("entries/")])
     for st, path, old_sha, new_sha in todo:
         old = blobs.get(old_sha) if st != "A" else None
         new = blobs.get(new_sha)
+        fp = []
         if path.startswith("entries/"):
-            problems += _entry_problems(path, old, new, parse_frontmatter(old or "") or {},
-                                        parse_frontmatter(new or "") or {},
-                                        parse_frontmatter(blobs.get(f"{base}:{path}") or "") or {}, decided)
+            fp += _entry_problems(path, old, new, parse_frontmatter(old or "") or {},
+                                  parse_frontmatter(new or "") or {},
+                                  parse_frontmatter(blobs.get(f"{base}:{prefix}{path}") or "") or {}, decided)
         elif path.startswith("proposals/"):
-            problems += _proposal_problems(path, old, new)
+            fp += _proposal_problems(path, old, new)
         elif path in _APPEND_ONLY:                                     # append only
             added, removed = _added_removed(old, new)
             if removed:
-                problems.append(f"{path}: removes or rewrites {len(removed)} line(s) (append only)")
+                fp.append(f"{path}: removes or rewrites {len(removed)} line(s) (append only)")
             if path.endswith("lookup-log.md") and any(_OVERRIDE_NOTE.search(ln) for ln in added):
-                problems.append(f"{path}: adds DECISION override notes (they change what DECISION lines say; the "
-                                "user confirms notes that come from elsewhere)")
+                fp.append(f"{path}: adds DECISION override notes (they change what DECISION lines say; the "
+                          "user confirms notes that come from elsewhere)")
             if path == "evals/queries.txt":
                 if len(added) > MAX_NEW_QUERIES:
-                    problems.append(f"{path}: adds {len(added)} lines (at most {MAX_NEW_QUERIES} per update)")
+                    fp.append(f"{path}: adds {len(added)} lines (at most {MAX_NEW_QUERIES} per update)")
                 if any(not _QUERY_LINE.fullmatch(ln) for ln in added):
-                    problems.append(f"{path}: an added line is not `<query> => <ids>|(none)`")
-            problems += _text_problems(path, added)
+                    fp.append(f"{path}: an added line is not `<query> => <ids>|(none)`")
+            fp += _text_problems(path, added)
         elif path.startswith("feedback/") and not MAIN_EXTRA.fullmatch(path):
-            problems += _feedback_problems(path, old, new, head_set)
+            fp += _feedback_problems(path, old, new, head_set)
         else:                                       # (also other PCs' inventory and usage files: text tripwire)                                       # reports, video notes and queue, sources, taxonomy, INDEX
-            problems += _text_problems(path, _added_removed(old, new)[0])
+            fp += _text_problems(path, _added_removed(old, new)[0])
+        problems += [prefix + m if prefix and m.startswith(path) else m for m in fp]   # full paths in messages
     return problems, len(changes)
 
 
 def cmd_guard(args):
-    main, branch = "--main" in args, "--branch" in args
+    main, branch, split = "--main" in args, "--branch" in args, "--split" in args
     fork_file = _opt(args, "--fork-ok")
     if fork_file:
         args = args[:args.index("--fork-ok")] + args[args.index("--fork-ok") + 2:]
-    args = [a for a in args if a not in ("--main", "--weekly", "--branch")]
+    args = [a for a in args if a not in ("--main", "--weekly", "--branch", "--split")]
     if not args:
-        print("usage: onto.py guard <base-ref> [<head-ref>] [--main] [--branch] [--fork-ok <file of commit ids>]")
+        print("usage: onto.py guard <base-ref> [<head-ref>] [--main] [--branch] [--split] [--fork-ok <file of commit "
+              "ids>]")
         return 2
+    prefix = ""
+    if split:                                       # the common repo: root is <repo>/knowledge/
+        try:
+            prefix = _git("rev-parse", "--show-prefix").strip()
+        except RuntimeError as e:
+            print(f"GUARD ERROR {e}")
+            return 2
+        if prefix != "knowledge/":
+            print(f"GUARD ERROR --split needs the root at <repo>/knowledge/ (ONTOLOGY_ROOT), not {prefix or 'the top'}")
+            return 2
     base, head = args[0], (args[1] if len(args) > 1 else "HEAD")
     fork_ok = set()
     if fork_file and os.path.isfile(fork_file):     # commits this PC published as pc-main (local state, not the repo)
         fork_ok = {ln.strip() for ln in open(fork_file, encoding="utf-8", errors="replace")
                    if re.fullmatch(r"[0-9a-f]{40}", ln.strip())}
     try:
-        problems, n = guard_problems(base, head, main=main, branch=branch, fork_ok=fork_ok)
+        problems, n = guard_problems(base, head, main=main, branch=branch, fork_ok=fork_ok, prefix=prefix)
     except RuntimeError as e:
         print(f"GUARD ERROR {e}")
         return 2

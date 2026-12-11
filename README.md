@@ -73,10 +73,11 @@ turn off the small local lookup log.
 
 ## Weekly research
 
-Today the weekly research job still runs against the maintainer's own repository. It will move here: a scheduled
-cloud task will push `weekly/<date>` branches, and a GitHub workflow (`merge-weekly.yml`, present but disabled) will
-merge only changes under `knowledge/` that pass the engine's checks, using main's own validator. Engine code never
-changes through that path. `docs/MAINTENANCE.md` still describes the current procedure and paths of that job.
+A scheduled cloud task researches once a week and pushes only a `weekly/<date>` branch. The GitHub workflow
+`merge-weekly.yml` checks that branch with main's own validator (allowlisted `knowledge/` paths only, size caps,
+injection tripwires, check, index, eval, leak scan) and fast-forwards main only if everything passes; a held branch is
+reported in an issue. Engine code never changes through that path, and every knowledge release still needs the
+maintainer's approval. Procedure and routine prompt: `docs/MAINTENANCE.md`.
 
 ## Privacy
 

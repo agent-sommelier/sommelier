@@ -6,7 +6,8 @@ names, local paths, session ids, usage logs, inventories, personal rules or deci
 - Layout: `knowledge/` (data only; the weekly job may change only this), `plugin/` (the Claude Code plugin
   `sommelier`: `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/recommend` and `skills/setup`, the `CORE.md`
   template, `scripts/` = the engine `onto.py` plus the plugin layer `sommelier.py`), `.claude-plugin/marketplace.json`,
-  `tests/fresh_user_sim.py`, `docs/` (SCHEMA, MAINTENANCE, OS matrix, plugin design, migration).
+  `tests/fresh_user_sim.py`, `.github/scripts/merge_weekly.py` (the weekly-branch gate merge-weekly.yml runs),
+  `docs/` (SCHEMA, MAINTENANCE + `routine-prompt.txt`, OS matrix, plugin design, migration).
 - Commands: `python -P plugin/scripts/onto.py --help` (`python3` on macOS/Linux). The engine finds `knowledge/`
   next to `plugin/`; set `ONTOLOGY_ROOT` to override.
 - After editing entries or `knowledge/taxonomy.yaml`: `check` (0 problems), `index`, `eval` (main and held-out must

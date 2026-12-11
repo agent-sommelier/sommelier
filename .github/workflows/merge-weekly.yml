@@ -1,101 +1,139 @@
-# merge-weekly: DESIGN ONLY, DISABLED (design-v2 B4). Nothing here runs: the trigger is manual only and the job has
-# `if: false`. The weekly cloud research task still targets the maintainer's own repo; when it moves here, this file is
-# finished, reviewed and enabled in a separate change.
+# merge-weekly: moves main to a checked `weekly/YYYY-MM-DD[-N]` branch, then asks for a knowledge release.
 #
-# Intended flow once enabled:
-#   1. The weekly cloud task pushes `weekly/<yyyy-mm-dd>[-N]` (never main). A ruleset on main blocks direct and force
-#      pushes with an EMPTY bypass list (no admin bypass: a bypassable rule does not stop a routine's push).
-#   2. This workflow runs on `schedule` (daily). Scheduled runs use the default branch's workflow and scripts, so a
-#      weekly branch can never change its own validator.
-#   3. For each weekly branch, oldest first, at most 3 per run:
-#      - path allowlist: every changed path is under knowledge/ and is not knowledge/evals/heldout.txt,
-#        thresholds.json or coverage.yaml; knowledge/evals/queries.txt only gains lines (at most 20);
-#        no deletions, no symlinks or executable files, at most 60 files and 200 KB added, one new report;
-#      - history: a straight line of ordinary commits on top of main (no merge commits);
-#      - main's engine (this checkout's plugin/scripts/onto.py) runs `check`, then `eval` on the merged tree,
-#        gated relative to main's own saved metrics and main's own query set;
-#      - pass: main moves to the branch head (option A: GitHub Actions is the ruleset's only bypass actor and pushes
-#        a fast-forward; option B: open a PR with the required `ci` check and auto-merge. Pick one in Phase 2 after a
-#        test push proves the ruleset blocks everyone else);
-#      - fail: the branch is kept, an issue is opened with the reasons (Korean summary + one English line each).
-#   4. release.yml (not written yet) tags `k-YYYY-Www` and attaches knowledge.tar.gz + sha256.
-# Follow-up before enabling: port `onto.py guard` (today written for the maintainer repo's flat paths) to the
-# knowledge/ layout and call it here instead of the inline checks below.
+# Flow (docs/MAINTENANCE.md): the weekly cloud routine (Monday 07:00 KST) researches, edits knowledge/ only and pushes
+# ONLY its weekly branch. This workflow runs about two hours later (Monday 00:13 UTC = 09:13 KST) and on demand:
+#   validate (contents: read, no token kept): main's own checkout runs .github/scripts/merge_weekly.py, which judges
+#     each weekly branch (oldest first, at most 3) with main's copy of the engine, never the branch's scripts:
+#     fast-forward of main, linear history, `onto.py guard --branch --split` (allowlist, caps, tripwires), then
+#     check / index / eval (main's query set, thresholds and metrics) / leak-scan on the branch's knowledge/.
+#   merge (contents: write, actions: write; environment `weekly-merge`): pushes the passing head to main WITHOUT force
+#     (git refuses anything but a fast-forward; the ruleset on main blocks force pushes and deletion), deletes merged
+#     weekly branches with a lease, and dispatches release.yml, which waits for the maintainer's approval in its
+#     `release` environment.
+#   report (issues: write): one open issue titled "merge-weekly: held weekly branch" carries the reasons of held
+#     branches (guard/check/eval messages only; leak hits without the matched text); it is closed when nothing is held.
+# A held branch is left as it is. Actions are pinned by commit SHA (the same pins as ci.yml).
 #
-# Permissions when enabled: contents: write (option A) or pull-requests: write (option B), plus issues: write.
-name: merge-weekly (disabled design)
+# Scheduled runs use the default branch's copy of this file and of the scripts. Run it by hand from main only
+# (Actions -> merge-weekly -> Run workflow; `dry_run` decides and prints without pushing or filing an issue).
+name: merge-weekly
 
 on:
+  schedule:
+    - cron: "13 0 * * 1"
   workflow_dispatch:
-  # schedule:
-  #   - cron: "17 3 * * *"
+    inputs:
+      dry_run:
+        description: "Decide and print only (no push, no release, no issue)"
+        type: boolean
+        default: false
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: merge-weekly
+  cancel-in-progress: false
 
 jobs:
-  merge:
-    if: false
+  validate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      ONTOLOGY_NO_LOG: "1"
-      ONTOLOGY_NO_PERSONAL: "1"
-      MAX_BRANCHES: "3"
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      merge_sha: ${{ steps.decide.outputs.merge_sha }}
+      main_before: ${{ steps.decide.outputs.main_before }}
+      held_count: ${{ steps.decide.outputs.held_count }}
+      delete: ${{ steps.decide.outputs.delete }}
+      issue_body: ${{ steps.decide.outputs.issue_body }}
     steps:
-      - name: set ONTOLOGY_HOME (runner context is not allowed in job-level env)
-        shell: bash
-        run: echo "ONTOLOGY_HOME=$RUNNER_TEMP/onto-home" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           ref: main
           fetch-depth: 0
-          path: base
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: main's baseline metrics (main's engine, main's data)
-        working-directory: base
-        env:
-          ONTOLOGY_ROOT: ${{ github.workspace }}/base/knowledge
-        run: python3 -P plugin/scripts/onto.py eval --save "$RUNNER_TEMP/main-metrics.json"
+      - name: fetch weekly branches (public repo, no credentials)
+        run: git fetch --no-tags --prune origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/weekly/*:refs/remotes/origin/weekly/*'
 
-      - name: validate weekly branches (sketch)
-        working-directory: base
+      - name: decide (main's script and engine; the branches are data)
+        id: decide
+        run: python3 -I .github/scripts/merge_weekly.py run --repo . --base origin/main --refs refs/remotes/origin/weekly --max 3 --github-output
+
+  merge:
+    needs: validate
+    if: needs.validate.outputs.merge_sha != '' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: weekly-merge
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: fast-forward main (no force) and delete merged weekly branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.validate.outputs.merge_sha }}
+          BEFORE: ${{ needs.validate.outputs.main_before }}
+          DELETE: ${{ needs.validate.outputs.delete }}
         run: |
           set -euo pipefail
-          git fetch --prune origin '+refs/heads/weekly/*:refs/remotes/origin/weekly/*'
-          branches=$(git for-each-ref --sort=committerdate --format='%(refname:strip=3)' refs/remotes/origin/weekly \
-                     | head -n "$MAX_BRANCHES")
-          for b in $branches; do
-            ref="origin/weekly/$b"
-            reasons=""
-            git merge-base --is-ancestor origin/main "$ref" || reasons="$reasons not-on-main"
-            [ -z "$(git rev-list --merges origin/main.."$ref")" ] || reasons="$reasons merge-commits"
-            bad=$(git diff --name-only --no-renames origin/main..."$ref" \
-                  | grep -Ev '^knowledge/' \
-                  || true)
-            [ -z "$bad" ] || reasons="$reasons outside-knowledge"
-            git diff --name-only origin/main..."$ref" \
-              | grep -Eq '^knowledge/evals/(heldout\.txt|thresholds\.json|coverage\.yaml)$' \
-              && reasons="$reasons protected-eval-file"
-            [ -z "$(git diff --diff-filter=D --name-only origin/main..."$ref")" ] || reasons="$reasons deletion"
-            [ -z "$(git diff --raw origin/main..."$ref" | awk '$2 !~ /^100644$/')" ] || reasons="$reasons file-mode"
-            [ "$(git diff --name-only origin/main..."$ref" | wc -l)" -le 60 ] || reasons="$reasons too-many-files"
-            rm -rf "$RUNNER_TEMP/merged"
-            git worktree add --detach "$RUNNER_TEMP/merged" "$ref"
-            ONTOLOGY_ROOT="$RUNNER_TEMP/merged/knowledge" python3 -P plugin/scripts/onto.py check \
-              || reasons="$reasons check"
-            ONTOLOGY_ROOT="$RUNNER_TEMP/merged/knowledge" python3 -P plugin/scripts/onto.py eval \
-              --queries knowledge/evals/queries.txt --baseline "$RUNNER_TEMP/main-metrics.json" \
-              || reasons="$reasons eval"
-            git worktree remove --force "$RUNNER_TEMP/merged"
-            if [ -z "$reasons" ]; then
-              echo "PASS $b (would move main to $(git rev-parse "$ref"))"
-            else
-              echo "HOLD $b:$reasons (would open an issue)"
-            fi
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE" =~ ^[0-9a-f]{40}$ ]] || { echo "bad sha"; exit 1; }
+          git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/weekly/*:refs/remotes/origin/weekly/*'
+          [ "$(git rev-parse origin/main)" = "$BEFORE" ] || { echo "main moved since validation; next run decides again"; exit 1; }
+          git merge-base --is-ancestor "$BEFORE" "$SHA"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push "$remote" "$SHA:refs/heads/main"
+          for item in $DELETE; do
+            b="${item%%:*}"; s="${item#*:}"
+            [[ "$b" =~ ^weekly/[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]{1,2})?$ && "$s" =~ ^[0-9a-f]{40}$ ]] || continue
+            git merge-base --is-ancestor "$s" "$SHA" || continue
+            git push --force-with-lease="refs/heads/$b:$s" "$remote" ":refs/heads/$b" || echo "kept $b (it moved)"
           done
+
+      - name: request the knowledge release (waits for the maintainer's approval)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  report:
+    needs: validate
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: open, update or close the one held-branch issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HELD: ${{ needs.validate.outputs.held_count }}
+          BODY: ${{ needs.validate.outputs.issue_body }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="merge-weekly: held weekly branch"
+          n="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+                --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          if [ "${HELD:-0}" != "0" ]; then
+            printf '%s\n' "$BODY" > "$RUNNER_TEMP/body.md"
+            if [ -n "$n" ]; then
+              gh issue edit "$n" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+              gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "Still held after $RUN_URL"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "Nothing held any more ($RUN_URL)."
+          fi
