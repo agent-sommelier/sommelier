@@ -3,7 +3,7 @@ id: skill-anthropic-pptx
 type: skill
 title: pptx (Anthropic official presentation skill)
 summary: "Official PowerPoint skill: create decks (html2pptx), edit templates, read/extract slides and notes, render thumbnails for visual QA."
-keywords: [ppt, powerpoint, slides, presentation, slide deck, pptx, edit slides, pitch deck, slides template]
+keywords: [ppt, powerpoint, slides, presentation, slide deck, pptx, edit slides, pitch deck, slides template, make a presentation, speaker notes, edit powerpoint]
 tags:
   activity: [presentation, document-processing]
   object: [slides]

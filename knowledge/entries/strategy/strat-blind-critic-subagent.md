@@ -3,7 +3,7 @@ id: strat-blind-critic-subagent
 type: strategy
 title: Blind critic subagent - the builder never grades its own work
 summary: A fresh subagent that sees only outputs (screenshots/renders + reference) returns numeric fixes until only minor issues remain.
-keywords: [critic, screenshot verification, blind review, spot the fake, look real, blinded, gauntlet, blind critic, critic subagent, grade own work, fresh eyes, numeric fixes, compare to reference]
+keywords: [critic, screenshot verification, blind review, spot the fake, look real, gauntlet, blind critic, critic subagent, grade own work, fresh eyes, numeric fixes, compare to reference, second opinion, unbiased review, self grading bias]
 tags:
   activity: [testing, design, creative-coding]
   object: [web-ui]

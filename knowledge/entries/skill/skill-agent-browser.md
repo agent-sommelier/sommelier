@@ -3,7 +3,7 @@ id: skill-agent-browser
 type: skill
 title: agent-browser (Vercel Labs)
 summary: "Skill for Vercel's agent-browser CLI: headless browser driven by compact accessibility snapshots with element refs; token-efficient."
-keywords: [browser automation, web automation, headless browser, crawling, agent-browser, vercel agent-browser, element refs, token efficient browsing]
+keywords: [browser automation, web automation, headless browser, crawling, agent-browser, vercel agent-browser, element refs, token efficient browsing, fill web forms, click through website, accessibility snapshot, browser cli]
 tags:
   activity: [automation, testing, research]
   object: [browser]

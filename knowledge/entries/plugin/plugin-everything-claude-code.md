@@ -3,7 +3,7 @@ id: plugin-everything-claude-code
 type: plugin
 title: ECC - Everything Claude Code (affaan-m)
 summary: "Large agent-harness kit: agents, skills, hooks, instincts, memory, security scans and rules for Claude Code and other agents."
-keywords: [ecc, everything claude code, harness, hook collection, agent kit, harness kit, instincts]
+keywords: [ecc, everything claude code, harness, hook collection, agent kit, harness kit, instincts, all in one setup, starter pack, preconfigured setup, power user setup]
 tags:
   activity: [coding, meta, security]
   object: [claude-code, codebase]

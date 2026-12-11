@@ -3,7 +3,7 @@ id: strat-headless-cron-pipelines
 type: strategy
 title: Headless claude -p in cron CI and scheduled tasks
 summary: "Run Claude non-interactively (claude -p, GitHub Action, /schedule, /loop) for recurring jobs - triage, reports, vault processing."
-keywords: [headless, cron, scheduled task, ci automation, run automatically, recurring job, cron job, claude -p cron, nightly job, scheduled pipeline, triage job, nightly report, unattended, nobody at keyboard]
+keywords: [headless, cron, scheduled task, ci automation, run automatically, recurring job, claude -p cron, scheduled pipeline, triage job, nightly report, unattended, nobody at keyboard, daily automatic run, while i sleep, every morning]
 tags:
   activity: [automation, devops]
   object: [claude-code, github]

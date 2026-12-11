@@ -3,7 +3,7 @@ id: mcp-web-search-apis
 type: mcp
 title: "Search-API MCPs: Tavily, Brave Search, Perplexity (official servers)"
 summary: "Official hosted search MCPs (API keys): Tavily (search/extract/crawl), Brave (independent index, local/news), Perplexity (answers/research)."
-keywords: [web search, search api, tavily, brave search, perplexity, search mcp, research, news search, local search, answer engine, search as a tool]
+keywords: [web search, search api, tavily, brave search, perplexity, search mcp, research, news search, local search, answer engine, search as a tool, search the internet, google alternative, fresh results]
 tags:
   activity: [research]
   object: [web-data]

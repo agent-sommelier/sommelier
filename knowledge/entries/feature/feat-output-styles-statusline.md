@@ -3,7 +3,7 @@ id: feat-output-styles-statusline
 type: feature
 title: Output styles and custom status line
 summary: "Output styles swap response style (Explanatory, Learning, Concise, custom .md); statusLine runs a script showing model, context %, cost."
-keywords: [output style, status line, statusline, response style, learning mode, context display, status bar, explanatory, concise style, custom status line, bottom of terminal, context percent, learn while coding, explain as it codes]
+keywords: [output style, status line, response style, learning mode, context display, status bar, explanatory, concise style, custom status line, bottom of terminal, context percent, learn while coding, explain as it codes, reply tone, shorter answers]
 tags:
   activity: [meta]
   object: [claude-code]

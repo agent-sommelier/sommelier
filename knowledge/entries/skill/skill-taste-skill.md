@@ -3,7 +3,7 @@ id: skill-taste-skill
 type: skill
 title: Taste Skill (Leonxlnx) anti-slop art direction
 summary: "Gives coding agents taste: art direction, reference images and a browser screenshot loop to escape generic AI-looking frontends."
-keywords: [design taste, art direction, frontend, landing page, anti-slop, taste skill, reference images, generic frontend, premium look, visual iteration]
+keywords: [design taste, art direction, frontend, landing page, anti-slop, taste skill, reference images, generic frontend, premium look, visual iteration, looks generic, ugly website, stylish site, design references]
 tags:
   activity: [design, frontend]
   object: [web-ui]

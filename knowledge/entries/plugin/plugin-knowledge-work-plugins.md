@@ -3,7 +3,7 @@ id: plugin-knowledge-work-plugins
 type: plugin
 title: Knowledge-work plugins (engineering, design, product-management, data, marketing...)
 summary: "Anthropic role plugins for Claude Code/Cowork: engineering, design, product-management, data, marketing, legal, finance, sales + connectors."
-keywords: [product planning, design plugin, engineering, data analysis, marketing, role plugins, cowork, knowledge work plugins, marketing plugin, legal plugin, finance plugin, sales plugin, data plugin]
+keywords: [product planning, design plugin, engineering, data analysis, marketing, role plugins, cowork, knowledge work plugins, marketing plugin, legal plugin, finance plugin, sales plugin, data plugin, plugins by job role, plugins for my job]
 tags:
   activity: [planning, design, architecture, data-analysis, writing, sns-management]
   object: [claude-code, claude-app]

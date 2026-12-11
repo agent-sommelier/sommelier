@@ -3,7 +3,7 @@ id: src-claude-code-docs-index
 type: source
 title: Claude Code docs index (llms.txt)
 summary: "Machine-readable list of every Claude Code doc page (~223); diff it weekly to spot new features (e.g. mods, workflows, goal, advisor)."
-keywords: [official docs, docs index, claude code docs, detect new features, docs reference, llms.txt, official documentation, docs pages, new doc pages]
+keywords: [official docs, docs index, claude code docs, detect new features, docs reference, llms.txt, official documentation, docs pages, new doc pages, list of docs, feature discovery, where are the docs]
 tags:
   activity: [research, meta]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: skill-sprite-gen
 type: skill
 title: sprite-gen - game sprite sheets via an image model
 summary: "Skill + Python CLI: image model (Codex/ChatGPT or Grok login) draws rows; alpha cleanup, frame slicing, atlas + manifest; A/B big, 1 run"
-keywords: [sprite, sprite sheet, pixel art, game character, walk animation, 2d game, walk cycle, texture atlas]
+keywords: [sprite, sprite sheet, pixel art, game character, walk animation, 2d game, walk cycle, texture atlas, game assets, character animation, sprite frames, indie game art]
 tags:
   activity: [game-dev, design]
   object: [image]

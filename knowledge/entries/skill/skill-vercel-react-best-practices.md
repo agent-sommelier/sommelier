@@ -3,7 +3,7 @@ id: skill-vercel-react-best-practices
 type: skill
 title: react-best-practices (Vercel official)
 summary: "Vercel Engineering's 40+ prioritized React/Next.js performance rules (waterfalls, bundle size, RSC, re-renders) for writing and review."
-keywords: [react, next.js, performance optimization, frontend, react performance, next.js performance, bundle size, re-renders, react server components, waterfalls, react best practices]
+keywords: [react, next.js, performance optimization, frontend, react performance, next.js performance, bundle size, re-renders, react server components, waterfalls, react best practices, slow react app, nextjs, page load speed]
 tags:
   activity: [coding, frontend, code-review]
   object: [web-ui, codebase]

@@ -3,7 +3,7 @@ id: feat-claude-app-previews
 type: feature
 title: "claude.ai previews: Claude Duet, Personal Finance, Claude Meetings"
 summary: "Late-2026 previews: Duet proactive app (US waitlist), Personal Finance read-only bank insights (US beta), Meetings in Meet (Team/Ent beta)."
-keywords: [claude duet, personal finance, budget tracker, claude meetings, join meeting, meeting notes, google meet, bank insights, meeting assistant, bank accounts, spending insights, track spending]
+keywords: [claude duet, personal finance, budget tracker, claude meetings, join meeting, meeting notes, google meet, bank insights, meeting assistant, bank accounts, spending insights, track spending, meeting transcript, proactive assistant, money insights]
 tags:
   activity: [automation, planning, data-analysis]
   object: [claude-app, mobile-app]

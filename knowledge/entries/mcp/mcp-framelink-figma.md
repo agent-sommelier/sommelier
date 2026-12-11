@@ -3,7 +3,7 @@ id: mcp-framelink-figma
 type: mcp
 title: Framelink Figma MCP (GLips Figma-Context-MCP)
 summary: "Community Figma MCP that simplifies Figma API layout data for one-shot design implementation; works with a personal API token."
-keywords: [figma, framelink, implement design, figma tokens, figma to code, figma api token, figma layout, implement figma design]
+keywords: [figma, framelink, implement design, figma tokens, figma to code, figma api token, figma layout, implement figma design, figma personal token, figma to html, figma frame, pixel perfect]
 tags:
   activity: [design, frontend]
   object: [figma, web-ui]

@@ -3,7 +3,7 @@ id: tool-faster-whisper
 type: tool
 title: faster-whisper (and whisper.cpp) - local speech-to-text
 summary: "Local Whisper transcription: faster-whisper (CTranslate2, GPU/CPU, Python) or whisper.cpp (C++, no Python); for videos without captions."
-keywords: [whisper, speech recognition, transcription, stt, generate subtitles, podcast, speech to text, faster-whisper, transcribe audio, whisper.cpp]
+keywords: [whisper, speech recognition, transcription, stt, generate subtitles, podcast, speech to text, faster-whisper, transcribe audio, whisper.cpp, audio to text, transcribe meeting, lecture recording, local transcription, voice memo]
 tags:
   activity: [video-parsing]
   object: [youtube, audio]

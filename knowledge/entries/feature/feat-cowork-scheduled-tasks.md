@@ -3,7 +3,7 @@ id: feat-cowork-scheduled-tasks
 type: feature
 title: Cowork on web/mobile and scheduled tasks that run with your devices off
 summary: "Cowork on web, desktop and phone (Jul 2026, Max first); scheduled tasks run in cloud with devices off, notify phone when done or blocked."
-keywords: [cowork, scheduled task, delegate work, weekly recurring, phone notification, computer off, bookkeeping, recurring work, cowork mobile, cowork on web, devices off]
+keywords: [cowork, scheduled task, delegate work, weekly recurring, phone notification, computer off, bookkeeping, recurring work, cowork mobile, cowork on web, devices off, every morning task, run every week, schedule a task]
 tags:
   activity: [automation, data-analysis]
   object: [claude-app, mobile-app]

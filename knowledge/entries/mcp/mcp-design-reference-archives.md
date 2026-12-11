@@ -3,7 +3,7 @@ id: mcp-design-reference-archives
 type: mcp
 title: Design reference MCPs - Inspo and awwwards-mcp
 summary: "MCPs for agent-pulled real-site design references: Inspo (832 curated production sites), awwwards-mcp (award sites, capture/record)."
-keywords: [design reference, design references, inspiration sites, inspo, awwwards, collect references, inspiration, site capture, reference sites, real site examples, moodboard, award winning, website references, award sites]
+keywords: [design reference, inspiration sites, inspo, awwwards, collect references, inspiration, site capture, reference sites, real site examples, moodboard, award winning, website references, award sites, best websites, pinterest for web]
 tags:
   activity: [design, frontend]
   object: [web-ui]

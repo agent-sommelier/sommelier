@@ -3,7 +3,7 @@ id: strat-korean-translation-localization
 type: strategy
 title: Korean translation and localization with Claude (glossary + review loop)
 summary: "Translate with Claude: glossary, chunk by section, back-check meaning, Korean naturalness pass, keep agreed English terms; human spot-check."
-keywords: [translation, korean translation, english translation, localization, glossary, translationese, subtitle translation, translate to korean, translate to english, localize, translation glossary]
+keywords: [translation, korean translation, english translation, localization, glossary, translationese, subtitle translation, translate to korean, translate to english, localize, translation glossary, translate document, translate website, awkward translation, translate my app]
 tags:
   activity: [translation, writing]
   object: [korean, docx, slides]

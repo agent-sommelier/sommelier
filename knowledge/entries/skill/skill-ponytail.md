@@ -3,7 +3,7 @@ id: skill-ponytail
 type: skill
 title: Ponytail - minimal-code ("laziest senior dev") skill
 summary: "Makes Claude reuse what exists before writing code (7-rung ladder); A/B: same 20/20 hidden tests, 116 -> 52 changed lines, less time/cost"
-keywords: [ponytail, reduce code, minimal code, concise code, overengineering, minimal implementation, less code, over-engineered, reuse existing code, smaller diff, minimum code, too much code, reuse what exists, small changes]
+keywords: [ponytail, reduce code, minimal code, concise code, overengineering, minimal implementation, less code, reuse existing code, smaller diff, too much code, small changes, keep it simple, bloated code, simplest solution, avoid rewriting]
 tags:
   activity: [coding, code-review]
   object: [codebase]

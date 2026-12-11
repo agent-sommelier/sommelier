@@ -3,7 +3,7 @@ id: feat-headless-agent-sdk
 type: feature
 title: "Headless claude -p and the Claude Agent SDK"
 summary: "Run Claude Code non-interactively (claude -p, JSON/stream output, --bare) or embed it as a Python/TypeScript library for custom agents, CI."
-keywords: [headless, non-interactive, agent sdk, ci integration, scripting claude, headless pipeline, structured output, json schema, claude -p, python sdk, typescript sdk, embed claude code, json output]
+keywords: [headless, non-interactive, agent sdk, ci integration, scripting claude, headless pipeline, structured output, json schema, claude -p, python sdk, typescript sdk, embed claude code, json output, run from script, call claude from code]
 tags:
   activity: [automation, devops, ai-engineering]
   object: [claude-code, claude-api]

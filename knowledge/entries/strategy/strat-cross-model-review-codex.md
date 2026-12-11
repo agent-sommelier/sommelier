@@ -3,7 +3,7 @@ id: strat-cross-model-review-codex
 type: strategy
 title: Cross-model review - have Codex or Gemini review Claude's plan and diffs
 summary: A different model reviews Claude's plan or diff cold (no transcript) to break same-model sycophancy; can be wired as a blocking Stop hook.
-keywords: [cross-check, codex review, second opinion, another model, code review, plan review, gemini review, cross-model review, another model review, sycophancy]
+keywords: [cross-check, codex review, second opinion, another model, code review, plan review, gemini review, cross-model review, another model review, sycophancy, independent review, second ai, catch blind spots, agrees too much]
 tags:
   activity: [code-review, testing]
   object: [codebase, github]

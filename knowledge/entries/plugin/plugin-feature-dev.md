@@ -3,7 +3,7 @@ id: plugin-feature-dev
 type: plugin
 title: feature-dev (Anthropic official)
 summary: "Official /feature-dev command: 7-phase feature workflow with code-explorer, code-architect and code-reviewer subagents."
-keywords: [feature development, build a feature, subagent, code exploration, architecture planning, feature-dev, new feature, implement a feature, code architect, code explorer]
+keywords: [feature development, build a feature, subagent, code exploration, architecture planning, feature-dev, new feature, code architect, code explorer, feature workflow, add functionality, explore existing code]
 tags:
   activity: [coding, architecture, code-review]
   object: [codebase]

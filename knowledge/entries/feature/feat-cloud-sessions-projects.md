@@ -3,7 +3,7 @@ id: feat-cloud-sessions-projects
 type: feature
 title: "Claude Code in the cloud (claude.ai/code, --cloud, teleport) and Projects"
 summary: "Run sessions on Anthropic VMs from web/app/CLI (claude --cloud), pull back via --teleport; Projects coordinate many cloud threads over days."
-keywords: [cloud session, web coding, teleport, cloud projects, long-running task, remote execution, network secrets, parallel sessions, claude.ai/code, run in cloud, cloud vm, close my laptop]
+keywords: [cloud session, web coding, teleport, cloud projects, long-running task, remote execution, network secrets, parallel sessions, claude.ai/code, run in cloud, cloud vm, close my laptop, browser coding, keep running offline, from any device]
 tags:
   activity: [coding, automation]
   object: [claude-code, github, mobile-app, claude-app]

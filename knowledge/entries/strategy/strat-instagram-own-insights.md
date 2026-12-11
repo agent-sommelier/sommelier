@@ -3,7 +3,7 @@ id: strat-instagram-own-insights
 type: strategy
 title: "Analyse your own Instagram performance via official data"
 summary: "Own-account analytics without scrapers: Insights or official Instagram API (reach, views, saves) -> sheet -> beat-the-median review."
-keywords: [instagram, instagram insights, performance analysis, reach, saves, instagram analytics, post performance, reels performance, my instagram performance, engagement rate]
+keywords: [instagram, instagram insights, performance analysis, reach, saves, instagram analytics, post performance, reels performance, my instagram performance, engagement rate, best posts, account stats, ig analytics, follower growth]
 tags:
   activity: [sns-management, data-analysis]
   object: [instagram, spreadsheet]

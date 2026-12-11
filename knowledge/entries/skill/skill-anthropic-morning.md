@@ -3,7 +3,7 @@ id: skill-anthropic-morning
 type: skill
 title: morning (Anthropic morning brief skill)
 summary: "Installed app skill: renders your morning brief (calendar, mail, tasks) as a styled HTML artifact, or schedules it every weekday."
-keywords: [morning brief, morning briefing, today schedule, schedule briefing, daily summary, briefing, daily brief, start my day, weekday brief]
+keywords: [morning brief, morning briefing, today schedule, schedule briefing, daily summary, briefing, daily brief, start my day, weekday brief, daily agenda, todays meetings, catch up email]
 tags:
   activity: [communication, automation]
   object: [google-workspace, claude-app]

@@ -3,7 +3,7 @@ id: tool-instagrapi
 type: tool
 title: instagrapi - Instagram private API library (high ToS risk)
 summary: "Python wrapper of Instagram's private mobile API: post, DM, follow, insights. Powerful but violates ToS and risks bans."
-keywords: [instagrapi, instagram automation, instagram bot, unofficial api, account ban risk, unofficial instagram api, private api, auto follow, account ban]
+keywords: [instagrapi, instagram automation, instagram bot, unofficial api, account ban risk, unofficial instagram api, private api, auto follow, account ban, send instagram dms, auto post to instagram, instagram python library]
 tags:
   activity: [sns-management, automation]
   object: [instagram]

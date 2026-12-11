@@ -3,7 +3,7 @@ id: strat-strong-model-for-delegated-agents
 type: strategy
 title: Use a strong model for agents that act or negotiate for you (Project Deal)
 summary: "Project Deal: Haiku agents got worse deals than Opus, users didn't notice; use strong models + outcome metrics for agents acting for you."
-keywords: [negotiation agent, negotiate, proxy agent, model selection, haiku, opus, purchasing agent, haggle, on my behalf, buying agent]
+keywords: [negotiation agent, negotiate, proxy agent, model selection, haiku, opus, purchasing agent, haggle, on my behalf, buying agent, agent shopping, cheap model risk]
 tags:
   activity: [automation, ai-engineering]
   object: [claude-api]

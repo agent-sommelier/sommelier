@@ -3,7 +3,7 @@ id: skill-k-dense-scientific-skills
 type: skill
 title: Scientific Agent Skills (K-Dense AI)
 summary: "177 science and data skills: EDA, statistics, pandas/polars, matplotlib/seaborn/plotly, scikit-learn, bio/chem databases, literature review."
-keywords: [data analysis, scientific research, statistics, visualization, machine learning, bioinformatics, scientific analysis, scikit-learn, pandas, matplotlib, eda, chemistry database]
+keywords: [data analysis, scientific research, statistics, visualization, machine learning, bioinformatics, scientific analysis, scikit-learn, pandas, matplotlib, eda, chemistry database, lab data analysis, protein data, scientific plots]
 tags:
   activity: [research, data-analysis, ai-engineering]
   object: [spreadsheet]

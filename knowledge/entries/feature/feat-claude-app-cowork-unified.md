@@ -3,7 +3,7 @@ id: feat-claude-app-cowork-unified
 type: feature
 title: "claude.ai: Cowork and chat are one Claude"
 summary: "Since Sep 16 2026 claude.ai chat and Cowork share one box; Claude picks when to use Cowork tools; /docs or Output > Docs fixes output shape."
-keywords: [cowork, claude chat, claude.ai, single window, deliverable format, delegate a task, cowork vs chat, cowork mode, claude.ai chat, chat and cowork, output format]
+keywords: [cowork, claude chat, claude.ai, single window, deliverable format, delegate a task, cowork vs chat, cowork mode, chat and cowork, output format, cowork gone, cowork merged, output as doc]
 tags:
   activity: [meta, writing]
   object: [claude-app]

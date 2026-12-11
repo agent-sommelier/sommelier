@@ -3,7 +3,7 @@ id: model-claude-opus-5-5
 type: model
 title: Claude Opus 5.5
 summary: "Default model for most work and Claude Code (Sep 22 2026): long-running agentic coding, computer use; ~Fable 5.1 level at $4/$20 per MTok."
-keywords: [opus, default model, coding model, agentic coding, computer use, opus 5.5, strong coding, opus or sonnet]
+keywords: [opus, default model, coding model, agentic coding, computer use, opus 5.5, strong coding, opus or sonnet, best for coding, everyday model, long coding sessions, opus vs fable]
 tags:
   activity: [coding, ai-engineering, architecture]
   object: [claude-api, claude-code]

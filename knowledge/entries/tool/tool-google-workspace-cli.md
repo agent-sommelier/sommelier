@@ -3,7 +3,7 @@ id: tool-google-workspace-cli
 type: tool
 title: "Google Workspace CLI: official gwscli and community gws"
 summary: "Agent CLIs for Gmail, Drive, Docs, Sheets, Slides, Calendar via Google login; official gwscli has admin approvals, gws covers any API."
-keywords: [google, sheets, google sheets, google workspace, google drive, gmail, google calendar, gws, gwscli, workspace cli, google api, gmail cli]
+keywords: [google, sheets, google sheets, google workspace, google drive, gmail, google calendar, gws, gwscli, workspace cli, google api, gmail cli, drive command line, google login cli, calendar cli]
 tags:
   activity: [automation, data-analysis, document-processing]
   object: [google-workspace, spreadsheet]

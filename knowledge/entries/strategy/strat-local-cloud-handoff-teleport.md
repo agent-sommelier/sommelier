@@ -3,7 +3,7 @@ id: strat-local-cloud-handoff-teleport
 type: strategy
 title: Move sessions between laptop cloud and phone
 summary: Start cloud sessions with claude --cloud, pull them back with --teleport or /teleport; steer local ones from a phone with /remote-control.
-keywords: [cloud session, teleport, remote control, mobile, from phone, background, move session, switch devices, continue elsewhere, laptop to cloud, hand off session, resume on laptop]
+keywords: [cloud session, teleport, remote control, mobile, from phone, background, move session, switch devices, continue elsewhere, laptop to cloud, hand off session, resume on laptop, laptop closed, cloud to local, run while away]
 tags:
   activity: [meta, coding]
   object: [claude-code, mobile-app]

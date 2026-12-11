@@ -3,7 +3,7 @@ id: feat-subagents
 type: feature
 title: Subagents and custom agents
 summary: Delegate side tasks to workers with their own context, tools, model and permissions; only a summary returns to the main thread.
-keywords: [subagent, agent, agents, delegate, parallel work, custom agent, fork, explore agent, parallel subagents, separate worker, keep context clean, offload work]
+keywords: [subagent, agent, delegate, parallel work, custom agent, fork, explore agent, parallel subagents, separate worker, keep context clean, offload work, helper agent, context too full, background worker, split the work]
 tags:
   activity: [coding, research, meta]
   object: [claude-code, codebase]

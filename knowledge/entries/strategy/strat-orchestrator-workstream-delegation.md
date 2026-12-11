@@ -3,7 +3,7 @@ id: strat-orchestrator-workstream-delegation
 type: strategy
 title: Orchestrator-led delegation per work stream (coordinator never codes)
 summary: "One always-on coordinator per work stream: briefs workers, routes by machine description, shared folder as truth, proposes automations."
-keywords: [orchestrator, delegate, workstream, shared folder, agent management, long-running task, manager agent, coordinator, work stream, coordinator agent, delegate tasks]
+keywords: [orchestrator, delegate, workstream, shared folder, agent management, long-running task, manager agent, coordinator, work stream, coordinator agent, delegate tasks, hand off work, project manager agent, supervise workers]
 tags:
   activity: [coding, automation, planning]
   object: [codebase, github]

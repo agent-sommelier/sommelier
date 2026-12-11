@@ -88,6 +88,13 @@ Field rules
   feat-skills, `design` → skill-impeccable) keeps the bare word without a warning; changing an owner is a script
   change (local session). The legacy field `keywords_ko` is still read in personal entries; common entries use
   `keywords` only.
+  How matching treats them: English words are compared after a light, symmetric stemming (`stem` in
+  `onto_lib.py`: `uploads/uploading/uploaded`, `automation/automate/automatically`, `summaries/summarize` meet), so
+  one form of a word is enough; a match through another form counts one point less than the exact form. Write the
+  goal and problem words a non-expert would use (`think harder`, `conversation too long`), not only product terms.
+  The entry's title, summary and body (all sections but Sources and vs alternatives) are a weak, IDF-weighted text
+  signal: it reorders candidates below the confidence bar and decides ties, but only the entry's own terms (id, name,
+  title, keywords) make a confident match, so a missing keyword still costs hints.
 - `title` / `summary`: never contain `DECISION` or `ONTOLOGY` (except `dec-*` entries; `check` reports it): `find` and
   the hint print those words only as their own markers.
 - `last_verified`: the date the entry's source was last re-checked; never later than tomorrow (`check` reports it).

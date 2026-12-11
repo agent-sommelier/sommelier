@@ -3,7 +3,7 @@ id: skill-humanizer
 type: skill
 title: Humanizer (blader)
 summary: "Rewrites text to remove signs of AI writing (Wikipedia's catalogue of tells) without changing meaning; for human readers, not detectors."
-keywords: [humanize text, remove ai tone, natural writing, polish sentences, humanizer, writing, sounds like ai, remove ai writing, ai writing tells, sound more human]
+keywords: [humanize text, remove ai tone, natural writing, polish sentences, humanizer, writing, sounds like ai, remove ai writing, ai writing tells, sound more human, robotic tone, reads like chatgpt, rewrite naturally]
 tags:
   activity: [writing, sns-management]
   technique: [prompting]

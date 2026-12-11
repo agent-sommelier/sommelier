@@ -3,7 +3,7 @@ id: feat-btw-side-chat
 type: feature
 title: "/btw side questions: ask about the session without adding to its context"
 summary: "/btw <question> answers from the conversation so far without adding anything back; no tools, runs while Claude works, cheap on a warm cache."
-keywords: [side chat, side question, quick question, btw, context pollution, tangent, ask while working, off topic question]
+keywords: [side chat, side question, quick question, btw, context pollution, tangent, ask while working, off topic question, ask without interrupting, quick aside, while claude works, dont derail]
 tags:
   activity: [meta, coding]
   object: [claude-code]

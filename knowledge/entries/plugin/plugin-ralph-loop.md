@@ -3,7 +3,7 @@ id: plugin-ralph-loop
 type: plugin
 title: ralph-loop (Anthropic official)
 summary: "Official plugin implementing the Ralph Wiggum technique: a Stop hook re-feeds the same prompt so Claude iterates until a completion promise."
-keywords: [ralph loop, repeat execution, autonomous run, loop, until done, until tests pass, overnight work, ralph wiggum, ralph-loop plugin, completion promise, iterate until done, same prompt, repeat prompt]
+keywords: [ralph loop, repeat execution, autonomous run, loop, until done, until tests pass, overnight work, ralph wiggum, completion promise, iterate until done, repeat prompt, keep going, stops too early, work while sleeping, stop hook loop]
 tags:
   activity: [coding, automation]
   object: [codebase]

@@ -3,7 +3,7 @@ id: strat-agent-teams-adversarial-review
 type: strategy
 title: Agent teams for debate-style work - competing hypotheses and multi-lens review
 summary: Experimental agent teams let teammates message each other; worth the 3-4x tokens mainly for parallel review and competing debug hypotheses.
-keywords: [agent team, swarm, debate, parallel review, competing hypotheses, multi-agent, multi-lens review, agent teams review, devils advocate, parallel reviewers, different lenses, challenge each other]
+keywords: [agent team, swarm, debate, parallel review, competing hypotheses, multi-agent, multi-lens review, agent teams review, devils advocate, parallel reviewers, different lenses, challenge each other, agents debate, argue options, team review]
 tags:
   activity: [code-review, debugging, research]
   object: [codebase]

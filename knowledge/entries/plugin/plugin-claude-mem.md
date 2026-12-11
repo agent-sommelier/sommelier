@@ -3,7 +3,7 @@ id: plugin-claude-mem
 type: plugin
 title: claude-mem (thedotmack) - persistent session memory
 summary: "Captures tool activity during sessions, compresses it with AI and injects relevant context into future sessions; local DB + search."
-keywords: [claude-mem, memory, long-term memory, session memory, remember context, remember previous sessions, persistent memory, past session context, claude forgets, capture session activity, next session]
+keywords: [claude-mem, memory, long-term memory, session memory, remember context, remember previous sessions, persistent memory, past session context, claude forgets, capture session activity, next session, forgets everything, continue last session, lost context, recall past work]
 tags:
   activity: [meta, coding]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: skill-planning-with-files
 type: skill
 title: planning-with-files (Manus-style persistent planning)
 summary: "Keeps task_plan.md, findings.md and progress.md on disk so long tasks survive compaction, crashes and session restarts."
-keywords: [plan file, task plan, long-running task, progress tracking, planning, planning with files, task_plan.md, persistent plan, survive compaction, findings.md, plan on disk, plan in files, progress in files, survives compaction]
+keywords: [plan file, task plan, long-running task, progress tracking, planning, planning with files, task_plan.md, persistent plan, survive compaction, findings.md, plan on disk, progress in files, loses track, forgets the plan, resume after crash]
 tags:
   activity: [planning, meta]
   object: [codebase]

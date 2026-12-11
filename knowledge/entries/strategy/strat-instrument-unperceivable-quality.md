@@ -3,7 +3,7 @@ id: strat-instrument-unperceivable-quality
 type: strategy
 title: Measure what the model cannot perceive - motion sound and timing
 summary: "Claude can't see motion or hear audio; give it scripts (ffmpeg flicker, frame-time, frame-by-frame analysis) and keep human ears on music."
-keywords: [measure, sound effects, dimensions, walk animation, playtest, frame time, physics simulation, measure motion, flicker, audio timing, frame by frame, cannot hear, animation timing]
+keywords: [measure, sound effects, dimensions, walk animation, playtest, frame time, physics simulation, measure motion, flicker, audio timing, frame by frame, cannot hear, animation timing, audio out of sync, animation looks off]
 tags:
   activity: [testing, creative-coding, video-parsing, game-dev]
   object: [web-ui, music]

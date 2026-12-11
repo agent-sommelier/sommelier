@@ -3,7 +3,7 @@ id: skill-pocock-improve-codebase-architecture
 type: skill
 title: improve-codebase-architecture / codebase-design (Matt Pocock)
 summary: "Scans a codebase for deep-module opportunities, renders an HTML report, then grills you through the chosen refactor."
-keywords: [improve architecture, refactoring, module design, code structure, monolith, microservices, deep modules, refactor architecture, module boundaries, codebase design, messy codebase]
+keywords: [improve architecture, refactoring, module design, code structure, monolith, microservices, deep modules, refactor architecture, module boundaries, codebase design, messy codebase, spaghetti code, hard to maintain, untangle codebase]
 tags:
   activity: [architecture, coding]
   object: [codebase]

@@ -3,7 +3,7 @@ id: strat-vet-ai-showcase-claims
 type: strategy
 title: Vet viral AI showcase claims before adopting a technique
 summary: "Before copying a viral AI build, check reproducibility, hidden prep/cost, prompt-vs-result mismatch, other tools' share, factual accuracy."
-keywords: [verify claims, exaggeration, showcase, reproducibility, hidden costs, check sources, viral, credibility, viral claims, too good, hidden cost, viral demo]
+keywords: [verify claims, exaggeration, showcase, reproducibility, hidden costs, check sources, viral, credibility, viral claims, too good, viral demo, is it real, fake demo, overhyped]
 tags:
   activity: [research, meta]
   object: [knowledge-base, social-media]

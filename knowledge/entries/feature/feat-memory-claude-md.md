@@ -3,7 +3,7 @@ id: feat-memory-claude-md
 type: feature
 title: "CLAUDE.md, .claude/rules and auto memory"
 summary: "Instructions loaded every session (CLAUDE.md, path-scoped .claude/rules) + Claude-written auto memory; AGENTS.md only as fallback."
-keywords: [claude.md, memory, instruction file, rules, auto memory, project instructions, agents.md, global settings, remember this, always remember, claude rules, rules file, coding conventions, every session]
+keywords: [claude.md, memory, instruction file, rules, auto memory, project instructions, agents.md, global settings, remember this, always remember, rules file, coding conventions, every session, forgets my rules, standing instructions]
 tags:
   activity: [meta]
   object: [claude-code, codebase]

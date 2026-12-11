@@ -3,7 +3,7 @@ id: skill-logo-design
 type: skill
 title: logo-design-skill - logo with a shippable brand kit
 summary: "Logo skill shipping a usable kit: small-size variant, favicons, app icons, web manifest, mockups, guidelines; A/B big, ~3.6x time/4.6x cost"
-keywords: [logo, logo design, make a logo, favicon, brand kit, app icon, branding]
+keywords: [logo, logo design, make a logo, favicon, brand kit, app icon, branding, company logo, brand identity, logo files, favicon set]
 tags:
   activity: [design]
   object: [image, web-ui]

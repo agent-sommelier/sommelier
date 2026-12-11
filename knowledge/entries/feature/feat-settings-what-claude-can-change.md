@@ -3,7 +3,7 @@ id: feat-settings-what-claude-can-change
 type: feature
 title: "Settings Claude may change after a yes vs only the user (setup advisor facts)"
 summary: "Which Claude Code/Desktop settings Claude may apply after the user's yes, which only the user can, and exact steps for the user-only ones."
-keywords: [recommend settings, change settings, settings checkup, preferences, computer use, chrome extension, permission settings, setup, change my settings, setup advisor, adjust preferences, toggle setting, enable setting, turn on for me]
+keywords: [recommend settings, change settings, settings checkup, preferences, computer use, chrome extension, permission settings, setup, setup advisor, adjust preferences, toggle setting, enable setting, turn on for me, configure claude code, settings advice]
 tags:
   activity: [meta, security]
   object: [claude-code, claude-app]

@@ -3,7 +3,7 @@ id: skill-superpowers-verification-before-completion
 type: skill
 title: verification-before-completion (obra/superpowers)
 summary: "Forces the agent to run verification commands and read the output before claiming anything is done, fixed or passing."
-keywords: [verification, verify completion, self-check, run tests, verify before done, evidence before completion, prove it works, claims done, never ran the tests, claims fixed, said it works]
+keywords: [verification, verify completion, self-check, run tests, verify before done, evidence before completion, prove it works, claims done, never ran the tests, claims fixed, said it works, false success, not actually fixed, check before claiming]
 tags:
   activity: [testing, coding]
   object: [codebase]

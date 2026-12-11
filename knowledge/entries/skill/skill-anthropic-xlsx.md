@@ -3,7 +3,7 @@ id: skill-anthropic-xlsx
 type: skill
 title: xlsx (Anthropic official spreadsheet skill)
 summary: "Official spreadsheet skill: build and edit .xlsx/.csv with live formulas, formatting and charts; recalculates and checks formula errors."
-keywords: [excel, spreadsheet, xlsx, formulas, financial model, clean data, csv file, excel chart]
+keywords: [excel, spreadsheet, xlsx, formulas, financial model, clean data, csv file, excel chart, pivot table, budget sheet, fix formula errors, excel report]
 tags:
   activity: [document-processing, data-analysis]
   object: [spreadsheet]

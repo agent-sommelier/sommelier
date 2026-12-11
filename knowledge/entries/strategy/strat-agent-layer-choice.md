@@ -3,7 +3,7 @@ id: strat-agent-layer-choice
 type: strategy
 title: "Which layer to build a Claude-powered app on: Messages API, tool runner, Agent SDK, Managed Agents, claude -p"
 summary: "Thinnest layer that fits: Messages API single calls, tool runner tool loops, Agent SDK coding-agent harness, Managed Agents hosted"
-keywords: [agent development, ai app, claude api, agent sdk, managed agents, tool runner, architecture choice, chatbot, ai app backend, messages api, which layer, llm app architecture]
+keywords: [agent development, ai app, claude api, agent sdk, managed agents, tool runner, architecture choice, chatbot, ai app backend, messages api, which layer, llm app architecture, build my own agent, which sdk to use, simplest integration]
 tags:
   activity: [ai-engineering, architecture]
   object: [claude-api]

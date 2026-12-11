@@ -3,7 +3,7 @@ id: plugin-claude-security
 type: plugin
 title: claude-security and security-guidance (Anthropic official)
 summary: "Official security plugins: claude-security agent team finds and fixes vulns; security-guidance warns after edits and runs Opus diff reviews."
-keywords: [security, vulnerability, security review, secure code, claude-security, security-guidance, find vulnerabilities, fix vulnerabilities, security scan, vulnerability scan, insecure code, security warnings, warn on edit]
+keywords: [security, vulnerability, security review, secure code, claude-security, security-guidance, find vulnerabilities, fix vulnerabilities, security scan, insecure code, security warnings, warn on edit, is my code safe, security holes, sql injection]
 tags:
   activity: [security, code-review]
   object: [codebase]

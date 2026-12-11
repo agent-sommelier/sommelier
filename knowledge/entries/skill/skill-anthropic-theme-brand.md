@@ -3,7 +3,7 @@ id: skill-anthropic-theme-brand
 type: skill
 title: theme-factory + brand-guidelines (Anthropic official styling skills)
 summary: "Official skills: theme-factory applies 10 preset or generated color/font themes to slides/docs/pages; brand-guidelines = Anthropic brand"
-keywords: [theme, brand, brand colors, brand fonts, style, brand guidelines, consistent styling, theme-factory, apply theme, color theme, consistent style]
+keywords: [theme, brand, brand colors, brand fonts, style, brand guidelines, consistent styling, theme-factory, apply theme, color theme, color scheme, match my brand, fonts and colors, slide theme]
 tags:
   activity: [design, presentation, writing]
   object: [slides, docx, web-ui]

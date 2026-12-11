@@ -3,7 +3,7 @@ id: plugin-design
 type: plugin
 title: design plugin (knowledge-work-plugins)
 summary: "Installed Anthropic role plugin: design critique, design system audit, dev handoff specs, WCAG accessibility review, UX copy, user research."
-keywords: [design review, design system, accessibility, handoff, ux writing, user research, design critique, design system audit, accessibility review, wcag, dev handoff, ux copy]
+keywords: [design review, design system, accessibility, handoff, ux writing, user research, design critique, design system audit, accessibility review, wcag, dev handoff, ux copy, feedback on mockup, button text, contrast check]
 tags:
   activity: [design]
   object: [figma]

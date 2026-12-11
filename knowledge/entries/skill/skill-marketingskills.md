@@ -3,7 +3,7 @@ id: skill-marketingskills
 type: skill
 title: Marketing Skills (Corey Haines)
 summary: "50+ marketing skills: CRO, copywriting, copy-editing, SEO/AI-SEO audits, social content, ads, email, launch, pricing, analytics."
-keywords: [marketing, copywriting, seo, conversion rate, ads, social content, growth, cro, ad copy, email marketing, ai seo]
+keywords: [marketing, copywriting, seo, conversion rate, ads, social content, growth, cro, ad copy, email marketing, ai seo, landing page copy, marketing plan, pricing page, launch plan]
 tags:
   activity: [sns-management, writing, data-analysis]
   object: [web-ui, social-media, instagram]

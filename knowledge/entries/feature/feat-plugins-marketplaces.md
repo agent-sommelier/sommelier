@@ -3,7 +3,7 @@ id: feat-plugins-marketplaces
 type: feature
 title: Claude Code Plugins and Marketplaces
 summary: "/plugin installs bundles of skills, agents, hooks, mods, MCP servers from marketplaces; official marketplace is claude-plugins-official."
-keywords: [plugin, marketplace, install plugin, make a plugin, publish plugin, teammates, share with team, distribute, plugins, plugin bundle]
+keywords: [plugin, marketplace, install plugin, make a plugin, publish plugin, teammates, share with team, distribute, plugin bundle, plugin store, uninstall plugin, add extensions, bundle skills]
 tags:
   activity: [meta]
   object: [claude-code]

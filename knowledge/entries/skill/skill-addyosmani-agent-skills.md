@@ -3,7 +3,7 @@ id: skill-addyosmani-agent-skills
 type: skill
 title: agent-skills (Addy Osmani) production-engineering set
 summary: "26 SDLC skills: spec-driven dev, interview-me, TDD, code review, performance, accessibility, security, ADRs, shipping."
-keywords: [development process, spec-driven development, code review, performance, accessibility, architecture, addy osmani, agent-skills, sdlc skills, production engineering, spec-driven, shipping checklist]
+keywords: [development process, spec-driven development, code review, performance, accessibility, architecture, addy osmani, agent-skills, sdlc skills, production engineering, spec-driven, shipping checklist, engineering best practices, ship to production, senior engineer workflow]
 tags:
   activity: [coding, planning, architecture, code-review, testing]
   object: [codebase, web-ui]

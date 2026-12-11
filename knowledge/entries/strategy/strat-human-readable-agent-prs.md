@@ -3,7 +3,7 @@ id: strat-human-readable-agent-prs
 type: strategy
 title: Make agent PRs human-readable (walkthrough, layer-ordered diff, validation video)
 summary: "Agent PRs: product change, code map, diff ordered DB->API->UI, video/screenshot validation; summary says which files to read."
-keywords: [pr review, reviewability, walkthrough, semantic diff, validation video, review bottleneck, human readable, pr description, readable pr, layer-ordered diff, hard to review, huge pr]
+keywords: [pr review, reviewability, walkthrough, semantic diff, validation video, review bottleneck, human readable, pr description, readable pr, layer-ordered diff, hard to review, huge pr, explain pr, review ai pr, understand changes]
 tags:
   activity: [code-review]
   object: [github, codebase]

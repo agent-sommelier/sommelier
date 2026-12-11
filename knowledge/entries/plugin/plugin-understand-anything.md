@@ -3,7 +3,7 @@ id: plugin-understand-anything
 type: plugin
 title: Understand-Anything (codebase knowledge-graph plugin)
 summary: "Multi-agent pipeline turns a repo or docs into an interactive knowledge graph: /understand, dashboard, chat, diff impact, onboarding"
-keywords: [codebase, code analysis, knowledge graph, onboarding, understand structure, dependencies, understand codebase, understand anything, codebase knowledge graph, interactive graph, diff impact, explain repo, repo dashboard, module relationships]
+keywords: [codebase, code analysis, knowledge graph, onboarding, understand structure, dependencies, understand codebase, understand anything, interactive graph, diff impact, explain repo, repo dashboard, module relationships, new to codebase, how code fits]
 tags:
   activity: [architecture, coding, research]
   object: [codebase, knowledge-base]

@@ -3,7 +3,7 @@ id: skill-anthropic-frontend-design
 type: skill
 title: frontend-design (Anthropic official)
 summary: "Official short skill pushing distinctive, non-generic UI: commit to an aesthetic direction, typography, motion, avoid AI-slop defaults."
-keywords: [frontend design, web design, ui design, landing page, website design, distinctive ui, beautiful website, typography]
+keywords: [frontend design, web design, ui design, landing page, website design, distinctive ui, beautiful website, typography, make it prettier, not generic, stylish ui, unique look]
 tags:
   activity: [design, frontend]
   object: [web-ui]

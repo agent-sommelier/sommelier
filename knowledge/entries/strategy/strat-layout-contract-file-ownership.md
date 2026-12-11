@@ -3,7 +3,7 @@ id: strat-layout-contract-file-ownership
 type: strategy
 title: Layout contract file plus one-file-per-subagent ownership
 summary: Main agent writes one layout/spec contract and blocks out the whole; each subagent edits only its own file and reads numbers from it.
-keywords: [subagent division, layout file, file ownership, parallel work, multiple agents, multiple subagents, manager agent, preview render, layout contract, file per subagent, subagents conflict, spec contract, parallel subagents editing]
+keywords: [subagent division, layout file, file ownership, parallel work, multiple agents, multiple subagents, manager agent, preview render, layout contract, file per subagent, subagents conflict, spec contract, parallel subagents editing, agents overwrite each other, merge conflicts]
 tags:
   activity: [architecture, creative-coding, coding]
   object: [codebase]

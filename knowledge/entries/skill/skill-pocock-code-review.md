@@ -3,7 +3,7 @@ id: skill-pocock-code-review
 type: skill
 title: code-review (Matt Pocock)
 summary: "Reviews changes since a commit/branch on two axes in parallel subagents: repo coding standards and match to the originating spec."
-keywords: [code review, pr review, spec verification, review, review against spec, coding standards, review since commit, matt pocock, review branch changes]
+keywords: [code review, pr review, spec verification, review, review against spec, coding standards, review since commit, matt pocock, review branch changes, check against requirements, style guide check, spec compliance]
 tags:
   activity: [code-review]
   object: [codebase, github]

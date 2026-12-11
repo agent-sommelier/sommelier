@@ -3,7 +3,7 @@ id: model-claude-previous-gen
 type: model
 title: "Older still-active Claude models (Fable 5/5.1, Opus 5, Opus 4.6-4.8, Sonnet 5, Sonnet 4.6, Haiku 4.5, Mythos)"
 summary: "Still callable but superseded by the 5.5/5.2 lineup; pin only for reproducibility, and plan migration before their retirement dates."
-keywords: [older models, previous model, legacy model, model migration, mythos, sonnet 4.6, opus 4.8, pin model version]
+keywords: [older models, previous model, legacy model, model migration, mythos, sonnet 4.6, opus 4.8, pin model version, opus 5, haiku 4.5, fable 5, superseded model, outdated model]
 tags:
   activity: [ai-engineering]
   object: [claude-api, claude-code]

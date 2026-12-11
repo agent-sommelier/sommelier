@@ -3,7 +3,7 @@ id: skill-img2threejs
 type: skill
 title: img2threejs - reference photo to procedural three.js model
 summary: "Rebuilds a reference-photo object as code-only, part-by-part three.js model w/ quality gates; A/B: much closer to photo, ~4x time, ~5x cost"
-keywords: [photo to 3d, image to 3d, threejs, 3d model, game props, 3d asset, three.js model, reference photo, procedural model]
+keywords: [photo to 3d, image to 3d, threejs, 3d model, game props, 3d asset, three.js model, reference photo, procedural model, 3d from picture, web 3d object, photo to model]
 tags:
   activity: [creative-coding, game-dev]
   object: [3d, web-ui]

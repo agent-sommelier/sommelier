@@ -3,7 +3,7 @@ id: src-skills-sh
 type: source
 title: skills.sh (Vercel open agent skills directory and leaderboard)
 summary: "Install-count leaderboard behind the npx skills CLI; best breadth signal for agent skills, but counts are gamed by spam forks."
-keywords: [skills directory, skill ranking, leaderboard, install count, npx skills, skills.sh, skill installs]
+keywords: [skills directory, skill ranking, leaderboard, install count, npx skills, skills.sh, skill installs, browse skills, most installed skills, skill catalog, skills cli]
 tags:
   activity: [meta, research]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: strat-agent-readable-artifact-formats
 type: strategy
 title: Choose agent-readable formats so Claude can drive the tool
 summary: "Prefer text/code representations (JSON song files, C++ over Blueprints, Blender via Python, SVG) so the agent can read, diff and edit them."
-keywords: [unreal, text format, blender python, json, drive the tool, blueprint, partial rerender, time function, agent readable, unreal blueprint, svg instead, editable by agent, json song, file format]
+keywords: [unreal, text format, blender python, json, drive the tool, partial rerender, time function, agent readable, unreal blueprint, svg instead, editable by agent, json song, file format, claude cannot edit, binary file]
 tags:
   activity: [architecture, creative-coding, automation]
   object: [codebase, 3d]

@@ -3,7 +3,7 @@ id: mcp-meeting-notes-connectors
 type: mcp
 title: "Meeting-notes connectors: Fireflies, Granola"
 summary: "Directory connectors that give Claude meeting transcripts: Fireflies (bundled in the product-management plugin) and Granola (Business+)."
-keywords: [meeting notes, meeting recording, fireflies, granola, transcript, meeting summary, meeting transcripts, meeting transcript, recorded meetings, call transcript]
+keywords: [meeting notes, meeting recording, fireflies, granola, transcript, meeting summary, meeting transcripts, recorded meetings, call transcript, zoom call, meeting minutes, action items, what was said]
 tags:
   activity: [communication, research]
   object: [audio, claude-app]

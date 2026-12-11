@@ -3,7 +3,7 @@ id: strat-content-repurposing-skill-chain
 type: strategy
 title: Content repurposing as a chain of skills with a human publish gate
 summary: Turn one long piece into platform-native posts via research -> write -> repurpose -> schedule skills; a human approves before posting.
-keywords: [content repurposing, social media, marketing, instagram, linkedin, short form, social post, repurpose content, one to many, linkedin post, blog to posts, cross-post, long article, platform native]
+keywords: [content repurposing, social media, marketing, instagram, linkedin, short form, social post, one to many, linkedin post, blog to posts, cross-post, long article, platform native, turn video into posts, newsletter to posts]
 tags:
   activity: [sns-management, writing]
   object: [instagram, youtube]

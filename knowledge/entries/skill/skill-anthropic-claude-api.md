@@ -3,7 +3,7 @@ id: skill-anthropic-claude-api
 type: skill
 title: claude-api (Anthropic official)
 summary: "Official reference skill for building on the Claude API / Agent SDK: current model ids, pricing, tool use, caching, streaming, MCP, agents."
-keywords: [claude api, anthropic, agent sdk, llm development, prompt caching, chatbot, claude api reference, anthropic sdk, model id, tool use api, build with claude, streaming api, tool use, streaming]
+keywords: [claude api, anthropic, agent sdk, llm development, prompt caching, chatbot, claude api reference, anthropic sdk, model id, tool use api, build with claude, streaming api, build ai app, call claude, api pricing]
 tags:
   activity: [ai-engineering, coding]
   object: [claude-api]

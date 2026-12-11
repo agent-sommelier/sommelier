@@ -3,7 +3,7 @@ id: feat-plugin-eval
 type: feature
 title: claude plugin eval - official eval harness for plugins and skills
 summary: "Runs plugin/skill eval cases in isolated headless sessions, 3 runs each, with vs without plugin (delta); regex/tool/LLM graders; CI gate."
-keywords: [plugin eval, skill eval, evals, ab test, comparison test, measure effect, regression test, eval harness, measure plugin, plugin a/b, plugin regression, eval cases, grader, ci gate]
+keywords: [plugin eval, skill eval, evals, ab test, comparison test, measure effect, regression test, eval harness, measure plugin, plugin a/b, eval cases, grader, ci gate, test my plugin, test my skill]
 tags:
   activity: [testing]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: skill-pocock-tdd
 type: skill
 title: tdd (Matt Pocock)
 summary: "Red-green-refactor loop with guidance on what makes good vs bad tests and when to prefer integration tests; small and composable."
-keywords: [tdd, test-driven development, write tests, integration test, red green refactor, good tests, integration tests, test quality]
+keywords: [tdd, test-driven development, write tests, integration test, red green refactor, good tests, test quality, tests first, bad tests, what to test, unit tests]
 tags:
   activity: [coding, testing]
   object: [codebase]

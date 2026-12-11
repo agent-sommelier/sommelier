@@ -3,7 +3,7 @@ id: strat-sns-self-improving-content-loop
 type: strategy
 title: Self-improving SNS content loop - scheduled build, metrics tracker, scoreboard, weekly lesson
 summary: "Scheduled skill posts carousels, logs 24h/7d metrics to a sheet, reads beat-the-median scoreboard each run, changes one thing weekly."
-keywords: [instagram automation, instagram, auto posting, carousel, faceless account, social media automation, performance feedback, weekly retrospective, posting schedule, scoreboard, content metrics, self-improving content, better over time, real numbers]
+keywords: [instagram automation, instagram, auto posting, carousel, faceless account, social media automation, performance feedback, weekly retrospective, posting schedule, scoreboard, content metrics, self-improving content, better over time, real numbers, grow followers]
 tags:
   activity: [sns-management, automation, data-analysis]
   object: [instagram, social-media, spreadsheet]

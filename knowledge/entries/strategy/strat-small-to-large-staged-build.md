@@ -3,7 +3,7 @@ id: strat-small-to-large-staged-build
 type: strategy
 title: Grow from one unit to the whole with staged demos
 summary: "Build one part, then a small group, then the whole; validate in a light prototype before the heavy engine and stop for a demo at each stage."
-keywords: [step by step, prototype, start small, incremental build, checkpoint, open world, large scale, aaa, prototype first, staged demos, scale up]
+keywords: [step by step, prototype, start small, incremental build, checkpoint, open world, large scale, aaa, prototype first, staged demos, scale up, one piece at a time, mvp first, too big to build, minimum viable]
 tags:
   activity: [coding, creative-coding, planning, game-dev]
   object: [codebase]

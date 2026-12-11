@@ -3,7 +3,7 @@ id: strat-interview-driven-spec
 type: strategy
 title: Let Claude interview you into a spec then build in a fresh session
 summary: "Start from a one-line SPEC.md; Claude asks 20-60 questions via AskUserQuestion, writes the spec; a new session implements it."
-keywords: [interview me, ask me questions, clarify requirements, write spec, planning, prd, spec.md, spec interview, requirements interview]
+keywords: [interview me, ask me questions, clarify requirements, write spec, planning, prd, spec.md, spec interview, requirements interview, idea to spec, questions first, unclear requirements, vague idea]
 tags:
   activity: [planning, coding, writing]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: strat-five-line-design-direction
 type: strategy
 title: Five-line design direction before any UI change
 summary: "Write Product, Character, World, Moments, Signature; ban 'clean/modern/minimal'; approve before Claude edits UI (changes force redo)."
-keywords: [design direction, design brief, set direction, design prompt, mood, set the mood, design intent, before ui change, ban clean modern, product character, design signature, before redesign]
+keywords: [design direction, design brief, set direction, design prompt, mood, set the mood, design intent, before ui change, ban clean modern, product character, design signature, before redesign, design looks generic, describe the look, style direction]
 tags:
   activity: [design, frontend]
   object: [web-ui]

@@ -3,7 +3,7 @@ id: plugin-product-management
 type: plugin
 title: product-management plugin (knowledge-work-plugins)
 summary: "Installed Anthropic role plugin: PRD+user stories (write-spec), roadmap, sprints, competitor brief, metrics, stakeholder update, brainstorm"
-keywords: [prd, feature spec, user story, acceptance criteria, prioritization, spec, brainstorming, write spec, user stories, roadmap, sprint planning, competitive brief, stakeholder update, metrics review]
+keywords: [prd, feature spec, acceptance criteria, prioritization, brainstorming, write spec, user stories, roadmap, sprint planning, competitive brief, stakeholder update, metrics review, product manager tasks, kpi review, requirements doc]
 tags:
   activity: [planning, research]
   object: [claude-code, claude-app]

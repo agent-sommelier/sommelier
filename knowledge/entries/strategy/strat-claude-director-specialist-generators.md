@@ -3,7 +3,7 @@ id: strat-claude-director-specialist-generators
 type: strategy
 title: Claude as director - specialist generators make the assets
 summary: "Claude plans, scripts, wires the pipeline; specialist 3D/video/music/image models make assets; fix a reuse ratio, humans make taste calls."
-keywords: [combine ai tools, tool combination, director, video generation prompt, acting direction, character sheet, storyboard, ai director, asset pipeline, specialist generators]
+keywords: [combine ai tools, tool combination, director, video generation prompt, acting direction, character sheet, storyboard, ai director, asset pipeline, specialist generators, ai film, 3d assets, orchestrate generators, multi tool pipeline]
 tags:
   activity: [creative-coding, video-production, automation]
   object: [3d, audio, music]

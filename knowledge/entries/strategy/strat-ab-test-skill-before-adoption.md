@@ -3,7 +3,7 @@ id: strat-ab-test-skill-before-adoption
 type: strategy
 title: A/B-test a skill, plugin or MCP before adopting it
 summary: "Run same prompt with/without the skill (same model/effort, 3 runs, median), grade objectively, report time/cost; stars don't predict effect"
-keywords: [compare skills, evaluate skill, skill test, ab test, skill effectiveness, comparison test, adoption decision, a/b test skill, skill worth it, try before adopting, without the skill]
+keywords: [compare skills, evaluate skill, skill test, ab test, skill effectiveness, comparison test, adoption decision, a/b test skill, skill worth it, try before adopting, without the skill, does it help, before installing, measure improvement]
 tags:
   activity: [meta, testing]
   object: [claude-code]

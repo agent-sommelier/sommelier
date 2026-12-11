@@ -3,7 +3,7 @@ id: skill-testmu-agent-skills
 type: skill
 title: TestMu AI (LambdaTest) test-framework skills
 summary: "Vendor set of ~69 test skills (playwright-skill, cypress-skill, jest-skill...) as 8 Claude Code plugins; also flaky-test fixes, migrations."
-keywords: [write tests, test framework, unit test, e2e, qa, lambdatest, testmu, jest, cypress, unit tests, flaky tests]
+keywords: [write tests, test framework, unit test, e2e, qa, lambdatest, testmu, jest, cypress, flaky tests, cypress tests, playwright tests, switch test framework, test migration]
 tags:
   activity: [testing]
   object: [codebase, web-ui]

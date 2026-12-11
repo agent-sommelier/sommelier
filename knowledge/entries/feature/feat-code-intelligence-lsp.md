@@ -3,7 +3,7 @@ id: feat-code-intelligence-lsp
 type: feature
 title: Code intelligence plugins (LSP) - diagnostics after edits and symbol navigation
 summary: "Official *-lsp plugins connect a language server: Claude sees type errors right after edits and gets an LSP tool for definitions/references."
-keywords: [lsp, language server, type errors, symbol navigation, go to definition, find references, diagnostics, lsp plugin]
+keywords: [lsp, language server, type errors, symbol navigation, go to definition, find references, diagnostics, lsp plugin, compile errors, code navigation, typescript errors, red squiggles]
 tags:
   activity: [coding, debugging]
   object: [claude-code]

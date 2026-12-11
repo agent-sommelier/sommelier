@@ -3,7 +3,7 @@ id: skill-remotion-best-practices
 type: skill
 title: remotion-best-practices (Remotion official)
 summary: "Official Remotion skill: rules for making programmatic videos in React (compositions, animation timing, audio, captions, rendering)."
-keywords: [remotion, video creation, video with code, react video, motion graphics, programmatic video, video in react, remotion render]
+keywords: [remotion, video creation, video with code, react video, motion graphics, programmatic video, video in react, remotion render, animate in code, product demo video, intro animation, caption animation]
 tags:
   activity: [video-production, frontend]
   object: [youtube]

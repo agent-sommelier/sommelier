@@ -3,7 +3,7 @@ id: tool-orca
 type: tool
 title: Orca (stablyai) - fleet manager for agent CLIs
 summary: "Desktop, mobile and remote app that runs a fleet of coding agents (Claude Code, Codex...) on your own subscriptions; very new."
-keywords: [orca, parallel agents, multi-session, mobile control, orchestration, agent fleet, fleet of agents, agent cli fleet, coding agent fleet, own subscriptions, agents side by side, agents from phone]
+keywords: [orca, parallel agents, multi-session, mobile control, orchestration, agent fleet, fleet of agents, agent cli fleet, coding agent fleet, own subscriptions, agents side by side, agents from phone, run many agents, manage agent sessions, codex and claude]
 tags:
   activity: [coding, meta]
   object: [claude-code, mobile-app]

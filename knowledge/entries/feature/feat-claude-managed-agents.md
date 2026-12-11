@@ -3,7 +3,7 @@ id: feat-claude-managed-agents
 type: feature
 title: "Claude Managed Agents (Claude Platform, beta): hosted agent harness and sandboxes"
 summary: "Anthropic-hosted agent harness via API (beta): agents, environments (cloud/self-hosted sandbox), stateful sessions, tool policies, vaults."
-keywords: [managed agents, hosted agents, agent platform, deploy an agent, long-running agent, tool policy, agent sandbox, stateful sessions, vaults]
+keywords: [managed agents, hosted agents, agent platform, deploy an agent, long-running agent, tool policy, agent sandbox, stateful sessions, vaults, host my agent, cloud agent hosting, agent runs for hours, secure sandbox]
 tags:
   activity: [ai-engineering, automation, architecture]
   object: [claude-api]

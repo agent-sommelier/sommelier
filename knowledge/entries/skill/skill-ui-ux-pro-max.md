@@ -3,7 +3,7 @@ id: skill-ui-ux-pro-max
 type: skill
 title: UI/UX Pro Max (nextlevelbuilder)
 summary: "Searchable design database skill: UI styles, color palettes, font pairings, UX rules and chart types across 10+ frontend stacks."
-keywords: [ui design, ux, color palette, font pairing, design system, ui-ux-pro-max, ui styles, ux rules, style guide]
+keywords: [ui design, ux, color palette, font pairing, design system, ui-ux-pro-max, ui styles, ux rules, style guide, pick colors, choose fonts, ui style ideas, which font]
 tags:
   activity: [design, frontend]
   object: [web-ui, mobile-app]

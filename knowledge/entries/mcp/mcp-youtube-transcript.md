@@ -3,7 +3,7 @@ id: mcp-youtube-transcript
 type: mcp
 title: YouTube Transcript MCP (jkawamoto and similar)
 summary: "Lightweight MCP that fetches YouTube captions/transcripts (with timestamps) by URL so Claude can summarize or quote videos."
-keywords: [youtube, subtitles, transcript, video summary, captions, youtube transcript, youtube captions, get transcript, transcript from url, summarize youtube video, transcript timestamps]
+keywords: [youtube, subtitles, transcript, video summary, captions, youtube transcript, youtube captions, get transcript, transcript from url, summarize youtube video, transcript timestamps, video text, quote video, youtube link summary]
 tags:
   activity: [video-parsing, research]
   object: [youtube]

@@ -3,7 +3,7 @@ id: strat-kb-skill-description-triggers
 type: strategy
 title: Write skill descriptions that trigger reliably
 summary: "Skills are chosen from name + description only; lead with the key use case, add real trigger phrases, stay under the cap, then measure."
-keywords: [skill trigger, auto invoke, skill not triggering, skill description, trigger, invoke skill, trigger phrases, skill not loading]
+keywords: [skill trigger, auto invoke, skill not triggering, skill description, trigger, invoke skill, trigger phrases, skill not loading, skill ignored, skill never runs, description wording]
 tags:
   activity: [ai-engineering, meta]
   object: [claude-code]

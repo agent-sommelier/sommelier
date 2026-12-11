@@ -3,7 +3,7 @@ id: mcp-godot-ai
 type: mcp
 title: Godot AI - MCP server and editor add-on for Godot
 summary: "Claude drives the Godot 4.7+ editor, runs and screenshots the game; A/B: prevents occasional layout breaks at ~1.1-1.3x cost; telemetry on."
-keywords: [godot, godot engine, game engine, godot mcp, game development, godot game, gdscript, game editor, godot project, platformer, game level]
+keywords: [godot, godot engine, game engine, godot mcp, game development, godot game, gdscript, game editor, godot project, platformer, game level, godot editor, indie game, game scene]
 tags:
   activity: [game-dev]
   object: [game-engine]

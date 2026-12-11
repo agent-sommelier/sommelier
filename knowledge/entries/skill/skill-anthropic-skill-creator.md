@@ -3,7 +3,7 @@ id: skill-anthropic-skill-creator
 type: skill
 title: skill-creator (Anthropic official)
 summary: "Official meta-skill to create, edit and eval skills: drafts SKILL.md, runs test prompts, benchmarks and tunes the trigger description."
-keywords: [make a skill, create skill, improve skill, skill eval, new skill, create a skill, skill-creator, improve my skill, benchmark skill, tune skill description]
+keywords: [make a skill, create skill, improve skill, skill eval, new skill, skill-creator, benchmark skill, tune skill description, skill not triggering, write skill.md, custom skill, test my skill]
 tags:
   activity: [meta, ai-engineering]
   object: [claude-code]

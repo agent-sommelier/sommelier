@@ -3,7 +3,7 @@ id: strat-lean-installed-skill-set
 type: strategy
 title: Keep the installed skill set lean - one skill per job, prune overlaps
 summary: "Overlapping skills compete for one request and each listed skill costs context; keep one per job, prune with /skill-doctor, call by /name."
-keywords: [skill conflict, overlapping skills, prune skills, too many skills, wrong skill, conflict, wrong skill triggers, skill-doctor, uninstall skills]
+keywords: [skill conflict, overlapping skills, prune skills, too many skills, wrong skill, conflict, wrong skill triggers, skill-doctor, uninstall skills, too many plugins, skill cleanup, remove unused skills, skill bloat]
 tags:
   activity: [meta]
   object: [claude-code]

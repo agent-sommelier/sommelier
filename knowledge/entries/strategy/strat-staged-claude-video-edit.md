@@ -3,7 +3,7 @@ id: strat-staged-claude-video-edit
 type: strategy
 title: Staged Claude video edit - rough cut and storyboard approved before any render, per-beat clips
 summary: "Gated video edit: audio rough cut + beat stills approved before render, one clip per beat so notes re-render one beat, sound last."
-keywords: [video editing, video edit workflow, rough cut, cut editing, storyboard, rendering, motion graphics, claude video edit, video edit, beat sheet, re-render, edit my video]
+keywords: [video editing, video edit workflow, rough cut, cut editing, storyboard, rendering, motion graphics, claude video edit, beat sheet, re-render, edit my video, vlog edit, approve before render, too many revisions]
 tags:
   activity: [video-production, sns-management]
   object: [youtube, instagram, audio]

@@ -3,7 +3,7 @@ id: strat-obsidian-llm-wiki
 type: strategy
 title: Obsidian vault as an LLM-maintained second brain
 summary: "Run Claude Code in a markdown vault with a root CLAUDE.md; it ingests sources, links notes, runs reviews and answers with citations."
-keywords: [obsidian, second brain, knowledge management, note taking, pkm, llm wiki, obsidian vault, personal knowledge base, link notes, notes vault, ingest sources]
+keywords: [obsidian, second brain, knowledge management, note taking, pkm, llm wiki, obsidian vault, personal knowledge base, link notes, notes vault, ingest sources, organize notes, my notes, note app, personal wiki]
 tags:
   activity: [research, writing]
   object: [obsidian, knowledge-base]

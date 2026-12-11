@@ -3,7 +3,7 @@ id: feat-hooks
 type: feature
 title: Hooks (settings-file lifecycle hooks)
 summary: "Deterministic shell/HTTP/prompt/agent/MCP-tool handlers on lifecycle events (PreToolUse, Stop, SessionStart) enforce rules Claude can't skip"
-keywords: [hook, hooks, run automatically, enforce rules, auto format, notification, session start hook, block commands, pretooluse, posttooluse, every time, after every edit, prettier, deterministic]
+keywords: [hook, run automatically, enforce rules, auto format, notification, session start hook, block commands, pretooluse, posttooluse, every time, after every edit, prettier, deterministic, always run, auto lint]
 tags:
   activity: [automation, meta, security]
   object: [claude-code]

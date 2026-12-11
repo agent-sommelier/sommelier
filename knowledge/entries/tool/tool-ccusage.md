@@ -3,7 +3,7 @@ id: tool-ccusage
 type: tool
 title: ccusage - Claude Code usage and cost reports
 summary: "CLI that parses local Claude Code JSONL logs into daily, monthly, session and 5-hour block token/cost reports; also a statusline."
-keywords: [usage, token usage, cost, billing, usage report, ccusage, daily cost, monthly cost, token cost report]
+keywords: [usage, token usage, cost, billing, usage report, ccusage, daily cost, monthly cost, token cost report, how much spent, spending report, token history]
 tags:
   activity: [meta]
   object: [claude-code, usage-cost]

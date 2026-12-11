@@ -3,7 +3,7 @@ id: mcp-playwright
 type: mcp
 title: Playwright MCP (Microsoft)
 summary: "Microsoft's browser automation MCP: drives Chromium/Firefox/WebKit via accessibility snapshots for E2E checks, scraping and UI verification."
-keywords: [playwright, browser automation, e2e test, browser testing, screenshot, playwright mcp, e2e testing, end to end, accessibility snapshot, ui verification, firefox webkit, ui checks, automate browser, accessibility tree]
+keywords: [playwright, browser automation, e2e test, browser testing, screenshot, playwright mcp, end to end, accessibility snapshot, ui verification, firefox webkit, automate browser, accessibility tree, click through site, microsoft playwright, test login flow]
 tags:
   activity: [testing, frontend, automation]
   object: [browser, web-ui]

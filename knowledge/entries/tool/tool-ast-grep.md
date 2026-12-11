@@ -3,7 +3,7 @@ id: tool-ast-grep
 type: tool
 title: ast-grep - structural code search, lint rules and rewrite
 summary: "Rust CLI that searches, lints and rewrites code by AST pattern with YAML rules and ignore lists; sub-second CI gate agents can't sneak past."
-keywords: [static analysis, structural search, lint, lint rules, ban patterns, code rewrite, migration, ast-grep, ast, ban pattern, yaml rules, structural lint, instead of regex, code pattern search]
+keywords: [static analysis, structural search, lint, lint rules, ban patterns, code rewrite, migration, ast-grep, ast, yaml rules, structural lint, instead of regex, code pattern search, bulk code change, replace across repo]
 tags:
   activity: [coding, migration, code-review]
   object: [codebase]

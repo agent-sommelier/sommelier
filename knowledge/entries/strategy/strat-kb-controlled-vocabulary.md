@@ -3,7 +3,7 @@ id: strat-kb-controlled-vocabulary
 type: strategy
 title: Faceted tags with synonym rings and tag gardening
 summary: "Open facet tags stay useful only with preferred/alt labels per concept, no ambiguous short aliases, and weekly gardening from miss logs."
-keywords: [tags, taxonomy, synonyms, folksonomy, tag cleanup, classification scheme, controlled vocabulary, tag gardening]
+keywords: [tags, taxonomy, synonyms, folksonomy, tag cleanup, classification scheme, controlled vocabulary, tag gardening, messy tags, duplicate tags, tag synonyms, naming consistency]
 tags:
   activity: [ai-engineering, meta]
   object: [knowledge-base]

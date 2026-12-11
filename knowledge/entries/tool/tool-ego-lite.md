@@ -3,7 +3,7 @@ id: tool-ego-lite
 type: tool
 title: ego lite (citrolabs) - agent browser with your logged-in state
 summary: "Free Chromium for agents; imports Chrome/Edge logins into separate task Spaces, doesn't take your mouse; vendor: faster than agent-browser."
-keywords: [ego, ego browser, agent browser, stay logged in, browser automation, logged-in browser, ego lite, browser spaces]
+keywords: [ego, ego browser, agent browser, stay logged in, browser automation, logged-in browser, ego lite, browser spaces, use my logins, already signed in, import chrome logins, browser profiles]
 tags:
   activity: [automation, testing]
   object: [browser]

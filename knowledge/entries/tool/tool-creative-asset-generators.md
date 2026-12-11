@@ -3,7 +3,7 @@ id: tool-creative-asset-generators
 type: tool
 title: Creative asset generators paired with Claude (3D, video, music, images, GPUs)
 summary: "Generators called from Claude: Tripo 3D, Seedance video, Suno/ElevenLabs audio, Midjourney refs, World Labs splats, rented GPUs."
-keywords: [assets, asset generation, 3d generation, video generation, music generation, tripo, suno, midjourney, seedance, world labs]
+keywords: [assets, asset generation, 3d generation, video generation, music generation, tripo, suno, midjourney, seedance, world labs, generate images, text to 3d, ai music, voiceover, rent gpu]
 tags:
   activity: [creative-coding, video-production, game-dev]
   object: [3d, audio, music]

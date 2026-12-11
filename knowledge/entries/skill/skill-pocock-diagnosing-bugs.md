@@ -3,7 +3,7 @@ id: skill-pocock-diagnosing-bugs
 type: skill
 title: diagnosing-bugs (Matt Pocock)
 summary: "Disciplined, phase-gated diagnosis loop for hard bugs and performance regressions: reproduce, isolate, hypothesise, verify."
-keywords: [debugging, diagnose bug, performance regression, root cause, hard bug, reproduce bug, slow regression, diagnosing-bugs]
+keywords: [debugging, diagnose bug, performance regression, root cause, hard bug, reproduce bug, slow regression, diagnosing-bugs, stuck on bug, keeps failing, why it breaks, flaky bug]
 tags:
   activity: [debugging]
   object: [codebase]

@@ -3,7 +3,7 @@ id: strat-anthropic-agent-and-tool-design
 type: strategy
 title: "Anthropic: building agents, multi-agent orchestration and tool design"
 summary: "Simplest pattern that works; orchestrator-workers w/ full briefs, parallel calls; few high-signal namespaced tools; evals from real failures"
-keywords: [agent architecture, multi-agent, tool design, mcp design, orchestration, evaluation, evals, building agents, orchestrator workers, tool descriptions, mcp tool design, multi-agent orchestration]
+keywords: [agent architecture, multi-agent, tool design, orchestration, evals, building agents, orchestrator workers, tool descriptions, mcp tool design, multi-agent orchestration, build an agent, agent best practices, agent patterns, tool naming]
 tags:
   activity: [ai-engineering, architecture]
   object: [claude-api, claude-code]

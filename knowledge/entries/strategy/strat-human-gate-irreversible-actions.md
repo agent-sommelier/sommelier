@@ -3,7 +3,7 @@ id: strat-human-gate-irreversible-actions
 type: strategy
 title: Let agents read freely but gate irreversible or costly actions on a human
 summary: "Explicit agent rules (e.g. Arduino Jeep AGENTS.md) - reads are free; irreversible actions or spend above a cap need human approval."
-keywords: [approval, risky actions, budget limit, safeguard, irreversible, run ads, ad campaign, arduino, human approval, irreversible actions, spending cap, approval gate, ad spend, ask before acting]
+keywords: [risky actions, budget limit, safeguard, run ads, ad campaign, arduino, human approval, irreversible actions, spending cap, approval gate, ad spend, ask before acting, confirm before deleting, dangerous commands, agent spending money]
 tags:
   activity: [security, automation, sns-management]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: strat-research-plan-implement-fic
 type: strategy
 title: Research-Plan-Implement with frequent intentional compaction
 summary: "Research doc -> plan file -> phased implementation, each in fresh context at 40-60% use; humans review research and plan, not every line."
-keywords: [research plan implement, context engineering, compaction, staged implementation, plan file, large codebase, research questions, design discussion, intentional compaction, research then plan, fresh context phases, large codebase change, research doc]
+keywords: [research plan implement, context engineering, compaction, staged implementation, plan file, large codebase, research questions, design discussion, intentional compaction, fresh context phases, large codebase change, research doc, context filling up, big change safely, lost in big repo]
 tags:
   activity: [coding, planning, architecture]
   object: [codebase]

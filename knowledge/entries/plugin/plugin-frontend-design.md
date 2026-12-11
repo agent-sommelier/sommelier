@@ -3,7 +3,7 @@ id: plugin-frontend-design
 type: plugin
 title: frontend-design (Anthropic official)
 summary: "Official marketplace plugin that packages the frontend-design skill (skill-anthropic-frontend-design). Compare there."
-keywords: [frontend design, design plugin, frontend plugin, ui design, frontend-design plugin, frontend design plugin, install frontend-design, official design plugin]
+keywords: [frontend design, design plugin, frontend plugin, ui design, frontend-design plugin, install frontend-design, official design plugin, beautiful ui, web page styling, polished website, nicer web page]
 tags:
   activity: [design, frontend]
   object: [web-ui]

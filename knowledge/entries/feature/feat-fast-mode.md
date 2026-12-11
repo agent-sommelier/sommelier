@@ -3,7 +3,7 @@ id: feat-fast-mode
 type: feature
 title: Fast mode
 summary: "/fast: up to 2.5x faster output on Opus 5.5 or Fable 5.2 at premium per-token price, billed to usage credits; Opus 4.8 fast mode removed."
-keywords: [fast mode, faster responses, speed up, low latency, quick replies, faster output, too slow]
+keywords: [fast mode, faster responses, speed up, low latency, quick replies, faster output, too slow, respond faster, waiting too long, fast command]
 tags:
   activity: [coding, meta]
   object: [claude-code, claude-api]

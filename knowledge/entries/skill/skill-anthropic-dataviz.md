@@ -3,7 +3,7 @@ id: skill-anthropic-dataviz
 type: skill
 title: dataviz (Anthropic chart, data visualization and dashboard skill)
 summary: "Installed official skill, read before any chart/plot/dashboard: form heuristic, validated palette, mark specs, light/dark; any library"
-keywords: [chart, graph, visualization, data visualization, dashboard, plot, visualize data, kpi tiles]
+keywords: [chart, graph, visualization, data visualization, dashboard, plot, visualize data, kpi tiles, make a chart, bar chart, line chart, pretty charts]
 tags:
   activity: [data-analysis, design]
   object: [web-ui, spreadsheet]

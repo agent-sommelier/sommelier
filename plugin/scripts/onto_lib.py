@@ -71,6 +71,7 @@ Hook / sync helpers (flat layout: called by the personal repo's scripts/session_
   python scripts/onto.py sync-paths [--rest]       changed paths the SessionStart sync may auto-commit (--rest: the others)
 """
 import json
+import math
 import os
 import re
 import sys
@@ -196,6 +197,7 @@ FIND_DEFAULT_N = 5
 BUILTIN_LOCAL = False       # True: built-in Claude Code features count as `local` (measured 2026-12-11: r@3 -1, MRR -0.007)
 DECISION_HINT_SCORE = SUGGEST_MIN_SCORE - 2
 HINT_FOLLOWUP_EXTRA = 2     # prompts that point back at earlier work ("the deck you just made…") need this much more score
+HINT_TEXT_SHARE = 0.3       # a hinted option's text signal must reach this share of the best one among the top 10
 
 STOP = set("""
 a an the and or but if so as at by in on of to for from into onto with without about again also just only then than
@@ -597,6 +599,113 @@ def entry_terms(fm, tax):
     return terms, specific, (name if name in terms else "")
 
 
+# English word normalisation, applied alike to entry terms and query words (symmetric), so "uploads / uploading /
+# uploaded", "automation / automate / automatically", "summaries / summarize" and "formatter / format" meet. A light,
+# deterministic suffix stripper (no dependency): inflections first, then one derivational ending, then a final
+# -e/-y/-i. Only runs of 4+ ASCII letters change; dense-script text and short words are left as they are.
+_STEM_KEEP = {"news": "news", "analysis": "analyz", "analyses": "analyz", "analyse": "analyz", "analysed": "analyz",
+              "analysing": "analyz", "analytics": "analyz", "analytic": "analyz", "analytical": "analyz",
+              "people": "person", "data": "data", "media": "media", "status": "status", "series": "series",
+              "always": "always", "canvas": "canvas", "this": "this", "less": "less", "windows": "windows",
+              "alias": "alias", "atlas": "atlas", "bias": "bias", "embed": "embed", "embeds": "embed",
+              "embedded": "embed", "embedding": "embed", "embeddings": "embed"}
+_STEM_DERIV = (("izations", "ize", 3), ("ization", "ize", 3), ("isations", "ize", 3), ("isation", "ize", 3),
+               ("ational", "ate", 3), ("ifications", "ify", 3), ("ification", "ify", 3), ("mentations", "", 5),
+               ("mentation", "", 5), ("ations", "ate", 3), ("ation", "ate", 3), ("ically", "ic", 3), ("ments", "", 5),
+               ("ment", "", 5), ("ness", "", 4), ("ities", "", 4), ("ity", "", 4), ("ables", "", 4), ("able", "", 4),
+               ("ibles", "", 4), ("ible", "", 4), ("ively", "", 4), ("ive", "", 5), ("izers", "ize", 3),
+               ("izer", "ize", 3), ("isers", "ize", 3), ("iser", "ize", 3), ("ctions", "ct", 3), ("ction", "ct", 3),
+               ("ssions", "ss", 3), ("ssion", "ss", 3), ("ators", "ate", 3), ("ator", "ate", 3), ("fully", "", 4),
+               ("ful", "", 4), ("ly", "", 4))
+_STEM_CACHE = {}
+_STEM_RUN = re.compile(r"[a-z]{4,}")
+
+
+def _undouble(w):
+    return w[:-1] if len(w) >= 4 and w[-1] == w[-2] and w[-1] not in "aeioulsz" else w
+
+
+def stem(w):
+    """Light English stem of one lower-case word (see above); words under 4 letters and non-letters unchanged."""
+    if len(w) <= 3 or not w.isalpha() or not w.isascii():
+        return w
+    out = _STEM_CACHE.get(w)
+    if out is not None:
+        return out
+    if w in _STEM_KEEP:
+        out = _STEM_KEEP[w]
+    else:
+        out = w
+        if out.endswith("ies") and len(out) > 4:
+            out = out[:-3] + "y"
+        elif out.endswith("sses") or (out.endswith("es") and len(out) > 4 and out[-3] in "sxz") \
+                or out.endswith(("ches", "shes")):
+            out = out[:-2]
+        elif out.endswith("s") and not out.endswith(("ss", "us", "is")):
+            out = out[:-1]
+        if out.endswith("ied") and len(out) > 4:
+            out = out[:-3] + "y"
+        elif out.endswith("ed") and not out.endswith("eed") and len(out) > 4 and re.search("[aeiouy]", out[:-2]):
+            out = _undouble(out[:-2])
+        elif out.endswith(("izing", "ising")) and len(out) >= 8:
+            out = out[:-5]
+        elif out.endswith("ing") and len(out) > 5 and re.search("[aeiouy]", out[:-3]):
+            out = _undouble(out[:-3])
+        for suf, rep, mn in _STEM_DERIV:
+            if out.endswith(suf) and len(out) - len(suf) >= mn:
+                out = out[: -len(suf)] + rep
+                break
+        if out.endswith(("ize", "ise")) and len(out) >= 7:
+            out = out[:-3]
+        if out.endswith("atic") and len(out) >= 7:
+            out = out[:-2]
+        if out.endswith("er") and len(out) >= 6:
+            out = _undouble(out[:-2])
+        if len(out) >= 4 and out[-1] in "eyi":
+            out = out[:-1]
+    _STEM_CACHE[w] = out
+    return out
+
+
+def stem_text(s):
+    """`stem` applied to every run of 4+ ASCII letters in already-normalised text (terms and queries alike)."""
+    return _STEM_RUN.sub(lambda m: stem(m.group()), s)
+
+
+# Weak text signal (measured 2026-12-12 on a blind dev set): words of an entry's title, summary and body, matched by stem
+# and weighted like BM25 (rare words count more, long bodies a little less), lift candidates by at most TEXT_CAP points
+# but never across SUGGEST_MIN_SCORE: only an entry's own terms make a match confident (hints, negatives).
+TEXT_WEIGHT = 0.25
+TEXT_CAP = 3
+TEXT_SKIP = ("sources", "vs ")       # body sections not read: links, and lines about the alternatives
+TEXT_K1, TEXT_B = 1.2, 0.75
+_URLISH = re.compile(r"https?://\S+|\b[\w.-]+\.(?:com|io|dev|org|net|ai|app|sh|md|json|py)\b\S*")
+
+
+def entry_doc(fm, path):
+    """Stemmed content words of an entry's title, summary and body (all sections but Sources): the weak text signal
+    that finds an entry when a request describes its purpose in words its keywords lack."""
+    parts = [str(fm.get("title", "")), str(fm.get("summary", ""))]
+    try:
+        text = open(entry_file(path), encoding="utf-8").read() if path else ""
+    except OSError:
+        text = ""
+    if text.startswith("---"):
+        text = text.split("\n---", 1)[1] if "\n---" in text else ""
+    keep = True
+    for line in text.splitlines():
+        if line.startswith("## "):
+            keep = not line[3:].strip().lower().startswith(TEXT_SKIP)
+            continue
+        if keep:
+            parts.append(line)
+    words = set()
+    for w in re.findall(r"\w+", norm(_URLISH.sub(" ", "\n".join(parts)))):
+        if (len(w) >= 3 or _is_dense(w)) and w not in STOP and not w.isdigit():
+            words.add(stem(w))
+    return sorted(words)
+
+
 def _strip_particle(tok):
     """Strip one trailing grammatical ending (language-pack `suffixes`) from a dense-script token; the stem may be one
     character."""
@@ -675,11 +784,12 @@ def _partial(tok, term):
 class Hit(tuple):
     """Unpacks like the old (score, fm, path) tuple; also carries base (score before decision/adoption/status
     boosts), spec (hits on the entry's own terms), local (installed on this host per inventory/<host>.md, or a
-    Claude Code built-in) and named (the query contains the entry's own name phrase)."""
+    Claude Code built-in), named (the query contains the entry's own name phrase) and text (the weak text signal,
+    a tie-break)."""
 
-    def __new__(cls, score, fm, path, base=0, spec=0, local=False, named=False):
+    def __new__(cls, score, fm, path, base=0, spec=0, local=False, named=False, text=0.0):
         h = tuple.__new__(cls, (score, fm, path))
-        h.base, h.spec, h.local, h.named = base, spec, local, named
+        h.base, h.spec, h.local, h.named, h.text = base, spec, local, named, text
         return h
 
     score = property(lambda s: s[0])
@@ -688,25 +798,47 @@ class Hit(tuple):
 
 
 class Corpus:
-    """All entries with their terms, plus an inverted term -> [(entry index, weight)] map for fast scoring."""
+    """All entries with their terms, plus an inverted term -> [(entry index, weight)] map for fast scoring, the same
+    for the stemmed forms of the entries' own terms, and the stemmed text words of each entry (weak text signal)."""
 
     def __init__(self, entries, tax, cached=None):
         if cached:                                  # from load_corpus()'s JSON cache
             self.items = [(fm, path, terms, set(spec), name) for fm, path, terms, spec, name in cached["items"]]
             self.local = set(cached["local"])
+            self.docs = cached.get("docs") or [[] for _ in self.items]
         else:
             self.items = [(fm, path) + entry_terms(fm, tax) for path, fm in entries if fm]
             self.local = local_ids([it[0] for it in self.items])
-        self.vocab = {}
-        for i, (_, _, terms, _, _) in enumerate(self.items):
+            self.docs = [entry_doc(it[0], it[1]) for it in self.items]
+        self.dvocab = {}
+        for i, words in enumerate(self.docs):
+            for w in words:
+                self.dvocab.setdefault(w, []).append(i)
+        n = max(len(self.docs), 1)
+        avg = sum(len(d) for d in self.docs) / n or 1.0
+        self.idf = {w: math.log(1 + (n - len(p) + 0.5) / (len(p) + 0.5)) for w, p in self.dvocab.items()}
+        self.dnorm = [(TEXT_K1 + 1) / (1 + TEXT_K1 * (1 - TEXT_B + TEXT_B * len(d) / avg)) for d in self.docs]
+        self.vocab, self.svocab = {}, {}
+        for i, (fm, _, terms, spec, name) in enumerate(self.items):
             for t, w in terms.items():
                 self.vocab.setdefault(t, []).append((i, w))
+                st = stem_text(t)
+                # another form of the entry's own words ("uploading posts" ~ "upload post"); names stay literal
+                if st != t and t in spec and t not in (name, norm(fm.get("id", ""))):
+                    self.svocab.setdefault(st, []).append((i, w, t))
 
     def rank(self, text, include_types=None, exclude_types=()):
         tl = norm(text)
         tns = re.sub(r"\s+", "", tl)
+        stl = stem_text(tl)
         groups = query_groups(text)
         main, low, spec, hits, named, parts = {}, {}, {}, {}, set(), {}
+        textsc = {}
+        qw = {stem(_strip_particle(t)) for t in _TOKEN_SPLIT.split(tl)
+              if t and t not in STOP and (len(t) >= 3 or _is_dense(t))}
+        for w in qw:
+            for i in self.dvocab.get(w, ()):
+                textsc[i] = textsc.get(i, 0.0) + self.idf[w]
 
         def credit(i, term, w):
             if w <= 1:
@@ -724,12 +856,23 @@ class Corpus:
             for i, w in posts:
                 credit(i, term, w)
                 hits.setdefault(i, set()).add(term)
+        # the same words in another form (stem_text on both sides) count like a partial match: one point less
+        for st, posts in self.svocab.items():
+            if len(st) < 2 or not _term_in_text(st, stl, tns):
+                continue
+            for i, w, term in posts:
+                if w > 1 and term not in hits.get(i, ()):
+                    hits.setdefault(i, set()).add(term)
+                    credit(i, term, w - 1)
         for g in groups[:80]:
             best = {}
             for tok in g:
                 for i, w in self.vocab.get(tok, ()):
                     if w > best.get(i, (0, None))[0]:
                         best[i] = (w, tok)
+                for i, w, term in self.svocab.get(stem(tok), ()):
+                    if w - 1 > best.get(i, (0, None))[0]:
+                        best[i] = (w - 1, term)
                 for term, posts in self.vocab.items():
                     if term != tok and _partial(tok, term):
                         for i, w in posts:
@@ -742,11 +885,12 @@ class Corpus:
                     parts[i].add(term)
                     credit(i, term, w)
         out = []
-        for i in set(main) | set(low):
+        for i in set(main) | set(low) | set(textsc):
             fm, path = self.items[i][0], self.items[i][1]
             t = fm.get("type")
             if (include_types and t not in include_types) or t in exclude_types:
                 continue
+            tx = textsc.get(i, 0.0) * self.dnorm[i]
             base = main.get(i, 0) + min(low.get(i, 0), LOW_WEIGHT_CAP)
             # a decision is lifted only when it matches on its own (a stray shared word must not put it on top)
             sc = base + (DECISION_BOOST if t == "decision" and base >= DECISION_HINT_SCORE else 0) \
@@ -758,9 +902,11 @@ class Corpus:
                 sc += ADOPTION_BOOST.get(fm.get("adoption"), 0)
             if own:
                 sc += (LOCAL_BOOST if local else 0) + (WATCH_BOOST if fm.get("status") == "watch" else 0)
+            if sc < SUGGEST_MIN_SCORE:             # text evidence reorders weak candidates, never makes one confident
+                sc = max(sc, min(sc + int(min(TEXT_CAP, TEXT_WEIGHT * tx) + 0.5), SUGGEST_MIN_SCORE - 1))
             if sc > 0:
-                out.append(Hit(sc, fm, path, base, spec.get(i, 0), local, i in named))
-        out.sort(key=lambda h: (-h.score, -h.spec, not h.local, h.fm.get("id", "")))
+                out.append(Hit(sc, fm, path, base, spec.get(i, 0), local, i in named, tx))
+        out.sort(key=lambda h: (-h.score, -h.spec, -h.text, not h.local, h.fm.get("id", "")))
         return out
 
 
@@ -811,7 +957,8 @@ def load_corpus():
         tmp = f"{cache}.{os.getpid()}.tmp"          # per-process temp name: concurrent hooks never share one
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump({"sig": sig, "local": sorted(corpus.local),
-                       "items": [[fm, path, terms, sorted(spec), name] for fm, path, terms, spec, name in corpus.items]},
+                       "items": [[fm, path, terms, sorted(spec), name] for fm, path, terms, spec, name in corpus.items],
+                       "docs": corpus.docs},
                       fh, ensure_ascii=False)
         try:
             os.replace(tmp, cache)                   # atomic; on Windows it fails while a reader holds the file
@@ -1852,8 +1999,11 @@ def hint_picks(prompt, corpus, seen=()):
     need = SUGGEST_MIN_SCORE + max(0, len(query_tokens(text)) - HINT_LONG_TOKENS) // 10
     if _FOLLOWUP.search(text):
         need += HINT_FOLLOWUP_EXTRA
+    # an option is hinted only when its own text agrees with the prompt too (a stray keyword word is not enough)
+    tmax = max((h.text for h in hits[:10]), default=0.0)
     strong = [h for h in hits if h.fm.get("type") != "decision" and h.score >= need
-              and h.base >= HINT_MIN_BASE and h.spec >= 1 and h.score >= top - HINT_MARGIN]
+              and h.base >= HINT_MIN_BASE and h.spec >= 1 and h.score >= top - HINT_MARGIN
+              and h.text >= HINT_TEXT_SHARE * tmax]
     # a decision is shown whenever it matches on its own, or ranks at or above the first option it would override
     decisions = [h for h in hits if h.fm.get("type") == "decision"
                  and (h.base >= DECISION_HINT_SCORE or (strong and h.score >= strong[0].score))]

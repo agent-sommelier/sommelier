@@ -3,7 +3,7 @@ id: src-voltagent-awesome-agent-skills
 type: source
 title: VoltAgent awesome-agent-skills (curated official + community catalog)
 summary: "Best-maintained curated list: 1000+ skills grouped by vendor team (Anthropic, Vercel, HF, Trail of Bits, Stripe...) plus community."
-keywords: [awesome list, skill list, official skills, vendor skills, awesome agent skills, voltagent, skill catalog, curated skills]
+keywords: [awesome list, skill list, official skills, vendor skills, awesome agent skills, voltagent, skill catalog, curated skills, big skill list, skills by vendor, find more skills]
 tags:
   activity: [meta, research]
   object: [github]

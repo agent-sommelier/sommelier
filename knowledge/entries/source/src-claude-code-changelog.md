@@ -3,7 +3,7 @@ id: src-claude-code-changelog
 type: source
 title: Claude Code CHANGELOG (GitHub) and docs changelog
 summary: "Authoritative per-version list of Claude Code features, renames and removals (v2.1.341 as of 2026-12-11); check weekly."
-keywords: [changelog, release notes, updates, new features, claude code version, whats new, new version, recent changes]
+keywords: [changelog, release notes, updates, new features, claude code version, whats new, new version, recent changes, latest update, what changed, feature removed, renamed command]
 tags:
   activity: [research, meta]
   object: [claude-code]

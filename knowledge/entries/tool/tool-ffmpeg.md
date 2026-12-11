@@ -3,7 +3,7 @@ id: tool-ffmpeg
 type: tool
 title: ffmpeg (+ auto-editor) - the video/audio CLI Claude drives
 summary: "De-facto CLI for cut/concat, loudness normalize, subtitle burn-in, crop to 9:16, frame/thumbnail grabs; auto-editor adds silence cuts."
-keywords: [ffmpeg, video editing, burn subtitles, merge subtitles, cut editing, remove silence, vertical video, volume, cut video, trim video, normalize audio, auto-editor]
+keywords: [ffmpeg, video editing, burn subtitles, merge subtitles, cut editing, remove silence, vertical video, volume, cut video, trim video, normalize audio, auto-editor, convert video, compress video, video to mp3]
 tags:
   activity: [video-production, automation]
   object: [youtube, instagram, audio]

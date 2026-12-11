@@ -3,7 +3,7 @@ id: skill-duckdb-skills
 type: skill
 title: DuckDB skills (official)
 summary: "Official DuckDB skills: query and read CSV/JSON/Parquet/Excel files, attach databases, convert formats, S3 explore, spatial SQL."
-keywords: [data analysis, sql, csv analysis, duckdb, parquet, query data, query csv, sql on csv, query excel, json to sql, convert csv]
+keywords: [data analysis, sql, csv analysis, duckdb, parquet, query data, query csv, sql on csv, query excel, json to sql, convert csv, large csv, join csv files, s3 files, geospatial query]
 tags:
   activity: [data-analysis]
   object: [spreadsheet, database]

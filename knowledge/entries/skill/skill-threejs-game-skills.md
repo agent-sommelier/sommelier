@@ -3,7 +3,7 @@ id: skill-threejs-game-skills
 type: skill
 title: threejs-game-skills - 10-skill three.js browser game pipeline
 summary: "10 skills via /threejs-game-director: TS/Vite scaffold, VFX, UI, Playwright playtests, QA shots; A/B: same gameplay, better eng, ~2x cost"
-keywords: [web game, threejs game, game development, browser game, game qa, playtest, three.js game, vite game, game vfx]
+keywords: [web game, threejs game, game development, browser game, game qa, playtest, three.js game, vite game, game vfx, 3d web game, make a 3d game, game prototype]
 tags:
   activity: [game-dev, creative-coding, testing]
   object: [3d, browser]

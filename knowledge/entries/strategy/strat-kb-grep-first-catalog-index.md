@@ -3,7 +3,7 @@ id: strat-kb-grep-first-catalog-index
 type: strategy
 title: Grep-first catalog index instead of a vector DB
 summary: "For agent KBs under ~1-2k notes, keep a generated one-line-per-note catalog and let the agent grep it; add BM25 before embeddings."
-keywords: [knowledge base, index, keyword search, grep, vector db, embeddings, catalog, catalog index, grep index, bm25, no vector db, note catalog, keyword index]
+keywords: [knowledge base, index, keyword search, grep, vector db, embeddings, catalog, catalog index, grep index, bm25, no vector db, note catalog, keyword index, search my notes, rag alternative]
 tags:
   activity: [ai-engineering, meta]
   object: [knowledge-base, claude-code]

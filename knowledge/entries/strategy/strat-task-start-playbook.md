@@ -3,7 +3,7 @@ id: strat-task-start-playbook
 type: strategy
 title: "Task-start playbook: pick approach, model, effort and delegation by task size"
 summary: "Before a task, size it (XS-L, creative build, fan-out, research, unclear WHAT) and follow that row: plan, check, subagents, model, effort."
-keywords: [task start, long task, long-running task, save tokens, model selection, effort level, task size, task plan, how to start, which approach, before starting, playbook, plan first, size a task]
+keywords: [task start, long task, save tokens, model selection, effort level, task size, task plan, how to start, which approach, before starting, playbook, plan first, where to begin, big job, first step]
 tags:
   activity: [planning, meta, coding, research]
   object: [claude-code, codebase]

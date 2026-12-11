@@ -3,7 +3,7 @@ id: strat-ai-ui-tells-checklist
 type: strategy
 title: Grade generated UI against a fixed "AI tell" checklist
 summary: "10 checkable AI-look tells (purple gradient, emoji icons, identical cards, no real photos, fake stats, low contrast...) to grade/fix UI"
-keywords: [ai look, ai feel, remove ai look, slop, design checklist, web design review, design review, before and after, ai tell checklist, purple gradient, emoji icons, looks ai generated, grade ui, slop checklist]
+keywords: [ai look, ai feel, remove ai look, design checklist, web design review, design review, before and after, ai tell checklist, purple gradient, emoji icons, looks ai generated, grade ui, slop checklist, cheap looking site, generic ai design]
 tags:
   activity: [design, frontend, code-review]
   object: [web-ui]

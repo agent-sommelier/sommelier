@@ -3,7 +3,7 @@ id: mcp-serena
 type: mcp
 title: Serena - semantic code navigation and editing MCP
 summary: "LSP-backed MCP giving symbol-level find/refactor/edit tools so agents navigate large codebases with fewer tokens than grep+read."
-keywords: [serena, code navigation, symbol search, refactoring, large codebase, semantic code navigation, find symbol, rename symbol, refactor large codebase]
+keywords: [serena, code navigation, symbol search, refactoring, large codebase, semantic code navigation, find symbol, rename symbol, refactor large codebase, symbol level edits, huge codebase, fewer tokens]
 tags:
   activity: [coding]
   object: [codebase]

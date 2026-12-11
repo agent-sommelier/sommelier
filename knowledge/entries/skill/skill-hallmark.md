@@ -3,7 +3,7 @@ id: skill-hallmark
 type: skill
 title: Hallmark (Nutlope) - theme-first anti-slop web design skill
 summary: "Anti-AI-slop design: pick 1 of 3 themes, build, sloplint; A/B cafe site: AI tells 4 -> 0, real photos, cheaper than taste-skill (1 run)"
-keywords: [homepage design, web design, choose theme, theme, homepage, remove ai look, hallmark, website theme, sloplint, anti-slop website]
+keywords: [homepage design, web design, choose theme, theme, homepage, remove ai look, hallmark, website theme, sloplint, anti-slop website, ai slop website, generic looking, landing page style]
 tags:
   activity: [design, frontend]
   object: [web-ui]

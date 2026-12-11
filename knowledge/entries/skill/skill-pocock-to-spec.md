@@ -3,7 +3,7 @@ id: skill-pocock-to-spec
 type: skill
 title: to-spec / to-tickets (Matt Pocock)
 summary: "Turns the current conversation into a spec in your issue tracker, then splits it into tracer-bullet tickets with blocking edges."
-keywords: [write spec, prd, split tickets, break into issues, planning document, to-spec, to-tickets, split into tickets, issue tracker, tracer bullet, spec to tickets]
+keywords: [write spec, prd, split tickets, break into issues, planning document, to-spec, to-tickets, split into tickets, issue tracker, tracer bullet, spec to tickets, conversation to spec, create github issues, backlog from plan]
 tags:
   activity: [planning]
   object: [github, codebase]

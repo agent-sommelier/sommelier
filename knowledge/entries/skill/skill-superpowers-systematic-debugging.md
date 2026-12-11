@@ -3,7 +3,7 @@ id: skill-superpowers-systematic-debugging
 type: skill
 title: systematic-debugging (obra/superpowers)
 summary: "Four-phase root-cause process (investigate, pattern, hypothesis, fix) that blocks guess-and-patch fixes on any bug or test failure."
-keywords: [debugging, fix bug, root cause, fix error, ci failure, ci logs, build failure, debug, bug, failing test, stack trace, guess and patch]
+keywords: [debugging, fix bug, root cause, fix error, ci failure, ci logs, build failure, bug, failing test, stack trace, guess and patch, still broken, keeps breaking, find the cause, random fixes]
 tags:
   activity: [debugging, coding]
   object: [codebase]

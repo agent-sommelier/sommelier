@@ -3,7 +3,7 @@ id: strat-data-analysis-compute-verify
 type: strategy
 title: Data analysis with Claude - compute every number in code, then verify
 summary: "Load data in code, print shape/nulls, compute every figure by query, show it next to the claim, sanity-check totals, chart via dataviz."
-keywords: [data analysis, analysis, excel analysis, statistics, verify numbers, jupyter, dashboard, analyze data, analyze csv, sales numbers, jupyter notebook, spreadsheet analysis]
+keywords: [data analysis, excel analysis, statistics, verify numbers, jupyter, dashboard, analyze csv, sales numbers, jupyter notebook, spreadsheet analysis, wrong numbers, made up numbers, check totals, hallucinated numbers, check calculations]
 tags:
   activity: [data-analysis]
   object: [spreadsheet, database]

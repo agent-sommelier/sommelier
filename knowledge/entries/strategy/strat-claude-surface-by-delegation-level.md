@@ -3,7 +3,7 @@ id: strat-claude-surface-by-delegation-level
 type: strategy
 title: Pick the Claude surface by job size and where the work ends
 summary: "Pick surface by job size: chat -> create docs -> in apps -> Cowork schedules -> Claude Code on files -> many sessions; web/docs=Cowork."
-keywords: [which claude, cowork, claude code, usage map, delegate, hand off work, choose surface, cowork or code, which surface, where to start, job size, which claude product, which product]
+keywords: [which claude, cowork, claude code, usage map, delegate, hand off work, choose surface, cowork or code, where to start, job size, which claude product, chat or cowork, app or terminal, non coder claude]
 tags:
   activity: [meta, planning]
   object: [claude-code, claude-app]

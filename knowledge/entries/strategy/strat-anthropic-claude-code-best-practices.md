@@ -3,7 +3,7 @@ id: strat-anthropic-claude-code-best-practices
 type: strategy
 title: "Anthropic's official Claude Code best practices (2026 edition)"
 summary: "Give Claude a pass/fail check, short CLAUDE.md, enforce musts via hooks, use effort not shouting, /clear between tasks, fresh-context review"
-keywords: [best practices, claude code tips, official guide, workflow, verification, unattended session, autonomous session, official best practices, official tips, claude code habits, pass fail check]
+keywords: [best practices, claude code tips, official guide, workflow, verification, unattended session, autonomous session, official best practices, official tips, claude code habits, pass fail check, use claude well, beginner tips, better results]
 tags:
   activity: [meta, coding]
   object: [claude-code]

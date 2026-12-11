@@ -3,7 +3,7 @@ id: skill-youtube-watch
 type: skill
 title: youtube-watch (local custom skill)
 summary: "Reads a YouTube video or live stream completely without API key: captions or local GPU Whisper transcript plus scene-change screenshots."
-keywords: [youtube, watch video, video summary, no captions, podcast, live stream, screenshots, youtube-watch, watch this video, youtube link, scene screenshots, whisper transcript, summarize this video]
+keywords: [youtube, watch video, video summary, no captions, podcast, live stream, screenshots, youtube-watch, youtube link, scene screenshots, whisper transcript, summarize this video, video transcript, what video says, youtube summary]
 tags:
   activity: [video-parsing, research]
   object: [youtube]

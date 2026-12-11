@@ -3,7 +3,7 @@ id: skill-archify
 type: skill
 title: Archify - interactive architecture and workflow diagrams as one HTML file
 summary: "Idea, plan, workflow or codebase -> one self-contained interactive HTML diagram (click to expand); JSON->HTML CLI, compare/delta mode"
-keywords: [architecture diagram, diagram, structure diagram, workflow diagram, process map, interactive diagram, archify, system diagram, html diagram]
+keywords: [architecture diagram, diagram, structure diagram, workflow diagram, process map, interactive diagram, archify, system diagram, html diagram, flowchart, clickable diagram, visualize codebase, system overview]
 tags:
   activity: [architecture, writing]
   object: [diagram, codebase]

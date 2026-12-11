@@ -3,7 +3,7 @@ id: skill-social-media-research
 type: skill
 title: social-media-research-skills (ScrapeCreators)
 summary: "Social research skills: outlier posts, transcript intelligence, comment mining, competitor and ad-library teardowns, trends, influencers."
-keywords: [social media analysis, competitor analysis, comment analysis, trends, influencer, instagram analysis, tiktok analysis, comment mining, outlier posts, ad library, influencer research, tiktok trends, social listening]
+keywords: [social media analysis, competitor analysis, comment analysis, trends, influencer, instagram analysis, tiktok analysis, comment mining, outlier posts, ad library, influencer research, tiktok trends, social listening, viral posts, top performing posts]
 tags:
   activity: [sns-management, research, data-analysis]
   object: [instagram, youtube, social-media]

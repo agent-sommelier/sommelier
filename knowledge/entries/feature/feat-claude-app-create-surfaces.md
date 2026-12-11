@@ -3,7 +3,7 @@ id: feat-claude-app-create-surfaces
 type: feature
 title: "claude.ai create surfaces: Docs, Slides, Design, Sheets, Whiteboards, Claude Data"
 summary: "claude.ai makes Docs, Slides, Designs (all plans, Oct 8 2026), Sheets/Whiteboards (beta), Claude Data (Nov 10); viewer/commenter/editor."
-keywords: [claude docs, claude slides, claude design, claude sheets, whiteboard, claude data, dashboard, sharing permissions, claude.ai slides, collaborative sheet, editor permissions]
+keywords: [claude docs, claude slides, claude design, claude sheets, whiteboard, claude data, dashboard, sharing permissions, claude.ai slides, collaborative sheet, editor permissions, spreadsheet in claude, online whiteboard, share for comments]
 tags:
   activity: [writing, presentation, design, data-analysis]
   object: [claude-app, slides, spreadsheet, diagram]

@@ -3,7 +3,7 @@ id: strat-prompt-cache-friendly-sessions
 type: strategy
 title: Prompt-cache-friendly sessions - set model and setup first, then only append
 summary: "Cache is prefix-matched, per model: set model and fast mode before first message, then only append; send cheap side work to subagents."
-keywords: [prompt cache, cache, cache hit, cache expiry, switch model, save tokens, cut costs, cache miss, cache friendly, cache read, costs jump, changed settings, mid conversation]
+keywords: [prompt cache, cache, cache hit, cache expiry, switch model, save tokens, cut costs, cache miss, cache friendly, cache read, costs jump, changed settings, mid conversation, cheaper sessions, token bill]
 tags:
   activity: [meta, coding]
   object: [claude-code, claude-api, usage-cost]

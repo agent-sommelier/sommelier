@@ -3,7 +3,7 @@ id: strat-sns-card-news-pipeline
 type: strategy
 title: Card news / carousel images - copy, HTML template, PNG render, critic, gated post
 summary: "Write slide copy, fill 1080x1350 HTML template, render PNGs via browser screenshot (or Canva), blind-critic pass, human-approved posting."
-keywords: [card news, carousel, instagram, instagram card news, slide images, make images, thumbnail, social post, carousel images, instagram carousel, 1080x1350, carousel template, card news images]
+keywords: [card news, carousel, instagram, instagram card news, slide images, make images, thumbnail, social post, carousel images, instagram carousel, 1080x1350, carousel template, card news images, instagram slides, post images]
 tags:
   activity: [sns-management, design, writing]
   object: [instagram, image, korean]

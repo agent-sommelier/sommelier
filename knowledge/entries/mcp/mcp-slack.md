@@ -3,7 +3,7 @@ id: mcp-slack
 type: mcp
 title: Slack MCP (official, slackapi plugin)
 summary: "Slack's official MCP server + skills plugin: search messages, read channels and threads, post messages from Claude."
-keywords: [slack, slack message, slack channel, slack integration, post to slack, search slack, slack thread]
+keywords: [slack, slack message, slack channel, slack integration, post to slack, search slack, slack thread, send slack message, read slack, team chat, slack summary]
 tags:
   activity: [writing, automation]
   object: [slack]

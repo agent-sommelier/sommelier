@@ -3,7 +3,7 @@ id: skill-product-manager-skills-deanpeters
 type: skill
 title: Product-Manager-Skills (Dean Peters)
 summary: "Lifecycle PM framework skills: problem framing, discovery interviews, positioning, PRD development, user stories and story maps."
-keywords: [product planning, prd, user story, problem definition, positioning, product manager, problem framing, discovery interviews, story map, product manager skills, product discovery interviews]
+keywords: [product planning, prd, user story, problem definition, positioning, product manager, problem framing, discovery interviews, story map, product manager skills, product discovery interviews, customer interviews, product requirements, value proposition]
 tags:
   activity: [planning, writing]
   technique: [plugin]

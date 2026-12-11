@@ -3,7 +3,7 @@ id: feat-worktrees
 type: feature
 title: Git worktrees for parallel isolated sessions
 summary: "claude --worktree <name> (or ask Claude / EnterWorktree) gives each session or subagent its own checkout under .claude/worktrees/."
-keywords: [worktree, parallel work, isolation, separate branches, concurrent sessions, git worktree, worktrees, isolated checkout, same repo twice, branch per session]
+keywords: [worktree, parallel work, isolation, separate branches, concurrent sessions, git worktree, worktrees, isolated checkout, same repo twice, branch per session, two tasks at once, avoid file conflicts, parallel claude sessions]
 tags:
   activity: [coding]
   object: [github, codebase, claude-code]

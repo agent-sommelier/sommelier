@@ -3,7 +3,7 @@ id: feat-doctor-prompt-audit
 type: feature
 title: "/doctor prompt-audit: prune CLAUDE.md, skills and agents written for older models"
 summary: "/doctor prompt-audit flags old-model prompting (emphasis, stale paths) in CLAUDE.md, skills, agents, commands; run after model upgrades."
-keywords: [prompt audit, prompt review, clean up claude.md, prune instructions, model upgrade, doctor, prune skills, settings checkup, doctor prompt-audit, outdated prompts, old model prompts, after model upgrade, audit claude.md, older models]
+keywords: [prompt audit, prompt review, clean up claude.md, prune instructions, doctor, prune skills, settings checkup, doctor prompt-audit, outdated prompts, old model prompts, after model upgrade, audit claude.md, claude.md too long, bloated instructions, stale instructions]
 tags:
   activity: [meta, writing]
   object: [claude-code, codebase]

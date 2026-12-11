@@ -3,7 +3,7 @@ id: feat-claude-app-unconfirmed-claims
 type: feature
 title: Unconfirmed or inaccurate claims about claude.ai features (Nov 2026 video)
 summary: "Fact-check log of a Nov 2026 video: claude.ai /slides and /design shortcuts, Opus 5.5 '25% more usage', chat auto-continue card unconfirmed."
-keywords: [rumor, fact check, verify video claims, unfounded claims, unconfirmed, is this true, slides shortcut, design shortcut, auto continue, is that real, youtube claims, does it exist]
+keywords: [rumor, fact check, verify video claims, unfounded claims, unconfirmed, is this true, slides shortcut, design shortcut, auto continue, is that real, youtube claims, does it exist, fake feature, misleading video, does claude have]
 tags:
   activity: [meta]
   object: [claude-app]

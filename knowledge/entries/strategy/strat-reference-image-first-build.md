@@ -3,7 +3,7 @@ id: strat-reference-image-first-build
 type: strategy
 title: Reference image first then build exactly that
 summary: "Generate or pick a target image (or style examples) first, then ask Claude to recreate it exactly in code and only point out what looks off."
-keywords: [reference image, image first, mockup, lock style, copy this design, attached image, reference picture, mockup first, match this image, recreate this screenshot, style reference]
+keywords: [reference image, image first, mockup, lock style, copy this design, attached image, reference picture, mockup first, match this image, recreate this screenshot, style reference, looks like this, screenshot to code, image to ui]
 tags:
   activity: [design, frontend, creative-coding]
   object: [web-ui]

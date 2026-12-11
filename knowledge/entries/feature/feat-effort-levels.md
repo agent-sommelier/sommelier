@@ -3,7 +3,7 @@ id: feat-effort-levels
 type: feature
 title: "Effort levels and model selection in Claude Code (/effort, /model)"
 summary: "Effort low|medium|high|xhigh|max steers thinking depth/cost on adaptive-thinking models; prefer it over 'think harder'; /model picks alias."
-keywords: [effort level, thinking depth, model selection, switch model, ultrathink, reasoning effort, change model, xhigh, max effort]
+keywords: [effort level, thinking depth, model selection, switch model, ultrathink, reasoning effort, change model, xhigh, max effort, think harder, reasoning depth, better reasoning, smarter answers, smarter model]
 tags:
   activity: [meta, coding]
   object: [claude-code, claude-api]

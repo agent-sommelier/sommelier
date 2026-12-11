@@ -3,7 +3,7 @@ id: mcp-figma
 type: mcp
 title: Figma MCP Server (official Dev Mode / remote)
 summary: "Figma's official MCP: read frames, variables, components and Code Connect into Claude for design-to-code; remote server at mcp.figma.com."
-keywords: [figma, design to code, design system, figma mcp, figma variables, dev mode, code connect, figma frames]
+keywords: [figma, design to code, design system, figma mcp, figma variables, dev mode, code connect, figma frames, figma to code, mockup to code, match the design, design tokens]
 tags:
   activity: [design, frontend]
   object: [figma, web-ui]

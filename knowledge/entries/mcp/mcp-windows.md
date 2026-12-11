@@ -3,7 +3,7 @@ id: mcp-windows
 type: mcp
 title: Windows-MCP - Windows desktop computer use
 summary: "MCP server letting Claude operate Windows apps via UI Automation: launch apps, click, type, read UI trees, PowerShell."
-keywords: [windows, desktop automation, computer use, control apps, windows-mcp, windows desktop, control windows apps, windows apps, ui automation, windows pc]
+keywords: [windows, desktop automation, computer use, control apps, windows-mcp, windows desktop, control windows apps, windows apps, ui automation, windows pc, automate windows, click windows apps, powershell automation, control my pc]
 tags:
   activity: [automation]
   object: [desktop]

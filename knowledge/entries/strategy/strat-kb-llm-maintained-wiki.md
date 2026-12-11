@@ -3,7 +3,7 @@ id: strat-kb-llm-maintained-wiki
 type: strategy
 title: LLM-maintained markdown wiki (Karpathy pattern)
 summary: "Raw sources + LLM-owned markdown pages + a schema file; the agent ingests, answers via the index, files answers back and lints."
-keywords: [wiki, knowledge management, karpathy, zettelkasten, memory, notes, llm wiki, karpathy wiki, maintained wiki, wiki pages, markdown wiki]
+keywords: [wiki, knowledge management, karpathy, zettelkasten, memory, notes, llm wiki, karpathy wiki, maintained wiki, wiki pages, markdown wiki, second brain, personal knowledge base, ai notebook, self updating notes]
 tags:
   activity: [ai-engineering, research, writing]
   object: [knowledge-base]

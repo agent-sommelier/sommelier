@@ -3,7 +3,7 @@ id: strat-one-agent-many-skills
 type: strategy
 title: One general agent plus skills instead of a fleet of role agents
 summary: "One general agent + domain skills beats per-job agents or CEO/CTO role-play org charts; split only by model strength or independent work."
-keywords: [skills over agents, single agent, multi-agent, role play, multiple agents, skill-centric, know-how, company structure, one agent, role agents, ceo cto agents, org chart agents, agent company]
+keywords: [skills over agents, single agent, multi-agent, role play, skill-centric, know-how, company structure, role agents, ceo cto agents, org chart agents, agent company, too many agents, virtual company]
 tags:
   activity: [meta, ai-engineering, planning]
   object: [claude-code]

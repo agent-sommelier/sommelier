@@ -3,7 +3,7 @@ id: feat-permission-modes
 type: feature
 title: "Permission modes: auto mode, plan mode, acceptEdits, dontAsk, bypass"
 summary: "Shift+Tab cycles modes; auto mode (classifier-reviewed, default since v2.1.283) replaces skip-permissions; plan mode = read-only planning."
-keywords: [permissions, permission mode, auto mode, plan mode, approval prompts, trusted domains, accept edits, stop asking permission, too many prompts, shift tab, bypass permissions, plan before editing, without touching files, read only mode]
+keywords: [permissions, permission mode, auto mode, plan mode, approval prompts, trusted domains, accept edits, stop asking permission, too many prompts, shift tab, bypass permissions, plan before editing, without touching files, read only mode, keeps asking]
 tags:
   activity: [meta, security, planning]
   object: [claude-code]

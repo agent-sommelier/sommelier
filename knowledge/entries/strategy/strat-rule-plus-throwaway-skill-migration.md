@@ -3,7 +3,7 @@ id: strat-rule-plus-throwaway-skill-migration
 type: strategy
 title: Agent migrations with one static rule plus one throwaway skill
 summary: "Ban old pattern via lint rule (new hits fail CI, old in shrinking ignore list) + temporary old->new skill; measured best of 4 setups."
-keywords: [migration, code migration, static analysis, ignore list, throwaway skill, temporary skill, remove legacy, lint rule, lint rule migration, remove legacy pattern, old to new]
+keywords: [migration, code migration, static analysis, ignore list, throwaway skill, temporary skill, remove legacy, lint rule, lint rule migration, remove legacy pattern, old to new, large refactor, migrate old api, ban old pattern]
 tags:
   activity: [migration, coding]
   object: [codebase]

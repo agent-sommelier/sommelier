@@ -3,7 +3,7 @@ id: strat-lean-claude-md-agents-import
 type: strategy
 title: Lean CLAUDE.md with pointers and AGENTS.md import
 summary: "Keep CLAUDE.md under ~200 lines of non-obvious context; details to linked docs/skills, musts to hooks, shared content via @AGENTS.md."
-keywords: [claude.md, instruction file, progressive disclosure, agents.md, clean up memory, keep it short, lean claude.md, claude.md too long, shorten claude.md, import agents.md]
+keywords: [claude.md, instruction file, progressive disclosure, agents.md, clean up memory, keep it short, lean claude.md, claude.md too long, shorten claude.md, import agents.md, claude.md bloated, claude.md best size, too many rules]
 tags:
   activity: [meta, writing]
   object: [claude-code, codebase]

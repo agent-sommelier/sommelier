@@ -3,7 +3,7 @@ id: skill-notebooklm
 type: skill
 title: notebooklm-skill (PleasePrompto)
 summary: "ARCHIVED repo (Sep 2026), do not install - queried NotebookLM notebooks via browser automation; use a Claude Project instead."
-keywords: [notebooklm, ask documents, source-grounded answers, research, notebook lm, ask my documents, notebooklm skill, notebooklm notebooks, query notebooklm, google notebooklm]
+keywords: [notebooklm, ask documents, source-grounded answers, research, notebook lm, ask my documents, notebooklm skill, notebooklm notebooks, query notebooklm, google notebooklm, notebooklm alternative, query my pdfs]
 tags:
   activity: [research]
   object: [pdf, browser]

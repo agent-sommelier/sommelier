@@ -3,7 +3,7 @@ id: feat-context-compaction
 type: feature
 title: "Context window management: /context, /compact, auto-compact, /clear"
 summary: "Inspect context with /context, summarize with /compact [focus] or rewind-summarize, tune /autocompact; /clear between unrelated tasks."
-keywords: [context window, compact, summarize conversation, token usage, save tokens, long session, clear context, context full, context limit, autocompact, long conversation]
+keywords: [context window, compact, summarize conversation, token usage, save tokens, long session, clear context, context full, context limit, autocompact, long conversation, conversation too long, forgets earlier, start fresh, out of context]
 tags:
   activity: [meta]
   object: [claude-code]

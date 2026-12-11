@@ -3,7 +3,7 @@ id: skill-superpowers-code-review
 type: skill
 title: requesting / receiving-code-review (obra/superpowers)
 summary: "Dispatches a reviewer subagent against the plan/requirements after each task, and teaches the agent to evaluate feedback critically."
-keywords: [code review, request review, pr review, review feedback, receiving review, reviewer subagent, review each task, handle review comments]
+keywords: [code review, request review, pr review, review feedback, receiving review, reviewer subagent, review each task, handle review comments, check my code, review my changes, second pair eyes, pushback on feedback]
 tags:
   activity: [code-review]
   object: [codebase, github]

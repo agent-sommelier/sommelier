@@ -3,7 +3,7 @@ id: feat-managed-agents-dreams
 type: feature
 title: "Dreams (Managed Agents research preview): offline memory consolidation from session logs"
 summary: "Dream API reads a memory store plus 1-100 past sessions and writes a new deduplicated, corrected store; input untouched; research preview."
-keywords: [dreaming, dreams, memory consolidation, agent memory, memory conflicts, clean up memory, dedupe memory, memory store, agent memory cleanup, past sessions]
+keywords: [dreaming, dreams, memory consolidation, agent memory, memory conflicts, clean up memory, dedupe memory, memory store, agent memory cleanup, past sessions, memory gets messy, contradicting memories, agent learns over time]
 tags:
   activity: [ai-engineering, meta]
   object: [claude-api, knowledge-base]

@@ -3,7 +3,7 @@ id: strat-video-production-pipeline
 type: strategy
 title: "Video production after the edit: Korean captions, narration, thumbnail, upload"
 summary: "Gated: whisper SRT -> Claude fixes terms via glossary -> human check -> burn/upload captions; TTS narration; HTML thumbnail; private upload."
-keywords: [video production, subtitles, burn in subtitles, korean subtitles, narration, thumbnail, youtube upload, shorts, narration script, youtube thumbnail, youtube shorts, srt captions, subtitle file]
+keywords: [video production, subtitles, burn in subtitles, korean subtitles, narration, youtube upload, narration script, youtube thumbnail, youtube shorts, srt captions, subtitle file, add captions, auto subtitles, finish my video, video glossary]
 tags:
   activity: [video-production, sns-management, translation]
   object: [youtube, instagram, audio, korean]

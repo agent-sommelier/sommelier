@@ -3,7 +3,7 @@ id: strat-email-triage-draft-replies
 type: strategy
 title: "Email triage and reply drafts with a human send"
 summary: "Claude sorts new mail into reply/act/FYI/noise, summarizes threads and writes Gmail drafts; you review and send. Mail is untrusted input."
-keywords: [email triage, sort email, reply draft, classify email, summarize email, reply to email, gmail cleanup, inbox, sort my inbox, inbox zero, draft replies, reply drafts, summarize emails, clean up gmail, unread emails]
+keywords: [email triage, sort email, reply draft, classify email, summarize email, reply to email, gmail cleanup, inbox, sort my inbox, inbox zero, draft replies, clean up gmail, unread emails, too many emails, answer emails]
 tags:
   activity: [communication, writing, automation]
   object: [google-workspace]

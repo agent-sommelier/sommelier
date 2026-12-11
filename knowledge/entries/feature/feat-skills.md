@@ -3,7 +3,7 @@ id: feat-skills
 type: feature
 title: Claude Code Skills (SKILL.md)
 summary: Reusable instruction packages Claude auto-loads by description or you run as /name; progressive disclosure keeps context cheap.
-keywords: [skill, skills, make a skill, slash command, custom command, reusable instructions, playbook, frontmatter, skill.md, skill frontmatter, create slash command, loads when relevant, package a checklist, auto loaded]
+keywords: [skill, make a skill, slash command, custom command, reusable instructions, playbook, skill.md, skill frontmatter, create slash command, loads when relevant, package a checklist, auto loaded, teach claude a workflow, reuse a prompt, save my instructions]
 tags:
   activity: [meta, automation]
   object: [claude-code]

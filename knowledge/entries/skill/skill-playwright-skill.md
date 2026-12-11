@@ -3,7 +3,7 @@ id: skill-playwright-skill
 type: skill
 title: playwright-skill (lackeyjb)
 summary: "General-purpose Playwright automation: the agent writes and runs custom JS Playwright scripts for testing, scraping and screenshots."
-keywords: [playwright, browser automation, e2e test, scraping, playwright script, playwright automation, playwright scraping, playwright-skill, screenshot script]
+keywords: [playwright, browser automation, e2e test, scraping, playwright script, playwright automation, playwright scraping, playwright-skill, screenshot script, automate website, scrape website, test my website, screenshot websites]
 tags:
   activity: [testing, automation]
   object: [browser, web-ui]

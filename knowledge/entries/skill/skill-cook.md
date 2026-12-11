@@ -3,7 +3,7 @@ id: skill-cook
 type: skill
 title: Cook (Leonxlnx) - long reference-matching build loop with critics
 summary: "Leon Lin's /cook loop: intake w/ defaults, refs + numeric per-axis bar, build -> stills -> zero-context critics to >=9/10; runs 8h+ default"
-keywords: [cook, reference matching, design reference, long autonomous run, design loop, critic loop, match reference, 8 hour run, overnight build, zero context critic, every axis, long build loop]
+keywords: [cook, reference matching, design reference, long autonomous run, design loop, critic loop, match reference, 8 hour run, overnight build, zero context critic, every axis, long build loop, same as reference, look like this, match screenshot]
 tags:
   activity: [design, frontend, creative-coding]
   object: [web-ui, 3d]

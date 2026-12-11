@@ -3,7 +3,7 @@ id: skill-anthropic-google-workspace
 type: skill
 title: google-workspace (Anthropic skill for Google Drive/Docs/Sheets/Slides connectors)
 summary: "Installed official skill read before the first Google connector call that creates or changes a Doc, Sheet or Slides file in the user's Drive"
-keywords: [google, google docs, google sheets, google slides, google drive, edit sheet, edit google doc, create google sheet, google drive file]
+keywords: [google, google docs, google sheets, google slides, google drive, edit sheet, edit google doc, create google sheet, google drive file, make google slides, new google doc, save to google drive]
 tags:
   activity: [document-processing, writing, data-analysis]
   object: [google-workspace]

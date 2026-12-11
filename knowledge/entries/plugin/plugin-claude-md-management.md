@@ -3,7 +3,7 @@ id: plugin-claude-md-management
 type: plugin
 title: claude-md-management and claude-code-setup (Anthropic official)
 summary: "Official plugins to audit/improve CLAUDE.md files and to scan a repo and recommend hooks, skills, MCP servers and subagents."
-keywords: [claude.md, memory management, recommend settings, initial setup, claude-md-management, claude-code-setup, improve claude.md, recommend hooks, recommend mcp, repo setup]
+keywords: [claude.md, memory management, recommend settings, initial setup, claude-md-management, claude-code-setup, improve claude.md, recommend hooks, recommend mcp, repo setup, audit claude.md, outdated instructions, suggest subagents]
 tags:
   activity: [meta]
   object: [claude-code, codebase]

@@ -3,7 +3,7 @@ id: mcp-notion
 type: mcp
 title: Notion MCP (official remote)
 summary: "Notion's hosted MCP: search, read and write pages and databases with OAuth; local open-source server is in maintenance mode."
-keywords: [notion, notion docs, wiki, notion integration, notion page, notion database, notion wiki, team wiki, notion workspace]
+keywords: [notion, notion docs, wiki, notion integration, notion page, notion database, notion wiki, team wiki, notion workspace, notion notes, update notion, connect notion, task database]
 tags:
   activity: [writing, planning]
   object: [notion]

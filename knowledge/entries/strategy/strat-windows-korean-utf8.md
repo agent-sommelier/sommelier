@@ -3,7 +3,7 @@ id: strat-windows-korean-utf8
 type: strategy
 title: Windows + Korean text without mojibake (cp949 vs UTF-8)
 summary: "Korean Windows: force UTF-8 via PYTHONUTF8=1 or python -X utf8, -Encoding utf8 in PowerShell 5.1, explicit cp949 CSV encodings; avoid chcp."
-keywords: [encoding, broken korean, mojibake, garbled text, cp949, windows, powershell, hangul encoding, utf-8, encoding error, powershell encoding, hangul broken]
+keywords: [encoding, broken korean, mojibake, garbled text, cp949, windows, powershell, hangul encoding, utf-8, encoding error, powershell encoding, weird characters, unreadable text, csv encoding]
 tags:
   activity: [coding, debugging, data-analysis]
   object: [korean, desktop, spreadsheet]

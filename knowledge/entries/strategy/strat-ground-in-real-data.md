@@ -3,7 +3,7 @@ id: strat-ground-in-real-data
 type: strategy
 title: Ground generated content in real data and annotate deviations
 summary: "For factual or scientific visuals feed real datasets, timelines or photos, and have the output label where it departs from reality."
-keywords: [fact check, real data, scientific accuracy, historical sources, historical accuracy, scientific visualization, mediapipe, pdb, factual visuals, real dataset, label deviations]
+keywords: [fact check, real data, scientific accuracy, historical sources, historical accuracy, scientific visualization, mediapipe, pdb, factual visuals, real dataset, label deviations, accurate infographic, made up details, use real photos, true to reality]
 tags:
   activity: [research, creative-coding, data-analysis, video-production]
   object: [web-ui]

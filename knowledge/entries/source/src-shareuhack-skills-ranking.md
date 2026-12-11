@@ -3,7 +3,7 @@ id: src-shareuhack-skills-ranking
 type: source
 title: Shareuhack Claude Skills Ranking
 summary: "Curated top-31 Claude skill repos scored on adoption, community, hands-on quality and security audit; updated monthly."
-keywords: [skill ranking, skills ranking, leaderboard, recommended skills, shareuhack, top skills, best skills]
+keywords: [skill ranking, skills ranking, leaderboard, recommended skills, shareuhack, top skills, best skills, popular skills, which skills install, skill reviews, trusted skills]
 tags:
   activity: [meta, research]
   object: [claude-code]

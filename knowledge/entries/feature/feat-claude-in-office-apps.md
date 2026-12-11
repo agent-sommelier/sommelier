@@ -3,7 +3,7 @@ id: feat-claude-in-office-apps
 type: feature
 title: Claude inside existing apps (Google Workspace, Word, Adobe/Box, Chrome side panel)
 summary: "Claude inside files you have: Google Docs/Sheets/Slides sidebar (beta), Word tracked changes, Adobe/Box in Claude, Chrome side panel."
-keywords: [google docs, google sheets, google slides, microsoft word, track changes, adobe, box, existing files, google docs sidebar, sheets sidebar, claude in word, claude in sheets, chrome side panel, inside my files]
+keywords: [google docs, google sheets, google slides, microsoft word, track changes, adobe, box, existing files, google docs sidebar, claude in word, claude in sheets, chrome side panel, inside my files, edit word document, assistant in docs]
 tags:
   activity: [document-processing, writing, data-analysis]
   object: [docx, spreadsheet, slides, browser, claude-app]

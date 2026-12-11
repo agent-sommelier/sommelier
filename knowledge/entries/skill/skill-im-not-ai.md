@@ -3,7 +3,7 @@ id: skill-im-not-ai
 type: skill
 title: im-not-ai - Korean AI-text humanizer (humanize-korean)
 summary: "Korean humanizer skill: detects/rewrites translationese, mechanical parallelism and 80+ other AI tells in Korean text; Claude/Codex/Copilot"
-keywords: [humanizer, korean, cover letter, remove ai tone, translationese, korean editing, natural writing, polish sentences, korean humanizer, korean ai text, korean writing polish, humanize korean, korean cover letter]
+keywords: [humanizer, korean, cover letter, remove ai tone, translationese, korean editing, natural writing, polish sentences, korean humanizer, korean ai text, korean writing polish, korean cover letter, sounds like ai, ai detector, natural korean]
 tags:
   activity: [writing, sns-management]
   object: [korean]

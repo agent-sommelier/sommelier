@@ -3,7 +3,7 @@ id: strat-compound-engineering-loop
 type: strategy
 title: Compound engineering - make every cycle leave reusable learnings
 summary: Plan -> work -> review -> compound - after each task Claude files what it learned (CLAUDE.md / docs/solutions) so the next task is easier.
-keywords: [compound engineering, retrospective, record learnings, knowledge accumulation, lessons learned, improvement loop, session log, repeated explanations, stop repeating mistakes, what we learned, after each task, learn from each task]
+keywords: [compound engineering, retrospective, record learnings, knowledge accumulation, lessons learned, improvement loop, session log, repeated explanations, stop repeating mistakes, after each task, learn from each task, gets better over time, update claude.md, team knowledge]
 tags:
   activity: [coding, meta, code-review]
   object: [codebase]

@@ -3,7 +3,7 @@ id: skill-vercel-web-design-guidelines
 type: skill
 title: web-design-guidelines (Vercel official)
 summary: "Vercel's rule set for reviewing UI code against web interface guidelines: accessibility, forms, focus, motion, performance."
-keywords: [web design guidelines, ui review, accessibility, web standards, web interface guidelines, ui guidelines, accessibility check, focus states, form ux, ui code review]
+keywords: [web design guidelines, ui review, accessibility, web standards, web interface guidelines, ui guidelines, accessibility check, focus states, form ux, ui code review, keyboard navigation, ui best practices, check my ui, a11y]
 tags:
   activity: [design, code-review, frontend]
   object: [web-ui]

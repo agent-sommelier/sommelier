@@ -3,7 +3,7 @@ id: strat-custom-review-ui-batched-notes
 type: strategy
 title: Bespoke review page with pinned, batched notes - Claude applies them only on "go"
 summary: "Claude builds a localhost review page to pin notes to exact seconds/items; applies them only on 'go'; blocks Approve while checks fail."
-keywords: [review page, review screen, review ui, feedback, timestamps, approve button, batch edits, inline comments, batched notes, pin notes, feedback page, timestamp notes]
+keywords: [review page, review screen, review ui, feedback, timestamps, approve button, batch edits, inline comments, batched notes, pin notes, feedback page, timestamp notes, review video, notes on timeline]
 tags:
   activity: [video-production, design, code-review]
   object: [web-ui, browser]

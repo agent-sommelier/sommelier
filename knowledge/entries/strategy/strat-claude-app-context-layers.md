@@ -3,7 +3,7 @@ id: strat-claude-app-context-layers
 type: strategy
 title: "Teach claude.ai in layers: instructions, a Project per job, Skills, Design System"
 summary: "claude.ai: account instructions for all chats, one Project per job (rules+files), Skills for reused methods, Design System for brand."
-keywords: [project instructions, claude projects, instructions, skills vs projects, teach claude, design system, small business, run a shop, custom instructions, account instructions, my brand, recurring jobs, set up claude.ai]
+keywords: [project instructions, claude projects, instructions, skills vs projects, teach claude, design system, small business, run a shop, custom instructions, account instructions, my brand, recurring jobs, set up claude.ai, repeat myself, remember my business]
 tags:
   activity: [meta]
   object: [claude-app]

@@ -3,7 +3,7 @@ id: strat-3d-scene-realism-lighting
 type: strategy
 title: Realism tricks for code-built 3D scenes - lighting first, deliberate imperfection
 summary: "Photoreal look for code-built 3D scenes: lighting first (one low sun + haze), deliberate imperfection, baked light, world-space styles"
-keywords: [realism, realistic, photorealistic, looks real, lighting, light baking, realistic 3d, baked lighting, looks fake, 3d scene lighting]
+keywords: [realism, realistic, photorealistic, looks real, lighting, light baking, realistic 3d, baked lighting, looks fake, 3d scene lighting, three.js scene, soft shadows, atmosphere haze]
 tags:
   activity: [creative-coding, design]
   object: [3d]

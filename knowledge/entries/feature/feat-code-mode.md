@@ -3,7 +3,7 @@ id: feat-code-mode
 type: feature
 title: Code Mode (experimental) - Claude writes JS that chains tool calls
 summary: "Experimental (CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1): Claude writes JS that chains many tool/MCP calls in one step; v2.1.323+, terminal only."
-keywords: [code mode, code execution, chain tool calls, repl, batch tool calls, save tokens, experimental feature, many tool calls, fewer round trips, experimental code mode, script tool calls, javascript tool calls, repeated tool calls]
+keywords: [code mode, code execution, chain tool calls, repl, batch tool calls, save tokens, experimental feature, many tool calls, fewer round trips, script tool calls, javascript tool calls, repeated tool calls, slow mcp calls, fewer turns, programmatic tool calling]
 tags:
   activity: [coding, meta]
   object: [claude-code]

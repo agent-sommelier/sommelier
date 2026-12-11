@@ -3,7 +3,7 @@ id: skill-dev-browser
 type: skill
 title: dev-browser (Sawyer Hood)
 summary: "CLI + skill (v1.0, Puppeteer/Bun) driving Chrome via scripts on persistent named pages. macOS/Linux only; native Windows unsupported."
-keywords: [browser, dev browser, web debugging, browser automation, dev-browser, puppeteer, persistent pages, chrome scripts, sawyer hood]
+keywords: [browser, dev browser, web debugging, browser automation, dev-browser, puppeteer, persistent pages, chrome scripts, sawyer hood, control chrome, test in browser, scrape page, click website]
 tags:
   activity: [testing, debugging, frontend]
   object: [browser, web-ui]

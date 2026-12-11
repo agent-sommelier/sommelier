@@ -3,7 +3,7 @@ id: skill-superpowers-tdd
 type: skill
 title: test-driven-development (obra/superpowers)
 summary: "Strict RED-GREEN-REFACTOR enforcement: auto-triggers before implementation code and forbids writing code before a failing test."
-keywords: [tdd, test-driven development, red green refactor, write tests first, test first, failing test first, strict tdd, red green]
+keywords: [tdd, test-driven development, red green refactor, write tests first, test first, failing test first, strict tdd, red green, skips tests, unit test workflow, tests before code]
 tags:
   activity: [coding, testing]
   object: [codebase]

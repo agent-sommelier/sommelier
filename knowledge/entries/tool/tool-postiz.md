@@ -3,7 +3,7 @@ id: tool-postiz
 type: tool
 title: Postiz - open-source social media scheduler with agent/MCP access
 summary: "Self-hostable scheduler for Instagram, TikTok, YouTube, X, LinkedIn and more via official APIs; Claude Code integration and plugin."
-keywords: [postiz, social scheduling, social media management, instagram scheduling, multi posting, upload posts, schedule posts, social scheduler, post scheduling, cross posting, social media calendar, social media scheduler, open source scheduler]
+keywords: [postiz, social scheduling, social media management, instagram scheduling, multi posting, upload posts, schedule posts, cross posting, social media calendar, social media scheduler, open source scheduler, buffer alternative, auto publish, post to all platforms]
 tags:
   activity: [sns-management, automation, writing]
   object: [instagram, youtube]

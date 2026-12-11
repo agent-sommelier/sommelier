@@ -3,7 +3,7 @@ id: src-claude-model-deprecations
 type: source
 title: Claude models overview and model deprecations pages
 summary: "Official lineup (ids, prices, context, retirement dates) and deprecation table; recheck weekly so sessions never use retired model ids."
-keywords: [model list, model deprecation, model pricing, model id, retirement schedule, model ids, retirement date, deprecation schedule, models overview]
+keywords: [model list, model deprecation, model pricing, model id, retirement schedule, model ids, retirement date, deprecation schedule, models overview, latest claude model, model retired, available models, context window size]
 tags:
   activity: [research, ai-engineering]
   object: [claude-api]

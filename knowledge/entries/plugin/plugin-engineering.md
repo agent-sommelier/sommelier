@@ -3,7 +3,7 @@ id: plugin-engineering
 type: plugin
 title: engineering plugin (knowledge-work-plugins)
 summary: "Installed Anthropic role plugin: ADR, system design, code review, debug, test strategy, tech debt, deploy checklist, incident, standup, docs"
-keywords: [system design, adr, architecture decision, testing strategy, test coverage, tech debt, postmortem, ci logs, test strategy, deploy checklist, incident response, architecture review, service architecture, compare technologies]
+keywords: [system design, adr, architecture decision, testing strategy, test coverage, tech debt, postmortem, ci logs, deploy checklist, incident response, architecture review, service architecture, compare technologies, on-call incident, daily standup]
 tags:
   activity: [architecture, devops, debugging]
   object: []

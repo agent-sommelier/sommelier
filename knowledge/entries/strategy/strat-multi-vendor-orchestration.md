@@ -3,7 +3,7 @@ id: strat-multi-vendor-orchestration
 type: strategy
 title: Multi-vendor orchestration - a lead agent delegates to other vendors' models
 summary: "Lead model briefs other vendors' models: delegated implementation, meta-prompt handoff, cross-model review, file-split work, routing skills."
-keywords: [orchestration, multi-model, model split, codex, gemini, cross review, meta prompting, delegate, other vendors, delegate to codex, meta prompt, gpt, multi-vendor]
+keywords: [orchestration, multi-model, model split, codex, gemini, cross review, delegate, other vendors, delegate to codex, meta prompt, gpt, multi-vendor, use chatgpt too, chatgpt and claude, combine models]
 tags:
   activity: [coding, meta, planning]
   object: [claude-code]

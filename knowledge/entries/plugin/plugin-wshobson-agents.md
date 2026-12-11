@@ -3,7 +3,7 @@ id: plugin-wshobson-agents
 type: plugin
 title: wshobson/agents (claude-code-workflows marketplace)
 summary: "Community marketplace of 90+ focused plugins bundling specialist subagents, commands and skills across languages, infra, security, data."
-keywords: [agent collection, subagent, plugin collection, wshobson, specialist subagents, subagent collection, devops subagents, kubernetes, infrastructure agents]
+keywords: [agent collection, subagent, plugin collection, wshobson, specialist subagents, subagent collection, devops subagents, kubernetes, infrastructure agents, ready-made subagents, expert agents, prebuilt agents, specialist helpers]
 tags:
   activity: [coding, architecture, devops, security]
   object: [codebase]

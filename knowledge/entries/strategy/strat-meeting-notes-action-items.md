@@ -3,7 +3,7 @@ id: strat-meeting-notes-action-items
 type: strategy
 title: "Meeting notes: transcript -> decisions, action items, open questions"
 summary: "Get a transcript (connector or local Whisper), extract decisions, owners+due dates, open questions with timestamps; check, then share."
-keywords: [meeting notes, meeting summary, action items, decisions, todo list, meeting recording, minutes, meeting minutes, follow-ups, todo from meeting]
+keywords: [meeting notes, meeting summary, action items, decisions, todo list, meeting recording, minutes, meeting minutes, follow-ups, todo from meeting, summarize a meeting, who does what, call transcript, zoom recording]
 tags:
   activity: [communication, writing]
   object: [audio]

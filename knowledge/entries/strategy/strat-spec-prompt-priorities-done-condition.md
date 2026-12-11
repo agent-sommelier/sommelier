@@ -3,7 +3,7 @@ id: strat-spec-prompt-priorities-done-condition
 type: strategy
 title: Spec-style prompt with ranked priorities numeric targets and a done condition
 summary: Structure big prompts as GOAL / PRIORITIES / CONSTRAINTS / numeric TARGET / VERIFICATION / DONE WHEN so the model knows when to stop.
-keywords: [prompt structure, prompt template, prompt priorities, done condition, completion criteria, numeric targets, one shot, work order, done when, ranked priorities, big prompt]
+keywords: [prompt structure, prompt template, prompt priorities, done condition, completion criteria, numeric targets, one shot, work order, done when, ranked priorities, big prompt, when to stop, success criteria, clear goal, vague prompt]
 tags:
   activity: [planning, coding, creative-coding]
   object: [claude-code]

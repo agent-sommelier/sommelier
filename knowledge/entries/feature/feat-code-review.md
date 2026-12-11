@@ -3,7 +3,7 @@ id: feat-code-review
 type: feature
 title: "Code review: /code-review, ultrareview and GitHub Code Review"
 summary: "/code-review [low..max] reviews diff/PR locally; /code-review ultra = verified multi-agent cloud review; Team/Ent GitHub app reviews PRs."
-keywords: [code review, ultrareview, pr review, find bugs, pull request review, review settings, claude ship, review my pr, review diff, review before merge, github code review, cloud review, multi agent review, deep review]
+keywords: [code review, ultrareview, pr review, find bugs, review settings, claude ship, review my pr, review diff, review before merge, github code review, cloud review, multi agent review, deep review, check code for bugs, bug hunt]
 tags:
   activity: [code-review, testing, security]
   object: [github, codebase, claude-code]

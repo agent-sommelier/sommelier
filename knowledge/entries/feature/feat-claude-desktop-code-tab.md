@@ -3,7 +3,7 @@ id: feat-claude-desktop-code-tab
 type: feature
 title: Claude Desktop Code tab (panes, diff comments, side chat, iOS Simulator, saved environments)
 summary: "Desktop Code tab: draggable panes (browser, terminal, diff, iOS Simulator), inline diff comments, Cmd+; side chat, saved environments."
-keywords: [claude desktop, code tab, desktop app, side chat, diff comments, ios simulator, preview pane, inline diff comment, draggable panes, saved environments]
+keywords: [claude desktop, code tab, desktop app, side chat, diff comments, ios simulator, preview pane, inline diff comment, draggable panes, saved environments, no terminal, view the diff, split panes, claude code gui]
 tags:
   activity: [coding, frontend, code-review]
   object: [claude-code, desktop, mobile-app, claude-app]

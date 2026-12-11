@@ -3,7 +3,7 @@ id: plugin-claude-plugins-official
 type: plugin
 title: claude-plugins-official (Anthropic official plugin marketplace)
 summary: "Anthropic-managed marketplace of ~316 reviewed plugins (Anthropic + partner): dev workflows, LSPs, vendor MCP bundles. Default first stop."
-keywords: [plugin, marketplace, official plugins, install plugin, anthropic, claude-plugins-official, official marketplace, anthropic plugins, partner plugins, reviewed plugins, trusted plugins, trusted source, safe plugins]
+keywords: [plugin, marketplace, official plugins, install plugin, anthropic, claude-plugins-official, official marketplace, partner plugins, reviewed plugins, trusted plugins, safe plugins, recommended plugins, default marketplace]
 tags:
   activity: [meta, coding]
   object: [claude-code]

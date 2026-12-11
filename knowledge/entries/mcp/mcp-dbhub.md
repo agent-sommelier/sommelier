@@ -3,7 +3,7 @@ id: mcp-dbhub
 type: mcp
 title: DBHub (Bytebase) - universal SQL database MCP
 summary: "Token-conscious MCP for Postgres, MySQL, SQL Server, MariaDB, SQLite with read-only mode, row limits and query timeouts."
-keywords: [database, sql, postgres, mysql, query database, dbhub, sql database, sql server, sqlite, read-only database]
+keywords: [database, sql, postgres, mysql, query database, dbhub, sql database, sql server, sqlite, read-only database, connect to database, ask my database, safe db queries, mariadb]
 tags:
   activity: [backend, data-analysis]
   object: [database]

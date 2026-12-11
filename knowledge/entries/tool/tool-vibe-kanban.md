@@ -3,7 +3,7 @@ id: tool-vibe-kanban
 type: tool
 title: Vibe Kanban (BloopAI) - sunsetting
 summary: "Kanban board that ran coding agents per card in worktrees; the project announced it is sunsetting. Do not adopt."
-keywords: [vibe kanban, kanban, parallel agents, sunset, kanban board agents]
+keywords: [vibe kanban, kanban, parallel agents, sunset, kanban board agents, agent task board, worktree per task, discontinued, still maintained]
 tags:
   activity: [coding, planning]
   object: [claude-code, codebase]

@@ -3,7 +3,7 @@ id: strat-deprecated-thinking-keyword-ladder
 type: strategy
 title: Outdated - think / think hard / think harder / ultrathink budget ladder
 summary: "2025 magic-word thinking-budget ladder is gone; use /effort levels. ultrathink = deeper reasoning for one turn (xhigh on some surfaces)."
-keywords: [ultrathink, thinking keywords, think hard, reasoning effort, effort, outdated, deprecated, thinking budget, magic words, think harder keyword, ultrathink still work, say think harder]
+keywords: [ultrathink, thinking keywords, think hard, reasoning effort, effort, outdated, deprecated, thinking budget, magic words, think harder keyword, ultrathink still work, say think harder, think harder, deeper thinking, thinking mode]
 tags:
   activity: [meta]
   object: [claude-code]

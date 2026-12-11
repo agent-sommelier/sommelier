@@ -3,7 +3,7 @@ id: skill-hyperframes
 type: skill
 title: HyperFrames (HeyGen) video creation skills
 summary: "Official HeyGen skills to create and edit videos with code: write HTML compositions, animate, add audio, render MP4 via the hyperframes CLI."
-keywords: [video creation, video editing, short form, motion graphics, generate video, slide video, hyperframes, heygen, html video, video with code, animated video, render mp4, animate text, music track]
+keywords: [video editing, short form, motion graphics, generate video, slide video, hyperframes, heygen, html video, video with code, animated video, render mp4, animate text, music track, explainer video, promo video]
 tags:
   activity: [video-production, sns-management]
   object: [youtube, instagram]

@@ -3,7 +3,7 @@ id: src-youtube-boss-only-talks
 type: source
 title: YouTube channel Boss Only Talks - Korean AI showcase digests
 summary: "Korean channel: digests of top AI works with prompts/repos, and controlled with/without A/B tests of popular skills (time/cost measured)."
-keywords: [youtube, korean channel, prompts, ai showcase, ai creations, korean youtube channel, showcase digest, korean ai channel]
+keywords: [youtube, korean channel, prompts, ai showcase, ai creations, korean youtube channel, showcase digest, korean ai channel, ai demos, skill ab test, skill comparison video]
 tags:
   activity: [meta, research, creative-coding]
   object: [youtube, korean]

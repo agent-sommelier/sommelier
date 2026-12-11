@@ -3,7 +3,7 @@ id: skill-caveman
 type: skill
 title: Caveman (token-reduction skill + local proxy)
 summary: "Makes agents answer in terse caveman style (~65% fewer output tokens); v5 adds a local proxy that also trims what is read."
-keywords: [save tokens, cut costs, concise answers, caveman, shorter replies, terse answers, fewer output tokens, too verbose, concise mode]
+keywords: [save tokens, cut costs, concise answers, caveman, shorter replies, terse answers, fewer output tokens, too verbose, concise mode, reduce token usage, wordy answers, less output, cheaper answers]
 tags:
   activity: [meta]
   object: [claude-code]

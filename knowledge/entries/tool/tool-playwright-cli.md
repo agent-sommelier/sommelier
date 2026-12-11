@@ -3,7 +3,7 @@ id: tool-playwright-cli
 type: tool
 title: Playwright CLI (@playwright/cli) with agent skills
 summary: "Microsoft's CLI + SKILL for coding agents: browser actions via concise commands with snapshots on disk; more token-efficient than MCP."
-keywords: [playwright cli, browser automation, save tokens, browser testing, playwright/cli, browser commands, token-efficient browser, cli browser automation, token efficient playwright, playwright without mcp, instead of mcp]
+keywords: [playwright cli, browser automation, save tokens, browser testing, playwright/cli, browser commands, token-efficient browser, cli browser automation, token efficient playwright, playwright without mcp, instead of mcp, end to end tests, automate browser cheaply, web app testing]
 tags:
   activity: [testing, frontend, automation]
   object: [browser, web-ui]

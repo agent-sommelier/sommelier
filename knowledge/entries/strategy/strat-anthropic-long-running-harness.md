@@ -3,7 +3,7 @@ id: strat-anthropic-long-running-harness
 type: strategy
 title: "Anthropic: harnesses for long-running agents (init, progress file, one feature per session)"
 summary: "Initializer writes init.sh + progress file + JSON feature list; each session: one feature, commit, verify end-to-end; goals not rituals"
-keywords: [long-running task, long-running agent, harness, progress file, autonomous work, multi-session, init.sh, feature list, feature per session]
+keywords: [long-running task, long-running agent, harness, progress file, autonomous work, multi-session, init.sh, feature list, feature per session, multi-day project, resume next session, agent loses track]
 tags:
   activity: [ai-engineering, coding, automation]
   object: [claude-code, codebase]

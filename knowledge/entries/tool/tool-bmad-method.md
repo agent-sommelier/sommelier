@@ -3,7 +3,7 @@ id: tool-bmad-method
 type: tool
 title: BMAD Method - agile AI-driven development framework
 summary: "Persona-based agile framework (analyst, PM, architect, scrum master, dev, QA agents) with PRD/architecture/story workflow; v7."
-keywords: [bmad, agile, prd, persona agents, user stories, bmad method, scrum master, agile framework]
+keywords: [bmad, agile, prd, persona agents, user stories, bmad method, scrum master, agile framework, requirements document, ai dev team, architect agent, sprint stories]
 tags:
   activity: [planning, architecture, coding]
   object: [codebase]

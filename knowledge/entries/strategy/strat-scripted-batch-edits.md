@@ -3,7 +3,7 @@ id: strat-scripted-batch-edits
 type: strategy
 title: Batch mechanical multi-file edits into one script call
 summary: "For renames and mass replacements have Claude write one assert-guarded script + one lint/test command: ~3x fewer tokens than per-file edits."
-keywords: [batch edit, bulk change, mass edit, rename, multiple files, script edit, bulk rename, mass replace, rename across files, find and replace, codemod]
+keywords: [batch edit, bulk change, mass edit, rename, multiple files, script edit, bulk rename, mass replace, rename across files, find and replace, codemod, same change everywhere, change many files, too many edits, replace everywhere]
 tags:
   activity: [coding]
   object: [codebase]

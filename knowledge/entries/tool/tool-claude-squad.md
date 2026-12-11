@@ -3,7 +3,7 @@ id: tool-claude-squad
 type: tool
 title: Claude Squad - parallel agent sessions in tmux + worktrees
 summary: "TUI that runs multiple Claude Code/Codex/OpenCode agents in separate git worktrees and tmux sessions; review and push each."
-keywords: [claude squad, parallel sessions, worktree, multi-session, tmux, tmux sessions, parallel agents terminal, agents in worktrees, terminal ui, multiple agents, codex agents]
+keywords: [claude squad, parallel sessions, worktree, multi-session, tmux, tmux sessions, parallel agents terminal, agents in worktrees, terminal ui, multiple agents, codex agents, several claude sessions, manage many agents]
 tags:
   activity: [coding, meta]
   object: [claude-code, codebase]

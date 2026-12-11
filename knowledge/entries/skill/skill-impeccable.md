@@ -3,7 +3,7 @@ id: skill-impeccable
 type: skill
 title: Impeccable (pbakaus) frontend design vocabulary
 summary: "Design-director skill, 20+ sub-commands (shape, critique, audit, polish, bolder, animate) + anti-slop detector hook"
-keywords: [design, frontend, improve ui, design review, landing page, design system, impeccable, polish ui, ui critique, ui audit, animate ui, design director]
+keywords: [design, frontend, improve ui, design review, landing page, design system, impeccable, polish ui, ui critique, ui audit, animate ui, design director, make ui prettier, bolder design, visual hierarchy]
 tags:
   activity: [design, frontend]
   object: [web-ui, mobile-app]

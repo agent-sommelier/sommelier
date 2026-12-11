@@ -3,7 +3,7 @@ id: skill-anthropic-mcp-builder
 type: skill
 title: mcp-builder (Anthropic official)
 summary: "Official guide for building high-quality MCP servers in TypeScript or Python: tool design, research, implementation and eval creation."
-keywords: [mcp server, build mcp, mcp development, connector development, tool design, build mcp server, mcp builder, create mcp server, custom mcp, mcp in python, mcp in typescript]
+keywords: [mcp server, build mcp, mcp development, connector development, tool design, build mcp server, mcp builder, custom mcp, mcp in python, mcp in typescript, own connector, connect my api, wrap an api]
 tags:
   activity: [ai-engineering, coding, backend]
   object: [claude-api]

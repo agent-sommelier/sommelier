@@ -3,7 +3,7 @@ id: mcp-chrome-devtools
 type: mcp
 title: Chrome DevTools MCP (Google)
 summary: "Official Google Chrome DevTools MCP: control/inspect live Chrome - performance traces, network, console, screenshots; --slim = fewer tools."
-keywords: [chrome devtools, debugging, performance profiling, chrome, network requests, devtools, performance trace, network tab, console logs, slow page, inspect page, debug frontend]
+keywords: [chrome devtools, debugging, performance profiling, chrome, network requests, devtools, performance trace, network tab, console logs, slow page, inspect page, debug frontend, javascript errors, web vitals, debug website]
 tags:
   activity: [debugging, frontend, testing]
   object: [browser, web-ui]

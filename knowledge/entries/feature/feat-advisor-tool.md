@@ -3,7 +3,7 @@ id: feat-advisor-tool
 type: feature
 title: Advisor tool (consult a stronger model at decision points)
 summary: "/advisor opus|fable lets a cheaper main model consult a stronger advisor model server-side at hard decisions; experimental."
-keywords: [advisor, consult stronger model, second opinion model, cheaper main model, cost saving, model pairing, advisor model, stronger model, cheap main model, hard decisions, opus advisor, ask opus, get advice, check with stronger]
+keywords: [advisor, consult stronger model, second opinion model, cheaper main model, cost saving, model pairing, advisor model, hard decisions, opus advisor, ask opus, get advice, check with stronger, smarter model help, escalate hard problems, escalate to opus]
 tags:
   activity: [coding, meta]
   object: [claude-code, claude-api]

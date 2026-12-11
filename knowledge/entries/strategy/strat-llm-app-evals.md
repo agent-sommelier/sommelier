@@ -3,7 +3,7 @@ id: strat-llm-app-evals
 type: strategy
 title: Evals for an LLM app (golden set, code + model graders, regression on change)
 summary: "Define success, build a golden set from real inputs, grade with code first and LLM rubrics second, rerun on every prompt/model change."
-keywords: [evals, evaluation, llm evaluation, prompt testing, regression test, quality measurement, test set, llm evals, golden set, prompt regression, eval set, llm judge, grade outputs]
+keywords: [evals, evaluation, llm evaluation, prompt testing, regression test, quality measurement, test set, golden set, prompt regression, eval set, llm judge, grade outputs, test my prompts, compare prompts, prompt got worse]
 tags:
   activity: [ai-engineering, testing]
   object: [claude-api]

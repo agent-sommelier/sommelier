@@ -3,7 +3,7 @@ id: strat-fair-model-comparison
 type: strategy
 title: Compare two models fairly - same setup, repeated runs, paired scoring
 summary: "Which model is better for my task: same prompt/tools/hardware, several runs per item, paired scores with error bars, disclose human help"
-keywords: [compare models, comparison experiment, which model, same conditions, fair comparison, benchmark, model showdown, which model better, model benchmark, model comparison, benchmark models, compare fairly, two models, which is better]
+keywords: [compare models, comparison experiment, which model, same conditions, fair comparison, benchmark, model showdown, model benchmark, compare fairly, two models, which is better, side by side, repeated runs, ab test models, error bars]
 tags:
   activity: [testing, ai-engineering]
   object: [claude-api]

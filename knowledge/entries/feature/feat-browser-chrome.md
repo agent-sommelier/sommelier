@@ -3,7 +3,7 @@ id: feat-browser-chrome
 type: feature
 title: "Browser access: Claude in Chrome and the Desktop Browser pane"
 summary: "Claude in Chrome drives your real Chrome + logins (claude --chrome); Desktop Browser pane runs dev-server previews from .claude/launch.json."
-keywords: [browser, chrome, claude in chrome, browser testing, preview, browser automation, chrome extension, my chrome, real browser, browser pane, dev server preview, open website, logged in sites]
+keywords: [browser, chrome, claude in chrome, browser testing, browser automation, chrome extension, real browser, browser pane, dev server preview, open website, logged in sites, click on website, use my logins, fill web form, see my localhost]
 tags:
   activity: [testing, frontend, research]
   object: [browser, web-ui, claude-code, claude-app]

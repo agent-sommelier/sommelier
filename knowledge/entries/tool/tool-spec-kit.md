@@ -3,7 +3,7 @@ id: tool-spec-kit
 type: tool
 title: GitHub Spec Kit - spec-driven development toolkit
 summary: "GitHub's SDD toolkit: specify CLI scaffolds constitution, spec, plan and tasks commands for Claude Code and other agents."
-keywords: [spec kit, spec-driven development, sdd, specification, requirements, specify cli, github spec kit, constitution, spec-kit]
+keywords: [spec kit, spec-driven development, sdd, specification, requirements, specify cli, github spec kit, constitution, spec-kit, spec before code, project constitution, specify command]
 tags:
   activity: [planning, coding, architecture]
   object: [codebase]

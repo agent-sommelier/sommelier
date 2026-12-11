@@ -3,7 +3,7 @@ id: skill-anthropic-app-provided-skills
 type: skill
 title: Other Anthropic app-provided skills (memory, browser, computer use, setup)
 summary: "Installed anthropic-skills: consolidate-memory, import-memory, built-in-browser, chrome-browser, computer-use, setup-claude; usable now."
-keywords: [built-in skills, consolidate memory, browser, chrome, computer use, import memory, installed skills, built-in browser, chrome browser skill, setup claude, installed anthropic skills, merge duplicates, stale facts, tidy memory]
+keywords: [built-in skills, consolidate memory, browser, chrome, computer use, import memory, installed skills, built-in browser, chrome browser skill, setup claude, merge duplicates, stale facts, tidy memory, control my computer, click on screen]
 tags:
   activity: [meta, automation]
   object: [claude-app, browser, desktop]

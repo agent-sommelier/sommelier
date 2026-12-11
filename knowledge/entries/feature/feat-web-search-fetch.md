@@ -3,7 +3,7 @@ id: feat-web-search-fetch
 type: feature
 title: Built-in web search and fetch (Claude Code WebSearch/WebFetch, API web_search/web_fetch)
 summary: "Zero-setup web access: Claude Code WebSearch/WebFetch tools and API server tools web_search/web_fetch with citations and domain filters."
-keywords: [web search, search the web, web fetch, read webpage, internet search, latest info, sources, fetch url, read this url, look up online]
+keywords: [web search, search the web, web fetch, read webpage, internet search, latest info, sources, fetch url, read this url, look up online, google it, current news, check website, browse internet]
 tags:
   activity: [research]
   object: [web-data, claude-code]

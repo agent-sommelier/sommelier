@@ -3,7 +3,7 @@ id: skill-anthropic-pdf
 type: skill
 title: pdf (Anthropic official document skill)
 summary: "Official PDF skill: extract text/tables, merge/split/rotate, fill forms, watermark, OCR scans, and create PDFs via Python libraries."
-keywords: [pdf, edit pdf, extract pdf, fill form, merge pdf, ocr, split pdf, pdf text extraction, fill pdf form, scanned pdf, watermark, pdf tables, pdf to csv, merge pdfs]
+keywords: [pdf, edit pdf, extract pdf, merge pdf, ocr, split pdf, pdf text extraction, fill pdf form, scanned pdf, watermark, pdf tables, pdf to csv, pdf to text, combine pdfs, read a pdf]
 tags:
   activity: [document-processing]
   object: [pdf]

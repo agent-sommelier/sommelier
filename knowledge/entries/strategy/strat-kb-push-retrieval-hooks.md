@@ -3,7 +3,7 @@ id: strat-kb-push-retrieval-hooks
 type: strategy
 title: Push knowledge into sessions with hooks instead of relying on recall
 summary: "Instructions to consult a KB are followed only most of the time; a UserPromptSubmit hook injecting top matches makes lookup deterministic."
-keywords: [retrieval hook, auto inject, prompt hook, ignored instructions, enforce, session start, userpromptsubmit, inject context, ignores instructions, knowledge injection]
+keywords: [retrieval hook, auto inject, prompt hook, ignored instructions, enforce, session start, userpromptsubmit, inject context, ignores instructions, knowledge injection, always look up, auto lookup, forgets to check]
 tags:
   activity: [ai-engineering, meta]
   object: [knowledge-base, claude-code]

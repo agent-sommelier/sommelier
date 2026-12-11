@@ -3,7 +3,7 @@ id: strat-karpathy-coding-guidelines
 type: strategy
 title: Karpathy-style coding guidelines (andrej-karpathy-skills CLAUDE.md)
 summary: "Popular 4-rule CLAUDE.md from Karpathy's LLM coding notes: think first, simplicity, surgical changes, goal-driven verification."
-keywords: [karpathy, coding guidelines, claude.md, coding rules, minimal changes, keep it simple, guidelines, karpathy guidelines, surgical changes, simplicity first]
+keywords: [karpathy, coding guidelines, claude.md, coding rules, minimal changes, keep it simple, guidelines, karpathy guidelines, surgical changes, simplicity first, overengineering, unwanted changes, rewrites too much, simple code rules]
 tags:
   activity: [coding, code-review]
   object: [claude-code, codebase]

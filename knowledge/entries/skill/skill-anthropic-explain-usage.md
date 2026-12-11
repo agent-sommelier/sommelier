@@ -3,7 +3,7 @@ id: skill-anthropic-explain-usage
 type: skill
 title: explain-usage (Anthropic skill - where this session's tokens went)
 summary: "Installed official skill: explains where the current session's tokens went with one simple chart in plain language."
-keywords: [usage, tokens, token usage, usage breakdown, cost, limits, explain usage, where tokens went, token breakdown, session tokens, explain my usage]
+keywords: [usage, tokens, token usage, usage breakdown, cost, limits, explain usage, where tokens went, token breakdown, session tokens, explain my usage, spent too much, usage chart, what used tokens]
 tags:
   activity: [meta]
   object: [usage-cost, claude-code]

@@ -3,7 +3,7 @@ id: skill-pocock-grill-me
 type: skill
 title: grill-me / grill-with-docs (Matt Pocock)
 summary: "Relentless one-question-at-a-time interview to align on a plan before building; grill-with-docs also writes ADRs and a glossary."
-keywords: [clarify requirements, interview me, planning, grill me, alignment, ask me questions, grill-with-docs, stress test plan, challenge my plan, question me, align on plan]
+keywords: [clarify requirements, interview me, planning, grill me, alignment, ask me questions, grill-with-docs, stress test plan, challenge my plan, question me, align on plan, poke holes, before building, requirements interview]
 tags:
   activity: [planning, architecture]
   object: [codebase]

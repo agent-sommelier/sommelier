@@ -3,7 +3,7 @@ id: strat-deprecated-prune-mcp-for-tokens
 type: strategy
 title: Outdated - uninstall MCP servers because their schemas eat context
 summary: 2025-era advice to delete MCP servers for token cost; deferred tool search made it largely obsolete - choose by capability instead.
-keywords: [mcp tokens, outdated, deprecated, remove mcp, token tax, remove mcp servers, mcp token tax, uninstall mcp, mcp eats context, too many mcp]
+keywords: [mcp tokens, outdated, deprecated, remove mcp, token tax, remove mcp servers, mcp token tax, uninstall mcp, mcp eats context, too many mcp, mcp context cost, disable mcp servers, mcp bloat]
 tags:
   activity: [meta]
   object: [claude-code]

@@ -3,7 +3,7 @@ id: skill-unslop
 type: skill
 title: unslop (heydamir) - retrofit AI-looking UIs
 summary: "Retrofits AI-looking UIs: 64 tells, 5-line direction, approval gate, 9 ordered passes (spacing first); keeps features, no invented numbers"
-keywords: [unslop, ai look, remove ai look, slop, vibe-coded design, improve ui, dashboard design, ai looking ui, retrofit ui, vibe-coded ui, spacing fixes, less generic, ai tells]
+keywords: [unslop, ai look, remove ai look, slop, vibe-coded design, improve ui, dashboard design, ai looking ui, retrofit ui, spacing fixes, less generic, ai tells, looks ai made, ugly dashboard, fix ugly ui]
 tags:
   activity: [design, frontend]
   object: [web-ui, mobile-app]

@@ -3,7 +3,7 @@ id: skill-anthropic-webapp-testing
 type: skill
 title: webapp-testing (Anthropic official)
 summary: "Official skill to test local web apps with Python Playwright: start servers, screenshot, read console logs, verify UI behavior."
-keywords: [web app, webapp testing, test automation, e2e test, playwright, ui verification, screenshot, test web app, local web app, test locally, browser console logs, ui check, dev server, button works]
+keywords: [web app, webapp testing, test automation, e2e test, playwright, ui verification, screenshot, local web app, test locally, browser console logs, ui check, dev server, button works, check my website, click through ui]
 tags:
   activity: [testing, frontend]
   object: [web-ui, browser]

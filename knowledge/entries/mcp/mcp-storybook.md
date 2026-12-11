@@ -3,7 +3,7 @@ id: mcp-storybook
 type: mcp
 title: Storybook MCP (reuse existing components and stories)
 summary: "Component docs, props and stories so new UI reuses the design system; Storybook 11: React/Vue/Angular/Svelte/WC/Solid; vendor prefers skills"
-keywords: [storybook, reuse components, design system, component library, ui components, react, storybook mcp, existing components, component props, component stories, inventing new components, existing buttons]
+keywords: [storybook, reuse components, design system, component library, ui components, react, existing components, component props, component stories, inventing new components, existing buttons, duplicate components, our own components, component catalog]
 tags:
   activity: [frontend, design, testing]
   object: [web-ui]

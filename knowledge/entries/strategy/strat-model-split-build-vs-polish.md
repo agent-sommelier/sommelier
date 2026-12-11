@@ -3,7 +3,7 @@ id: strat-model-split-build-vs-polish
 type: strategy
 title: Split models by phase - cheaper model builds and frontier model designs or polishes
 summary: Use the expensive/slow model only where it matters most (design or final polish) and a cheaper model for the bulk of implementation.
-keywords: [model split, model selection, cut costs, cheaper model, polish pass, design then build, cheaper model builds, frontier model, cost by phase, building and finishing, switching models, finishing pass]
+keywords: [model split, model selection, cut costs, cheaper model, polish pass, design then build, cheaper model builds, frontier model, cost by phase, building and finishing, switching models, finishing pass, which model when, mix models]
 tags:
   activity: [coding, creative-coding, meta]
   object: [claude-code]

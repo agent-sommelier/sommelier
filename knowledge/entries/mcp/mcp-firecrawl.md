@@ -3,7 +3,7 @@ id: mcp-firecrawl
 type: mcp
 title: Firecrawl MCP
 summary: "Scrape, crawl, map and search the web into clean Markdown/JSON; handles JS-heavy pages. Hosted API key required."
-keywords: [firecrawl, crawling, scraping, web scraping, markdown conversion, crawl website, scrape pages, scrape website, website to markdown, crawl site, js heavy pages]
+keywords: [firecrawl, crawling, scraping, web scraping, markdown conversion, crawl website, scrape pages, scrape website, website to markdown, crawl site, js heavy pages, site map, extract page content, read whole website, llm ready text]
 tags:
   activity: [research, automation]
   object: [web-data]

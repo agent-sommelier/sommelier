@@ -3,7 +3,7 @@ id: skill-blender-skills
 type: skill
 title: blender-skills (EL4CTEO) - Blender workflows with QA checks
 summary: "Blender 5.x agent skills via bpy (modeling, UVs, PBR, baking, rigging, export, asset QA); A/B: z-fighting defects median 22 -> 0, ~2.2x cost"
-keywords: [blender, blender skills, 3d modeling, game assets, fbx, 3d assets, uv unwrap, pbr textures, rigging, fbx export]
+keywords: [blender, blender skills, 3d modeling, game assets, fbx, 3d assets, uv unwrap, pbr textures, rigging, fbx export, bake textures, blender python, z-fighting, model a character]
 tags:
   activity: [creative-coding, game-dev]
   object: [3d]

@@ -3,7 +3,7 @@ id: skill-humanlayer-rpi
 type: skill
 title: HumanLayer rpi skill (research questions -> research -> design -> outline -> implement)
 summary: "HumanLayer /rpi: neutral research questions -> research -> design/PRD/TDD -> outline -> phased implement; docs in .agents/artifacts"
-keywords: [research plan implement, rpi, research questions, prd, technical design, staged implementation, context engineering, implementation plan, humanlayer, phased implementation]
+keywords: [research plan implement, rpi, research questions, prd, technical design, staged implementation, context engineering, implementation plan, humanlayer, phased implementation, complex feature, plan before coding, spec first]
 tags:
   activity: [coding, planning, architecture]
   object: [codebase]

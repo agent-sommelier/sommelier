@@ -3,7 +3,7 @@ id: feat-mods
 type: feature
 title: Claude Code Mods (in-process plugin hooks that can draw UI)
 summary: "JS/TS hooks modules inside a plugin that run in Claude Code's process: add panes, bands, /commands, rewrite tool calls or prompts."
-keywords: [mods, make a mod, customize ui, ui panel, theme, status display, mod, custom panel, customize interface, side pane, rewrite tool calls, toast]
+keywords: [mods, make a mod, customize ui, ui panel, theme, status display, mod, custom panel, customize interface, side pane, rewrite tool calls, toast, change claude look, custom status bar, claude code ui]
 tags:
   activity: [meta, coding]
   object: [claude-code]

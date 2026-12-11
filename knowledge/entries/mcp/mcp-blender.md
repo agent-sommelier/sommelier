@@ -3,7 +3,7 @@ id: mcp-blender
 type: mcp
 title: Blender MCP (ahujasid mcp-for-blender)
 summary: "Drives a live Blender session (bpy code, viewport look, CC0 assets, 3D generators); A/B on game asset: more mesh defects than plain Claude."
-keywords: [blender, blender mcp, 3d modeling, rendering, 3d automation, 3d scene, live blender, blender viewport, bpy]
+keywords: [blender, blender mcp, 3d modeling, rendering, 3d automation, 3d scene, live blender, blender viewport, bpy, 3d object, blender python, control blender]
 tags:
   activity: [creative-coding, video-production, game-dev]
   object: [3d]

@@ -3,7 +3,7 @@ id: skill-visual-explainer
 type: skill
 title: visual-explainer (nicobailon)
 summary: "Generates rich self-contained HTML pages or slide decks for diagrams, diff reviews, plan audits, data tables and project recaps."
-keywords: [visual explanation, diagram, html report, project summary, slides, visual explainer, html explainer, project recap, diff visualization, plan audit, data table page]
+keywords: [visual explanation, diagram, html report, project summary, slides, visual explainer, html explainer, project recap, diff visualization, plan audit, data table page, visual summary, explain with diagrams, show me visually, pretty report]
 tags:
   activity: [writing, data-analysis, presentation]
   object: [diagram, codebase]

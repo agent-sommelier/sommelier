@@ -3,7 +3,7 @@ id: src-claude-plugin-directory
 type: source
 title: Claude plugin directory (claude-plugins-official + local directory cache)
 summary: "Anthropic's plugin directory: ranked listings with Anthropic/partner review flags; best weekly signal for new Claude Code plugins."
-keywords: [plugin directory, plugin ranking, new plugins, marketplace, trending plugins, popular plugins]
+keywords: [plugin directory, plugin ranking, new plugins, marketplace, trending plugins, popular plugins, best plugins, plugin catalog, official plugin list, browse plugins]
 tags:
   activity: [meta, research]
   object: [claude-code, claude-app]
