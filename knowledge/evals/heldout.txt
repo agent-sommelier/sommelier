@@ -1,0 +1,27 @@
+# Held-out retrieval queries (design-v2 A1): never used for tuning keywords, aliases or constants. `onto.py eval`
+# gates on them separately (evals/thresholds.json "heldout"). Same format as queries.txt. Only a local session
+# adds lines here (the weekly job appends to queries.txt only); move a line here, never edit one to make it pass.
+매주 월요일마다 자동으로 리포트 돌리기 => feat-scheduled-tasks-cloud, feat-scheduled-tasks-desktop
+지식베이스를 grep으로 검색할지 벡터DB 쓸지 => strat-kb-grep-first-catalog-index
+토큰 사용량 비용 확인 => skill-anthropic-explain-usage, tool-ccusage
+블렌더로 3D 장면 자동으로 만들기 => mcp-blender
+로고랑 파비콘 만들어줘 => skill-logo-design
+샌드박스로 네트워크 막고 명령 실행 => feat-sandbox-bash
+모델 업그레이드 후 클로드md 지침 정리 => feat-doctor-prompt-audit, strat-lean-claude-md-agents-import
+한국어 AI 티 나는 글 자연스럽게 => skill-im-not-ai
+디자인 스킬 여러개 깔았더니 엉뚱한 스킬이 실행돼 => strat-lean-installed-skill-set
+클로드 리서치 기능 => feat-claude-app-research
+쿡 스킬로 레퍼런스 사이트랑 똑같이 랜딩 => skill-cook
+최신 Next.js 문서 기준으로 코드 짜줘 => mcp-context7
+Claude API로 고객상담 챗봇 만들기 => skill-anthropic-claude-api
+테스트 다시 돌려봐 => (none)
+fix the failing unit test in src/api/user.ts => (none)
+고마워 잘했어 => (none)
+상태줄에 컨텍스트랑 토큰 사용량 표시하고 싶어 => tool-ccstatusline
+아까 그 함수 이름만 handleClick으로 바꿔 => (none)
+사이드 프로젝트 아이디어 몇 개 있는데 뭐부터 할지 같이 브레인스토밍 => plugin-product-management, skill-superpowers-brainstorming
+다음 달 출시할 기능 스펙 문서 초안 잡아줘 비개발자도 읽을 수 있게 => plugin-product-management, strat-interview-driven-spec
+영상 나레이션 AI 목소리로 입히기 => mcp-elevenlabs, strat-video-production-pipeline
+서비스 점검 공지 문구 써줘 => (none)
+캐릭터 걷는 애니메이션이 어색해. 자연스럽게 고쳐줘 => strat-instrument-unperceivable-quality
+버튼 색깔만 파란색으로 바꿔줘 => (none)

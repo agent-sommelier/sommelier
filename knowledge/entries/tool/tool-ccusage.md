@@ -1,0 +1,37 @@
+---
+id: tool-ccusage
+type: tool
+title: ccusage - Claude Code usage and cost reports
+summary: "CLI that parses local Claude Code JSONL logs into daily, monthly, session and 5-hour block token/cost reports; also a statusline."
+keywords_ko: [사용량, 토큰사용량, 비용, 요금, 사용량분석]
+tags:
+  activity: [meta]
+  object: [claude-code, usage-cost]
+  technique: [context-management]
+status: active
+alternatives: []
+superseded_by: none
+source_url: https://github.com/ccusage/ccusage
+install: "npx ccusage@latest daily"
+signals: {stars: 19819, last_commit: 2026-12-10, official: no}
+last_verified: 2026-12-11
+---
+## What
+Reads `~/.claude/projects/**/*.jsonl` locally; commands `daily`, `monthly`, `session`, `blocks --live` (5h window),
+`statusline`; JSON output; model breakdown; also Codex logs (`@ccusage/codex`).
+
+## When to use / not
+- Use to see where tokens/costs go, compare models, or track subscription window burn.
+- For a quick in-session view, built-in `/usage` / `/cost` or the anthropic-skills explain-usage skill may suffice.
+
+## Pros / Cons
+- + Fully local, no account access, de-facto standard.
+- - Cost figures are API-price estimates (subscription users pay flat); depends on log format staying stable.
+
+## vs alternatives
+- plugin-claude-hud: live context/agent HUD; complementary.
+- tool-ccstatusline: statusline widgets (can show ccusage-like cost); prefer for always-on display.
+- Claude-Code-Usage-Monitor (Maciek-roboblog, 8.8k): real-time terminal dashboard with burn-rate predictions; last push 2026-07.
+
+## Sources
+- https://github.com/ccusage/ccusage

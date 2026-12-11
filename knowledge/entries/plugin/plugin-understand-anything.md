@@ -1,0 +1,41 @@
+---
+id: plugin-understand-anything
+type: plugin
+title: Understand-Anything (codebase knowledge-graph plugin)
+summary: "Multi-agent pipeline turns a repo or docs into an interactive knowledge graph: /understand, dashboard, chat, diff impact, onboarding"
+keywords_ko: [코드베이스, 코드분석, 지식그래프, 온보딩, 구조파악, 의존성, 코드이해]
+tags:
+  activity: [architecture, coding, research]
+  object: [codebase, knowledge-base]
+  technique: [subagent, retrieval]
+status: watch
+alternatives: [tool-graphify]
+related: [skill-pocock-improve-codebase-architecture]
+implements: [strat-codebase-onboarding]
+superseded_by: none
+source_url: https://github.com/Egonex-AI/Understand-Anything
+install: "/plugin marketplace add Egonex-AI/Understand-Anything then /plugin install understand-anything"
+signals: {stars: 96128, last_commit: 2026-12-08, official: no}
+last_verified: 2026-12-11
+---
+## What
+Commands: `/understand` (build graph; incremental later), `/understand-dashboard` (web UI with layers, search, node
+details), `/understand-chat`, `/understand-explain`, `/understand-diff` (change impact), `/understand-onboard`,
+`/understand-domain`, `/understand-knowledge` (LLM wiki). Graph saved to `.ua/knowledge-graph.json`; optional
+read-only viewer via npx; graph can be committed for the team. MIT; also runs in Codex, Cursor, Gemini CLI.
+
+## When to use / not
+- Use: onboarding to an unfamiliar large repo, explaining architecture to humans, change-impact reviews.
+- Not: precise symbol navigation while editing - feat-code-intelligence-lsp / mcp-serena are cheaper and exact.
+
+## vs alternatives
+- tool-graphify (watch): local AST graph, CLI/MCP, cheaper to build.
+- mcp-serena / feat-code-intelligence-lsp: LSP symbol tools for the agent, not a human-facing map.
+- strat-codebase-onboarding (active): official built-in recipe (overview prompts, Explore subagents, /init); start there.
+
+## Notes
+- watch: very popular (shareuhack top-31 #12) but not A/B-tested here; building the graph runs many subagents - check
+  token cost on a mid-size repo first. Repo moved from Lum1104/ to Egonex-AI/.
+
+## Sources
+- https://github.com/Egonex-AI/Understand-Anything (README 2026-12-11) ; https://www.shareuhack.com/en/tools/claude-skills-ranking

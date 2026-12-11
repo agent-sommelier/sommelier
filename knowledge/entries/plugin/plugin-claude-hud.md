@@ -1,0 +1,36 @@
+---
+id: plugin-claude-hud
+type: plugin
+title: claude-hud (jarrodwatts) - statusline HUD plugin
+summary: "Plugin statusline showing context usage, active tools, running subagents and todo progress live in Claude Code."
+keywords_ko: [상태표시줄, 스테이터스라인, 컨텍스트사용량, HUD]
+tags:
+  activity: [meta]
+  object: [claude-code, usage-cost]
+  technique: [context-management]
+status: active
+alternatives: [tool-ccstatusline, tool-ccusage, skill-anthropic-explain-usage]
+superseded_by: none
+source_url: https://github.com/jarrodwatts/claude-hud
+install: "/plugin marketplace add jarrodwatts/claude-hud then /plugin install claude-hud and run /hud"
+signals: {stars: 29371, last_commit: 2026-12-08, official: no}
+last_verified: 2026-12-11
+---
+## What
+Multi-line status line: context window %, tools in flight, subagents running, todo progress, git info. `/hud` wires
+your statusLine setting after asking. Needs Node.js >= 22.18.
+
+## When to use / not
+- Use when you run subagent-heavy sessions and want to see context pressure and activity at a glance.
+- Not needed if you only want cost/usage numbers (ccusage is enough).
+
+## Pros / Cons
+- + Plugin install, live agent/tool visibility.
+- - Third-party plugin auto-update off by default; replaces any existing statusLine.
+
+## vs alternatives
+- tool-ccstatusline: highly configurable widget-based statusline (npx); prefer for custom layouts/powerline.
+- tool-ccusage: historical usage/cost reports; complementary, not a HUD.
+
+## Sources
+- https://github.com/jarrodwatts/claude-hud

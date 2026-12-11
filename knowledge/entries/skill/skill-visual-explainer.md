@@ -1,0 +1,35 @@
+---
+id: skill-visual-explainer
+type: skill
+title: visual-explainer (nicobailon)
+summary: "Generates rich self-contained HTML pages or slide decks for diagrams, diff reviews, plan audits, data tables and project recaps."
+keywords_ko: [시각화설명, 다이어그램, HTML리포트, 프로젝트요약, 슬라이드]
+tags:
+  activity: [writing, data-analysis, presentation]
+  object: [diagram, codebase]
+  technique: []
+status: active
+alternatives: []
+implements: [strat-human-readable-agent-prs]
+superseded_by: none
+source_url: https://github.com/nicobailon/visual-explainer
+install: "/plugin marketplace add nicobailon/visual-explainer && /plugin install visual-explainer@visual-explainer-marketplace"
+signals: {stars: 11689, last_commit: 2026-11-25, official: no}
+last_verified: 2026-12-11
+---
+## What
+Instead of ASCII art or long text, the agent renders a styled HTML page (Mermaid/CSS diagrams, tables,
+before/after diffs) and opens it in the browser. Commands for diff review, plan review, project recap.
+
+## When to use / not
+- Use: explaining architecture, reviewing a large diff, status recaps for humans.
+- Not: editable diagrams for later hand editing (use Excalidraw).
+
+## vs alternatives
+- skill-excalidraw-diagram: hand-drawn editable .excalidraw files; prefer when diagrams will be edited.
+- skill-kami: print/PDF-oriented documents.
+- skill-humanlayer-show-me: lighter, chat-sized visuals (call trees, pseudocode) on demand.
+- In Claude apps, artifacts can serve the same purpose without a skill.
+
+## Sources
+- https://github.com/nicobailon/visual-explainer

@@ -1,0 +1,149 @@
+# Retrieval self-test. Format: natural request words => expected-id, expected-id   ("=> (none)" = negative: no confident hit)
+# Run: python scripts/onto.py eval
+# Several ids after => are each scored (all should rank high). Prefer installed/official entries when they are the better answer.
+랜딩페이지 디자인 시안 만들어줘 => skill-impeccable, skill-anthropic-frontend-design
+유튜브 영상 자막 뽑아서 요약해줘 => skill-youtube-full, skill-youtube-watch
+인스타 릴스 업로드 자동화하고 싶어 => mcp-instagram-graph, tool-postiz
+신규 서비스 PRD 쓰고 기능 우선순위 정하기 => plugin-product-management
+결제 시스템 아키텍처 설계 검토 => plugin-engineering
+엑셀 매출 데이터 분석해서 차트로 => strat-data-analysis-compute-verify, skill-anthropic-dataviz, skill-anthropic-xlsx
+PDF에서 표 추출하기 => skill-anthropic-pdf
+깃허브 PR 코드리뷰 해줘 => feat-code-review, plugin-pr-review-toolkit
+서브에이전트로 병렬 작업 나누기 => feat-subagents
+긴 세션에서 컨텍스트 토큰 아끼는 법 => feat-context-compaction, strat-anthropic-context-engineering
+이 작업엔 opus랑 sonnet 중 뭐 써야 해 => model-claude-opus-5-5, model-claude-sonnet-5-5
+피그마 시안을 코드로 옮기기 => mcp-figma
+발표 슬라이드 만들어줘 => skill-anthropic-pptx
+스킬이 자동으로 안 불려 => strat-kb-skill-description-triggers
+브라우저로 웹앱 테스트 자동화 => mcp-playwright, skill-anthropic-webapp-testing
+TDD로 기능 개발하기 => skill-superpowers-tdd, strat-tdd-failing-tests-first
+버그 원인을 체계적으로 찾고 싶어 => skill-superpowers-systematic-debugging
+라이브러리 최신 문서 참고해서 코딩 => mcp-context7
+여러 세션 동시에 워크트리로 돌리기 => feat-worktrees, strat-parallel-sessions-worktrees
+유행하는 AI 작품 과장인지 검증하기 => strat-vet-ai-showcase-claims
+오늘 점심 뭐 먹지 => (none)
+스킬 깔기 전에 효과 있는지 비교 테스트 => strat-ab-test-skill-before-adoption
+AI티 나는 대시보드 디자인 고치기 => skill-unslop
+블렌더로 게임 에셋 만들기 => skill-blender-skills
+게임 캐릭터 스프라이트 시트 => skill-sprite-gen
+새 모델 나오면 하네스 정리 => strat-harness-subtraction-per-model
+여러 파일 이름 일괄 변경 => strat-scripted-batch-edits
+코워크랑 클로드코드 중 뭐 써 => strat-claude-surface-by-delegation-level
+구글시트 안에서 클로드 쓰기 => feat-claude-in-office-apps
+작업 중에 잠깐 곁가지 질문만 하고 싶어 => feat-btw-side-chat
+에이전트 권한을 얼마나 줘야 할지 설계 => strat-agent-trust-layers
+호스팅 에이전트 API로 장시간 에이전트 운영 => feat-claude-managed-agents
+세션 중에 모델 바꾸면 캐시 비용 => strat-prompt-cache-friendly-sessions
+홈페이지 호스팅 배포 => tool-static-site-hosting
+클로드로 영상 편집하는 워크플로우 러프컷부터 => strat-staged-claude-video-edit
+영상 검토 페이지에서 타임스탬프 메모 남기고 한번에 수정 => strat-custom-review-ui-batched-notes
+인스타 캐러셀 자동 포스팅하고 성과 피드백으로 개선 => strat-sns-self-improving-content-loop
+구글 시트에 에이전트가 기록하게 하고 싶어 => tool-google-workspace-cli
+에이전트 여러개 굴릴 때 오픈 PR 너무 많아서 리뷰 병목 => strat-agent-pr-wip-limit
+다운받은 스킬 설치하기 전에 보안 검토 => strat-vet-third-party-skills
+클로드코드 음성으로 말해서 지시하기 => feat-voice-dictation
+코워크 스킬 녹화 => feat-cowork-record-a-skill
+코덱스 제미나이 오케스트레이션 => strat-multi-vendor-orchestration
+협상 에이전트 모델 선택 => strat-strong-model-for-delegated-agents
+# --- round-1 retrieval report: realistic first prompts (Korean phrasing, one-syllable names, spaced compounds)
+쿡으로 돌려볼까 => skill-cook
+훅으로 저장할 때마다 포맷 돌리게 해줘 => feat-hooks, strat-hooks-format-guard-notify
+이 레포 코드 리뷰 좀 해줘 => feat-code-review
+로그인하면 가끔 500 에러 나는데 원인 찾아줘 => skill-superpowers-systematic-debugging, skill-pocock-diagnosing-bugs
+투자 IR용 피피티 덱 만들어줘 => skill-anthropic-pptx
+자기소개서 문장이 너무 AI같아 자연스럽게 => skill-im-not-ai
+블로그 글 초안 써줘 => skill-anthropic-doc-coauthoring
+옵서디언 볼트를 개인 위키로 => skill-obsidian-skills, strat-obsidian-llm-wiki
+opus 5.5랑 fable 중에 코딩엔 뭐가 나아 => model-claude-opus-5-5, model-claude-fable-5-2
+모놀리스를 마이크로서비스로 쪼갤지 아키텍처 고민 => skill-pocock-improve-codebase-architecture
+에이전트한테 줄 툴 정의 설계 => strat-anthropic-agent-and-tool-design
+권한 프롬프트 너무 자주 떠서 귀찮아 => strat-permission-allowlist-sandbox-yolo, feat-permission-modes
+I want to build a portfolio site with a bold visual identity => skill-taste-skill, skill-impeccable
+매일 아침 9시에 뉴스 요약 돌려줘 => feat-scheduled-tasks-cloud, feat-cowork-scheduled-tasks
+# --- negatives: everyday follow-ups and chat that must not get a hint or a strong find hit
+리뷰 코멘트 반영해서 수정해줘 => (none)
+헤더 디자인 간격 8px로 줄여줘 => (none)
+방금 만든 슬라이드 3번 제목만 바꿔줘 => (none)
+run the tests again and show me the failing ones => (none)
+이 컴포넌트 props 타입 정의 추가해 => (none)
+package.json에 lodash 추가해줘 => (none)
+변수 이름 userName을 userId로 바꿔줘 => (none)
+git push 해줘 => (none)
+README 오타 고쳐줘 => (none)
+TypeError: Cannot read properties of undefined (reading 'map') at App.tsx:42 => (none)
+저녁 메뉴 추천해줘 => (none)
+이 함수 왜 null 반환하는지 봐줘 => (none)
+커밋 메시지 영어로 바꿔줘 => (none)
+# --- round-2 retrieval: fresh realistic prompts
+이 유튜브 강의 링크 내용 노트로 정리해줘 => skill-youtube-watch, strat-video-to-notes-transcript-frames
+인스타 카드뉴스 10장짜리 만들어서 올리고 싶어 => strat-sns-card-news-pipeline
+영상에서 음성만 뽑아서 자막 파일 만들고 싶어 => tool-faster-whisper
+로컬 parquet 파일 몇 개 SQL로 분석하고 싶어 => skill-duckdb-skills
+API 키 .env에 넣었는데 실수로 커밋 안 되게 하려면 => strat-secrets-handling
+윈도우 터미널에서 한글이 ???로 깨져서 나와 => strat-windows-korean-utf8
+컨텍스트 꽉 차서 새 세션으로 넘기고 싶어 인수인계 문서 => strat-handoff-doc-fresh-session
+Build an MCP server that wraps our internal REST API => skill-anthropic-mcp-builder
+사내 문서 검색하는 RAG 챗봇 만들려고 => strat-product-rag-retrieval
+세션이 바뀌어도 기억하게 장기 메모리 붙이고 싶어 => mcp-memory, plugin-claude-mem
+# --- round-2: vocabulary / own-name cases (failing before the round-2 fixes)
+GitHub Actions에서 PR 올라오면 클로드가 자동 리뷰하게 설정 => feat-github-actions
+웹사이트 여러 페이지 크롤링해서 데이터 모으기 => mcp-firecrawl, mcp-apify
+데스크톱 앱을 클로드가 직접 클릭해서 조작하게 => feat-computer-use
+이번 분기 제품 로드맵 우선순위 다시 짜줘 => plugin-product-management
+밤새 혼자 계속 돌면서 테스트 통과할 때까지 작업하게 하고 싶어 => plugin-ralph-loop, strat-ralph-loop-external-checks
+팀에서 쓸 스킬 하나 새로 만들고 싶어 => skill-anthropic-skill-creator, strat-anthropic-skill-authoring
+supabase 연결해서 써보자 => mcp-supabase
+notebooklm 써볼래 => skill-notebooklm
+context7 붙여줘 => mcp-context7
+# --- round-2 structure: broad requests whose large score ties used to hide strategies
+새 서비스 아키텍처 설계 같이 잡아보자 architecture => plugin-engineering
+새 기능 개발할 때 코딩 워크플로우 추천 coding workflow => plugin-feature-dev, strat-research-plan-implement-fic
+# --- round-2 negatives (follow-ups)
+방금 만든 PPT 폰트 좀 키워줘 => (none)
+좋아 그렇게 진행해 => (none)
+lint 에러만 고쳐줘 => (none)
+방금 올린 유튜브 링크 말고 두번째 거 => (none)
+docker compose up 다시 해봐 => (none)
+# --- round-3 retrieval-coverage: generic-keyword and installed-first cases
+설문조사 응답 CSV 정리해서 인사이트 뽑아줘 => strat-data-analysis-compute-verify, skill-duckdb-skills
+클로드가 위험한 rm 명령 못 치게 막는 훅 => strat-hooks-format-guard-notify, feat-hooks
+자막 없는 2시간짜리 팟캐스트 영상 받아서 텍스트로 => skill-youtube-watch, tool-faster-whisper
+처음 보는 오픈소스 레포인데 전체 구조 좀 파악해줘 => strat-codebase-onboarding
+깃 히스토리에 비밀번호 커밋된 거 있는지 검사 => strat-secrets-handling
+테스트 커버리지 올리려면 어떤 테스트부터 짜야 할지 => plugin-engineering, strat-tdd-failing-tests-first
+# --- round-3: fresh prompts that pass today (regression guard)
+메일함에 안 읽은 거 너무 많아 중요한 것만 골라서 답장 초안 => strat-email-triage-draft-replies
+어제 회의 녹음 파일 회의록이랑 할 일 목록으로 => strat-meeting-notes-action-items, mcp-meeting-notes-connectors
+내일 일정 겹치는 거 정리하고 캘린더에 미팅 잡아줘 => mcp-google-workspace-connectors
+CLAUDE.md 너무 길어졌는데 정리 좀 => strat-lean-claude-md-agents-import, plugin-claude-md-management
+우리 에이전트 응답 트레이싱하고 로그 남기는 도구 추천 => tool-llm-observability
+일본어 매뉴얼을 한국어로 용어 통일해서 번역 => strat-korean-translation-localization, mcp-deepl
+외부 웹페이지 읽는 에이전트가 프롬프트 인젝션 당하지 않게 => strat-agent-trust-layers
+# --- round-3 negatives (follow-up; out of scope)
+그 메일 답장 톤만 좀 더 공손하게 => (none)
+차트 색깔 파란색 계열로 바꿔 => (none)
+DB 테이블 스키마 설계 정규화 database schema design => (none)
+플러터로 모바일 앱 만들기 flutter react native => (none)
+영어 회화 공부 계획 세워줘 => (none)
+# round 5: no prefix credit for 보고/클로드 (NO_PARTIAL); this used to hint skill-anthropic-docs
+클로드가 만든 결과 보고 판단하고 싶어 => (none)
+# decisions (2026-12-11): a dec-* matches on its own words; a stray shared word must not lift it
+자기소개 페이지 문장 다듬어줘 => (none)
+# strategy quality vs video 5xOdW1uoqLg cases (2026-12-11, feedback/eval/strategy-quality-2026-12-11.md): beginner build prompts -> the how-to strategy
+같은 프롬프트로 Claude랑 GPT 중 어느 모델이 더 나은지 비교 실험하고 싶어 => strat-fair-model-comparison
+three.js 웹게임 만들고 직접 실행해서 화면 확인하면서 고쳐줘 => strat-verification-feedback-loop-browser
+에이전트 여러 개로 나눠서 3D 장면을 빨리 만들어줘 => strat-one-agent-many-skills, strat-layout-contract-file-ownership
+사진처럼 진짜 같은 침실 3D 장면을 코드로 만들어줘 => strat-3d-scene-realism-lighting
+메타 광고 집행을 에이전트한테 맡기고 싶은데 광고비 안전장치가 필요해 => strat-human-gate-irreversible-actions
+기원전 바빌론을 역사 자료로 고증해서 3D로 재현해줘 => strat-ground-in-real-data
+AAA급 오픈월드 게임 만들고 싶어 => strat-small-to-large-staged-build
+첨부한 그림처럼 생긴 게임 화면 만들어줘 => strat-reference-image-first-build
+언리얼 블루프린트 대신 AI가 읽고 고치기 쉬운 형식으로 만들고 싶어 => strat-agent-readable-artifact-formats
+평면도대로 3D 집 만들고 치수가 맞는지 확인해줘 => strat-instrument-unperceivable-quality
+# over-recommendation traps: small edits / non-build intents must not pull build strategies
+3D 프린터 하나 추천해줘 => (none)
+게임 추천해줘 => (none)
+예산 집행 내역 표로 정리해줘 => (none)
+광고 캠페인 문구 몇 개 써줘 => (none)
+오늘 할 일 하나씩 정리해줘 => (none)
+과학적으로 설명해줘 => (none)

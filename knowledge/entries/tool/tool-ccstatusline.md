@@ -1,0 +1,36 @@
+---
+id: tool-ccstatusline
+type: tool
+title: ccstatusline - customizable Claude Code statusline
+summary: "Interactive TUI to build a Claude Code statusline from widgets: model, git, tokens, context %, session cost, block timer, powerline."
+keywords_ko: [상태표시줄, 스테이터스라인, 커스터마이징, 파워라인, 상태줄, 상태바, statusline]
+tags:
+  activity: [meta]
+  object: [claude-code, usage-cost]
+  technique: [context-management]
+status: active
+alternatives: [tool-ccusage]
+superseded_by: none
+source_url: https://github.com/sirmalloc/ccstatusline
+install: "npx ccstatusline@latest"
+signals: {stars: 13768, last_commit: 2026-12-07, official: no}
+last_verified: 2026-12-11
+---
+## What
+Runs a config TUI, writes `statusLine` into settings.json; widgets for model, git branch/changes, token counts,
+context length/percent, cost, session clock, custom commands; multiple lines and themes.
+
+## When to use / not
+- Use when you want a tailored, always-visible status line.
+- The `statusline-setup` agent built into Claude Code can also write a simple custom one.
+
+## Pros / Cons
+- + Very configurable, active, Windows-friendly (Node).
+- - Runs on every statusline refresh (small CPU); overwrites existing statusLine.
+
+## vs alternatives
+- plugin-claude-hud: shows running tools/subagents/todos; prefer for agent-heavy sessions.
+- tool-ccusage: reports, not display; complementary.
+
+## Sources
+- https://github.com/sirmalloc/ccstatusline

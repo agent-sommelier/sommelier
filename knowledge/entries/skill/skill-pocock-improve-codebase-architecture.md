@@ -1,0 +1,32 @@
+---
+id: skill-pocock-improve-codebase-architecture
+type: skill
+title: improve-codebase-architecture / codebase-design (Matt Pocock)
+summary: "Scans a codebase for deep-module opportunities, renders an HTML report, then grills you through the chosen refactor."
+keywords_ko: [아키텍처개선, 리팩터링, 모듈설계, 코드구조, 설계, 모놀리스, 마이크로서비스]
+tags:
+  activity: [architecture, coding]
+  object: [codebase]
+  technique: []
+status: active
+alternatives: []
+superseded_by: none
+source_url: https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
+install: "claude plugin install mattpocock-skills@claude-plugins-official"
+signals: {stars: 344276, last_commit: 2026-12-10, installs: 1100000, official: no}
+last_verified: 2026-12-11
+---
+## What
+Applies Ousterhout's "deep modules" idea: finds shallow seams, proposes deepening, shows an HTML report.
+`codebase-design` (1.1M installs) is the shared vocabulary skill other skills load; `domain-modeling` adds DDD terms.
+
+## When to use / not
+- Use: fighting agent-accelerated entropy; before big refactors; making code AI-navigable.
+- Not: greenfield system design from requirements (use an ADR/system-design workflow).
+
+## vs alternatives
+- skill-addyosmani-agent-skills (api-and-interface-design, documentation-and-adrs): broader SDLC framing; prefer for API contracts and ADR discipline.
+- skill-pocock-grill-me (grill-with-docs): records decisions as ADRs during planning.
+
+## Sources
+- https://github.com/mattpocock/skills

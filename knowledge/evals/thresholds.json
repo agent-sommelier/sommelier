@@ -1,0 +1,19 @@
+{
+  "_note": "Floors for `python scripts/onto.py eval` (exit 1 if a metric is below; hint_false_fires is a maximum). Main set = evals/queries.txt (+ personal/evals/queries.txt locally); re-baselined 2026-12-11 after the Phase 1 split (recall@3 0.87, recall@8 0.95, MRR 0.77, negatives 32/32, hint recall 0.78, precision 0.94, false fires 0). `heldout` gates evals/heldout.txt (24 queries never used for tuning; measured 24/24, 24/24, MRR 0.81, 6/6, hint 17/18, precision 1.0): its floors allow two misses, so a drop there means a change overfit the main set. grep@15 is reported but not gated (it measures INDEX grep, not `find`). Only a local session may change this file (the weekly guard blocks evals/** except appended query lines); never lower a floor without the user's review.",
+  "recall_at_3": 0.83,
+  "recall_at_8": 0.92,
+  "mrr": 0.73,
+  "negatives_ok": 1.0,
+  "hint_recall": 0.73,
+  "hint_precision": 0.90,
+  "hint_false_fires": 0,
+  "heldout": {
+    "recall_at_3": 0.91,
+    "recall_at_8": 0.91,
+    "mrr": 0.75,
+    "negatives_ok": 1.0,
+    "hint_recall": 0.83,
+    "hint_precision": 0.88,
+    "hint_false_fires": 0
+  }
+}

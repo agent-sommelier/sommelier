@@ -1,0 +1,6 @@
+*.tmp
+__pycache__/
+.DS_Store
+
+# raw video reads (frames, transcripts): local only, large
+knowledge/research/raw/

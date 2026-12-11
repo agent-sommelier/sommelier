@@ -1,0 +1,99 @@
+# merge-weekly: DESIGN ONLY, DISABLED (design-v2 B4). Nothing here runs: the trigger is manual only and the job has
+# `if: false`. The weekly cloud research task still targets the maintainer's own repo; when it moves here, this file is
+# finished, reviewed and enabled in a separate change.
+#
+# Intended flow once enabled:
+#   1. The weekly cloud task pushes `weekly/<yyyy-mm-dd>[-N]` (never main). A ruleset on main blocks direct and force
+#      pushes with an EMPTY bypass list (no admin bypass: a bypassable rule does not stop a routine's push).
+#   2. This workflow runs on `schedule` (daily). Scheduled runs use the default branch's workflow and scripts, so a
+#      weekly branch can never change its own validator.
+#   3. For each weekly branch, oldest first, at most 3 per run:
+#      - path allowlist: every changed path is under knowledge/ and is not knowledge/evals/heldout.txt,
+#        thresholds.json or coverage.yaml; knowledge/evals/queries.txt only gains lines (at most 20);
+#        no deletions, no symlinks or executable files, at most 60 files and 200 KB added, one new report;
+#      - history: a straight line of ordinary commits on top of main (no merge commits);
+#      - main's engine (this checkout's plugin/scripts/onto.py) runs `check`, then `eval` on the merged tree,
+#        gated relative to main's own saved metrics and main's own query set;
+#      - pass: main moves to the branch head (option A: GitHub Actions is the ruleset's only bypass actor and pushes
+#        a fast-forward; option B: open a PR with the required `ci` check and auto-merge. Pick one in Phase 2 after a
+#        test push proves the ruleset blocks everyone else);
+#      - fail: the branch is kept, an issue is opened with the reasons (Korean summary + one English line each).
+#   4. release.yml (not written yet) tags `k-YYYY-Www` and attaches knowledge.tar.gz + sha256.
+# Follow-up before enabling: port `onto.py guard` (today written for the maintainer repo's flat paths) to the
+# knowledge/ layout and call it here instead of the inline checks below.
+#
+# Permissions when enabled: contents: write (option A) or pull-requests: write (option B), plus issues: write.
+name: merge-weekly (disabled design)
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ONTOLOGY_HOME: ${{ runner.temp }}/onto-home
+      ONTOLOGY_NO_LOG: "1"
+      ONTOLOGY_NO_PERSONAL: "1"
+      MAX_BRANCHES: "3"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          path: base
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: main's baseline metrics (main's engine, main's data)
+        working-directory: base
+        env:
+          ONTOLOGY_ROOT: ${{ github.workspace }}/base/knowledge
+        run: python3 -P plugin/scripts/onto.py eval --save "$RUNNER_TEMP/main-metrics.json"
+
+      - name: validate weekly branches (sketch)
+        working-directory: base
+        run: |
+          set -euo pipefail
+          git fetch --prune origin '+refs/heads/weekly/*:refs/remotes/origin/weekly/*'
+          branches=$(git for-each-ref --sort=committerdate --format='%(refname:strip=3)' refs/remotes/origin/weekly \
+                     | head -n "$MAX_BRANCHES")
+          for b in $branches; do
+            ref="origin/weekly/$b"
+            reasons=""
+            git merge-base --is-ancestor origin/main "$ref" || reasons="$reasons not-on-main"
+            [ -z "$(git rev-list --merges origin/main.."$ref")" ] || reasons="$reasons merge-commits"
+            bad=$(git diff --name-only --no-renames origin/main..."$ref" \
+                  | grep -Ev '^knowledge/' \
+                  || true)
+            [ -z "$bad" ] || reasons="$reasons outside-knowledge"
+            git diff --name-only origin/main..."$ref" \
+              | grep -Eq '^knowledge/evals/(heldout\.txt|thresholds\.json|coverage\.yaml)$' \
+              && reasons="$reasons protected-eval-file"
+            [ -z "$(git diff --diff-filter=D --name-only origin/main..."$ref")" ] || reasons="$reasons deletion"
+            [ -z "$(git diff --raw origin/main..."$ref" | awk '$2 !~ /^100644$/')" ] || reasons="$reasons file-mode"
+            [ "$(git diff --name-only origin/main..."$ref" | wc -l)" -le 60 ] || reasons="$reasons too-many-files"
+            rm -rf "$RUNNER_TEMP/merged"
+            git worktree add --detach "$RUNNER_TEMP/merged" "$ref"
+            ONTOLOGY_ROOT="$RUNNER_TEMP/merged/knowledge" python3 -P plugin/scripts/onto.py check \
+              || reasons="$reasons check"
+            ONTOLOGY_ROOT="$RUNNER_TEMP/merged/knowledge" python3 -P plugin/scripts/onto.py eval \
+              --queries knowledge/evals/queries.txt --baseline "$RUNNER_TEMP/main-metrics.json" \
+              || reasons="$reasons eval"
+            git worktree remove --force "$RUNNER_TEMP/merged"
+            if [ -z "$reasons" ]; then
+              echo "PASS $b (would move main to $(git rev-parse "$ref"))"
+            else
+              echo "HOLD $b:$reasons (would open an issue)"
+            fi
+          done

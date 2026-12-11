@@ -1,0 +1,326 @@
+"""`onto.py export-common <dest>`, `onto.py leak-scan <dir>`, `onto.py selftest`: the common-layer release and its
+privacy gate, plus a network-free self test for CI on Windows, macOS and Linux. Run by onto.py through runpy with the
+engine's globals (ROOT, host, load_entries ...), like onto_doctor.py, so the hooks never load this file."""
+# flake8: noqa  (ROOT, ROOT_FWD, PERSONAL, host, load_raw_entries ... come from the engine's globals, onto_lib.py)
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+# ---------------------------------------------------------------- export-common
+# The common layer (design-v2 B2): knowledge entries, taxonomy, base evals, engine, skill, docs, video notes.
+# Never: personal/ (choices, rules, decisions, personal entries/evals, inventory, usage, lookup log, prefs),
+# inventory/, feedback/, proposals/ and reports/ (mixed personal and common; triaged in Phase 2), and the personal
+# repo's README.md/CLAUDE.md (the common repo has its own).
+# The export is always in the split layout of the common repo (design-v2 B3):
+#   knowledge/  data only: entries/, taxonomy.yaml, sources.md, evals/ (base queries, held-out, thresholds, coverage),
+#               research/ (briefs, video queue and notes), INDEX.md (generated)
+#   plugin/     the engine: scripts/, skill/, CORE.md (Phase 3 adds .claude-plugin/ and hooks/ here)
+#   docs/       SCHEMA.md, MAINTENANCE.md, os-matrix.md
+# The source may be flat (the personal repo: everything under ROOT) or split (the common repo itself: ROOT is
+# knowledge/, ENGINE is plugin/, their parent holds docs/ and the dotfiles).
+EXPORT_KNOWLEDGE = ("entries", "taxonomy.yaml", "sources.md", "evals/queries.txt", "evals/heldout.txt",
+                    "evals/thresholds.json", "evals/coverage.yaml", "research/eval_brief.md",
+                    "research/integrate_brief.md", "research/video_brief.md", "research/video-queue.md",
+                    "research/videos")
+EXPORT_ENGINE = ("scripts", "skill", "CORE.md")
+EXPORT_DOCS = (("SCHEMA.md", "SCHEMA.md"), ("MAINTENANCE.md", "MAINTENANCE.md"), ("evals/os-matrix.md", "os-matrix.md"))
+EXPORT_TOP = (".gitattributes", ".gitignore")
+EXPORT_SKIP = re.compile(r"(?:^|/)(?:__pycache__|\.pytest_cache)(?:/|$)|\.pyc$|\.tmp$|(?:^|/)\.DS_Store$")
+ROOT_PLACEHOLDER = "<ontology-root>"
+
+
+def _export_plan(dest):
+    """[(source path, dest path)] for every exported file or folder, flat or split source."""
+    flat = os.path.normcase(os.path.abspath(ENGINE)) == os.path.normcase(os.path.abspath(ROOT))
+    top = ROOT if flat else os.path.dirname(ENGINE)
+    plan = [(Path(ROOT, r), Path(dest, "knowledge", r)) for r in EXPORT_KNOWLEDGE]
+    plan += [(Path(ENGINE, r), Path(dest, "plugin", r)) for r in EXPORT_ENGINE]
+    plan += [(Path(top, src if flat else os.path.join("docs", name)), Path(dest, "docs", name))
+             for src, name in EXPORT_DOCS]
+    plan += [(Path(top, r), Path(dest, r)) for r in EXPORT_TOP]
+    return plan
+
+
+def _copy_common(dest):
+    n = 0
+    for s, t0 in _export_plan(dest):
+        if not s.exists():
+            continue
+        files = [s] if s.is_file() else sorted(p for p in s.rglob("*") if p.is_file())
+        for f in files:
+            r = f.relative_to(s).as_posix() if f != s else ""
+            if EXPORT_SKIP.search(f.as_posix()):
+                continue
+            t = Path(t0, r) if r else t0
+            t.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, t)                 # bytes as committed (LF), no metadata
+            n += 1
+    return n
+
+
+def _run(args, env_extra=None, cwd=None, stdin=""):
+    """Run the engine as a child process (argument list, no shell) with a throwaway home unless one is given."""
+    env = dict(os.environ)
+    env.update(env_extra or {})
+    p = subprocess.run([sys.executable, "-P"] + [str(a) for a in args], input=stdin, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace", env=env, cwd=cwd)
+    return p.returncode, p.stdout + p.stderr
+
+
+def main_export_common(args):
+    if len(args) != 1:
+        print("usage: onto.py export-common <dest>   (dest must not exist or be empty)")
+        return 2
+    dest = Path(args[0]).resolve()
+    if dest.exists() and any(dest.iterdir()):
+        print(f"refusing: {dest} is not empty (export never overwrites or deletes)")
+        return 2
+    for r in {Path(ROOT).resolve(), Path(ENGINE).resolve()}:
+        if r in (dest, *dest.parents) or (os.path.normcase(str(ENGINE)) != os.path.normcase(str(ROOT))
+                                          and r.parent in (dest, *dest.parents)):
+            print("refusing: dest is inside the repo")
+            return 2
+    dest.mkdir(parents=True, exist_ok=True)
+    n = _copy_common(dest)
+    with tempfile.TemporaryDirectory(prefix="onto-export-home-") as h:
+        rc, out = _run([dest / "plugin" / "scripts" / "onto.py", "index", "--paths"],
+                       {"ONTOLOGY_ROOT": str(dest / "knowledge"), "ONTOLOGY_HOME": h, "ONTOLOGY_NO_LOG": "1",
+                        "ONTOLOGY_NO_PERSONAL": "1"})
+    if rc:
+        print(out)
+        print("export-common: index failed in the export")
+        return 1
+    fwd = str(dest).replace("\\", "/")
+    for rel in ("plugin/CORE.md", "knowledge/INDEX.md", "plugin/skill/ontology/SKILL.md"):
+        p = dest / rel
+        if p.exists():
+            t = p.read_text(encoding="utf-8")
+            p.write_bytes(t.replace(fwd, ROOT_PLACEHOLDER).encode("utf-8"))
+    hits = leak_scan(dest)
+    print(f"export-common: {n} files -> {fwd} (split layout: knowledge/, plugin/, docs/; INDEX/CORE regenerated "
+          f"without the personal layer; repo path shown as {ROOT_PLACEHOLDER}, `onto.py index --paths` in a checkout "
+          f"fills it in)")
+    return _report(hits)
+
+
+def main_leak_scan(args):
+    if len(args) != 1:
+        print("usage: onto.py leak-scan <dir>")
+        return 2
+    return _report(leak_scan(Path(args[0]).resolve()))
+
+
+def _report(hits):
+    for h in hits[:200]:
+        print(h)
+    if hits:
+        print(f"leak scan: FAIL, {len(hits)} hit(s){' (first 200 shown)' if len(hits) > 200 else ''}")
+        return 1
+    print("leak scan: pass (owner names, emails, local paths, session ids, personal ids and text)")
+    return 0
+
+
+# ---------------------------------------------------------------- leak scan
+# Identifiers are derived on the machine that exports (never written into the engine, which is itself exported):
+# host name and its distinctive parts, OS user name, git user.name/email, the origin remote's owner, the repo path,
+# every personal id and personal summary/title, plus personal/leak-terms.txt (one extra term per line).
+GENERIC_HOST_PARTS = {"desktop", "laptop", "notebook", "computer", "local", "home", "work", "win", "windows", "mac",
+                      "macbook", "imac", "mini", "pro", "air", "linux", "ubuntu", "server", "host", "workstation"}
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+_EMAIL_OK = re.compile(r"(?i)^(?:noreply@anthropic\.com|git@github\.com|[\w.+-]+@(?:example|users\.noreply\.github)"
+                       r"\.(?:com|org|net))$")
+_UUID = re.compile(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+_LOCAL_PATH = re.compile(r"(?i)\b[A-Z]:[\\/]+(?:Users|Documents and Settings)[\\/]+[^\\/\s`'\"<>%$]"
+                         r"|(?:^|[\s`'\"(])/(?:mnt/)?[a-z]/(?:Users|Github)\b"
+                         r"|/home/[a-z_][a-z0-9_.-]*/|(?<![\w~])/Users/[A-Za-z][\w.-]*/"
+                         r"|\b[A-Z]:[\\/]+Github\b"
+                         r"|(?<![\w/])[A-Z]:[\\/]+[A-Za-z][\w.-]+[\\/]+[A-Za-z][\w.-]+")   # any 2-level drive path
+
+
+def _git(args):
+    if not shutil.which("git"):
+        return ""
+    try:
+        return subprocess.run(["git", "-C", ROOT] + args, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def leak_patterns():
+    pats = []
+
+    def term(label, t, word=True):
+        t = str(t or "").strip()
+        if len(t) < 3:
+            return
+        rx = re.escape(t)
+        pats.append((label, re.compile(r"(?<![A-Za-z0-9])" + rx + r"(?![A-Za-z0-9])" if word else rx, re.I)))
+
+    h = host()
+    term("host name", h)
+    for part in re.split(r"[-_.]", h):
+        if len(part) >= 4 and part.lower() not in GENERIC_HOST_PARTS:
+            term("host name", part)
+    for v in {os.environ.get("USERNAME"), os.environ.get("USER"), Path.home().name}:
+        if v and v.lower() not in GENERIC_HOST_PARTS | {"root", "runner", "user"}:
+            term("user name", v)
+    term("git user.name", _git(["config", "user.name"]))
+    term("git user.email", _git(["config", "user.email"]), word=False)
+    m = re.search(r"github\.com[:/]+([^/\s]+)/", _git(["remote", "get-url", "origin"]))
+    if m:
+        term("repo owner", m.group(1))
+    for r in {ROOT, ENGINE}:
+        root = str(Path(r).resolve())
+        for form in {root, root.replace("\\", "/"), r.replace("\\", "/")}:
+            term("repo path", form, word=False)
+    extra = Path(PERSONAL, "leak-terms.txt")
+    if extra.exists():
+        for ln in extra.read_text(encoding="utf-8").splitlines():
+            if ln.strip() and not ln.startswith("#"):
+                term("listed term", ln)
+    for p, fm in load_raw_entries():
+        if fm and p.startswith("personal/"):
+            term("personal id", fm.get("id"))
+            for k in ("summary", "title"):
+                if len(str(fm.get(k) or "")) >= 20:
+                    term(f"personal {k}", fm.get(k), word=False)
+    return pats
+
+
+def leak_scan(base, pats=None):
+    """Every text file under base: owner identifiers, emails, local user paths, session ids (UUIDs), personal ids and
+    personal text. Returns 'LEAK <kind>: <path>:<line>: <match>' lines."""
+    pats = leak_patterns() if pats is None else pats
+    hits = []
+    for f in sorted(Path(base).rglob("*")):
+        if not f.is_file() or EXPORT_SKIP.search(f.as_posix()):
+            continue
+        try:
+            text = f.read_bytes().decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        rel = f.relative_to(base).as_posix()
+        for i, line in enumerate(text.splitlines(), 1):
+            found = [(lbl, m.group(0)) for lbl, rx in pats for m in [rx.search(line)] if m]
+            found += [("email", m.group(0)) for m in _EMAIL.finditer(line) if not _EMAIL_OK.match(m.group(0))]
+            found += [("local path", m.group(0).strip()) for m in _LOCAL_PATH.finditer(line)]
+            found += [("session id", m.group(0)) for m in _UUID.finditer(line)]
+            for lbl, s in found:
+                hits.append(f"LEAK {lbl}: {rel}:{i}: {s[:60]}")
+    return hits
+
+
+# ---------------------------------------------------------------- selftest
+def main_selftest(args):
+    """Network-free checks for CI on all three OSes: check, eval gate, the hook round trip in a throwaway home,
+    export-common with its leak scan, the leak scan catching planted leaks, doctor's young-install case."""
+    verbose = "-v" in args
+    launcher = Path(__file__).resolve().parent / "onto.py"         # runpy sets __file__ to this file
+    results = []
+
+    def ok(name, cond, detail=""):
+        results.append((name, bool(cond)))
+        print(f"[{'PASS' if cond else 'FAIL'}] {name}" + (f": {detail}" if detail and (verbose or not cond) else ""))
+
+    with tempfile.TemporaryDirectory(prefix="onto-selftest-") as tmp:
+        tmp = Path(tmp)
+        home = tmp / "home"
+        home.mkdir()
+        env = {"ONTOLOGY_HOME": str(home), "ONTOLOGY_ROOT": ROOT, "ONTOLOGY_NO_LOG": ""}
+        env_nolog = dict(env, ONTOLOGY_NO_LOG="1")
+        logname = f"{host()}.jsonl"                 # the child processes resolve the same host name
+        rc, out = _run([launcher, "check"], env_nolog)
+        ok("check", rc == 0, out[-400:])
+        rc, out = _run([launcher, "eval"], env_nolog)
+        ok("eval gate (main + held-out)", rc == 0, out[-600:])
+
+        # hook round trip: SessionStart logging, prompt hint with the build-request approach line, find self-logging,
+        # PostToolUse touch on an entry read; all under the throwaway home
+        sid = "selftest-0001"
+        rc, out = _run([launcher, "session"], env, stdin=json.dumps({"session_id": sid, "source": "startup",
+                                                                      "cwd": str(tmp)}))
+        ok("hook: session", rc == 0, out)
+        prompt = "three.js 웹게임 만들고 직접 실행해서 화면 확인하면서 고쳐줘"
+        rc, out = _run([launcher, "suggest"], env, stdin=json.dumps({"session_id": sid, "prompt": prompt,
+                                                                      "cwd": str(tmp)}))
+        ok("hook: suggest prints a hint and the approach line", rc == 0 and "ONTOLOGY HINT" in out
+           and "strat-task-start-playbook" in out, out[-500:])
+        rc, out = _run([launcher, "find", "블렌더", "3D", "장면", "blender"], dict(env, CLAUDE_CODE_SESSION_ID=sid))
+        ok("find", rc == 0 and " -> " in out, out[-300:])
+        entry = Path(ROOT, "entries", "strategy", "strat-task-start-playbook.md")
+        rc, out = _run([launcher, "touch"], env, stdin=json.dumps({"session_id": sid, "tool_name": "Read",
+                                                                    "tool_input": {"file_path": str(entry)},
+                                                                    "cwd": str(tmp)}))
+        ok("hook: touch", rc == 0, out)
+        log = home / ".claude" / "ontology-usage" / logname
+        events = []
+        if log.exists():
+            events = [json.loads(x).get("event") for x in log.read_text(encoding="utf-8").splitlines() if x]
+        ok("usage log has session, hint, find, touch", {"session", "hint", "find", "touch"} <= set(events),
+           str(events))
+        ok("telemetry_since written by the first find",
+           (home / ".claude" / "ontology-state" / "telemetry_since").exists())
+        raw = log.read_text(encoding="utf-8") if log.exists() else ""
+        ok("usage log holds no prompt text and no local path", prompt not in raw and str(tmp) not in raw
+           and str(tmp).replace("\\", "/") not in raw)
+
+        # doctor: a young install (1 day, 2 sessions) gets the not-enough-data note, no warning, no fix
+        yh = tmp / "young"
+        (yh / ".claude" / "ontology-usage").mkdir(parents=True)
+        now = int(time.time())
+        recs = [{"ts": now - 3600 * k, "sid": f"s{k}", "event": "session", "cwd": "other"} for k in (1, 2)]
+        (yh / ".claude" / "ontology-usage" / logname).write_text(
+            "".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
+        rc, out = _run([launcher, "doctor"], dict(env_nolog, ONTOLOGY_HOME=str(yh)))
+        young = [ln for ln in out.splitlines() if "세션" in ln and ("부족" in ln or "조회" in ln)]
+        ok("doctor: young install -> [참고] not enough data", rc == 0 and any(
+            ln.startswith("[참고] 아직 데이터가 부족합니다") for ln in young)
+           and not any(ln.startswith("[주의]") and "조회" in ln for ln in out.splitlines()), "\n".join(young))
+        # ... and an old log from before self-logging began does not count against the window
+        oh = tmp / "older"
+        (oh / ".claude" / "ontology-state").mkdir(parents=True)
+        (oh / ".claude" / "ontology-usage").mkdir(parents=True)
+        (oh / ".claude" / "ontology-state" / "telemetry_since").write_text(f"{now - 3600}\n", encoding="utf-8")
+        recs = [{"ts": now - 86400 * k, "sid": f"o{k}", "event": "session", "cwd": "other"} for k in range(2, 12)]
+        (oh / ".claude" / "ontology-usage" / logname).write_text(
+            "".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
+        rc, out = _run([launcher, "doctor"], dict(env_nolog, ONTOLOGY_HOME=str(oh)))
+        ok("doctor: sessions before telemetry_since are not counted", "아직 데이터가 부족합니다 (0일, 세션 0개)" in out,
+           "\n".join(ln for ln in out.splitlines() if "세션" in ln))
+
+        # export-common: copies the common layer, regenerates INDEX/CORE without personal data, leak scan passes
+        dest = tmp / "export"
+        rc, out = _run([launcher, "export-common", dest], env_nolog)
+        ok("export-common + leak scan", rc == 0 and "leak scan: pass" in out, out[-800:])
+        ok("export has no personal layer", not any(dest.rglob("personal")) and dest.joinpath(
+            "knowledge", "INDEX.md").exists() and "rule-" not in dest.joinpath("plugin", "CORE.md").read_text(
+            encoding="utf-8") if dest.exists() else False)
+        if dest.exists():
+            env_exp = dict(env_nolog, ONTOLOGY_ROOT=str(dest / "knowledge"), ONTOLOGY_NO_PERSONAL="1")
+            rc, out = _run([dest / "plugin" / "scripts" / "onto.py", "check"], env_exp)
+            ok("export: check passes on its own", rc == 0, out[-400:])
+            before = dest.joinpath("knowledge", "INDEX.md").read_bytes()
+            rc, out = _run([dest / "plugin" / "scripts" / "onto.py", "index"], env_exp)
+            ok("export: plain index leaves INDEX.md unchanged", rc == 0 and dest.joinpath(
+                "knowledge", "INDEX.md").read_bytes() == before, out[-300:])
+        # the scan must catch planted leaks
+        planted = tmp / "planted"
+        planted.mkdir()
+        at, sep, users = "@", "-", "Users"                     # built at run time so this file passes its own scan
+        (planted / "a.md").write_text(f"mail someone{at}corp-mail.io\nsession " + sep.join(
+            ("123e4567", "e89b", "12d3", "a456", "426614174000")) + f"\npath C:/{users}/someone/x and /{'home'}/someone/x\n",
+            encoding="utf-8")
+        hits = leak_scan(planted, [])
+        ok("leak scan catches email, session id, local paths", {h.split(":")[0] for h in hits} >=
+           {"LEAK email", "LEAK session id", "LEAK local path"} and len(hits) >= 4, "\n".join(hits))
+    failed = [n for n, c in results if not c]
+    print(f"selftest: {len(results) - len(failed)}/{len(results)} passed" + (f"; failed: {', '.join(failed)}"
+                                                                              if failed else ""))
+    return 1 if failed else 0

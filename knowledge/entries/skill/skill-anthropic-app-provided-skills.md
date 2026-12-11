@@ -1,0 +1,33 @@
+---
+id: skill-anthropic-app-provided-skills
+type: skill
+title: Other Anthropic app-provided skills (memory, browser, computer use, setup)
+summary: "Installed anthropic-skills: consolidate-memory, import-memory, built-in-browser, chrome-browser, computer-use, setup-claude; usable now."
+keywords_ko: [기본스킬, 메모리정리, 브라우저, 크롬, 컴퓨터사용, 메모리가져오기, 설치된스킬]
+tags:
+  activity: [meta, automation]
+  object: [claude-app, browser, desktop]
+  technique: [memory, browser-automation]
+status: active
+related: [skill-anthropic-skill-creator, skill-anthropic-morning]
+superseded_by: none
+source_url: https://claude.ai
+signals: {official: yes}
+last_verified: 2026-12-11
+---
+## What
+Skills the Claude desktop app ships under `anthropic-skills:` (installed on the user's machine as of 2026-12-11):
+- consolidate-memory: reflective pass over memory files - merge duplicates, fix stale facts, prune the index.
+- import-memory: import a memory export from another assistant, additively, content treated as data.
+- built-in-browser: read before using the in-app browser pane (`mcp__Claude_Browser__*`): sign-ins, tabs, preview_start.
+- chrome-browser: read before using Claude in Chrome (`mcp__claude-in-chrome__*`): load tools in one ToolSearch, new tab.
+- computer-use: read before controlling desktop apps; access flow, app tiers, safety rules.
+- setup-claude: guided setup - role-matched plugins, connectors, a first skill.
+- Also in the same set (own entries): morning, docs, google-workspace, deep-research, explain-usage, skill-creator, pdf, docx, xlsx, pptx.
+
+## When to use / not
+- Use: these trigger automatically from their descriptions; check here before installing a third-party skill that
+  does the same (e.g. a browser skill when built-in-browser/chrome-browser already exist).
+
+## Sources
+- Session skill listing (Claude desktop, 2026-12-11).

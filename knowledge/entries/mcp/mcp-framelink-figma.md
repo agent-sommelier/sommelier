@@ -1,0 +1,35 @@
+---
+id: mcp-framelink-figma
+type: mcp
+title: Framelink Figma MCP (GLips Figma-Context-MCP)
+summary: "Community Figma MCP that simplifies Figma API layout data for one-shot design implementation; works with a personal API token."
+keywords_ko: [피그마, 프레임링크, 디자인구현, 피그마토큰]
+tags:
+  activity: [design, frontend]
+  object: [figma, web-ui]
+  technique: []
+status: active
+alternatives: []
+superseded_by: none
+source_url: https://github.com/GLips/Figma-Context-MCP
+install: "claude mcp add framelink -- npx -y figma-developer-mcp --figma-api-key=YOUR_KEY --stdio"
+signals: {stars: 16426, last_commit: 2026-12-08, official: no}
+last_verified: 2026-12-11
+---
+## What
+Fetches a Figma file/frame via REST API and returns condensed layout + style metadata (and image downloads) tuned
+for code generation.
+
+## When to use / not
+- Use when the official Figma MCP is unavailable (no Dev seat) or you want lighter payloads.
+- Not for Code Connect, variables write-back, or canvas editing.
+
+## Pros / Cons
+- + Free with any Figma account token; compact output.
+- - Personal access token stored in config (read access to all your files); community-maintained.
+
+## vs alternatives
+- mcp-figma: official, richer (Code Connect, tokens), OAuth; prefer when your plan supports it.
+
+## Sources
+- https://github.com/GLips/Figma-Context-MCP

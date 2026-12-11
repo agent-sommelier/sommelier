@@ -1,0 +1,94 @@
+# Tag registry. Three open facets. One tag per line: `  tag: {aliases: [..], ko: [..]}`
+# aliases = English synonyms; ko = Korean search words. Both are expanded into INDEX.md so Grep hits them.
+# Add tags freely when nothing fits; keep names kebab-case, singular.
+activity:
+  planning: {aliases: [product, prd, spec, roadmap, ideation, brainstorm], ko: [기획, 아이디어, 요구사항, 로드맵, 브레인스토밍]}
+  design: {aliases: [ui, ux, visual, mockup, prototype], ko: [디자인, 시안, 목업, 프로토타입]}
+  architecture: {aliases: [system-design, adr, structure], ko: [설계, 아키텍처, 구조]}
+  coding: {aliases: [development, implementation, programming, refactor], ko: [개발, 코딩, 구현, 리팩터링, 리팩토링]}
+  frontend: {aliases: [web, react, css, landing-page], ko: [프론트엔드, 웹, 랜딩페이지]}
+  backend: {aliases: [rest-api, server], ko: [백엔드, 서버]}
+  testing: {aliases: [qa, tdd, e2e, unit-test], ko: [테스트, 품질]}
+  code-review: {aliases: [review, audit, pr-review], ko: [코드리뷰, 리뷰, 검토]}
+  debugging: {aliases: [bugfix, troubleshooting], ko: [디버깅, 버그, 오류, 에러, 장애]}
+  research: {aliases: [investigation, survey, web-research, deep-research], ko: [조사, 리서치, 연구]}
+  writing: {aliases: [docs, documentation, copywriting, content], ko: [글쓰기, 문서, 작성, 카피, 블로그, 자기소개서, 자소서, 초안]}
+  video-parsing: {aliases: [transcript, video-analysis, subtitles], ko: [영상, 영상파싱, 자막, 스크립트]}
+  sns-management: {aliases: [sns, marketing, posting, growth], ko: [SNS, 소셜미디어, 마케팅, 계정관리]}
+  data-analysis: {aliases: [analytics, visualization, chart, dashboard], ko: [데이터분석, 분석, 시각화, 차트]}
+  automation: {aliases: [workflow, pipeline, recurring], ko: [자동화, 반복작업, 파이프라인]}
+  ai-engineering: {aliases: [llm, prompt-engineering, evals, ai-app], ko: [AI, 에이전트, LLM, 인공지능, 챗봇]}
+  devops: {aliases: [deploy, ci, cd, infra], ko: [배포, 인프라, CI]}
+  security: {aliases: [secure, vulnerability, secrets], ko: [보안, 취약점]}
+  presentation: {aliases: [deck, presentation-deck], ko: [발표, 슬라이드, 프레젠테이션, 피피티, 피티, 덱]}
+  document-processing: {aliases: [office-files, office], ko: [문서처리, 오피스]}
+  game-dev: {aliases: [game, gamedev], ko: [게임, 게임개발]}
+  creative-coding: {aliases: [generative-art, simulation, creative], ko: [크리에이티브코딩, 생성예술, 시뮬레이션]}
+  meta: {aliases: [claude-code-usage, productivity, efficiency, workflow-optimization], ko: [활용법, 생산성, 효율], expand: no}
+  migration: {aliases: [code-migration, porting, framework-upgrade], ko: [마이그레이션, 코드이전, 버전업그레이드]}
+  video-production: {aliases: [video-editing, video-generation, motion-graphics], ko: [영상제작, 영상편집, 모션그래픽]}
+  translation: {aliases: [localization, l10n, i18n, translate], ko: [번역, 현지화, 로컬라이제이션, 다국어]}
+  communication: {aliases: [email, inbox, meeting, meeting-notes, briefing], ko: [메일, 이메일, 회의, 회의록, 일정, 브리핑, 받은편지함]}
+object:
+  youtube: {aliases: [video], ko: [유튜브]}
+  instagram: {aliases: [ig, reels], ko: [인스타, 인스타그램, 릴스]}
+  figma: {aliases: [], ko: [피그마]}
+  web-ui: {aliases: [website, webpage, component], ko: [웹사이트, 웹페이지, 컴포넌트]}
+  github: {aliases: [git, pull-request, pr, repo], ko: [깃허브, 깃, 저장소]}
+  browser: {aliases: [chrome, web-automation], ko: [브라우저, 크롬]}
+  pdf: {aliases: [pdf-file], ko: [피디에프]}
+  spreadsheet: {aliases: [excel, xlsx, csv, google-sheets], ko: [엑셀, 스프레드시트]}
+  codebase: {aliases: [repository, monorepo, project], ko: [코드베이스]}
+  claude-code: {aliases: [claude-cli], ko: [클로드코드, 클로드], expand: no}
+  claude-app: {aliases: [claude-ai, claude-desktop, cowork, desktop-app], ko: [클로드앱, 코워크, 클로드데스크톱, 데스크톱앱]}
+  knowledge-base: {aliases: [wiki, knowledge-graph, notes, ontology-design], ko: [지식베이스, 위키, 지식관리, 온톨로지]}
+  claude-api: {aliases: [anthropic-api, api, agent-sdk], ko: [클로드API]}
+  mobile-app: {aliases: [ios, android], ko: [모바일, 앱]}
+  database: {aliases: [sql, postgres, mysql, duckdb], ko: [데이터베이스, DB, SQL]}
+  web-data: {aliases: [scraping, crawling, web-search], ko: [웹수집, 크롤링, 스크래핑, 웹검색, 긁어오기, 수집]}
+  library-docs: {aliases: [api-docs, documentation-lookup], ko: [공식문서, 라이브러리문서]}
+  notion: {aliases: [notion-page], ko: [노션]}
+  slack: {aliases: [slack-message], ko: [슬랙]}
+  audio: {aliases: [speech, podcast, stt, sfx, tts, voiceover, text-to-speech], ko: [음성, 오디오, 음성인식, 사운드, 효과음, 음성합성, 나레이션, 더빙]}
+  music: {aliases: [soundtrack, bgm, song, songwriting], ko: [음악, 배경음악, 작곡, 노래]}
+  desktop: {aliases: [windows, native-app], ko: [데스크톱, 윈도우]}
+  usage-cost: {aliases: [tokens, cost, quota, statusline], ko: [사용량, 비용, 토큰]}
+  obsidian: {aliases: [vault, pkm, second-brain], ko: [옵시디언, 세컨드브레인]}
+  diagram: {aliases: [excalidraw, mermaid, flowchart], ko: [다이어그램, 도식, 순서도]}
+  korean: {aliases: [korea, hangul, korean-services], ko: [한국, 한국어, 국내서비스]}
+  docx: {aliases: [word], ko: [워드, 워드문서]}
+  slides: {aliases: [pptx, powerpoint], ko: [PPT, 파워포인트]}
+  social-media: {aliases: [twitter, tiktok, linkedin, threads, reddit], ko: [트위터, 틱톡, 링크드인, 스레드, 레딧]}
+  huggingface: {aliases: [transformers], ko: [허깅페이스]}
+  3d: {aliases: [blender, threejs, three-js, webgl, 3d-model, rendering], ko: [3D, 블렌더, 쓰리제이에스, 렌더링, 3D모델링]}
+  image: {aliases: [logo, sprite, icon, favicon, raster, pixel-art, thumbnail, poster, card-news], ko: [이미지, 로고, 아이콘, 스프라이트, 픽셀아트, 파비콘, 썸네일, 포스터, 카드뉴스]}
+  game-engine: {aliases: [godot, unity, unreal], ko: [게임엔진, 고도, 유니티, 언리얼]}
+  google-workspace: {aliases: [gmail, google-drive, google-docs, google-calendar, gsuite], ko: [구글, 구글워크스페이스, 지메일, 구글드라이브, 구글문서, 구글캘린더]}
+technique:
+  skill: {aliases: [skills, skill-md], ko: [스킬]}
+  plugin: {aliases: [plugins, marketplace], ko: [플러그인]}
+  mcp: {aliases: [connector, mcp-server], ko: [MCP, 커넥터]}
+  subagent: {aliases: [agents, delegation, parallel-agents, multi-agent], ko: [서브에이전트, 병렬, 멀티에이전트]}
+  hooks: {aliases: [hook, sessionstart, pretooluse], ko: [훅]}
+  memory: {aliases: [claude-md, context-file, rules], ko: [메모리, 지침]}
+  context-management: {aliases: [compaction, token-saving, progressive-disclosure], ko: [컨텍스트, 토큰절약]}
+  prompting: {aliases: [prompt, instructions], ko: [프롬프트, 지시문]}
+  planning-mode: {aliases: [plan-mode, think-first, spec-driven], ko: [계획모드, 플랜]}
+  scheduling: {aliases: [scheduled-task, cron, routine, loop], ko: [예약작업, 스케줄, 매주, 매일, 정기, 주기적, 자동실행]}
+  worktree: {aliases: [git-worktree, isolation, parallel-sessions], ko: [워크트리]}
+  headless: {aliases: [claude-p, sdk, ci-mode, non-interactive], ko: [헤드리스]}
+  verification: {aliases: [self-check, tests-first, screenshot-check], ko: [자체검증, 검증]}
+  model-selection: {aliases: [model, opus, sonnet, haiku, fable], ko: [모델선택, 모델]}
+  browser-automation: {aliases: [computer-use, playwright], ko: [브라우저자동화]}
+  retrieval: {aliases: [search, grep, rag, embeddings, bm25, indexing], ko: [검색, 인덱스, 임베딩]}
+  tagging: {aliases: [taxonomy, folksonomy, controlled-vocabulary, synonyms], ko: [태그, 분류체계, 동의어]}
+  permissions: {aliases: [permission-mode, auto-mode, allowlist, sandbox], ko: [권한, 권한모드, 샌드박스]}
+  cli: {aliases: [command-line, cli-tool], ko: [명령줄]}
+  cloud-session: {aliases: [teleport, remote-control, background-session, claude-ai-code], ko: [클라우드세션, 텔레포트, 원격제어]}
+  effort: {aliases: [ultrathink, reasoning-effort, effort-level, xhigh, ultracode], ko: [추론강도, 생각깊이, 노력수준]}
+  artifact: {aliases: [artifacts, share-page], ko: [아티팩트, 공유페이지]}
+  prompt-caching: {aliases: [prompt-cache, cache, cache-hit, cache-ttl], ko: [캐시, 프롬프트캐시, 캐시적중, 캐시만료]}
+  static-analysis: {aliases: [lint, linter, ast, ast-grep, codemod], ko: [정적분석, 린트, 린터, 구조검색]}
+  release-tracking: {aliases: [changelog, release-notes, deprecations], ko: [변경로그, 릴리즈노트]}
+  human-gate: {aliases: [irreversible, approval-gate, risk-gate], ko: [결제, 비밀번호, 로그인, 송금, 전송, 사람승인]}
+  settings: {aliases: [config, configuration, settings-json, setup-advisor], ko: [설정, 환경설정, 설정변경, 설정추천]}

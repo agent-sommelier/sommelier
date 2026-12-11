@@ -1,0 +1,38 @@
+---
+id: skill-superpowers-tdd
+type: skill
+title: test-driven-development (obra/superpowers)
+summary: "Strict RED-GREEN-REFACTOR enforcement: auto-triggers before implementation code and forbids writing code before a failing test."
+keywords_ko: [TDD, 테스트주도개발, 테스트, 레드그린리팩터]
+tags:
+  activity: [coding, testing]
+  object: [codebase]
+  technique: [verification]
+status: active
+alternatives: [skill-testmu-agent-skills]
+implements: [strat-tdd-failing-tests-first]
+part_of: plugin-superpowers
+superseded_by: none
+source_url: https://github.com/obra/superpowers/tree/main/skills/test-driven-development
+install: "/plugin install superpowers@claude-plugins-official"
+signals: {stars: 335899, last_commit: 2026-12-10, official: no}
+last_verified: 2026-12-11
+---
+## What
+"Use when implementing any feature or bugfix, before writing implementation code". Watch the test fail,
+write minimal code, refactor; includes testing anti-patterns reference.
+
+## When to use / not
+- Use: you want TDD to be non-negotiable across the session.
+- Not: exploratory spikes, UI tweaks where tests add little.
+
+## vs alternatives
+- plugin-superpowers: the bundle this skill ships in (15 skills as of 2026-12, auto-triggered).
+- skill-pocock-tdd: user-invoked `/tdd`, emphasises good vs bad tests and integration tests; prefer for opt-in TDD.
+- skill-addyosmani-agent-skills (test-driven-development): similar guidance inside a broader SDLC set.
+
+## Notes
+Superpowers (336k stars) is the most-starred skills framework; ships as one plugin, auto-triggers aggressively.
+
+## Sources
+- https://github.com/obra/superpowers

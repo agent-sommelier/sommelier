@@ -1,0 +1,36 @@
+---
+id: skill-superpowers-writing-skills
+type: skill
+title: writing-skills (obra/superpowers)
+summary: "Superpowers meta-skill that writes new skills test-first: baseline failure with a subagent, write skill, re-test, close loopholes."
+keywords_ko: [스킬만들기, 스킬작성, 슈퍼파워]
+tags:
+  activity: [meta]
+  object: [claude-code]
+  technique: [subagent, verification, skill]
+status: active
+alternatives: []
+part_of: plugin-superpowers
+superseded_by: none
+source_url: https://github.com/obra/superpowers/tree/main/skills/writing-skills
+install: "/plugin install superpowers@claude-plugins-official"
+signals: {stars: 335899, last_commit: 2026-12-10, official: no}
+last_verified: 2026-12-11
+---
+## What
+Applies TDD to process documentation: run a pressure scenario without the skill, watch the agent rationalize,
+write the skill to block those rationalizations, re-run until compliant.
+
+## When to use / not
+- Use: discipline-enforcing skills (rules agents tend to skip).
+- Not: reference/knowledge skills, where skill-creator's eval harness fits better.
+
+## vs alternatives
+- skill-anthropic-skill-creator: official, quantitative evals and description tuning; prefer as default.
+- skill-harness: generates teams of agents plus skills; prefer for larger domain setups.
+
+## Notes
+Ships only as part of the Superpowers plugin (15 skills as of 2026-12 auto-trigger together; adds context each session).
+
+## Sources
+- https://github.com/obra/superpowers
