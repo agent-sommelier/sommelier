@@ -2,5 +2,5 @@
 #   ed25519 <64 hex> <comment>
 # The client refuses any LATEST that no key here signed. Generate a key with
 #   python plugin/scripts/sommelier.py release-keygen <file outside the repo>
-# and add the printed line here (docs/MAINTENANCE.md, "Release signing"). No key is pinned yet: the repository
-# and its first release are not published, so every update is refused until the maintainer adds one.
+# and add the printed line here (docs/MAINTENANCE.md, "Release signing").
+ed25519 93645524b02c7e23777aa6c6744259f1d19a859f5b69b6a854e5a853c9c9fc90 release key 2026-12-11
