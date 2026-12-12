@@ -4256,7 +4256,22 @@ def run(argv):
         sys.stdout.reconfigure(encoding="utf-8")
     if hasattr(sys.stdin, "reconfigure"):
         sys.stdin.reconfigure(encoding="utf-8")
-    return main(argv)
+    try:
+        rc = main(argv)
+        sys.stdout.flush()
+        return rc
+    except OSError:
+        # the reader of our output went away (`check | head`; POSIX: BrokenPipeError, Windows: EINVAL): end quietly, but
+        # never with 0, so that a cut-off check is not taken for a passed one
+        try:
+            os.write(sys.stdout.fileno(), b"\n")             # past Python's buffers: does the reader still exist?
+        except (OSError, ValueError):
+            try:
+                os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+            except (OSError, ValueError):
+                pass
+            return 1
+        raise
 
 
 if __name__ == "__main__":

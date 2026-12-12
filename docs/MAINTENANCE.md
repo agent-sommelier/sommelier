@@ -196,6 +196,9 @@ For open lines in `knowledge/research/video-queue.md` (up to 5 per sitting): rea
 - `knowledge/LATEST` is committed by the workflow with the job token pushed explicitly (the checkout keeps no
   credentials). A ruleset that blocks direct pushes to main needs `github-actions` as a bypass actor for this one
   file, or commit LATEST by hand after option (a).
+- A plugin change can make clients refuse the knowledge that is already published (0.7.0 did), and then a new install has
+  no knowledge at all. `tests/published_release_test.py` (CI job `published-release`) installs the checkout's plugin
+  against the real release; when it fails, release the knowledge of main right after the plugin change is merged.
 
 ## Appendix: routine prompt (mirror)
 The cloud scheduled task (model Opus; tools WebSearch/WebFetch; Saturday 07:00 KST; this repository) must contain exactly

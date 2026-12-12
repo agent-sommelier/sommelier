@@ -181,6 +181,18 @@ def option(name):
     return "" if v.startswith("${") else v
 
 
+def python_setting(a):
+    """The python the hooks use: --python, else the plugin option. A command Claude runs in its shell does not get
+    CLAUDE_PLUGIN_OPTION_* (only hooks do), so the value saved in the user's own settings file counts too."""
+    v = a.get("--python") or option("python")
+    if not v:
+        conf = _read_json(user_settings_path(), {}).get("pluginConfigs")
+        conf = conf.get(PLUGIN_ID) if isinstance(conf, dict) else None
+        opts = conf.get("options") if isinstance(conf, dict) else None
+        v = opts.get("python") if isinstance(opts, dict) else ""
+    return v.strip() if isinstance(v, str) else ""
+
+
 def default_root():
     """Per-OS default for the personal root: ~/sommelier on Windows and macOS (a visible folder the user can open and
     back up), $XDG_DATA_HOME/sommelier (default ~/.local/share/sommelier) on Linux."""
@@ -996,12 +1008,23 @@ def swap_in(P):
         raise
 
 
+def check_failure(out):
+    """What a failed `check` objected to, in one line: the number of problems and the first one. (Its last line is only
+    the non-blocking warnings; reporting that hid the cause.)"""
+    lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    bad = [ln[len("PROBLEM "):] for ln in lines if ln.startswith("PROBLEM ")]
+    if bad:
+        return f"check: {len(bad)} problem(s), first: {_ascii(bad[0], 160)}"
+    rest = [ln for ln in lines if not ln.startswith(("warnings (", "WARN "))]
+    return "check: " + _ascii((rest or ["failed"])[-1], 160)
+
+
 def gate(P):
     """check on the new release + personal layer; eval relative to the current release: a release the user's
     personal layer passes now but fails afterwards is held. Returns (ok, reason, eval note)."""
     rc, out = run_child(P, ["check"], common=P.new)
     if rc:
-        return False, "check: " + (out.strip().splitlines() or ["failed"])[-1][:160], ""
+        return False, check_failure(out), ""
     cur = os.path.isdir(os.path.join(P.common, "entries"))
     for f in ("needs.yaml", "evals/needs.txt", "evals/heldout-needs.txt") if cur else ():
         if os.path.isfile(os.path.join(P.common, f)) and not os.path.isfile(os.path.join(P.new, f)):
@@ -1405,7 +1428,7 @@ def prereqs(P, a, show=True):
     v = sys.version_info
     rows.append((v[:2] >= MIN_PY, True, f"Python {v[0]}.{v[1]}.{v[2]} ({fwd(sys.executable)})"
                  + ("" if v[:2] >= MIN_PY else f": {MIN_PY[0]}.{MIN_PY[1]} or newer needed")))
-    opt = a.get("--python") or option("python")
+    opt = python_setting(a)
     if opt and not opt.startswith("${"):
         pr = probe_python(opt)
         rows.append((pr["ok"], True, f"plugin option python = {opt}: " + (f"OK (Python {pr.get('version')})" if pr["ok"]
@@ -1551,7 +1574,7 @@ def cmd_setup(P, args):
             return 1
     print("Next: the diagnosis (doctor), then the 5 onboarding questions.")
     nxt = []
-    change, val, why = python_plan(a.get("--python") or option("python"))
+    change, val, why = python_plan(python_setting(a))
     if change:
         nxt.append(f"save the python value {val} ({why})")
     if P.root != default_root() and option("root") != P.root:
@@ -1674,7 +1697,7 @@ def cmd_doctor(P, args):
     v = sys.version_info
     say(ok if v[:2] >= MIN_PY else warn, f"Python {v[0]}.{v[1]}.{v[2]} ({fwd(sys.executable)})",
         None if v[:2] >= MIN_PY else "install Python 3.9 or newer: https://www.python.org/downloads/")
-    opt = a.get("--python") or option("python")
+    opt = python_setting(a)
     if opt and not opt.startswith("${"):
         pr = probe_python(opt)
         change, val, why = python_plan(opt)
@@ -1881,6 +1904,32 @@ PASS_THROUGH = {"find", "needs", "gap", "learn", "research", "used", "share", "n
 
 
 def main(argv):
+    """The command line; output into a closed pipe (`... | head`) ends quietly (same rule as onto.py)."""
+    try:
+        rc = _main(argv)
+        sys.stdout.flush()
+        return rc
+    except OSError:
+        if not stdout_closed():
+            raise
+        return 1
+
+
+def stdout_closed():
+    """True when the reader of our output has gone (POSIX: EPIPE, Windows: EINVAL), found by writing one newline past
+    Python's buffers. Points stdout at the null device then, so the interpreter's own flush at exit does not fail."""
+    try:
+        os.write(sys.stdout.fileno(), b"\n")
+        return False
+    except (OSError, ValueError):
+        try:
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        except (OSError, ValueError):
+            pass
+        return True
+
+
+def _main(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")

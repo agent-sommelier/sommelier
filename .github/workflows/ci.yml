@@ -131,6 +131,24 @@ jobs:
       - name: intake selftest (notes, sources, repositories; no network)
         run: python3 -I .github/scripts/intake.py selftest
 
+  published-release:
+    # A brand-new install of this plugin against the knowledge release users really download (network). The other jobs
+    # use the checkout's own knowledge/ and cannot see a plugin that refuses the published release. Red here = start the
+    # release workflow (docs/MAINTENANCE.md, "Release signing"); it does not depend on this job.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: a new install accepts the published knowledge
+        run: python3 -I tests/published_release_test.py
+
   plugin-sim-claude:
     # The same simulation with the real Claude Code CLI (round 6, C1): the README install line WITHOUT --config (asserts
     # that python is reported as required and that the hooks then fail open, never exit 2), the install with

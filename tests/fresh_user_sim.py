@@ -488,6 +488,31 @@ def main():
           and sum("curl" in ln for ln in lines) <= 1, notice)
     cfg["update_source"] = rel2
     json.dump(cfg, open(cfg_p, "w", encoding="utf-8"))
+    # a release `check` objects to: held, and the message names the problem itself, not the warnings line
+    import gzip
+    badrel = os.path.join(tmp, "bad-release.tar.gz")
+    with tarfile.open(os.path.join(rel1, "knowledge.tar.gz"), "r:gz") as ti, open(badrel, "wb") as fh, \
+            gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as gz, tarfile.open(fileobj=gz, mode="w") as to:
+        broken = ""
+        for m in ti.getmembers():
+            data = ti.extractfile(m).read()
+            if not broken and "/entries/" in m.name and m.name.endswith(".md"):
+                broken, data = os.path.basename(m.name), re.sub(rb"(?m)^status:.*$", b"status: nonsense", data)
+                m.size = len(data)
+            to.addfile(m, io.BytesIO(data))
+    rc, out = som("update", "--tarball", badrel, "--sha256", h(badrel), "--tag", "k-2026-W52")
+    show("update with a release that fails check", out)
+    check("a refused release names the real problem", rc == 1 and "problem(s), first:" in out and broken in out
+          and "non-blocking" not in out, out)
+    # output into a pipe nobody reads any more (`... | head`): no traceback, and not exit 0
+    for script in ("sommelier.py", "onto.py"):
+        p = subprocess.Popen([py, "-I", os.path.join(plugin_root, "scripts", script)]
+                             + (["--root", root] if script == "sommelier.py" else []) + ["needs"],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=tmp,
+                             env=dict(env, ONTOLOGY_ROOT=os.path.join(root, "common"), ONTOLOGY_NO_LOG="1"))
+        p.stdout.close()
+        err = p.stderr.read().decode("utf-8", "replace")
+        check(f"{script}: a closed output pipe ends quietly, not as a success", p.wait() != 0 and "Error" not in err, err)
     bad = os.path.join(tmp, "corrupt.tar.gz")
     with open(bad, "wb") as fh:
         fh.write(open(os.path.join(rel1, "knowledge.tar.gz"), "rb").read())
