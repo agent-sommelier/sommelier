@@ -25,7 +25,7 @@ offers to save its absolute path (step 4). None works: stop and give the user th
 - Linux: the distribution's `python3` package (e.g. `sudo apt install python3`).
 
 ## 1. Setup ("set up sommelier", "install the ontology", `/sommelier:setup`)
-One look, one form, one run: the user answers three or four easy questions and is done.
+One look, one question, one run. Recommended settings need a single answer; custom settings ask about every option.
 1. Look: `$P $R setup --dry-run --python "${user_config.python}"` (changes nothing). `[BLOCKED]` lines block: explain each
    in plain words and stop until fixed. `Stopped: …` = the folder is not usable: offer another one. Note the folder and
    whether "Plugin settings needed" appears.
@@ -38,36 +38,52 @@ One look, one form, one run: the user answers three or four easy questions and i
    researched again, which saves tokens (about 10,000 to 30,000 each time). It is posted as a GitHub issue, publicly, under
    your GitHub name. The post never contains what you asked me, your files or other personal details. You can turn it off at
    any time, and you get the shared knowledge either way." (It uses the `gh` tool if the user has it and is signed in; without it nothing is posted.)
-3. One form (AskUserQuestion with these four, else a numbered list), the recommended answer first and marked so. No jargon:
-   1. "Set it up like this?" Yes (recommended) · Another folder · Not now
-   2. "Which language should I answer you in?" <the language they write in> (recommended) · English · others. Say
-      underneath: I think and work in English, which is cheaper, and report to you in this language.
-   3. "When I find a fitting tool:" Ask me each time (recommended) · Pick for me (installs and settings are asked anyway)
-   4. "Share what worked with everyone?" Yes (recommended) · No
-   "Another folder": ask for the path if they gave none, look again (1) with it as `$R`, say which folder it is now, and go on
-   with 4 without asking again: naming a usable folder is the yes. The other answers stay. "Not now": change nothing, say
-   how to come back (`/sommelier:setup`).
-4. On yes, in one call: `$P $R setup --python "${user_config.python}" && $P $R onboard --language <code> --choice ask|auto
-   --share on|off && $P $R doctor` (pass the python option as substituted; empty is fine). Relay only `[WARN]` lines that
-   need the user. `--language` also saves the answer-language rule, unless the user has one.
+3. One question (AskUserQuestion, else a numbered list): "How should I set it up?"
+   - "Recommended for most people": "I do as much as possible by myself: pick fitting tools, look up what I do not know yet, and
+     choose the model and effort that fit the work. Installs, settings changes and deletions are still asked."
+   - "Custom, for advanced users": "You decide every option (9 short questions)."
+   - "Not now": change nothing, say how to come back (`/sommelier:setup`).
+   They said already which one they want ("decide everything myself"): skip this question and go on with it.
+   Before the form, say in one line each what "recommended" includes: answers in <the language they write in>; the folder from
+   step 2; worked notes shared as described (the first one is shown before it is posted); research of an unknown topic costs about
+   1-2% of a Pro plan's 5-hour limit each time; switching model and effort works in the desktop app, which may ask for each
+   change, elsewhere I only suggest it.
+4. Recommended, in one call: `$P $R setup --python "${user_config.python}" && $P $R onboard --language <code> --preset recommended
+   && $P $R doctor` (pass the python option as substituted; empty is fine). Ask nothing more.
+   Custom: three forms, then the same call with the answers instead of the preset. The first answer is the suggestion, marked so:
+   | Form | Question | Answers | Option |
+   |---|---|---|---|
+   | 1 | Where should your personal folder be? | <folder of step 2> · another folder | `--root` |
+   | 1 | Which language should I answer you in? (I think and work in English, which is cheaper) | <theirs> · English · others | `--language <code>` |
+   | 1 | When I find a fitting tool | pick for me · ask me each time | `--choice auto\|ask` |
+   | 1 | When nothing is known about a task yet | research it at once (about 1-2% of a Pro 5-hour limit) · answer first, then offer it | `--research auto\|ask` |
+   | 2 | When another model or effort fits better | change it by yourself (desktop app; may ask each time) · suggest it · say nothing | `--advice auto\|on\|off` |
+   | 2 | Share what worked with everyone? | yes · no | `--share on\|off` |
+   | 2 | Short hints under my prompts when something fits? | yes · no | `--hints on\|off` |
+   | 2 | Check the knowledge before an install? | yes · no | `--install-reminder on\|off` |
+   | 3 | Keep a private GitHub backup of your personal folder? | no · yes | asked here, done after the setup (§6) |
+   Ask all three forms before the call and pass every answer. "Another folder": ask for the path if they gave none, look again (1) with it as `$R` and say which folder it
+   is now; naming a usable folder is the yes. Relay only `[WARN]` lines that need the user. `--language` also saves the
+   answer-language rule, unless the user has one.
 5. Only if setup printed "Plugin settings needed" (python unset, broken, or a bare name on macOS; or another folder):
    show the values and on yes run `$P configure --python "<value>" --root "<folder>"` (it calls `claude plugin configure`; no
    claude command, e.g. the desktop app → tell the user: /plugin → sommelier → Configure, and the exact value to type).
    Then: "Restart Claude Code for this to take effect." Otherwise no configure, no restart.
-6. Close with three short lines and one example each: describe a new task and I find and compare what fits ("build me a
+6. Close with these short lines and one example each: describe a new task and I find and compare what fits ("build me a
    landing page") · what you pick is remembered, "from now on, always …" becomes a rule after your yes · "change my
    sommelier settings" shows and changes everything.
+   Then: "Open a new session to start: the guide and automatic switching load when a session begins."
 
 ### Settings ("change my sommelier settings")
-Not asked at setup, because the default suits most people; name them only here. Show the current ones (`$P $R paths`,
+Show the current ones (missing in the files = ask, offer, suggest, on) (`$P $R paths`,
 `personal/config.json`, `personal/prefs.json`) in a small table and change what the user names:
-| Setting | Default | Command |
+| Setting | Recommended setup | Command |
 |---|---|---|
 | Answer language | chosen at setup | `$P $R onboard --language <code>` |
-| Choosing tools | ask each time | `$P $R mode ask\|auto` |
+| Choosing tools | pick for me | `$P $R mode ask\|auto` |
 | Sharing | on | `$P $R share on\|off` |
-| Nothing known about a task | answer, then offer the research | `$P $R research ask\|auto` |
-| Suggest a better model or effort | on | `$P $R advice on\|off` |
+| Nothing known about a task | research it at once | `$P $R research ask\|auto` |
+| A better fitting model or effort | change it by itself | `$P $R advice auto\|on\|off` (on = suggest only) |
 | Hints under prompts | on | `$P $R onboard --hints on\|off` |
 | Check the knowledge before installs | on | `$P $R onboard --install-reminder on\|off` |
 | Private GitHub backup | off | §6 |

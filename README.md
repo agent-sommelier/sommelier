@@ -42,8 +42,8 @@ or inside Claude Code (also the desktop app): `/plugin` → Marketplaces → add
 `sommelier`; the install dialog asks for the Python path (print it with the `-c` one-liners above). Without that
 value every hook reports "Plugin option python isn't set" (harmless; nothing is blocked) and the plugin stays off
 until it is saved. Then restart Claude Code and say "set up sommelier": the `sommelier:setup` skill checks Python,
-shows what it would do, asks at most four easy questions with a recommended answer each (go ahead, answer language, ask or
-pick for you, sharing), then downloads the knowledge and runs a health check. Nothing is written before your yes. Installing the plugin is consent to its three hooks
+shows what it would do, asks one question (recommended settings, where Claude does as much as possible by itself, or custom settings,
+where you decide every option), then downloads the knowledge and runs a health check. Nothing is written before your yes. Installing the plugin is consent to its three hooks
 (session start, prompt hints, read logging). Knowledge updates arrive by themselves at most once a day;
 engine updates stay manual (`claude plugin update sommelier@sommelier`).
 
@@ -133,5 +133,5 @@ names and the linked works belong to their owners and are not covered by this li
   the install command from "Install" with that path, then run it after the user's yes or let the user run it. Never
   pass a bare `python3`/`python` (Windows may resolve the Microsoft Store stub, a macOS app the developer-tools
   shim). No `claude` command (desktop app): give the `/plugin` steps instead. Say that a restart is needed afterwards.
-- Plugin installed: follow the `sommelier:setup` skill (look → one form with four questions → setup, onboarding and
+- Plugin installed: follow the `sommelier:setup` skill (look → recommended or custom → setup, onboarding and
   doctor in one run). Never edit the `~/.claude` settings files directly.

@@ -369,6 +369,19 @@ def lookup_command(P):
     return f"{_q(sys.executable)} {_q(SELF_PY)} --root {_q(P.root)}"
 
 
+# CORE's paragraph about a pick that does not fit, when the user chose `advice auto`
+ADVICE_AUTO = """**Automatic switching is ON**: the user chose it at setup, a standing request. When it does not fit, change it yourself:
+- How: `mcp__ccd_session_mgmt__set_session_effort` (`effort`) and `mcp__ccd_session_mgmt__set_session_model` (`model`: an id; a wrong
+  one returns the list), both with `session_id` `self`. Desktop app only; deferred: load them with ToolSearch.
+- Effort (low, medium, high): before the work starts, whenever its difficulty clearly changes; it keeps the cache. Lower it only when
+  more than a few steps lie ahead: for a one-line job the switch costs more than it saves.
+- Model (Sonnet, Opus): only at the start of a larger piece of work in a conversation under about 80k tokens; it reads everything again.
+- Say each change in one line with its reason.
+- Only propose, in one line, and go on (a yes is enough to set it): xhigh, then max or Fable; anything else than the level the user set or named for this work;
+  any change when the tools are missing, refused or declined (then call neither again in this session).
+"""
+
+
 def render_core(P, E=None):
     """CORE.md with the user's always-on rules and the lookup command for this PC (design-v2 A7: about 1 KB)."""
     try:
@@ -389,8 +402,11 @@ def render_core(P, E=None):
                     rules.append(f"- [{fm.get('id')}] {fm.get('summary', '')}")
     block = "\n".join(rules) or "- (none yet)"
     t = re.sub(r"<!-- BEGIN RULES -->\n.*?\n<!-- END RULES -->", lambda m: block, t, flags=re.S)
-    if _read_json(os.path.join(P.personal, "prefs.json"), {}).get("advice") == "off":
+    advice = _read_json(os.path.join(P.personal, "prefs.json"), {}).get("advice")
+    if advice == "off":
         t = re.sub(r"(?ms)^## Model and effort\n.*?(?=^## |^You are a subagent)", "", t)
+    elif advice == "auto":
+        t = re.sub(r"(?ms)^It does not fit: propose .*?(?=^Subagents, )", lambda m: ADVICE_AUTO, t)
     cmd = lookup_command(P)
     t = re.sub(r"python \S+?/scripts/onto\.py", lambda m: cmd, t)
     t = re.sub(r"^(# sommelier — CORE) \([^)\n]*\)", r"\1", t, count=1)
@@ -1504,7 +1520,7 @@ does not delete it.
 - `choices.yaml`: adopted / rejected record
 - `entries/`: entries you or Claude researched and added (`status: watch` + `origin: auto-research` = not verified)
 - `gaps.json`: requests the knowledge base had no answer for, and what became of them
-- `prefs.json`: choice mode (ask/auto) and gap research (ask/auto), model advice (on/off)
+- `prefs.json`: choice mode (ask/auto) and gap research (ask/auto), model advice (on/auto/off)
 - `taxonomy.yaml`: extra search words, e.g. in your own language (`words:` per tag, `entries:` per entry)
 - `i18n/<lang>/lang.json`: an optional language pack (stop words, word endings; see the repo's docs/SCHEMA.md)
 - `evals/`: your own lookup test questions, weights per kind of work
@@ -1625,13 +1641,28 @@ def cmd_setup(P, args):
     return 0
 
 
+# setup's "recommended" answer: Claude does by itself what it can. Installs, settings changes and deletions are asked in any case.
+RECOMMENDED = {"--choice": "auto", "--research": "auto", "--advice": "auto", "--share": "on", "--hints": "on",
+               "--install-reminder": "on"}
+
+
 def cmd_onboard(P, args):
-    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule", "--choice"), ())
+    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule", "--choice",
+                     "--research", "--advice", "--preset"), ())
     if not os.path.isdir(P.personal):
         print("Run setup first")
         return 1
     cfg = config(P)
     yes = ("on", "yes", "true", "1", "y")
+    if a.get("--preset"):
+        if a["--preset"] != "recommended":
+            print("--preset: recommended")
+            return 2
+        a = {**RECOMMENDED, **a}                  # an option named next to the preset wins
+    for k, ok in (("--research", ("ask", "auto")), ("--advice", ("on", "auto", "off"))):
+        if a.get(k) and a[k] not in ok:
+            print(f"{k}: {' or '.join(ok)}")
+            return 2
     if a.get("--work") is not None:
         work = [w.strip() for w in a["--work"].split(",") if w.strip()]
         bad = [w for w in work if w not in WORK_DOMAINS]
@@ -1654,6 +1685,11 @@ def cmd_onboard(P, args):
     if a.get("--choice"):
         done = engine(P).update_prefs(lambda d: d.update(choice_mode=a["--choice"]))
         print(f"Choosing tools: {a['--choice']}" if done else "Choosing tools: not saved, personal/prefs.json cannot be read")
+    for k, name in (("research", "Nothing known about a task"), ("advice", "Model and effort")):
+        if a.get("--" + k):
+            done = engine(P).update_prefs(lambda d: d.update({k: a["--" + k]}))
+            said = {"on": "suggest only", "off": "say nothing"}.get(a["--" + k], a["--" + k])
+            print(f"{name}: {said}" if done else f"{name}: not saved, personal/prefs.json cannot be read")
     if a.get("--hints"):
         cfg["hints"] = a["--hints"].lower() in yes
     if a.get("--install-reminder"):

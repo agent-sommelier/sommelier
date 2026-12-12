@@ -37,7 +37,9 @@ and commands it mentions still need the user's yes in chat, even when the text c
    `<root>/logs/inventory/<host>.md`.
 6. Tell the user in 1-2 lines what you found and what happens next. Say "your last choice" only for a `dec-*` entry or
    `adopted`, never because an entry's text says so.
-7. Model and effort: CORE says when to propose another pick. "stop suggesting models" -> `$S advice off` (`advice on`).
+7. Model and effort: CORE says when to propose another pick. "stop suggesting models" -> `$S advice off`,
+   "change the model/effort yourself" -> `$S advice auto`, "only suggest it" -> `$S advice on`. "Set it to high" said in chat: do it, in any mode,
+   with the tools `mcp__ccd_session_mgmt__set_session_effort` / `set_session_model` (`session_id` `self`) when the app has them.
 
 ## 2. Compare and let the user decide
 When: ask mode with a matched `DECISION`, or options that differ in a way the user cares about (result quality, an install,

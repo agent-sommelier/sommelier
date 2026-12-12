@@ -80,8 +80,11 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   main risk named first.
 - **Model and effort advice.** The prompt hook and `find` read the end of this session's own transcript (model, effort and
   token counts of the last answer, nothing else; nothing is stored but those three per session) and print one line when
-  they changed. Claude proposes a better fitting pick in one line and never sets it itself; for subagents it picks both.
-  `advice off` ends the proposals.
+  they changed. Claude proposes a better fitting pick in one line (`advice on`, the default without a setup answer), sets it itself
+  (`advice auto`, part of the recommended setup) or says nothing (`advice off`); for subagents it picks both. Automatic switching
+  uses the desktop app's own session tools, so elsewhere it falls back to a proposal, and the app may ask for each change.
+  Measured 2026-12: an effort change kept the whole cache (4 tokens written again), a model change wrote all 137k tokens
+  again, so the model only changes early in a conversation. xhigh, max and Fable are never set by itself.
 - **Notes that were really used are shared, and clean themselves up** (SCHEMA "Notes"). Sharing is on by default because the
   knowledge base lives from it, so it is asked at setup, and one notice shows the first note
   before anything is posted. It runs `gh` with the user's own sign-in (an absolute PATH folder outside the project; text

@@ -13,7 +13,8 @@ Lookup
   python scripts/onto.py learn [--gap <id>] [--replace] <file|->   check a researched entry and save it, unverified, in
                                                    personal/entries/
   python scripts/onto.py research [auto|ask]       offer the research after the answer (ask, default) or do it at once
-  python scripts/onto.py advice [on|off]           propose a better fitting model or effort (default on); prints the current one
+  python scripts/onto.py advice [on|auto|off]      a better fitting model or effort: propose it (default), set it by
+                                                   itself where the app allows it, or say nothing; prints the current one
   python scripts/onto.py used <id> worked|partly|failed [--share|--private]   record that a saved note was really used;
                                                    --share: others could use it as it is, offer it (if sharing is on)
   python scripts/onto.py share [on|off|list|drop <id>|withdraw <id>|send|link <id>]   offer used notes as public GitHub issues
@@ -3832,21 +3833,32 @@ def now_text(now):
     return ", ".join(x for x in (pick, size) if x)
 
 
+ADVICE = {"on": "on - a better fitting pick is proposed in one line, never set by itself",
+          "auto": "auto - a better fitting effort or model is set by itself where the app has the tool for it (desktop app; it "
+                  "may ask each time), else proposed; xhigh, max and Fable are only proposed. Applies from the next session, "
+                  "or after a compaction",
+          "off": "off - no proposals; applies fully from the next session"}
+
+
+def advice_mode():
+    m = _read_json(prefs_path(), {}).get("advice")
+    return m if m in ADVICE else "on"
+
+
 def advice_on():
-    return _read_json(prefs_path(), {}).get("advice") != "off"
+    return advice_mode() != "off"
 
 
 def cmd_advice(args):
-    """`advice [on|off]`: whether Claude proposes a better fitting model or effort (personal/prefs.json)."""
+    """`advice [on|auto|off]`: whether Claude proposes a better fitting model or effort, or sets it (personal/prefs.json)."""
     if args:
-        if args[0] not in ("on", "off") or len(args) > 1:
-            print("usage: advice [on|off]")
+        if args[0] not in ADVICE or len(args) > 1:
+            print("usage: advice [on|auto|off]")
             return 2
         if update_prefs(lambda d: d.update(advice=args[0])) is None:
             print(f"could not write {prefs_path()} (damaged? Repair or rename it)")
             return 1
-    print("(model and effort advice: " + ("on - a better fitting pick is proposed in one line, never set by itself)" if advice_on()
-                                         else "off - no proposals; applies fully from the next session)"))
+    print(f"(model and effort advice: {ADVICE[advice_mode()]})")
     now = now_text(session_now())
     if now:
         print(f"(now: {now})")
@@ -3868,7 +3880,10 @@ def now_note(data):
     if state == last:
         return ""
     _write_json(p, state)
+    moved = last and any(state[k] != last.get(k) for k in ("model", "effort"))
     return (f"sommelier: this session runs on {now_text(now)}."
+            + (" If you did not change this yourself, the user did: keep it until they start other work."
+               if moved and advice_mode() == "auto" else "")
             + (" It is long: give research and other side work of many steps to a subagent." if long else ""))
 
 

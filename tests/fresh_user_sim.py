@@ -276,8 +276,16 @@ def main():
     check("the user's own language rule is never doubled", "rule-language-mine stays" in out and not os.path.exists(rule), out)
     os.remove(own)
     bad = [som("onboard", "--language", "Please answer in Klingon")[0], som("onboard", "--choice", "always")[0]]
+    bad += [som("onboard", "--advice", "maybe")[0], som("onboard", "--preset", "all")[0]]
+    keep = open(prefs, encoding="utf-8").read()
+    rc, out = som("onboard", "--preset", "recommended", "--research", "ask")
+    p_ = json.load(open(prefs, encoding="utf-8"))
+    check("onboard --preset recommended: everything by itself; an option named with it wins", rc == 0
+          and [p_.get(k) for k in ("choice_mode", "advice", "share", "research")] == ["auto", "auto", "on", "ask"], out + str(p_))
+    with open(prefs, "w", encoding="utf-8") as fh:
+        fh.write(keep)
     rc, out = som("onboard", "--language", "en")
-    check("onboard refuses an odd language or choice and can be repeated", bad == [2, 2] and os.path.exists(rule), str(bad) + out)
+    check("onboard refuses an odd language or choice and can be repeated", bad == [2, 2, 2, 2] and os.path.exists(rule), str(bad) + out)
 
     rc, out = hook("SessionStart", {"session_id": "sim-1", "source": "startup", "cwd": tmp},
                    {"SOMMELIER_FOREGROUND": "1"})
@@ -375,6 +383,15 @@ def main():
     check("advice off: no rule, no line, no note; the rest of CORE stays", "## Model and effort" in core_on
           and "## Model and effort" not in core_off and "Entry, hint, notice" in core_off and "runs on" not in o1
           and "(now: " not in out, core_off + o1)
+    som("advice", "auto")
+    rc, core_auto = hook("SessionStart", {"session_id": "sim-a3", "source": "compact", "cwd": tmp})
+    transcript(turn(effort="high"))
+    _, o1 = hook("UserPromptSubmit", say)
+    check("advice auto: CORE says how to switch by itself and what stays a proposal", "set_session_effort" in core_auto
+          and "propose one pick" not in core_auto and "Subagents, only where" in core_auto and "switching is ON" in core_auto and "set it): xhigh" in core_auto
+          and "set_session_effort" not in core_on and "propose one pick" in core_on, core_auto)
+    check("advice auto: a change the user made is to be kept", "the user did: keep it" in o1, o1)
+    check("advice: an unknown value is refused", som("advice", "always")[0] == 2)
     som("advice", "on")
     os.remove(tpath)
     som("gap", "close", "g1", "end of this part")
