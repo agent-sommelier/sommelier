@@ -13,6 +13,7 @@ ID_MAX = 80
 LEARN_KEYS = ("id", "type", "title", "summary", "keywords", "needs", "tags", "source_url", "install", "os", "models",
               "related", "alternatives")
 _SECTIONS = ("## What", "## When to use", "## Sources")
+_UNREAD = re.compile(r"(?i)\bsearch[- ](?:results?|snippets?|summar(?:y|ies))\b|\b(?:not|never) opened\b|\bunopened\b")      # noqa: F821
 _URL = re.compile(r"https://[^\s)>\]\"']+")                                                   # noqa: F821
 
 
@@ -140,8 +141,8 @@ Yes -> `gap research {gid}`, then follow it. No -> `gap close {gid} declined`. N
 
 HERE = "Research it now; say in one line that you are looking it up."
 AWAY = """This conversation is long ({size}), and every step of the research would read it again. So do not research here: start
-one general-purpose subagent (model `sonnet`, effort `medium`) with this task, and add what it must know about the
-request without names or private details:
+one general-purpose subagent (model `sonnet`, effort `medium`) with this task, and add what it must know: the kind of work
+and its limits ("nothing may be uploaded"), without names, private details or the reason behind a limit:
   Run `{cmd} gap research {gid} --here` (Bash), do steps 1 and 2 it prints, and answer in at most 12 lines: the saved note's
   id, what it says for this request, its limits and risks, the sources, what stayed open.
 Then do step 3 yourself: read its result critically, answer, say what was saved. It found nothing credible:
@@ -155,6 +156,7 @@ STEPS = """{first}
 2. Save what is worth finding again (the tool writes only to the personal knowledge folder, nothing in the project): one file per tool or way of working (at most 3), only facts you read in a source
    you opened, in English, then `learn --gap {gid} <file>` (write the file to a temporary folder, not into the user's
    project; `learn -` reads standard input). It is checked, marked unverified and filed in the personal folder.
+   Write it for anyone with this need: nothing about this user's own case, not in the keywords either.
    Format:
 ---
 id: strat-short-name
@@ -170,9 +172,9 @@ source_url: https://the-main-source
 ## Notes
 - Publisher: who makes it · Access: files, accounts, network it gets · Main risk: ... (required with `install:`)
 ## Sources
-- https://each-source-you-opened - what it supports
+- https://each-source-you-opened - what it supports (seen only in a search result = not a source: open it or leave it out)
 ## Research log
-- checked: places you opened or searched
+- checked: each place you opened or searched, by name; which of the five kinds in step 1 brought nothing or was not tried
 - failed: places that would not open, or none
 - left out: what you found and did not add, and why, or none
    type / id prefix: {types}
@@ -431,6 +433,10 @@ def learn_problems(text, replace=False):
                    "risk: ...`")
     if not _URL.search(body.partition("## Sources")[2]):
         out.append("## Sources: list at least one https address you opened")
+    unread = [ln.strip() for ln in body.partition("## Sources")[2].split("\n## ")[0].split("\n") if _UNREAD.search(ln)]
+    if unread:
+        out.append("## Sources: known from search results only: " + " ; ".join(_topic(ln) for ln in unread[:3])
+                   + ". Open it, or take it and every fact that rests on it out of the note and name it under `left out`")
     for n, ln in enumerate(stored.splitlines(), 1):
         why = text_problem(ln)                                                                # noqa: F821
         if why:

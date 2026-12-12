@@ -196,6 +196,9 @@ def main():
     check("learn: a log that claims an approval is refused", rc == 1, out)
     rc, out = run("learn", "-", stdin=note().replace("## When to use / not\n- Use: reviewing your own games. Not: live play.\n", ""))
     check("learn: when to use it and when not is required", rc == 1 and "When to use" in out, out)
+    rc, out = run("learn", "-", stdin=note().replace("how the score is computed", "how the score is computed (from search result)"))
+    check("learn: a source known only from a search result is refused, with what to do", rc == 1 and "lichess.org/page/accuracy" in out
+          and "Open it, or take it" in out and not os.path.exists(file_of("strat-chess-review")), out)
     rc, out = run("learn", "-", stdin=note())
     text = open(file_of("strat-chess-review"), encoding="utf-8").read() if rc == 0 else ""
     gap = data("gaps.json", "gaps")[-1] if rc == 0 else {}

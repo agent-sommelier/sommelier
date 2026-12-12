@@ -23,7 +23,8 @@ No one can promise that nothing on the web was missed; the log shows what was lo
 - It changes how work gets done: a tool, skill, plugin, MCP server, feature, model or way of working. Not news, prices
   alone, one-off answers, or general knowledge any session has.
 - Someone would use it again.
-- The main source was opened in this run, and each fact comes from a source that was opened. [checked: https sources]
+- The main source was opened in this run, and each fact comes from a source that was opened; what only a
+  search result says is left out. [checked: https sources, none marked as a search result]
 - No entry covers it. An existing entry is extended instead of adding a near-duplicate. [checked: same
   id; a shared source is pointed out]
 - It is maintained and credible: no abandoned, deceptive or clickbait items. Emerging but credible is fine as `watch`.
@@ -49,7 +50,7 @@ No one can promise that nothing on the web was missed; the log shows what was lo
 ## 6. The log (no log, no save) [checked]
 ```
 ## Research log
-- checked: <places opened or searched>
+- checked: <each place opened or searched, by name; which of the five kinds in section 1 brought nothing or was not tried>
 - failed: <places that could not be opened, and why> | none
 - left out: <what was found and not added, and why> | none
 ```

@@ -380,6 +380,24 @@ def main():
     som("gap", "close", "g1", "end of this part")
     os.remove(os.path.join(root, "personal", "gaps.json"))
 
+    # the recommend skill's template for a decision, filled in as it stands: a new user has no older file to copy from
+    with open(os.path.join(REPO, "plugin", "skills", "recommend", "reference", "records.md"), encoding="utf-8") as fh:
+        rec = fh.read().split("```\n")[1]
+    for x, y in (("dec-<slug>", "dec-sim-template"), ("[three to ten]", "[sim landing choice, sim page pick, sim design way]"),
+                 ("[1-3 names]", "[design-ui]"), ("chosen: <id>", "chosen: skill-impeccable"), ("[<ids>]", "[]"),
+                 ("<today>", time.strftime("%Y-%m-%d"))):
+        assert x in rec, x
+        rec = rec.replace(x, y)
+    dec = os.path.join(root, "personal", "decisions", "dec-sim-template.md")
+    os.makedirs(os.path.dirname(dec), exist_ok=True)
+    with open(dec, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(re.sub(r"<[^>\n]+>", "one line", rec))
+    rc, out = som("check")
+    rc2, out2 = som("find", "--needs", "design-ui", "landing page")
+    check("the template for a decision passes the check and the lookup shows it", rc == 0 and " 0 problems" in out
+          and "DECISION dec-sim-template" in out2, out + out2[:600])
+    os.remove(dec)
+
     s1 = {"CLAUDE_CODE_SESSION_ID": "sim-1"}
     rc, out = som("gap", "reading tarot cards", "--needs", "plan-life", extra=s1)
     check("gap: answer first, then offer the research with its cost", rc == 0 and "g1 recorded" in out and "Answer first" in out
