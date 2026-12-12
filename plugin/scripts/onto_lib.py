@@ -50,9 +50,9 @@ Maintenance
                                                    --split: the common repo (root = <repo>/knowledge/, SPLIT_ALLOW)
   python scripts/onto.py repos                     `owner/repo id1,id2` for every GitHub repo (weekly health check)
   python scripts/onto.py standard [<id> ...]       entries that do not meet the research standard, and why
-  python scripts/onto.py stale [--n 15]            this week's deep re-verification list: adopted/trial first, then
-                                                   the oldest last_verified, vendor entries before strategies on
-                                                   the same date (remaining ties rotate weekly)
+  python scripts/onto.py stale [--n 25]            this week's deep re-verification list: adopted/trial first, then
+                                                   those closest to or furthest past the re-reading interval of
+                                                   their type (ties rotate weekly)
   python scripts/onto.py stats [--local]           usage summary from personal/usage/*.jsonl (maintainer sessions apart;
                                                    --local: this PC's raw log): consult rate, lookups per session,
                                                    hints followed, recent miss/weak lookups
@@ -3608,19 +3608,14 @@ def cmd_repos():
 
 
 # ---------------------------------------------------------------- stale (weekly deep re-verification)
-STALE_DEFAULT_N = 15
-# entries that state a vendor's facts (install lines, versions, OS support, prices), which go stale; strategies and
-# sources come after them on the same last_verified date (round 5: every material error was in a vendor entry)
-VENDOR_TYPES = ("feature", "mcp", "model", "plugin", "skill", "tool")
+STALE_DEFAULT_N = 25
 
 
 def stale_entries(entries, n=STALE_DEFAULT_N, today=None):
-    """The n entries the weekly job re-verifies this week: adopted/trial entries first, then the oldest
-    `last_verified`; on the same date vendor entries (VENDOR_TYPES) before strategies and sources; remaining ties
-    (e.g. a batch created on one day) in a stable rotation that changes every ISO week (hash of id + week), so a full
-    cycle covers every entry. Vendor-first applies within a date only, so strategies are never starved: once the vendor
-    entries carry a newer date, the older strategies come first. Independent of any age threshold. Skips rule/decision
-    entries (the user's) and deprecated ones."""
+    """The n entries the weekly job re-verifies when there is no intake digest: adopted/trial entries first, then by how
+    much of the time for their type (SHARED_RECHECK_DAYS) has passed since `last_verified`; ties (e.g. a batch read on
+    one day) in a stable rotation that changes every ISO week (hash of id + week). Skips rule/decision entries (the
+    user's) and deprecated ones."""
     import hashlib
     today = today or date.today()
     week = "%d-W%02d" % today.isocalendar()[:2]
@@ -3628,15 +3623,15 @@ def stale_entries(entries, n=STALE_DEFAULT_N, today=None):
     for path, fm in entries:
         if not fm or fm.get("type") in ("rule", "decision") or fm.get("status") == "deprecated":
             continue
-        lv = str(fm.get("last_verified", ""))
-        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", lv):
-            lv = "0000-00-00"                     # missing or malformed: due first
+        try:
+            part = (today - date.fromisoformat(str(fm.get("last_verified", "")))).days / SHARED_RECHECK_DAYS.get(fm.get("type"), 273)
+        except ValueError:
+            part = 999                            # missing or malformed: due first
         pinned = 0 if fm.get("adoption") in ("adopted", "trial") else 1
-        vendor = 0 if fm.get("type") in VENDOR_TYPES else 1
         rot = hashlib.sha1(f"{fm.get('id')}|{week}".encode()).hexdigest()
-        rows.append((pinned, lv, vendor, rot, fm, path))
-    rows.sort(key=lambda r: r[:4])
-    return [(r[4], r[5]) for r in rows[:n]]
+        rows.append((pinned, -part, rot, fm, path))
+    rows.sort(key=lambda r: r[:3])
+    return [(r[3], r[4]) for r in rows[:n]]
 
 
 def cmd_stale(args):

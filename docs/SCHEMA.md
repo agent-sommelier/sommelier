@@ -101,7 +101,8 @@ Field rules
 - `title` / `summary`: never contain `DECISION` or `ONTOLOGY` (except `dec-*` entries; `check` reports it): `find` and
   the hint print those words only as their own markers.
 - `last_verified`: the date the entry's source was last re-checked; never later than tomorrow (`check` reports it).
-  The weekly job re-verifies 15 entries: changed or gone at the source first, then the most overdue for their type (models
+  The weekly job re-verifies 25 to 35 entries: first those whose source is gone or no longer holds a fact they state
+  (code spans, install line, prices, versions: a program looks them up), then those closest to their date (models
   4 weeks, features 6, skills, plugins, MCP servers and tools 13, strategies and sources 26). `find` marks a personal note
   `, recheck` after 90 days; a shared entry gets the mark after one and a half times its re-reading interval.
 - `install`: exact command if any, else omit.

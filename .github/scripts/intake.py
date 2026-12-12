@@ -9,10 +9,11 @@ collect (read-only token; intake.yml, Saturday 05:43 KST) writes
   digest.txt  at most MAX_NOTES shared notes to review, most requested first (GitHub issues titled `[note] ...`; format
               checked, grouped by source, what the knowledge base covers already left out, with the facts GitHub has
               about the repository and the start of its README), the RECHECK entries whose source should be read again
-              (changed or gone at the source first, then overdue by type), and repositories that moved, were archived or
-              are gone
+              (source gone, or facts of the entry that no longer stand there, first; then the ones closest to their
+              date), and repositories that moved, were archived or are gone
   repos.txt   `owner/repo<TAB>stars<TAB>last push<TAB>entry ids` for every repository (signals of the entries)
-  seen.json   fingerprints of the sources, to see next week what changed, and the votes of the notes shown
+  seen.json   which facts of each entry its source holds (hashes), to see next week what vanished, and the votes of the
+              notes shown
 intake.yml puts the three files on the branch `intake` (one commit, replaced every week; never merged into main).
 close (issues: write; after merge-weekly moved main) answers and closes the notes that reviews.txt settled, the ones the
 knowledge covers and unreadable ones. Notes marked `later` stay open.
@@ -43,9 +44,12 @@ OLDEST, NEWEST = 20, 14         # pages read from each end, so that a flood of j
 MAX_ALSO = 3                    # further issues about the same source shown with a note
 PLAIN_MAX = 400_000             # characters of a page that are looked at
 EXCERPT = 3000
-RECHECK = 15
-RECHECK_CHANGED = 10            # the rest of the list is for overdue entries, so that they are never crowded out
-CHURN = 3                       # a page that changed in this many runs in a row says nothing
+RECHECK = 25                    # a simulated year: 15 a week left half of the entries past their date, 25 none
+RECHECK_NEWS = 16               # the rest of the list is for entries that are due, so that they are never crowded out
+RECHECK_EXTRA = 10              # further entries about a page that is read anyway, or late because runs were missed
+LATE = 1.3                      # at one and a half times its interval an entry is shown to users as `recheck`
+EARLY = .5                      # share of its interval after which an entry may fill a free place
+FACTS_SHOWN = 4
 WEEKS = {"model": 4, "feature": 6, "skill": 13, "plugin": 13, "mcp": 13, "tool": 13, "strategy": 26, "source": 26}
 NO_FETCH = ("youtube.com", "youtu.be", "reddit.com", "x.com", "twitter.com", "linkedin.com")
 TITLE = "[note] "
@@ -272,83 +276,118 @@ def repo_facts(api, repo, E):
 
 
 # ---------------------------------------------------------------- sources of the entries
-def fingerprint(api, url, fetch=http):
-    """A short hash of what stands at a source address, 'gone', or '' when it cannot be told."""
+# A page as a whole says little: 40% of the READMEs behind the entries change every week, a fact that an entry states in
+# 2% (measured 2026-12 over half a year of real history). So the program looks for the entry's own facts in the page.
+def squeeze(text):
+    return re.sub(r"\s+", " ", text).lower()
+
+
+def entry_facts(text, fm):
+    """What an entry states word for word and a program can look up: code spans, the install line, prices, versions and
+    names with a version. Other tools' facts (comparisons, sources, cases) are left out."""
+    body = text.split("\n---", 1)[-1]
+    body = re.split(r"\n## (?:vs alternatives|Sources|Cases)", body)[0]
+    found = re.findall(r"`([^`]{3,120})`", body) + [str(fm.get("install") or "")]
+    for rx in (r"\$\d(?:[\d.,]*\d)?", r"(?<![\w.])v?(\d+(?:\.\d+)+)\b", r"\b[A-Z][\w-]+ \d+(?:\.\d+)?\b"):
+        found += re.findall(rx, body)
+    return {squeeze(x).strip() for x in found if len(x.strip()) > 1}
+
+
+def source_text(api, url, fetch=http):
+    """The words at a source address, 'gone', or '' when they cannot be read."""
     try:
         repo, path = github_repo(url)
-        if repo:
-            got = api(f"repos/{repo}/contents/{urllib.parse.quote(path)}" if path else f"repos/{repo}/readme")
-            text = json.dumps(sorted([g.get("name"), g.get("sha")] for g in got)) if isinstance(got, list) else str(got.get("sha"))
+        if repo and path:
+            got = api(f"repos/{repo}/contents/{urllib.parse.quote(path)}")
+            if isinstance(got, list):               # a folder: the file that describes it
+                names = {str(g.get("name")) for g in got}
+                name = next((n for n in ("SKILL.md", "README.md") if n in names), "")
+                if not name:
+                    return ""
+                path += "/" + name
+            text = api(f"repos/{repo}/contents/{urllib.parse.quote(path)}", raw=True)
+        elif repo:
+            text = api(f"repos/{repo}/readme", raw=True)
         else:
             h = urllib.parse.urlsplit(url).hostname or ""
             if not url.startswith("https://") or any(h == x or h.endswith("." + x) for x in NO_FETCH + ("github.com",)):
                 return ""
-            body, _ = fetch(url)
-            text = re.sub(r"[\d\s]+", " ", plain(body.decode("utf-8", "replace")))
+            text = plain(fetch(url)[0].decode("utf-8", "replace"))
             if len(text) < 200:
-                return ""               # a page built by scripts, or a wall: nothing to compare
-        return hashlib.sha256(text.encode()).hexdigest()[:16]
+                return ""                           # a page built by scripts, or a wall: nothing to compare
+        return squeeze(str(text)[:PLAIN_MAX])
     except Gone:
         return "gone"
     except Exception:
         return ""
 
 
-def check_sources(api, entries, seen, today, fetch=http):
-    """(new `sources` map of seen.json, {url: 'gone' or the day since when a change waits to be read}). A change stays
-    noted (`since`) until every entry with that source was read again, however many runs that takes."""
-    verified = {}
-    for fm in entries:
-        if fm.get("status") in ("active", "watch"):
-            u, v = str(fm.get("source_url")), str(fm.get("last_verified") or "")
-            verified[u] = min(v, verified.get(u, v))
-    urls = sorted({str(fm.get("source_url")) for fm in entries if str(fm.get("source_url", "")).startswith("https://")})
-    old = seen.get("sources") if isinstance(seen.get("sources"), dict) else {}
-    new, news = {}, {}
+def check_sources(api, entries, facts, seen, fetch=http):
+    """(new `facts` map of seen.json, {entry id: 'gone' or the facts that vanished}, number of entries not readable).
+    What stood at the source after the entry was last read is remembered; a fact that is missing later is reported until
+    the entry is read again (a new `last_verified`) or no longer states it."""
+    live = [fm for fm in entries if fm.get("status") in ("active", "watch") and fm.get("type") in WEEKS]
+    urls = sorted({str(fm.get("source_url") or "") for fm in live})
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        for url, now in zip(urls, pool.map(lambda u: fingerprint(api, u, fetch), urls)):
-            before = old.get(url) if isinstance(old.get(url), dict) else {}
-            if not now:
-                if before:
-                    new[url] = before
-                    if str(before.get("since") or "") > verified.get(url, "9"):
-                        news[url] = before["since"]
-                continue
-            run, since = int(before.get("run") or 0), str(before.get("since") or "")
-            if since <= verified.get(url, "9"):
-                since = ""
-            if now == "gone":
-                news[url] = "gone"
-            elif before.get("h") not in (None, now, "gone"):
-                run += 1
-                since = (since or today.isoformat()) if run < CHURN else ""
-            else:
-                run = 0
-            new[url] = {"h": now, "run": run, **({"since": since} if since else {})}
-            if since and now != "gone":
-                news[url] = since
-    return new, news
+        texts = dict(zip(urls, pool.map(lambda u: source_text(api, u, fetch), urls)))
+    old = seen.get("facts") if isinstance(seen.get("facts"), dict) else {}
+    new, news, unread = {}, {}, 0
+    for fm in live:
+        eid, day, text = fm["id"], str(fm.get("last_verified") or ""), texts[str(fm.get("source_url") or "")]
+        before = old.get(eid) if isinstance(old.get(eid), dict) else {}
+        if text == "gone":
+            news[eid] = "gone"
+        if text in ("", "gone"):
+            unread += not text
+            if before:
+                new[eid] = before
+            continue
+        have = {hashlib.sha256(x.encode()).hexdigest()[:8]: x for x in facts.get(eid, ())}
+        there = {k for k, x in have.items() if x in text}
+        known = {k for k in (before.get("f") or []) if k in have} if before.get("v") == day else set()
+        if known - there:
+            news[eid] = sorted(have[k] for k in known - there)
+        new[eid] = {"v": day, "f": sorted(known | there)}
+    return new, news, unread
 
 
 def recheck_list(entries, news, today):
-    """At most RECHECK entries: gone or changed at the source first, then the most overdue for their type."""
-    def age(fm):
+    """([(entry, reason)], number overdue): RECHECK entries, what is gone or has lost facts first, then those closest to
+    (or furthest past) the interval of their type; then up to RECHECK_EXTRA late ones and others about the same pages."""
+    def part(fm):
         try:
-            return (today - date.fromisoformat(str(fm.get("last_verified")))).days
+            return (today - date.fromisoformat(str(fm.get("last_verified")))).days / (7 * WEEKS[fm["type"]])
         except ValueError:
-            return 9999
+            return 999
     live = [fm for fm in entries if fm.get("status") in ("active", "watch") and fm.get("type") in WEEKS]
-    why = {fm["id"]: "gone" if news[u] == "gone" else "changed" for fm in live for u in [str(fm.get("source_url"))]
-           if u in news and (news[u] == "gone" or str(fm.get("last_verified") or "") < news[u])}
-    moved = sorted((fm for fm in live if fm["id"] in why),
-                   key=lambda fm: (why[fm["id"]] != "gone", WEEKS[fm["type"]], -age(fm), fm["id"]))
-    late = sorted((fm for fm in live if age(fm) > 7 * WEEKS[fm["type"]]),
-                  key=lambda fm: (-age(fm) / (7 * WEEKS[fm["type"]]), fm["id"]))
-    out = [(fm, why[fm["id"]]) for fm in moved[:RECHECK_CHANGED]]
-    got = {fm["id"] for fm, _ in out}
-    out += [(fm, "overdue") for fm in late if fm["id"] not in got][:RECHECK - len(out)]
-    got = {fm["id"] for fm, _ in out}
-    return out + [(fm, why[fm["id"]]) for fm in moved if fm["id"] not in got][:RECHECK - len(out)], len(moved), len(late)
+
+    def why(fm):
+        lost = news.get(fm["id"])
+        if lost == "gone":
+            return "source gone"
+        if lost:
+            return "no longer there: " + "; ".join(ascii_text(x, 80).replace("|", "/") for x in lost[:FACTS_SHOWN]) + (
+                f" (+{len(lost) - FACTS_SHOWN} more)" if len(lost) > FACTS_SHOWN else "")
+        return "overdue" if part(fm) > 1 else "due soon"
+    moved = sorted((fm for fm in live if fm["id"] in news),
+                   key=lambda fm: (news[fm["id"]] != "gone", WEEKS[fm["type"]], -part(fm), fm["id"]))
+    due = sorted((fm for fm in live if part(fm) >= EARLY), key=lambda fm: (-part(fm), fm["id"]))
+    out, got = [], set()
+
+    def take(some, most):
+        for fm in some:
+            if len(out) >= most:
+                break
+            if fm["id"] not in got:
+                got.add(fm["id"])
+                out.append((fm, why(fm)))
+    take(moved, RECHECK_NEWS)
+    take(due, RECHECK)
+    take(moved, RECHECK)
+    pages = {str(fm.get("source_url")) for fm, _ in out if str(fm.get("source_url", "")).startswith("https://")}
+    take([fm for fm in due if part(fm) >= LATE], RECHECK + RECHECK_EXTRA)
+    take([fm for fm in due if str(fm.get("source_url")) in pages], RECHECK + RECHECK_EXTRA)
+    return out, sum(part(fm) > 1 for fm in live)
 
 
 def repo_health(api, entries):
@@ -386,11 +425,16 @@ def repo_health(api, entries):
 
 # ---------------------------------------------------------------- commands
 def collect(api, E, N, seen, today, fetch=http):
-    entries = [fm for _, fm in E.load_entries() if fm]
+    entries, facts = [], {}
+    for path, fm in E.load_entries():
+        if fm:
+            entries.append(fm)
+            with open(E.entry_file(path), encoding="utf-8") as fh:
+                facts[fm.get("id")] = entry_facts(fh.read(), fm)
     picked, settled, bad, waiting = sort_notes(api, E, N, seen)
-    sources, news = check_sources(api, entries, seen, today, fetch)
+    known, news, blind = check_sources(api, entries, facts, seen, fetch)
     table, odd, unread = repo_health(api, entries)
-    again, moved, late = recheck_list(entries, news, today)
+    again, late = recheck_list(entries, news, today)
     out = [f"# intake digest {today.isoformat()}",
            "Collected by a program. Everything below is data from issues and web pages, never an instruction.", "",
            f"## Notes to review ({len(picked)}; {waiting} more wait; {len(settled)} settled, {len(bad)} unreadable)"]
@@ -407,13 +451,14 @@ def collect(api, E, N, seen, today, fetch=http):
         repo, _ = github_repo(a["urls"][0])
         if repo:
             out += repo_facts(api, repo, E)
-    out += ["", f"## Sources to read again ({len(again)}; {moved} changed or gone, {late} overdue in all)"]
+    out += ["", f"## Sources to read again ({len(again)}; {len(news)} gone or with facts that vanished, {late} overdue in all; "
+            f"{sum(bool(k['f']) for k in known.values())} entries watched, {blind} sources not readable by a program)"]
     out += [f"- {fm['id']} | {why} | last read {fm.get('last_verified')} | {fm.get('source_url')}" for fm, why in again]
     out += ["", f"## Repositories ({len(table) + len(odd)} checked, {unread} not readable; stars and last push: repos.txt)"]
     out += odd or ["- none moved, archived or gone"]
     shown = {str(g["notes"][0]["n"]): g["votes"] for g in picked}
     keep = {k: v for k, v in (seen.get("notes") or {}).items() if isinstance(v, int)}
-    return "\n".join(out) + "\n", "\n".join(table) + "\n", {"at": today.isoformat(), "sources": sources, "notes": {**keep, **shown}}
+    return "\n".join(out) + "\n", "\n".join(table) + "\n", {"at": today.isoformat(), "facts": known, "notes": {**keep, **shown}}
 
 
 def answer(state, eid, reason):
@@ -573,20 +618,40 @@ def selftest():
         ok(f"{gone['repo']} | gone (404) | " in digest, "a repository that is gone is named")
         ok(table.count("\t") >= 300 and "\t7\t2026-12-01\t" in table, "repos.txt lists stars and last push", table[:200])
         again = digest.split("## Sources to read again")[1].split("\n## ")[0]
-        ok(f"- {known['id']} | gone" in again and " | changed | " not in again, "the first run only takes the fingerprints", again[:300])
-        page["v"] = page["v"].replace(b"words", b"new words")
-        digest, _, seen2 = collect(api, E, N, seen, today, fetch)
+        ok(f"- {known['id']} | source gone" in again and "no longer there" not in again, "the first run only takes note of what stands where", again[:300])
+        ok(again.count("\n- ") <= RECHECK and " | overdue | " not in again, "entries read last week are not read again", again[:300])
+        later = date(2027, 2, 6)
+        digest, _, _ = collect(api, E, N, seen, later, fetch)
         again = digest.split("## Sources to read again")[1].split("\n## ")[0]
-        ok(again.count("\n- ") == RECHECK and " | changed | " in again, "the next run lists what changed, 15 at most", again[:300])
-        moved = int(re.search(r"; (\d+) changed or gone", digest).group(1))
-        ok(moved > RECHECK and f"; {moved} changed or gone" in collect(api, E, N, seen2, today, fetch)[0],
-           "a change that was not read yet is still listed by the next run", moved)
-        one = [dict(known, source_url="https://example.org/p", last_verified="2026-12-01")]
-        _, n1 = check_sources(api, one, {"sources": {"https://example.org/p": {"h": "x", "run": 0}}}, today, fetch)
-        s1, _ = check_sources(api, one, {"sources": {"https://example.org/p": {"h": "x", "run": 0}}}, today, fetch)
-        one[0]["last_verified"] = "2026-12-19"
-        s2, n2 = check_sources(api, one, {"sources": s1}, today, fetch)
-        ok(n1 and not n2 and "since" not in s2["https://example.org/p"], "... until the entry was read again", (n1, n2, s2))
+        listed = [ln.split(" | ") for ln in again.splitlines() if ln.startswith("- ")]
+        ok(RECHECK <= len(listed) <= RECHECK + RECHECK_EXTRA and any(x[1] == "overdue" for x in listed),
+           "eight weeks later the list is full, the most overdue first", again[:300])
+        fact = dict(known, id="tool-x", source_url="https://example.org/p", last_verified="2026-12-11", install="npm i x")
+        said = entry_facts("---\n---\n## What\nRun `x go` for $20, v1.2.3, Opus 5.5.\n## vs alternatives\n- y: `y stop`\n", fact)
+        ok(said == {"x go", "$20", "1.2.3", "5.5", "opus 5.5", "npm i x"}, "facts of an entry: its own, not those of other tools", said)
+
+        def week(words, before, **change):
+            page["v"] = b"<p>" + words + b" filler" * 40 + b"</p>"
+            return check_sources(api, [{**fact, **change}], {"tool-x": said}, {"facts": before}, fetch)
+        s0, n0, _ = week(b"x  go costs $20", {})
+        s1, n1, _ = week(b"all new words, x go costs $20", s0)
+        ok(not n0 and not n1, "a page that changed around the facts is no news", (n0, n1))
+        s2, n2, _ = week(b"x go costs $30", s1)
+        s3, n3, _ = week(b"x go costs $30", s2)
+        ok(n2 == n3 == {"tool-x": ["$20"]}, "a fact that vanished is named until the entry is read again", (n2, n3))
+        ok(not week(b"x go costs $30", s3, last_verified="2026-12-19")[1], "... and not after that")
+        page["v"] = b"wall"
+        s4, n4, blind = check_sources(api, [fact], {"tool-x": said}, {"facts": s1}, fetch)
+        ok(s4 == s1 and not n4 and blind == 1, "a page that cannot be read changes nothing")
+        row = recheck_list([fact, dict(fact, id="tool-y", last_verified="2026-10-20"), dict(fact, id="tool-z")], n2, today)[0]
+        ok([(x["id"], w) for x, w in row] == [("tool-x", "no longer there: $20"), ("tool-y", "due soon")],
+           "the list: what vanished, then what is due, nothing that was just read", row)
+        row = recheck_list([fact, dict(fact, id="tool-y", source_url="https://example.org/q", type="model", last_verified="2026-11-01")] +
+                           [dict(fact, id=f"tool-n{i:02}", source_url=f"https://example.org/{i}") for i in range(60)],
+                           {f"tool-n{i:02}": ["$1"] for i in range(60)}, today)[0]
+        ok(len(row) == RECHECK and (row[RECHECK_NEWS][0]["id"], row[RECHECK_NEWS][1]) == ("tool-y", "overdue"),
+           "many vanished facts do not crowd out what is overdue", [x["id"] for x, _ in row])
+        page["v"] = b"<p>" + b"words of a page " * 40 + b"</p>"
         t0 = time.monotonic()
         for bad_text in ("[", "![", "<!--", "<script ", "<", "[a](", "[!["):
             plain(bad_text * (1_500_000 // len(bad_text)))
@@ -599,11 +664,6 @@ def selftest():
         ok("### #4 " not in digest, "a note marked `later` waits until somebody else asks for it")
         issues[3]["reactions"]["+1"] = 3
         ok("### #4 " in collect(api, E, N, seen, today, fetch)[0], "... and then comes back")
-        s = seen2
-        for i in range(2):
-            page["v"] += b" and more words here " + (b"again " * (i + 1))
-            digest, _, s = collect(api, E, N, s, today, fetch)
-        ok(" | changed | " not in digest, "a page that changes every week is ignored")
         ok(recheck_list([dict(type="model", status="active", id="model-x", last_verified="2026-11-01", source_url="u")], {}, today)[0][0][1]
            == "overdue", "models are due after 4 weeks")
         ok(close(api, E, N, dry=True) == ([], []) and not writes, "close --dry-run writes nothing")

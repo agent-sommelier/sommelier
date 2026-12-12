@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: last week's fingerprints (none on the first run)
+      - name: what the sources held last week (nothing on the first run)
         run: |
           git fetch --no-tags --depth 1 origin '+refs/heads/intake:refs/remotes/origin/intake' || true
           git show origin/intake:seen.json > "$RUNNER_TEMP/seen.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/seen.json"

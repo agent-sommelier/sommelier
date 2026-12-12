@@ -58,7 +58,7 @@ In a session `learn` takes this section out of the note and keeps it in `persona
 lookup. The weekly report carries it for the whole run, naming every checklist id (`S01`, ...) as checked or failed.
 
 ## 7. Keeping it true
-- Shared entries: the weekly job re-reads first what changed at its source, then what is overdue: models after 4 weeks,
+- Shared entries: the weekly job re-reads first what lost a stated fact at its source, then what is due: models after 4 weeks,
   features after 6, skills, plugins, MCP servers and tools after 13, strategies and sources after 26.
 - Personal notes: `find` marks them `, recheck` 90 days after the source was last read. Open the source before relying
   on the note, then save it again with `learn --replace`.
