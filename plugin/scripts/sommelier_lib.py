@@ -75,7 +75,23 @@ GITIGNORE_LINES = ("common/", "common.prev/", "common.new/", "common.lock", "log
 WORK_DOMAINS = ("planning", "design", "architecture", "coding", "backend-devops", "ai-app", "video-parsing",
                 "video-production", "sns", "data", "docs-slides", "automation", "research", "korean", "cost-usage",
                 "security", "knowledge", "productivity", "claude-setup")
-LANG_NAMES = {"ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Chinese"}
+LANG_NAMES = {"ar": "Arabic", "bg": "Bulgarian", "bn": "Bengali", "ca": "Catalan", "cs": "Czech", "da": "Danish",
+              "de": "German", "el": "Greek", "en": "English", "es": "Spanish", "et": "Estonian", "fa": "Persian",
+              "fi": "Finnish", "fr": "French", "he": "Hebrew", "hi": "Hindi", "hr": "Croatian", "hu": "Hungarian",
+              "id": "Indonesian", "it": "Italian", "ja": "Japanese", "ko": "Korean", "lt": "Lithuanian", "lv": "Latvian",
+              "ms": "Malay", "nb": "Norwegian", "nl": "Dutch", "no": "Norwegian", "pl": "Polish", "pt": "Portuguese",
+              "ro": "Romanian", "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sr": "Serbian", "sv": "Swedish",
+              "ta": "Tamil", "th": "Thai", "tl": "Filipino", "tr": "Turkish", "uk": "Ukrainian", "ur": "Urdu",
+              "vi": "Vietnamese", "zh": "Chinese"}
+
+
+def lang_name(code):
+    """`de` -> German, `pt-BR` -> Portuguese (pt-BR); an unknown code says that it is one."""
+    code = str(code)
+    name = LANG_NAMES.get(code.lower().split("-")[0])
+    if not name:
+        return f"the language with the code {code}"
+    return f"{name} ({code})" if "-" in code else name
 
 
 # ---------------------------------------------------------------- small helpers
@@ -181,16 +197,21 @@ def option(name):
     return "" if v.startswith("${") else v
 
 
-def python_setting(a):
-    """The python the hooks use: --python, else the plugin option. A command Claude runs in its shell does not get
-    CLAUDE_PLUGIN_OPTION_* (only hooks do), so the value saved in the user's own settings file counts too."""
-    v = a.get("--python") or option("python")
+def saved_option(name):
+    """The plugin option, else the value saved in the user's own settings file: a command Claude runs in its shell does
+    not get CLAUDE_PLUGIN_OPTION_* (only hooks do)."""
+    v = option(name)
     if not v:
         conf = _read_json(user_settings_path(), {}).get("pluginConfigs")
         conf = conf.get(PLUGIN_ID) if isinstance(conf, dict) else None
         opts = conf.get("options") if isinstance(conf, dict) else None
-        v = opts.get("python") if isinstance(opts, dict) else ""
+        v = opts.get(name) if isinstance(opts, dict) else ""
     return v.strip() if isinstance(v, str) else ""
+
+
+def python_setting(a):
+    """The python the hooks use: --python, else the saved option."""
+    return (a.get("--python") or "").strip() or saved_option("python")
 
 
 def default_root():
@@ -497,7 +518,7 @@ def user_language(P):
     lang = str(config(P).get("language") or "").strip()
     if not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})?", lang):
         return "the user's language"
-    return LANG_NAMES.get(lang.lower(), lang)
+    return lang_name(lang)
 
 
 def notice_head(P):
@@ -1499,6 +1520,22 @@ def _manifest(P):
     return _read_json(P.manifest, {"created": [], "gitignore_added": [], "version": 1})
 
 
+def _settings_needed(P, a):
+    """The plugin settings a setup with these options leaves to save (shown in the preview and after the run)."""
+    nxt = []
+    change, val, why = python_plan(python_setting(a))
+    if change:
+        nxt.append(f"save the python value {val} ({why})")
+    now = os.path.abspath(os.path.expanduser(saved_option("root") or default_root()))
+    if os.path.normcase(P.root) != os.path.normcase(now):
+        nxt.append(f"save the root value {fwd(P.root)} (until then new sessions look in {fwd(now)})")
+    if nxt:
+        print("Plugin settings needed (after the user's yes run `sommelier.py configure`, or /plugin → sommelier → "
+              "Configure; then restart Claude Code): " + "; ".join(nxt))
+    else:
+        print("Plugin settings: nothing to change (the python setting works, so it stays as is)")
+
+
 def cmd_setup(P, args):
     a = _args(args, ("--source", "--tarball", "--sha256", "--tag", "--python"),
               ("--check", "--dry-run", "--offline", "--use-existing", "--no-update"))
@@ -1537,14 +1574,15 @@ def cmd_setup(P, args):
     add = [ln for ln in GITIGNORE_LINES if ln not in have]
     if add:
         plan.append(("gitignore", gi))
-    print("To do:")
-    for kind, p in plan:
-        print(f"  - {'create folder' if kind == 'dir' else 'create file' if kind == 'file' else 'add lines to .gitignore ' + ', '.join(add)}:"
-              f" {fwd(p)}")
-    print(f"  - download the common knowledge: {fwd(source_of(P, a.get('--source')) if not a.get('--tarball') else a['--tarball'])}"
-          + (" (skipped)" if a.get("--no-update") else ""))
-    print("  - ~/.claude settings files are not touched (the hooks come with the plugin)")
     if a.get("--dry-run"):
+        print("To do:")
+        for kind, p in plan:
+            print(f"  - {'create folder' if kind == 'dir' else 'create file' if kind == 'file' else 'add lines to .gitignore ' + ', '.join(add)}:"
+                  f" {fwd(p)}")
+        print(f"  - download the common knowledge: {fwd(source_of(P, a.get('--source')) if not a.get('--tarball') else a['--tarball'])}"
+              + (" (skipped)" if a.get("--no-update") else ""))
+        print("  - ~/.claude settings files are not touched (the hooks come with the plugin)")
+        _settings_needed(P, a)
         print("(preview: nothing was changed)")
         return 0
     man = _manifest(P)
@@ -1585,19 +1623,7 @@ def cmd_setup(P, args):
         print(f"Common knowledge: {res['status']}: {res.get('msg', '')}")
         if res["status"] not in ("ok", "same"):
             return 1
-    print("Next: the diagnosis (doctor), then the 5 onboarding questions.")
-    nxt = []
-    change, val, why = python_plan(python_setting(a))
-    if change:
-        nxt.append(f"save the python value {val} ({why})")
-    if P.root != default_root() and option("root") != P.root:
-        nxt.append(f"save the root value {fwd(P.root)}")
-    if nxt:
-        print("Plugin settings needed (after the user's yes run `sommelier.py configure`, or /plugin → sommelier → "
-              "Configure): " + "; ".join(nxt)
-              + (" (the hooks work with the current settings: restart whenever convenient)" if not change else ""))
-    else:
-        print("Plugin settings: nothing to change (the python setting works, so it stays as is)")
+    _settings_needed(P, a)
     return 0
 
 
@@ -1649,7 +1675,7 @@ def cmd_onboard(P, args):
         print(f"Answer language: the user's own rule {own[0][:-3]} stays as it is; change it there if it says something else")
     elif a.get("--rule", "language" if a.get("--language") else "") == "language":
         lang = cfg.get("language", "en")
-        name = LANG_NAMES.get(lang, lang)
+        name = lang_name(lang)
         p = os.path.join(P.personal, "rules", "rule-answer-language.md")
         _write_text(p, f"""---
 id: rule-answer-language

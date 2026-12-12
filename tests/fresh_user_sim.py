@@ -236,9 +236,15 @@ def main():
     rc, out = som("setup", "--dry-run")
     show("setup --dry-run", out)
     check("setup --dry-run writes nothing", rc == 0 and not os.path.exists(root), out)
+    moved = os.path.join(tmp, "elsewhere")
+    rc, out = som("--root", moved, "setup", "--dry-run", "--python", py)
+    rc2, out2 = som("--root", moved, "setup", "--dry-run", "--python", py, extra={"CLAUDE_PLUGIN_OPTION_ROOT": moved})
+    check("setup --dry-run: another folder has to be saved and needs a restart, a saved one does not",
+          rc == rc2 == 0 and "save the root value" in out and "restart" in out and "nothing to change" in out2, out + out2)
     rc, out = som("setup", "--source", rel1, "--python", py)
     show("setup --source <local release> --python <working absolute path>", out)
     check("setup leaves a working python setting alone (beginner M3)", "save the python value" not in out, out)
+    check("setup announces no further questions (the form asked them before)", "questions" not in out, out)
     check("setup: folders, first knowledge release", rc == 0 and os.path.isdir(os.path.join(root, "common", "entries"))
           and os.path.isdir(os.path.join(root, "personal")), out)
     lock = json.load(open(os.path.join(root, "common.lock"), encoding="utf-8")) if os.path.exists(
@@ -257,6 +263,9 @@ def main():
     check("onboard --share off and --choice ask are stored", p_.get("share") == "off" and p_.get("choice_mode") == "ask", out)
     rule = os.path.join(root, "personal", "rules", "rule-answer-language.md")
     own = os.path.join(root, "personal", "rules", "rule-language-mine.md")
+    som("onboard", "--language", "de")
+    check("a language outside the language packs is named in the rule, not shown as a code",
+          "is in German" in open(os.path.join(root, "personal", "rules", "rule-answer-language.md"), encoding="utf-8").read())
     rc, out = som("onboard", "--language", "ko")
     with open(rule, encoding="utf-8") as fh:
         text = fh.read()

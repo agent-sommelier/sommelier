@@ -18,8 +18,8 @@ RESULTS = ("worked", "partly", "failed")
 ISSUE_MARK = "<!-- sommelier-note v1 -->"
 BENEFIT = ("What you research and use is checked and, if it holds up, shared with everyone. As more people share, fewer "
            "tasks have to be researched from scratch, which saves tokens (about 10,000 to 30,000 each time). It is posted "
-           "publicly under your GitHub name, without your request, files or other personal details, and you can turn it "
-           "off at any time; you get the shared knowledge either way.")
+           "publicly under your GitHub name. The post never contains what you asked Claude, your files or other personal "
+           "details. You can turn it off at any time; you get the shared knowledge either way.")
 _NOTE_ID = re.compile(r"[a-z0-9][a-z0-9.-]{2,90}")
 
 

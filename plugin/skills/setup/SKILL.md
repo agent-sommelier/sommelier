@@ -26,9 +26,9 @@ offers to save its absolute path (step 4). None works: stop and give the user th
 
 ## 1. Setup ("set up sommelier", "install the ontology", `/sommelier:setup`)
 One look, one form, one run: the user answers three or four easy questions and is done.
-1. Look, in one call: `$P setup --check --python "${user_config.python}" && $P $R setup --dry-run`. `[BLOCKED]` lines
-   block: explain each in plain words and stop until fixed. A folder that already holds a `common`/`state` of the user's:
-   offer another folder. Note the folder and whether "Plugin settings needed" appears.
+1. Look: `$P $R setup --dry-run --python "${user_config.python}"` (changes nothing). `[BLOCKED]` lines block: explain each
+   in plain words and stop until fixed. `Stopped: …` = the folder is not usable: offer another one. Note the folder and
+   whether "Plugin settings needed" appears.
 2. Tell the user in a few plain lines, in the language they write in: what sommelier does (it suggests fitting tools and
    ways of working and remembers their choices); where the personal folder goes and what it holds (choices, rules, logs, the
    downloaded knowledge); that it downloads the knowledge now and then once a day; that its hooks add a short guide at
@@ -36,18 +36,21 @@ One look, one form, one run: the user answers three or four easy questions and i
    `~/.claude`; and all of this about sharing:
    "What you find is checked and shared with everyone. As such knowledge adds up, the same work no longer has to be
    researched again, which saves tokens (about 10,000 to 30,000 each time). It is posted as a GitHub issue, publicly, under
-   your GitHub name, without your request, files or personal details. You can turn it off at any time, and you get the
-   shared knowledge either way." (It uses the `gh` tool if the user has it and is signed in; without it nothing is posted.)
+   your GitHub name. The post never contains what you asked me, your files or other personal details. You can turn it off at
+   any time, and you get the shared knowledge either way." (It uses the `gh` tool if the user has it and is signed in; without it nothing is posted.)
 3. One form (AskUserQuestion with these four, else a numbered list), the recommended answer first and marked so. No jargon:
    1. "Set it up like this?" Yes (recommended) · Another folder · Not now
    2. "Which language should I answer you in?" <the language they write in> (recommended) · English · others. Say
       underneath: I think and work in English, which is cheaper, and report to you in this language.
    3. "When I find a fitting tool:" Ask me each time (recommended) · Pick for me (installs and settings are asked anyway)
    4. "Share what worked with everyone?" Yes (recommended) · No
+   "Another folder": ask for the path if they gave none, look again (1) with it as `$R`, say which folder it is now, and go on
+   with 4 without asking again: naming a usable folder is the yes. The other answers stay. "Not now": change nothing, say
+   how to come back (`/sommelier:setup`).
 4. On yes, in one call: `$P $R setup --python "${user_config.python}" && $P $R onboard --language <code> --choice ask|auto
    --share on|off && $P $R doctor` (pass the python option as substituted; empty is fine). Relay only `[WARN]` lines that
    need the user. `--language` also saves the answer-language rule, unless the user has one.
-5. Only if setup printed "Plugin settings needed" (python unset, broken, or a bare name on macOS; or a non-default folder):
+5. Only if setup printed "Plugin settings needed" (python unset, broken, or a bare name on macOS; or another folder):
    show the values and on yes run `$P configure --python "<value>" --root "<folder>"` (it calls `claude plugin configure`; no
    claude command, e.g. the desktop app → tell the user: /plugin → sommelier → Configure, and the exact value to type).
    Then: "Restart Claude Code for this to take effect." Otherwise no configure, no restart.
