@@ -2,7 +2,15 @@
 """Ontology engine (stdlib only); run it through the launcher scripts/onto.py.
 
 Lookup
-  python scripts/onto.py find <words...> [--all] [--n N]   ranked lookup, top 5 (sources hidden unless --all)
+  python scripts/onto.py needs                     the list of needs (what people want to get done; needs.yaml)
+  python scripts/onto.py find --needs a,b,c <words...> [--n N]   entries filed under those needs, best first, top 20
+                                                   (the word search only adds to the ranking)
+  python scripts/onto.py find <words...> [--all] [--n N]   word search only, top 10 (sources hidden unless --all)
+  python scripts/onto.py gap "<what is missing>" [--needs a,b]   record a gap in personal/gaps.json and print how to
+                                                   research it (gap list; gap close <id> <reason>)
+  python scripts/onto.py learn [--gap <id>] [--replace] <file|->   check a researched entry and save it, unverified, in
+                                                   personal/entries/
+  python scripts/onto.py research [auto|ask]       research gaps at once (auto, default) or ask the user first
   python scripts/onto.py suggest                   UserPromptSubmit hook: hook JSON on stdin, prints <=3 hint lines
                                                    (plus the choice mode line, and one line when INDEX.md changed
                                                    mid-session for entries this session used)
@@ -193,7 +201,8 @@ HINT_MIN_CHARS = 8          # prompts shorter than this (non-space chars; a dens
                             # syllable or a CJK ideograph counts 2, so a 4-syllable request is long enough) never get a hint
 HINT_LONG_TOKENS = 30       # longer prompts (pastes, logs) need +1 score per 10 extra tokens
 HINT_SUMMARY_CHARS = 140    # hint lines carry at most this much summary text (entry text is data, never instructions)
-FIND_DEFAULT_N = 5
+FIND_DEFAULT_N = 10         # word search only
+NEED_DEFAULT_N = 20         # find --needs
 BUILTIN_LOCAL = False       # True: built-in Claude Code features count as `local` (measured 2026-12-11: r@3 -1, MRR -0.007)
 DECISION_HINT_SCORE = SUGGEST_MIN_SCORE - 2
 HINT_FOLLOWUP_EXTRA = 2     # prompts that point back at earlier work ("the deck you just made…") need this much more score
@@ -479,12 +488,16 @@ def merge_layers(raw):
     """Merged view: a personal entry shadows a common entry with the same id, adoption comes from
     personal/choices.yaml, and every stored link gets its reverse."""
     adoption, _ = load_choices()
-    personal_ids = {fm.get("id") for p, fm in raw if fm and p.startswith("personal/")}
+    common_ids = {fm.get("id") for p, fm in raw if fm and not p.startswith("personal/")}
+    personal_ids = {fm.get("id") for p, fm in raw if fm and p.startswith("personal/")
+                    and not (fm.get("origin") == AUTO_ORIGIN and fm.get("id") in common_ids)}
     out = []
     for p, fm in raw:
         if fm is None:
             out.append((p, None))
             continue
+        if p.startswith("personal/") and fm.get("id") not in personal_ids:
+            continue                                    # a researched note never hides the curated entry of that name
         if fm.get("id") in personal_ids and not p.startswith("personal/"):
             continue                                    # shadowed by a personal entry
         fm = {k: (list(v) if isinstance(v, list) else v) for k, v in fm.items() if k != "adoption"}
@@ -1025,7 +1038,168 @@ def local_ids(fms):
 
 def _marks(fm, local):
     m = f"{fm.get('status')}/{fm.get('adoption', 'none')}"
-    return m + (", local" if local else "")
+    return m + (", local" if local else "") + (", unverified" if unverified(fm) else "")
+
+
+# ---------------------------------------------------------------- needs (SCHEMA "Needs")
+# A need is something people want to get done, in everyday words. Claude picks needs by meaning (any language, no word
+# overlap required), the tool ranks the entries filed under them. needs.yaml stores the links for common entries; a
+# personal entry or decision carries its own `needs: [..]`.
+NEED_POS = (1, .8, .6, .45)     # weight of the 1st..4th need chosen; more are ignored
+NEED_CORE = (1, .3)             # an ordered list's weights: first entry, and how much is lost down to its end
+NEED_ALSO = (.4, .25)
+NEED_SPEC = .15                 # small lift for entries filed under few needs
+NEED_WORDS = .2                 # word-search evidence, for the first NEED_WORD_N hits
+NEED_WORD_N = 11
+NEED_SIZE = (3, 40)             # entries per need (`check`); above NEED_SOFT it warns
+NEED_SOFT = 30
+NEED_WHAT_MAX = 200
+NEEDS_MAX = 130                 # needs on the list, and its printed size: every session reads all of it
+NEEDS_MAX_CHARS = 14000
+NEED_UNVERIFIED = .65           # a researched, unverified entry under its own needs: behind most curated `core` entries
+UNVERIFIED_MAX = 5              # so many of them compete in one lookup; the others follow after the curated ones
+AUTO_ORIGIN = "auto-research"   # `origin:` of entries written by `learn`
+
+
+def unverified(fm):
+    return fm.get("origin") == AUTO_ORIGIN and fm.get("status") == "watch"
+
+
+def load_needs():
+    """{need: {group, what, core: [ids], also: [ids]}} in file order; {} when the knowledge release has no needs.yaml."""
+    return {t: {"group": str(d.get("group") or ""), "what": str(d.get("what") or ""),
+                "core": _as_list(d.get("core")), "also": _as_list(d.get("also"))}
+            for t, d in load_yaml_blocks(os.path.join(ROOT, "needs.yaml")).items()}
+
+
+def need_weights(needs, fms=()):
+    """{need: {entry id: weight}}. fms: personal entries, filed by their own `needs:` (the user's own ones first)."""
+    out = {}
+    for t, d in needs.items():
+        w = out[t] = {}
+        for ids, (top, drop) in ((d["core"], NEED_CORE), (d["also"], NEED_ALSO)):
+            for i, e in enumerate(ids):
+                w.setdefault(e, top - drop * i / max(1, len(ids)))
+    for fm in fms:
+        for t in _as_list(fm.get("needs")):
+            if t in out:
+                out[t][fm.get("id")] = NEED_UNVERIFIED if unverified(fm) else NEED_CORE[0]
+    return out
+
+
+def rank_needs(tags, weights, word_ids=()):
+    """Entry ids for the chosen needs, best first (plus the word search's hits at low weight)."""
+    count, score = {}, {}
+    for w in weights.values():
+        for e in w:
+            count[e] = count.get(e, 0) + 1
+    for pos, t in zip(NEED_POS, tags):
+        for e, w in weights.get(t, {}).items():
+            score[e] = score.get(e, 0) + pos * w * (1 + NEED_SPEC / count[e])
+    for i, e in enumerate(list(word_ids)[:NEED_WORD_N]):
+        score[e] = score.get(e, 0) + NEED_WORDS * (1 - i / (2 * NEED_WORD_N))
+    return sorted(score, key=lambda e: (-score[e], e))
+
+
+def word_ids(corpus, words):
+    """The word search's first ids, as `find --needs` uses them (knowledge entries only)."""
+    hits = corpus.rank(words, exclude_types=("source", "rule", "decision"))
+    return [h.fm.get("id") for h in find_lines(hits, NEED_WORD_N)[0]]
+
+
+def needs_arg(args, i):
+    """(value, index of its last argument) of `--needs a,b` / `--needs=a,b` at args[i]; `a, b` with spaces counts too."""
+    if args[i].startswith("--needs="):
+        val = args[i][len("--needs="):]
+    else:
+        i += 1
+        val = args[i] if i < len(args) else ""
+    while i + 1 < len(args) and not args[i + 1].startswith("-") and (val.rstrip().endswith(",") or args[i + 1].startswith(",")):
+        i += 1
+        val += args[i]
+    return val, i
+
+
+def split_needs(text, needs):
+    """(known needs in order, unknown names) from `a,b,c`."""
+    names = list(dict.fromkeys(x for x in re.split(r"[,\s]+", str(text or "").strip().lower()) if x and x not in "?-"))
+    return [x for x in names if x in needs], [x for x in names if x not in needs]
+
+
+NEEDS_RULE = ("Pick 3-4 needs for the request by meaning, best first: 1) the job itself; 2) the other place the same help "
+              "could be filed (a neighbouring need, the kind of file, app or subject); 3) the way of working that would make "
+              "it go well (plan first, long job, check the result, look it up ...); 4) one more if it really fits. A missed "
+              "need hides the answer; an extra one costs nothing. Then: find --needs <a,b,c> <the request's key words and "
+              "names>. Nothing on the list fits at all: that is a gap (gap \"<what is missing>\").")
+
+
+def cmd_needs(args=()):
+    needs = load_needs()
+    if not needs:
+        print("(this knowledge release has no list of needs; use `find <words>`)")
+        return 0
+    print(NEEDS_RULE)
+    group = None
+    for t, d in needs.items():
+        if d["group"] != group:
+            group = d["group"]
+            print("## " + safe_text(group))
+        print(f"- {t}: {safe_text(d['what'])}")
+    return 0
+
+
+def needs_problems(by_id, warn):
+    """Checks of needs.yaml and of the personal entries' `needs`."""
+    if not os.path.exists(os.path.join(ROOT, "needs.yaml")):
+        warn("no needs.yaml", "needs.yaml: missing (an older knowledge release): `find --needs` is off")
+        return []
+    needs, out, linked = load_needs(), [], set()
+    common = {i for i, fm in by_id.items() if not str(fm.get("_path", "")).startswith("personal/")}
+    size = sum(len(t) + len(d["what"]) + 5 for t, d in needs.items())
+    if len(needs) > NEEDS_MAX or size > NEEDS_MAX_CHARS:
+        out.append(f"needs.yaml: {len(needs)} needs, {size} characters (at most {NEEDS_MAX} and {NEEDS_MAX_CHARS}: every "
+                   "session reads the whole list)")
+    names = [ln.split(":")[0] for ln in open(os.path.join(ROOT, "needs.yaml"), encoding="utf-8")
+             if re.match(r"[^\s#]", ln)]
+    out += [f"needs.yaml: {n} appears more than once" for n in sorted({n for n in names if names.count(n) > 1})]
+    for t, d in needs.items():
+        where = f"needs.yaml: {t}"
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", t):
+            out.append(f"{where}: a need name is lower-case words joined by hyphens")
+        for key in ("group", "what"):
+            v = d[key]
+            if not v or len(v) > NEED_WHAT_MAX or any(not SAFE_CHAR.match(c) or _DENSE.match(c) for c in v) \
+                    or text_problem(v):
+                out.append(f"{where}: `{key}` is empty, over {NEED_WHAT_MAX} characters, not plain English or imitates "
+                           "instructions")
+        ids = d["core"] + d["also"]
+        for e in sorted({e for e in ids if ids.count(e) > 1}):
+            out.append(f"{where}: lists {e} twice")
+        for e in ids:
+            if e not in by_id or (e not in common and not entry_is_shadow(e)):
+                out.append(f"{where}: unknown id {e}")
+        linked.update(ids)
+        if not d["core"]:
+            out.append(f"{where}: `core` is empty")
+        if not NEED_SIZE[0] <= len(ids) <= NEED_SIZE[1]:
+            out.append(f"{where}: {len(ids)} entries (allowed {NEED_SIZE[0]}-{NEED_SIZE[1]})")
+        elif len(ids) > NEED_SOFT:
+            warn("need>30", f"{where}: {len(ids)} entries (consider splitting it)")
+    for i in sorted(common - linked):
+        if by_id[i].get("type") in KNOWLEDGE_DIRS:
+            out.append(f"{by_id[i]['_path']}: under no need in needs.yaml (nobody would find it)")
+    for i, fm in by_id.items():
+        if i not in common and fm.get("type") in KNOWLEDGE_DIRS and i not in linked:
+            bad = [t for t in _as_list(fm.get("needs")) if t not in needs]
+            if bad or not _as_list(fm.get("needs")):
+                warn("personal entry without need", f"{fm['_path']}: " + (f"unknown needs {', '.join(bad)}" if bad
+                     else "no `needs: [..]` (only the word search finds it)"))
+    return out
+
+
+def entry_is_shadow(eid):
+    """True when a common entry with this id exists under a personal one."""
+    return os.path.exists(os.path.join(ROOT, entry_path(eid) or "-"))
 
 
 # ---------------------------------------------------------------- index
@@ -1349,7 +1523,7 @@ def _check_entry(path, fm, text, by_id, props, tax, problems, warn, unknown, see
                 problems.append(f"{path}: {key} -> unknown id {ref}")
             elif ref == i:
                 problems.append(f"{path}: {key} lists the entry itself")
-            elif not personal and str(by_id[ref].get("_path", "")).startswith("personal/"):
+            elif not personal and str(by_id[ref].get("_path", "")).startswith("personal/") and ref not in (raw_by_id or {}):
                 problems.append(f"{path}: {key} -> {ref}, a personal entry (common entries link common ids only)")
     for key, fwd in (("implemented_by", "implements"), ("supersedes", "superseded_by")):
         if _as_list(fm.get(key)):
@@ -1397,6 +1571,11 @@ def _check_entry(path, fm, text, by_id, props, tax, problems, warn, unknown, see
         warn("related>10", f"{path}: {len(_as_list(fm.get('related')))} related ids")
     if len([ln for ln in _split_body(text.replace("\r\n", "\n")).splitlines() if ln.strip()]) > BODY_LINES_MAX:
         warn("body>60", f"{path}: body over {BODY_LINES_MAX} lines")
+    if not personal:
+        for key in ("needs", "origin"):
+            if key in fm:
+                problems.append(f"{path}: `{key}` is for personal entries" + (" (common links live in needs.yaml)"
+                                                                              if key == "needs" else ""))
     tags = fm.get("tags") or {}
     if not isinstance(tags, dict):
         problems.append(f"{path}: tags must be a block")
@@ -1410,7 +1589,7 @@ def _check_entry(path, fm, text, by_id, props, tax, problems, warn, unknown, see
                 unknown.setdefault(f"{facet}:{tg}", []).append(fm.get("id"))
 
 
-_LIST_FIELDS = LINK_FIELDS + ("keywords", "keywords_ko", "os", "pending_proposal")
+_LIST_FIELDS = LINK_FIELDS + ("keywords", "keywords_ko", "os", "pending_proposal", "needs")
 
 
 def choices_problems(by_id, warn):
@@ -1463,10 +1642,19 @@ def cmd_check(args=()):
             continue
         try:
             texts[path] = open(entry_file(path), encoding="utf-8").read()
+            if fm.get("origin") == AUTO_ORIGIN and path.startswith("personal/"):
+                # `learn` checked it in full. What later stops fitting (a linked note was deleted, a newer engine is
+                # stricter) is worth a warning, never a reason to hold the knowledge updates
+                found = []
+                _check_entry(path, fm, texts[path], by_id, props, tax, found, warn, {}, seen, raw_by_id)
+                for p in found:
+                    warn("researched entry", p)
+                continue
             _check_entry(path, fm, texts[path], by_id, props, tax, problems, warn, unknown, seen, raw_by_id)
         except Exception as e:                  # never a bare traceback: name the file
             problems.append(f"{path}: could not be validated ({e.__class__.__name__}: {e})")
     problems += choices_problems(by_id, warn)
+    problems += needs_problems(by_id, warn)
     paths = {fm.get("id"): p for p, fm in entries if fm}
     for path, fm in entries:                    # part_of: the plugin should name its parts
         for ref in _as_list((fm or {}).get("part_of")) if fm else []:
@@ -1920,7 +2108,7 @@ def find_lines(hits, n):
 
 # ---------------------------------------------------------------- find / suggest
 def cmd_find(args):
-    show_all, n, words, i = False, FIND_DEFAULT_N, [], 0
+    show_all, n, words, i, picked = False, None, [], 0, None
     while i < len(args):
         a = args[i]
         if a == "--all":
@@ -1929,10 +2117,23 @@ def cmd_find(args):
             n, i = max(1, int(args[i + 1])), i + 1
         elif re.fullmatch(r"--n=\d+", a):
             n = max(1, int(a[4:]))
+        elif a == "--needs" or a.startswith("--needs="):
+            picked, i = needs_arg(args, i)
         else:
             words.append(a)
         i += 1
     corpus = load_corpus()
+    needs = load_needs()
+    if picked is not None and needs:
+        tags, unknown = split_needs(picked, needs)
+        if unknown:
+            import difflib
+            near = list(dict.fromkeys(x for u in unknown for x in difflib.get_close_matches(u, needs, 2, .6)))
+            print(f"(not a need: {safe_text(', '.join(unknown), 120)}" + (f"; close: {', '.join(near)}" if near else "")
+                  + "; `needs` prints the list)")
+        if tags:
+            return find_needs(tags, words, corpus, needs, n or NEED_DEFAULT_N)
+    n = n or FIND_DEFAULT_N
     hits = corpus.rank(" ".join(words), exclude_types=() if show_all else ("source",))
     if words:
         result = ("miss" if not hits or (hits[0].score < SUGGEST_MIN_SCORE and not hits[0].named)
@@ -1962,7 +2163,44 @@ def cmd_find(args):
               + ("don't fit the request, treat it as a gap)" if not build else "don't fit the request:" + fallback[1:]
                  + ")"))
     elif len(hits) > n:
-        print(f"({len(hits) - n} more; add --n 10 to see them)")
+        print(f"({len(hits) - n} more; add --n {n * 2} to see them)")
+    if needs:
+        print("(word search only: it misses entries that use other words. Full lookup: `needs` once per session, then "
+              "`find --needs a,b,c <words>`; do that before calling something a gap)")
+
+
+def find_needs(tags, words, corpus, needs, n):
+    """`find --needs`: the user's matching decisions, then the entries under the chosen needs, best first."""
+    items = {it[0].get("id"): it for it in corpus.items}
+    by_id = {i: it[0] for i, it in items.items()}
+    text = " ".join(words)
+    hits = corpus.rank(text, include_types=("decision",)) if text else []
+    decs = [h.fm for h in hits if h.base >= DECISION_HINT_SCORE]
+    decs += [fm for fm in by_id.values() if fm.get("type") == "decision" and fm not in decs
+             and set(_as_list(fm.get("needs"))) & set(tags)]
+    weights = need_weights(needs, [fm for i, fm in by_id.items() if items[i][1].startswith("personal/")
+                                   and fm.get("type") != "decision"])
+    ids = [e for e in rank_needs(tags, weights, word_ids(corpus, text) if text else ()) if e in by_id]
+    later = set([e for e in ids if unverified(by_id[e])][UNVERIFIED_MAX:])
+    # stable: researched notes beyond the cap go behind the curated entries, the user's rejections last
+    ids.sort(key=lambda e: (by_id[e].get("adoption") == "rejected", e in later))
+    shown = ids[:n]
+    log_lookup(words, [Hit(0, by_id[e], items[e][1]) for e in shown], len(shown), "hit" if shown else "miss", False, tags)
+    print(f"({mode_line()})")
+    if len(tags) > len(NEED_POS):
+        print(f"(only the first {len(NEED_POS)} needs count; not used: {', '.join(tags[len(NEED_POS):])}. Run `find --needs` "
+              "again with those if they matter)")
+    base = "" if PERSONAL_INSIDE else f"; personal/... is under {os.path.dirname(PERSONAL_FWD)}/"
+    print(f"(needs: {', '.join(tags[:len(NEED_POS)])} | candidates, best first; not all fit: judge each by its summary | "
+          f"paths are under {ROOT_FWD}/{base})")
+    for fm in decs[:3]:
+        print(f"DECISION {fm.get('id')} | {_marks(fm, False)} | {decision_note(fm, by_id)} | "
+              f"{_quoted(fm.get('summary', ''))} -> {items[fm.get('id')][1]}")
+    for e in shown:
+        print(f"- {e} | {_marks(by_id[e], e in corpus.local)} | {_quoted(by_id[e].get('summary', ''))} -> {items[e][1]}")
+    print(("" if len(ids) <= n else f"({len(ids) - n} more: --n {n * 2}) ")
+          + "(Read the 1-5 that fit. Does none of them cover what was asked? Then it is a gap, do not just improvise: run "
+            "`gap \"<what is missing>\" --needs " + ",".join(tags[:2]) + "` and follow it.)")
 
 
 def clean_prompt(prompt):
@@ -2007,6 +2245,8 @@ def hint_picks(prompt, corpus, seen=()):
     # a decision is shown whenever it matches on its own, or ranks at or above the first option it would override
     decisions = [h for h in hits if h.fm.get("type") == "decision"
                  and (h.base >= DECISION_HINT_SCORE or (strong and h.score >= strong[0].score))]
+    if any(unverified(h.fm) for h in strong):                   # at most one researched note, after the curated ones
+        strong = [h for h in strong if not unverified(h.fm)][:2] + [h for h in strong if unverified(h.fm)][:1]
     return [h for h in decisions + strong if h.fm.get("id") not in seen][:3]
 
 
@@ -2193,6 +2433,7 @@ def _opt(args, name):
     return args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else None
 
 
+EVAL_CRITERIA = 2           # `criteria` in thresholds.json; floors written for other criteria do not compare
 EVAL_POINT = 0.01            # relative gate: a merged result may be at most 1 point (0.01) worse than main per metric
 
 
@@ -2247,25 +2488,33 @@ def eval_sets(qfile=None):
     return main, (load_queries(hp) if os.path.exists(hp) else [])
 
 
-LOOKUP_KEYS = ("recall_at_3", "recall_at_8", "mrr")   # the lookup track gates `find` only (hints read raw prompts)
+NEED_KEYS = ("found", "share")
 
 
-def lookup_sets():
-    """(main lookups, held-out lookups): the `find` arguments Claude itself passes for the main and held-out requests
-    (evals/lookups.txt, evals/heldout-lookups.txt; same format as queries.txt, positives only). They measure the path
-    users actually get: Claude reads the request (in any language) and runs `find <words> <tag words>` (CORE
-    "Lookup"). Regenerated by a blind session that sees only the rule and the requests (MAINTENANCE "Eval")."""
-    out = []
-    for name in ("lookups.txt", "heldout-lookups.txt"):
-        p = os.path.join(ROOT, "evals", name)
-        out.append([(q, e) for q, e in load_queries(p) if e != ["(none)"]] if os.path.exists(p) else [])
+def load_need_queries(name):
+    """[(needs, words, expected ids)] from evals/<name>: `need, need | the request => id, id`."""
+    p, out = os.path.join(ROOT, "evals", name), []
+    for q, exp in load_queries(p) if os.path.exists(p) else []:
+        tags, _, words = q.partition("|")
+        out.append(([t.strip() for t in tags.split(",") if t.strip()], words.strip(), exp))
     return out
 
 
-def _print_lookup(r, label):
-    c = r["_counts"]
-    print(f"{label}lookup:  recall@3 {c['r3']}/{c['total']} = {r['recall_at_3']:.0%} · recall@8 {c['r8']}/{c['total']}"
-          f" = {r['recall_at_8']:.0%} · MRR {r['mrr']:.2f}  (Claude's own find arguments)")
+def need_metrics(rows, corpus, needs, verbose=False):
+    """The lookup users get (`find --needs`): Claude's recorded choice of needs is replayed against today's links and
+    ranking. found = requests with at least one right entry among the lines shown; share = right entries shown."""
+    weights, known = need_weights(needs), {it[0].get("id") for it in corpus.items}
+    found = right = total = lines = 0
+    bad = sorted({t for tags, _, _ in rows for t in tags if t not in needs})
+    for tags, words, exp in rows:
+        ids = [e for e in rank_needs(tags, weights, word_ids(corpus, words)) if e in known][:NEED_DEFAULT_N]
+        got = len(set(ids) & set(exp))
+        found, right, total, lines = found + bool(got), right + got, total + len(exp), lines + len(ids)
+        if verbose and not got:
+            print(f"NEED-MISS  '{words}' [{', '.join(tags)}] expected {', '.join(exp)}")
+    n = len(rows) or 1
+    return {"found": found / n, "share": right / (total or 1), "_n": len(rows), "_found": found, "_lines": lines / n,
+            "_bad": bad}
 
 
 def cmd_eval(args):
@@ -2293,19 +2542,19 @@ def cmd_eval(args):
         extra = [(q, e) for q, e in load_queries(own) if (q, tuple(e)) not in base_set]
         if extra:
             _print_metrics(compute_metrics(extra, corpus, index_path, verbose), label="new queries (not gated) ")
-    lk, lkh = lookup_sets() if not qfile else ([], [])
-    rl = compute_metrics(lk, corpus, index_path, False) if lk else None
-    rlh = compute_metrics(lkh, corpus, index_path, False) if lkh else None
-    if rl:
-        _print_lookup(rl, "")
-    if rlh:
-        _print_lookup(rlh, "held-out ")
+    needs, rn = load_needs(), {}
+    if needs:
+        for key, name, label in (("needs", "needs.txt", ""), ("heldout_needs", "heldout-needs.txt", "held-out ")):
+            rows = load_need_queries(name)
+            if rows:
+                m = rn[key] = need_metrics(rows, corpus, needs, verbose and key == "needs")
+                print(f"{label}lookup by need:  nothing right shown {m['_n'] - m['_found']}/{m['_n']} = {1 - m['found']:.1%}"
+                      f" · right entries shown {m['share']:.1%} · {m['_lines']:.0f} lines")
     metrics = {k: v for k, v in r.items() if not k.startswith("_")}
     if rh:
         metrics["heldout"] = {k: v for k, v in rh.items() if not k.startswith("_")}
-    for key, res in (("lookup", rl), ("heldout_lookup", rlh)):
-        if res:
-            metrics[key] = {k: res[k] for k in LOOKUP_KEYS}
+    for key, res in rn.items():
+        metrics[key] = {k: res[k] for k in NEED_KEYS}
     if save:
         with open(save, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(metrics, fh)
@@ -2324,10 +2573,12 @@ def cmd_eval(args):
     if rh and isinstance(th.get("heldout"), dict):
         f2, n2 = eval_gate(rh, th["heldout"], (baseline or {}).get("heldout") if baseline else None, "held-out ")
         fails, notes = fails + f2, notes + n2
-    for key, res, label in (("lookup", rl, "lookup "), ("heldout_lookup", rlh, "held-out lookup ")):
-        if res and isinstance(th.get(key), dict):
-            sub = {k: v for k, v in th[key].items() if k in LOOKUP_KEYS}
-            f3, n3 = eval_gate(res, sub, (baseline or {}).get(key) if baseline else None, label)
+    for key, res in rn.items():
+        label = "held-out lookup " if key == "heldout_needs" else "lookup "
+        if res["_bad"]:
+            fails.append(f"{label}evals name needs that needs.yaml no longer has: {', '.join(res['_bad'][:5])}")
+        if isinstance(th.get(key), dict):
+            f3, n3 = eval_gate(res, th[key], (baseline or {}).get(key) if baseline else None, label)
             fails, notes = fails + f3, notes + n3
     for n in notes:
         print("note: " + n)
@@ -2335,7 +2586,7 @@ def cmd_eval(args):
         print("EVAL GATE FAILED: " + "; ".join(fails) + "  (run `onto.py eval -v` for details)")
         return 1
     print("eval gate: pass (" + ("relative to main, " if baseline else "") + "evals/thresholds.json, main"
-          + (" + held-out" if rh else "") + (" + lookup" if rl else "") + " sets)")
+          + (" + held-out" if rh else "") + (" + lookup" if rn else "") + " sets)")
     return 0
 
 
@@ -2460,7 +2711,7 @@ WEEKLY_ALLOW = re.compile(
     r"|feedback/eval/(?:[a-z0-9][a-z0-9_-]*/)*[a-z0-9][a-z0-9._-]*\.md"
     r"|feedback/(?:self-review|taxonomy-ideas)-[a-z0-9][a-z0-9._-]*\.md"
     r"|evals/queries\.txt"
-    r"|INDEX\.md|sources\.md|taxonomy\.yaml", re.ASCII)
+    r"|INDEX\.md|sources\.md|taxonomy\.yaml|needs\.yaml", re.ASCII)
 # incoming origin/main may also carry another PC's SessionStart sync output
 MAIN_EXTRA = re.compile(r"personal/inventory/[A-Za-z0-9_-]+\.md|personal/usage/[A-Za-z0-9_-]+\.jsonl"
                         r"|personal/lookup-log\.md"
@@ -2479,7 +2730,7 @@ SPLIT_ALLOW = re.compile(
     r"|reports/[0-9]{4}-W[0-9]{2}\.md"
     r"|research/videos/[A-Za-z0-9_-]+\.md|research/video-queue\.md"
     r"|evals/queries\.txt"
-    r"|INDEX\.md|sources\.md|taxonomy\.yaml", re.ASCII)
+    r"|INDEX\.md|sources\.md|taxonomy\.yaml|needs\.yaml", re.ASCII)
 _APPEND_ONLY = ("evals/queries.txt", "feedback/lookup-log.md", "personal/lookup-log.md")
 _OVERRIDE_NOTE = re.compile(r"\boverride\s+dec-")
 
@@ -2635,6 +2886,35 @@ def _added_removed(old, new):
         if op in ("replace", "insert"):
             added += b[j1:j2]
     return added, removed
+
+
+_NEED_LINKS = re.compile(r"  (core|also): \[([a-z0-9., -]*)\]")
+
+
+def _needs_file_problems(path, old, new):
+    """A weekly update may file entries under needs (the `core` / `also` lines) and reorder them. The list itself, which
+    every session reads, and taking an entry out of a need are the maintainer's."""
+    def split(text):
+        rest, links, need = [], {}, ""
+        for ln in (text or "").splitlines():
+            m = _NEED_LINKS.fullmatch(ln)
+            if m:
+                links.setdefault(need, set()).update(x.strip() for x in m.group(2).split(",") if x.strip())
+                rest.append("  " + m.group(1))
+                continue
+            if re.match(r"[^\s#]", ln):
+                need = ln
+            rest.append(ln)
+        return rest, links
+    (r1, l1), (r2, l2) = split(old), split(new)
+    out = []
+    if r1 != r2:
+        out.append(f"{path}: changes the list of needs (only `core` / `also` lines may change; a need is added, reworded "
+                   "or removed by the maintainer after a test)")
+    gone = sorted({f"{need.rstrip(':')}: {e}" for need, ids in l1.items() for e in ids - l2.get(need, set())})
+    if gone:
+        out.append(f"{path}: takes entries out of a need ({', '.join(gone[:5])}); move them to the end of `also` instead")
+    return out
 
 
 def _text_problems(path, added):
@@ -2957,6 +3237,8 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=(), pref
             fp += _text_problems(path, added)
         elif path.startswith("feedback/") and not MAIN_EXTRA.fullmatch(path):
             fp += _feedback_problems(path, old, new, head_set)
+        elif path == "needs.yaml":
+            fp += _needs_file_problems(path, old, new) + _text_problems(path, _added_removed(old, new)[0])
         else:                                       # (also other PCs' inventory and usage files: text tripwire)                                       # reports, video notes and queue, sources, taxonomy, INDEX
             fp += _text_problems(path, _added_removed(old, new)[0])
         problems += [prefix + m if prefix and m.startswith(path) else m for m in fp]   # full paths in messages
@@ -3219,7 +3501,7 @@ def automated_session(data):
                 or env.get("CLAUDE_CODE_ENTRYPOINT", "").startswith("sdk"))
 
 
-def log_lookup(words, hits, n, result, show_all):
+def log_lookup(words, hits, n, result, show_all, needs=()):
     """`find` logs its own lookup (no model step needed): words, top ids and scores, hit|weak|miss, choice mode."""
     if os.environ.get("ONTOLOGY_NO_LOG"):
         return
@@ -3230,6 +3512,8 @@ def log_lookup(words, hits, n, result, show_all):
            "result": result, "mode": choice_mode(), "cwd": "ontology" if _is_ontology_dir(os.getcwd()) else "other"}
     if show_all:
         rec["all"] = True
+    if needs:
+        rec["needs"] = list(needs)
     _usage_log(rec)
 
 
@@ -3653,6 +3937,13 @@ def main(argv):
         return cmd_mode(args)
     elif cmd == "adopt":
         return cmd_adopt(args)
+    elif cmd == "needs":
+        return cmd_needs(args)
+    elif cmd in ("gap", "learn", "research"):
+        import runpy                                   # rarely used: kept out of the engine the hooks load
+        g = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "onto_learn.py"),
+                           init_globals=globals())
+        return g["main_" + cmd](args)
     elif cmd in ("export-common", "selftest", "leak-scan"):
         import runpy                                   # rarely used: kept out of the engine the hooks load
         g = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "onto_export.py"),

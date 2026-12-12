@@ -10,8 +10,9 @@ names, local paths, session ids, usage logs, inventories, personal rules or deci
   `docs/` (SCHEMA, MAINTENANCE + `routine-prompt.txt`, OS matrix, plugin design, migration).
 - Commands: `python -P plugin/scripts/onto.py --help` (`python3` on macOS/Linux). The engine finds `knowledge/`
   next to `plugin/`; set `ONTOLOGY_ROOT` to override.
-- After editing entries or `knowledge/taxonomy.yaml`: `check` (0 problems), `index`, `eval` (main and held-out must
-  pass; never tune against `knowledge/evals/heldout.txt`). Before a commit that touches the engine or the plugin: `selftest`, `python tests/fresh_user_sim.py`, and
+- Entries are found through `knowledge/needs.yaml`: file every new entry there (docs/SCHEMA.md "Needs").
+- After editing entries, `knowledge/needs.yaml` or `knowledge/taxonomy.yaml`: `check` (0 problems), `index`, `eval` (main and held-out must
+  pass; never tune against `knowledge/evals/heldout*.txt`). Before a commit that touches the engine or the plugin: `selftest`, `python tests/fresh_user_sim.py`, and
   `claude plugin validate .`; bump `version` in `plugin/.claude-plugin/plugin.json` for changes users should get.
 - `knowledge/INDEX.md` and the rules block in `plugin/CORE.md` are generated; CI fails when they differ from `index`.
 - The plugin never edits the user's `~/.claude` files and keeps personal data only in the personal folder (`root`),

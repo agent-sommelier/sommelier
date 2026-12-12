@@ -1,7 +1,7 @@
 # What is logged (sommelier:recommend §6, loaded on demand)
 
-- `find` logs every lookup itself (lookup words without paths, URLs or numbers, top ids, hit/weak/miss, choice mode,
-  session id) to `<root>/logs/<host>.jsonl`. The hooks add session starts (with an `auto` flag for subagent or
+- `find` logs every lookup itself (chosen needs, lookup words without paths, URLs or numbers, top ids, hit/weak/miss,
+  choice mode, session id), `gap` and `learn` their topic and ids, to `<root>/logs/<host>.jsonl`. The hooks add session starts (with an `auto` flag for subagent or
   unattended sessions), hints shown and reads of knowledge files (relative paths only; no prompt text, command text
   or project paths).
 - `<root>/logs/inventory/<host>.md`: the skills and plugins installed on this PC (refreshed once a day), used for the

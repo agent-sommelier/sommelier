@@ -63,8 +63,8 @@ machines (or let setup make it a private GitHub repo, if you have an account).
 ### Manual lookup (no plugin)
 
 ```
-python plugin/scripts/onto.py find landing page design      # Windows
-python3 plugin/scripts/onto.py find landing page design     # macOS / Linux
+python plugin/scripts/onto.py needs                                  # what people want to get done (python3 on macOS / Linux)
+python plugin/scripts/onto.py find --needs design-ui,marketing-copy landing page
 ```
 
 The engine finds `knowledge/` next to `plugin/`; set `ONTOLOGY_ROOT` to point it elsewhere and `ONTOLOGY_NO_LOG=1` to

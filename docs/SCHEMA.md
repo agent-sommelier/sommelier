@@ -1,11 +1,12 @@
 # Ontology Schema (v1)
 
 Goal: any Claude session can find the 3–5 entries relevant to its task **without reading the whole repo**.
-Read cost ladder: `CORE.md` (always loaded, tiny) → `INDEX.md` (grep only) → `entries/**` (only matched files).
+Read cost ladder: `CORE.md` (always loaded, tiny) → the list of needs (once per session) → `find --needs` (up to 20
+candidate lines) → `entries/**` (the 1-5 that fit).
 
 ## Two layers: common knowledge and the personal overlay (design-v2 B2)
 
-- Common: knowledge entries (`entries/<type>/<id>.md`), `taxonomy.yaml`, `sources.md`, base evals
+- Common: knowledge entries (`entries/<type>/<id>.md`), `needs.yaml`, `taxonomy.yaml`, `sources.md`, base evals
   (`evals/queries.txt`, `evals/heldout.txt`, `evals/thresholds.json`, coverage cells), the engine, skill and docs,
   video notes. No personal fields and no machine-state prose ("this PC", "installed here": `check` warns).
   `onto.py export-common <dest>` writes exactly this layer and fails on its leak scan (owner names, emails, local user
@@ -15,9 +16,9 @@ Read cost ladder: `CORE.md` (always loaded, tiny) → `INDEX.md` (grep only) →
     source_url, at}` written by `onto.py adopt`; `check` prints `PIN CHANGED` when the common entry changes them).
   - `rules/rule-*.md`, `decisions/dec-*.md`, `entries/<type>/<id>.md` (personal research; same schema; shadows a
     common entry with the same id), `taxonomy.yaml` (extra tag aliases/words and entry keywords, merged; see "Languages"), `evals/queries.txt` (personal
-    queries, e.g. for decisions) and `evals/coverage.yaml` (domain weights).
+    queries, e.g. for decisions) and `evals/coverage.yaml` (domain weights), `gaps.json` (see "Gaps").
   - Per PC and synced by the SessionStart sync: `inventory/<host>.md`, `usage/<host>.jsonl`, `lookup-log.md`,
-    `prefs.json` (choice mode).
+    `prefs.json` (choice mode, gap research mode).
 - Env `ONTOLOGY_NO_PERSONAL=1` loads the common layer only (export, tests).
 
 ## Entry = one file
@@ -149,6 +150,28 @@ finds or writes skills, a strategy for vetting plugins).
 Facets are **open**: add a new tag when nothing fits, and register it in `taxonomy.yaml` with aliases (English
 synonyms). Words in another language go in the personal overlay (see "Languages"). `onto.py check` lists unregistered tags. Prefer existing tags; 2–6 tags per facet max.
 
+### Needs (`needs.yaml`): how entries are found
+
+A need is something people want to get done, in everyday words (`meeting-notes: Turn a meeting or handwritten notes into
+minutes and action items.`). Claude reads the list (`needs`), picks 3-4 by meaning in any language, and `find --needs`
+ranks the entries filed under them. Word search needs the same words in request and entry; needs do not.
+
+```yaml
+meeting-notes:
+  group: "Notes, office & everyday"
+  what: "Turn a meeting or handwritten notes into minutes and action items."
+  core: [strat-meeting-notes-action-items, ...]     # someone with this need should see it first; best first
+  also: [...]                                       # helps some of them; best first
+```
+
+- Every common knowledge entry is under at least one need, usually 2-6 (`check` fails otherwise); links live only here,
+  never in the entry. Adding an entry = filing it (MAINTENANCE step 3).
+- 3-15 entries per need is the aim; `check` warns above 30 and fails above 40 or below 3.
+- Names are stable: the lookup evals store them. New or changed needs only after a blind test (MAINTENANCE "Eval").
+- Personal entries and decisions carry their own `needs: [a, b]`; the user's own entries are ranked first under them, researched unverified ones
+  ("Gaps") behind most `core` entries and at most 5 per lookup.
+- The three facets above remain for the word search, hints, coverage and `INDEX.md`.
+
 ### Body sections (keep short)
 
 ```
@@ -159,6 +182,17 @@ synonyms). Words in another language go in the personal overlay (see "Languages"
 ## Notes             (security, cost/tokens, setup gotchas)
 ## Sources
 ```
+
+## Gaps (`personal/gaps.json`)
+
+A request that no entry covers. `gap "<topic>"` records `{id, topic, needs, at, sid, status}` (`open`, `done` with
+`entries`, `closed` with `reason`) and prints the research steps; `research auto` (default) researches at once, `ask`
+asks first. `learn --gap <id> <file>` checks a researched entry (known needs, https source, no text that gives orders or
+claims approval, no id of the shared layer or of the user's own entries), keeps only known fields, sets
+`status: watch`, `origin: auto-research`, `last_verified`, and files it under `personal/entries/`. Such entries show
+as `unverified`; after the user confirms one, set `status: active` and remove `origin`. Open gaps are mentioned once in
+a later session. When a release ships an entry with the same id, the curated one wins; `check` only warns about
+researched entries, so they never hold an update. Gaps and learned entries never leave the personal folder. Nothing is installed.
 
 ## Proposals (`proposals/YYYY-MM-DD-<slug>.md`)
 
@@ -244,10 +278,8 @@ partial matching and a shorter minimum prompt length for hints), so another lang
 - `evals/queries.txt` — retrieval self-test queries with expected ids (`onto.py eval`; the weekly job may append).
   `evals/heldout.txt` — 26 queries never used for tuning, gated with their own floors (`heldout` in thresholds.json);
   nobody edits them to make a change pass. grep@15 (INDEX grep path) is reported, not gated.
-  `evals/lookups.txt`, `evals/heldout-lookups.txt` — the `find` arguments Claude itself passed for the positive
-  requests of those two sets (same order and ids). They measure the path users get (Claude reads the request in any
-  language and runs `find <words> <tag words>`), gated by `lookup` / `heldout_lookup` in thresholds.json. Written by
-  a session that sees only the CORE lookup rule and the requests, never entries or answers; regenerate, never edit.
+  `evals/needs.txt`, `evals/heldout-needs.txt` — `need, need | request => ids`: the needs Claude chose for synthetic
+  requests and the entries two independent readers found right; the main gate (MAINTENANCE "Eval").
   `evals/os-matrix.md` — every OS-dependent point and its status.
 - `personal/inventory/<host>.md` — what is available on one PC, rewritten by `onto.py inventory` at SessionStart. Generated
   `## ` sections: user skills (`~/.claude/skills`), synced skills, installed plugins (`installed_plugins.json`),

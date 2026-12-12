@@ -1,0 +1,622 @@
+# Need tags: what people want to get done, each with the entries that help (docs/SCHEMA.md "Needs").
+# Claude reads the list (`needs`), picks 3-4 tags by meaning and runs `find --needs a,b,c <words>`.
+# core = someone with this need should see it first; also = helps some of them. Both lists are ordered, best first.
+# Every entry is under at least one need. Never rename or remove a need (evals/needs*.txt use the names).
+
+design-ui:
+  group: "Design & images"
+  what: "Design or redesign a website, landing page or app screen — new look, layout, style, inspiration from real sites."
+  core: [skill-anthropic-frontend-design, skill-impeccable, skill-hallmark, skill-taste-skill, mcp-design-reference-archives, strat-five-line-design-direction, plugin-frontend-design, skill-ui-ux-pro-max, strat-reference-image-first-build, skill-open-design, skill-cook]
+  also: [feat-claude-app-create-surfaces, strat-ai-ui-tells-checklist, skill-unslop, strat-verification-feedback-loop-browser, strat-blind-critic-subagent, mcp-figma, plugin-design]
+
+polish-ui:
+  group: "Design & images"
+  what: "Make an existing interface look better or less AI-made — spacing, colors, generic look, finishing touches."
+  core: [skill-unslop, skill-impeccable, strat-ai-ui-tells-checklist, skill-hallmark, skill-taste-skill, strat-five-line-design-direction, skill-anthropic-frontend-design]
+  also: [plugin-frontend-design, strat-blind-critic-subagent, skill-vercel-web-design-guidelines, skill-ui-ux-pro-max, plugin-design, strat-model-split-build-vs-polish, strat-reference-image-first-build, skill-cook, mcp-design-reference-archives, skill-open-design, strat-verification-feedback-loop-browser]
+
+build-frontend:
+  group: "Design & images"
+  what: "Write or change web frontend code — React, Next.js, HTML/CSS, components, responsive or dark mode."
+  core: [skill-vercel-react-best-practices, skill-anthropic-frontend-design, strat-verification-feedback-loop-browser, mcp-context7]
+  also: [skill-impeccable, skill-vercel-web-design-guidelines, skill-anthropic-webapp-testing, skill-storybook-skills, mcp-storybook, mcp-chrome-devtools, plugin-frontend-design, tool-oxlint, feat-browser-chrome, mcp-figma, skill-ui-ux-pro-max, feat-code-intelligence-lsp, mcp-framelink-figma, skill-hallmark, skill-taste-skill, strat-five-line-design-direction, strat-reference-image-first-build, skill-anthropic-dataviz, skill-unslop]
+
+figma-to-code:
+  group: "Design & images"
+  what: "Turn a Figma design into code, or work with Figma files."
+  core: [mcp-figma, mcp-framelink-figma]
+  also: [mcp-storybook, plugin-design, strat-reference-image-first-build, strat-verification-feedback-loop-browser, skill-anthropic-frontend-design, skill-storybook-skills]
+
+design-system:
+  group: "Design & images"
+  what: "Reuse components and keep one consistent style across screens — Storybook, design tokens."
+  core: [mcp-storybook, skill-storybook-skills, plugin-design, skill-open-design, mcp-figma]
+  also: [skill-anthropic-theme-brand, skill-impeccable, skill-ui-ux-pro-max, strat-claude-app-context-layers]
+
+review-usability:
+  group: "Design & images"
+  what: "Check a screen or app for usability, accessibility or wording — buttons, error messages, contrast."
+  core: [plugin-design, skill-vercel-web-design-guidelines, skill-impeccable, skill-storybook-skills]
+  also: [strat-ai-ui-tells-checklist, skill-ui-ux-pro-max, skill-addyosmani-agent-skills, strat-blind-critic-subagent, skill-browserbase-skills, strat-verification-feedback-loop-browser]
+
+make-graphic:
+  group: "Design & images"
+  what: "Make a poster, flyer, thumbnail, card, illustration or other picture."
+  core: [skill-anthropic-canvas-design, mcp-canva, tool-creative-asset-generators, strat-sns-card-news-pipeline, feat-claude-app-create-surfaces]
+  also: [strat-reference-image-first-build, skill-antv-chart-visualization, strat-blind-critic-subagent, strat-claude-director-specialist-generators, skill-instagram-agent-skill, skill-kami, strat-video-production-pipeline, strat-agent-readable-artifact-formats, feat-claude-in-office-apps, skill-logo-design, skill-sprite-gen]
+
+logo-brand:
+  group: "Design & images"
+  what: "Make a logo, brand kit, color palette or fonts."
+  core: [skill-logo-design, skill-anthropic-theme-brand, mcp-canva, skill-ui-ux-pro-max]
+  also: [strat-claude-app-context-layers, skill-open-design, skill-anthropic-canvas-design, tool-creative-asset-generators]
+
+draw-diagram:
+  group: "Design & images"
+  what: "Draw a diagram, flowchart, map of a system or visual explanation."
+  core: [skill-archify, skill-excalidraw-diagram, skill-visual-explainer, skill-antv-chart-visualization, feat-claude-app-create-surfaces]
+  also: [skill-humanlayer-show-me, feat-artifacts, plugin-understand-anything, skill-obsidian-skills, tool-graphify]
+
+build-3d:
+  group: "Design & images"
+  what: "Make or edit a 3D model or scene."
+  core: [mcp-blender, skill-blender-skills, skill-img2threejs, strat-3d-scene-realism-lighting, tool-creative-asset-generators, strat-agent-readable-artifact-formats, strat-small-to-large-staged-build, strat-verification-feedback-loop-browser]
+  also: [skill-threejs-game-skills, strat-claude-director-specialist-generators, strat-reference-image-first-build, strat-layout-contract-file-ownership, strat-ground-in-real-data, strat-instrument-unperceivable-quality, skill-cook]
+
+make-game:
+  group: "Design & images"
+  what: "Make a game, or its sprites, sounds and levels."
+  core: [skill-threejs-game-skills, mcp-godot-ai, skill-sprite-gen, strat-small-to-large-staged-build, strat-verification-feedback-loop-browser, skill-earshot, strat-agent-readable-artifact-formats, tool-creative-asset-generators]
+  also: [mcp-blender, skill-blender-skills, strat-claude-director-specialist-generators, strat-instrument-unperceivable-quality, strat-3d-scene-realism-lighting, skill-img2threejs, strat-layout-contract-file-ownership]
+
+read-video:
+  group: "Video & audio"
+  what: "Summarize, quote, translate or take notes from a YouTube or other video."
+  core: [skill-youtube-watch, skill-youtube-full, strat-video-to-notes-transcript-frames, mcp-youtube-transcript, skill-video-fetcher-to-markdown]
+  also: [tool-faster-whisper, tool-yt-dlp, strat-korean-translation-localization]
+
+find-get-videos:
+  group: "Video & audio"
+  what: "Search YouTube or a channel, or download videos, audio or subtitles."
+  core: [tool-yt-dlp, skill-youtube-full, mcp-youtube-transcript]
+  also: [skill-video-fetcher-to-markdown, skill-social-media-research, tool-youtube-data-api, skill-youtube-watch, mcp-apify, tool-instaloader]
+
+transcribe-audio:
+  group: "Video & audio"
+  what: "Turn speech in a recording, call or video into text."
+  core: [tool-faster-whisper, strat-meeting-notes-action-items, mcp-meeting-notes-connectors, strat-claude-as-local-universal-interface, skill-youtube-watch]
+  also: [skill-video-fetcher-to-markdown, mcp-youtube-transcript, strat-video-production-pipeline, tool-ffmpeg, strat-video-to-notes-transcript-frames, tool-yt-dlp]
+
+edit-video:
+  group: "Video & audio"
+  what: "Cut, clean up, convert or caption a video or recording I have."
+  core: [tool-ffmpeg, strat-staged-claude-video-edit, strat-custom-review-ui-batched-notes, strat-video-production-pipeline, strat-claude-as-local-universal-interface, skill-hyperframes]
+  also: [tool-faster-whisper, strat-instrument-unperceivable-quality, skill-remotion-best-practices]
+
+create-video:
+  group: "Video & audio"
+  what: "Make a new video, animation or motion graphic."
+  core: [skill-hyperframes, skill-remotion-best-practices, tool-creative-asset-generators, strat-claude-director-specialist-generators, strat-staged-claude-video-edit, strat-instrument-unperceivable-quality]
+  also: [mcp-elevenlabs, strat-custom-review-ui-batched-notes, tool-ffmpeg, strat-video-production-pipeline, skill-earshot, strat-ground-in-real-data]
+
+publish-video:
+  group: "Video & audio"
+  what: "Finish and upload a video — captions, narration, thumbnail, title, description."
+  core: [strat-video-production-pipeline, tool-youtube-data-api, tool-ffmpeg, tool-faster-whisper, mcp-elevenlabs]
+  also: [tool-postiz, mcp-canva, tool-sns-automation-apis, strat-korean-translation-localization, skill-remotion-best-practices]
+
+make-audio:
+  group: "Video & audio"
+  what: "Make or clean up a voice-over, podcast sound, music or sound effects."
+  core: [mcp-elevenlabs, skill-earshot, tool-creative-asset-generators, tool-ffmpeg]
+  also: [strat-instrument-unperceivable-quality, strat-video-production-pipeline, strat-claude-director-specialist-generators, strat-agent-readable-artifact-formats, strat-staged-claude-video-edit, skill-hyperframes]
+
+social-posts:
+  group: "Marketing & product"
+  what: "Write or design social posts, carousels, Reels or newsletters, or turn long content into posts."
+  core: [strat-sns-card-news-pipeline, skill-instagram-agent-skill, skill-instagram-skills-sergebulaev, strat-content-repurposing-skill-chain, skill-marketingskills, mcp-canva]
+  also: [strat-sns-self-improving-content-loop, skill-humanizer, skill-social-media-research, skill-anthropic-canvas-design, skill-last30days, skill-im-not-ai, tool-postiz, mcp-instagram-graph, strat-instagram-own-insights]
+
+schedule-social:
+  group: "Marketing & product"
+  what: "Schedule, publish or automate social media posts and replies."
+  core: [tool-postiz, tool-sns-automation-apis, mcp-instagram-graph, strat-sns-self-improving-content-loop, strat-content-repurposing-skill-chain, tool-instagrapi]
+  also: [mcp-zapier, skill-instagram-skills-sergebulaev, skill-instagram-agent-skill, strat-human-gate-irreversible-actions, tool-youtube-data-api, feat-scheduled-tasks-cloud, mcp-n8n, strat-sns-card-news-pipeline]
+
+social-analytics:
+  group: "Marketing & product"
+  what: "See how my own account, channel or content performs and what to change."
+  core: [strat-instagram-own-insights, mcp-instagram-graph, strat-sns-self-improving-content-loop]
+  also: [skill-social-media-research, tool-youtube-data-api, tool-sns-automation-apis, skill-instagram-agent-skill, mcp-apify, skill-youtube-full, tool-instagrapi, skill-marketingskills, tool-instaloader, tool-postiz]
+
+trend-research:
+  group: "Marketing & product"
+  what: "Find trends, competitors, reviews or what people say about something lately."
+  core: [skill-last30days, skill-social-media-research, feat-claude-app-research, skill-anthropic-deep-research, mcp-apify]
+  also: [feat-web-search-fetch, mcp-web-search-apis, mcp-firecrawl, tool-sns-automation-apis, tool-instaloader, mcp-exa, skill-youtube-full, plugin-product-management, skill-instagram-agent-skill, skill-pm-skills-phuryn, src-hacker-news-claude-code, src-skills-sh, src-reddit-claude-communities]
+
+marketing-copy:
+  group: "Marketing & product"
+  what: "Write or improve what sells — ads and campaigns, SEO, product pages, sales emails, pitches, press releases."
+  core: [skill-marketingskills, plugin-knowledge-work-plugins, skill-humanizer]
+  also: [skill-social-media-research, skill-im-not-ai, skill-instagram-skills-sergebulaev]
+
+product-spec:
+  group: "Marketing & product"
+  what: "Write requirements, a PRD, user stories or tickets."
+  core: [plugin-product-management, skill-pocock-to-spec, skill-pm-skills-phuryn, skill-product-manager-skills-deanpeters, strat-interview-driven-spec, tool-spec-kit, strat-spec-driven-development-files, skill-pocock-grill-me]
+  also: [skill-superpowers-brainstorming, tool-bmad-method, skill-anthropic-doc-coauthoring, skill-humanlayer-rpi, plugin-knowledge-work-plugins, skill-addyosmani-agent-skills, strat-spec-prompt-priorities-done-condition]
+
+plan-business:
+  group: "Marketing & product"
+  what: "Plan a business, product or project — strategy, pricing, competitors, roadmap, sprint, status update."
+  core: [plugin-product-management, skill-pm-skills-phuryn, skill-product-manager-skills-deanpeters, plugin-knowledge-work-plugins]
+  also: [skill-superpowers-brainstorming, feat-claude-app-research, skill-anthropic-deep-research, skill-pocock-grill-me, skill-last30days, skill-marketingskills]
+
+product-metrics:
+  group: "Marketing & product"
+  what: "Understand product or business numbers — funnels, cohorts, A/B tests, churn."
+  core: [skill-pm-skills-phuryn, plugin-product-management, strat-data-analysis-compute-verify]
+  also: [plugin-knowledge-work-plugins, mcp-dbhub, skill-anthropic-xlsx, skill-duckdb-skills, skill-anthropic-dataviz, skill-marketingskills, skill-k-dense-scientific-skills]
+
+user-research:
+  group: "Marketing & product"
+  what: "Prepare or evaluate interviews, surveys or customer feedback."
+  core: [plugin-design, skill-product-manager-skills-deanpeters, skill-pm-skills-phuryn, plugin-product-management]
+  also: [mcp-meeting-notes-connectors, skill-social-media-research, strat-data-analysis-compute-verify, strat-meeting-notes-action-items, tool-faster-whisper]
+
+write-document:
+  group: "Documents & writing"
+  what: "Write a report, proposal, plan, letter, contract, story or other document to share or keep."
+  core: [skill-anthropic-docs, skill-anthropic-doc-coauthoring, feat-claude-app-create-surfaces, skill-anthropic-docx]
+  also: [skill-humanizer, skill-anthropic-google-workspace, skill-kami, skill-academic-research-skills, feat-claude-in-office-apps, feat-artifacts, skill-anthropic-pdf, feat-claude-app-cowork-unified, skill-im-not-ai]
+
+improve-text:
+  group: "Documents & writing"
+  what: "Rewrite, shorten or proofread text, make it sound human or like me."
+  core: [skill-humanizer, skill-im-not-ai]
+  also: [feat-claude-in-office-apps, skill-marketingskills, skill-anthropic-doc-coauthoring, skill-k-skill, mcp-deepl, skill-anthropic-docx, strat-claude-app-context-layers, strat-korean-translation-localization]
+
+translate:
+  group: "Documents & writing"
+  what: "Translate or localize text, subtitles or an app."
+  core: [mcp-deepl, strat-korean-translation-localization]
+  also: [skill-im-not-ai, skill-anthropic-docx, strat-video-production-pipeline, tool-faster-whisper, strat-windows-korean-utf8, skill-humanizer]
+
+technical-docs:
+  group: "Documents & writing"
+  what: "Write technical documentation, a README, a runbook or a decision record."
+  core: [plugin-engineering, skill-anthropic-doc-coauthoring, skill-pocock-grill-me, skill-addyosmani-agent-skills]
+  also: [skill-archify, skill-humanlayer-show-me, skill-visual-explainer, plugin-understand-anything, strat-compound-engineering-loop, skill-excalidraw-diagram, strat-codebase-onboarding]
+
+word-file:
+  group: "Documents & writing"
+  what: "Create, fill in or edit a Word file."
+  core: [skill-anthropic-docx, feat-claude-in-office-apps, skill-anthropic-docs]
+  also: [skill-k-skill, feat-claude-app-create-surfaces, skill-kami]
+
+pdf-file:
+  group: "Documents & writing"
+  what: "Read, extract from, fill in, merge, scan or create a PDF."
+  core: [skill-anthropic-pdf, skill-kami]
+  also: [skill-anthropic-docs, skill-anthropic-canvas-design, feat-claude-in-office-apps]
+
+check-documents:
+  group: "Documents & writing"
+  what: "Read, check or compare long documents — contracts, policies, bids, manuscripts; find problems, contradictions or the parts that matter."
+  core: [skill-anthropic-pdf, skill-anthropic-docx, feat-claude-in-office-apps]
+  also: [plugin-knowledge-work-plugins, skill-academic-research-skills, skill-k-skill, feat-dynamic-workflows, feat-subagents, strat-claude-app-context-layers]
+
+nice-layout:
+  group: "Documents & writing"
+  what: "Lay out a resume, brochure, one-pager, menu or book nicely for print or export."
+  core: [skill-kami, skill-anthropic-canvas-design, mcp-canva, skill-anthropic-pdf, skill-anthropic-theme-brand]
+  also: [skill-anthropic-docx, skill-anthropic-pptx, skill-anthropic-docs]
+
+make-slides:
+  group: "Documents & writing"
+  what: "Make or fix a presentation."
+  core: [skill-anthropic-pptx, skill-ppt-master, feat-claude-app-create-surfaces, feat-claude-in-office-apps, mcp-canva, skill-anthropic-google-workspace]
+  also: [skill-anthropic-theme-brand, skill-visual-explainer, skill-kami]
+
+spreadsheet:
+  group: "Documents & writing"
+  what: "Build, fix or fill a spreadsheet — formulas, trackers, budgets, rosters, invoices."
+  core: [skill-anthropic-xlsx, feat-claude-app-create-surfaces, feat-claude-in-office-apps, skill-anthropic-google-workspace]
+  also: [skill-duckdb-skills, strat-data-analysis-compute-verify, mcp-google-workspace-connectors, tool-google-workspace-cli, plugin-knowledge-work-plugins, strat-instagram-own-insights]
+
+google-files:
+  group: "Documents & writing"
+  what: "Work with Google Docs, Sheets, Slides or Drive."
+  core: [skill-anthropic-google-workspace, feat-claude-in-office-apps, mcp-google-workspace-connectors, tool-google-workspace-cli]
+  also: [skill-anthropic-docs, feat-claude-app-create-surfaces, mcp-zapier]
+
+share-page:
+  group: "Documents & writing"
+  what: "Make a web page, small interactive tool, quiz, calculator or form others can open by link."
+  core: [feat-artifacts, tool-static-site-hosting, skill-visual-explainer]
+  also: [skill-anthropic-frontend-design, tool-app-deploy-platforms, feat-claude-app-create-surfaces, skill-archify, skill-hallmark, skill-anthropic-theme-brand, skill-impeccable, feat-browser-chrome, skill-huggingface-skills, strat-custom-review-ui-batched-notes]
+
+deep-research:
+  group: "Research & the web"
+  what: "Research a question thoroughly across many sources, with citations."
+  core: [skill-anthropic-deep-research, feat-claude-app-research, mcp-exa, feat-dynamic-workflows, mcp-web-search-apis, feat-web-search-fetch]
+  also: [skill-last30days, skill-academic-research-skills, mcp-firecrawl, model-claude-fable-5-2, skill-k-dense-scientific-skills]
+
+web-lookup:
+  group: "Research & the web"
+  what: "Look up current facts, prices, rules or a specific web page."
+  core: [feat-web-search-fetch, mcp-web-search-apis, mcp-exa]
+  also: [mcp-firecrawl, feat-claude-app-research, skill-browserbase-skills, skill-last30days, feat-browser-chrome, skill-k-skill, strat-vet-ai-showcase-claims]
+
+scrape-web:
+  group: "Research & the web"
+  what: "Collect data from websites into a clean list or file."
+  core: [mcp-firecrawl, mcp-apify, skill-playwright-skill, mcp-playwright, tool-instaloader]
+  also: [skill-agent-browser, skill-browserbase-skills, mcp-browser-use, tool-sns-automation-apis, tool-playwright-cli, feat-browser-chrome, feat-web-search-fetch, mcp-web-search-apis, tool-yt-dlp, skill-dev-browser, tool-ego-lite, mcp-exa, skill-social-media-research, tool-instagrapi]
+
+use-browser:
+  group: "Research & the web"
+  what: "Have Claude do something on websites — log in, click, fill in forms, download."
+  core: [feat-browser-chrome, mcp-browser-use, skill-agent-browser, tool-ego-lite, skill-anthropic-app-provided-skills, mcp-playwright, tool-playwright-cli, skill-browserbase-skills, skill-dev-browser]
+  also: [skill-playwright-skill, mcp-chrome-devtools, feat-claude-in-office-apps, strat-human-gate-irreversible-actions]
+
+use-desktop:
+  group: "Research & the web"
+  what: "Have Claude operate programs on my computer."
+  core: [feat-computer-use, mcp-windows, skill-anthropic-app-provided-skills]
+  also: [feat-cowork-record-a-skill, strat-claude-as-local-universal-interface, strat-human-gate-irreversible-actions, feat-claude-desktop-code-tab]
+
+academic-work:
+  group: "Research & the web"
+  what: "Do academic or scientific work — papers, literature review, citations, lab or bio data."
+  core: [skill-academic-research-skills, skill-k-dense-scientific-skills, skill-anthropic-deep-research, feat-claude-app-research]
+  also: [strat-ground-in-real-data, skill-huggingface-skills, skill-anthropic-pdf, strat-data-analysis-compute-verify, mcp-exa, skill-anthropic-docx, skill-humanizer]
+
+learn-teach:
+  group: "Research & the web"
+  what: "Learn a subject or skill, or teach it — tutoring, explanations, lessons, exercises, interview or exam practice."
+  core: [feat-output-styles-statusline]
+  also: [feat-claude-app-memory-projects, skill-visual-explainer, strat-video-to-notes-transcript-frames, skill-youtube-watch, skill-pocock-grill-me, feat-artifacts, strat-interview-driven-spec, skill-humanlayer-show-me, strat-claude-app-context-layers, strat-ground-in-real-data, src-claude-youtube-official]
+
+analyze-data:
+  group: "Data"
+  what: "Find out what is in a CSV, Excel, log or other data file — totals, patterns, cleaning, matching."
+  core: [strat-data-analysis-compute-verify, skill-duckdb-skills, skill-k-dense-scientific-skills, skill-anthropic-xlsx]
+  also: [skill-anthropic-dataviz, feat-claude-app-create-surfaces, strat-claude-as-local-universal-interface, strat-windows-korean-utf8, plugin-knowledge-work-plugins, mcp-dbhub, skill-pm-skills-phuryn]
+
+make-chart:
+  group: "Data"
+  what: "Make a chart, graph, dashboard or recurring report."
+  core: [skill-anthropic-dataviz, skill-antv-chart-visualization, feat-artifacts, skill-anthropic-xlsx]
+  also: [skill-k-dense-scientific-skills, strat-data-analysis-compute-verify, skill-visual-explainer, feat-claude-app-create-surfaces, feat-cowork-scheduled-tasks, feat-scheduled-tasks-cloud, skill-ui-ux-pro-max, mcp-google-workspace-connectors, skill-ppt-master, strat-ground-in-real-data]
+
+database:
+  group: "Data"
+  what: "Query, design or fix a database."
+  core: [mcp-dbhub, mcp-supabase, skill-duckdb-skills]
+  also: [tool-app-deploy-platforms, mcp-notion, plugin-wshobson-agents, skill-pm-skills-phuryn, tool-graphify, strat-human-gate-irreversible-actions, plugin-engineering, plugin-knowledge-work-plugins]
+
+train-ml:
+  group: "Data"
+  what: "Train, run or find machine-learning models and datasets."
+  core: [skill-huggingface-skills, skill-k-dense-scientific-skills]
+  also: [tool-creative-asset-generators, strat-fair-model-comparison, plugin-wshobson-agents, tool-faster-whisper]
+
+plan-coding:
+  group: "Plan & build software"
+  what: "Think a feature or project through before writing code — questions, options, plan."
+  core: [skill-superpowers-brainstorming, skill-pocock-grill-me, strat-interview-driven-spec, strat-spec-driven-development-files, strat-research-plan-implement-fic, feat-permission-modes, tool-spec-kit, skill-humanlayer-rpi, strat-task-start-playbook, skill-pocock-to-spec]
+  also: [plugin-superpowers, plugin-feature-dev, tool-bmad-method, skill-planning-with-files, skill-addyosmani-agent-skills, strat-small-to-large-staged-build, strat-cross-model-review-codex, strat-spec-prompt-priorities-done-condition, plugin-product-management, tool-gsd-core, feat-advisor-tool, skill-pocock-improve-codebase-architecture]
+
+project-setup:
+  group: "Plan & build software"
+  what: "Set up a code project, repository or development machine — structure, tooling, install problems, onboarding."
+  core: [plugin-claude-md-management, feat-memory-claude-md, strat-lean-claude-md-agents-import]
+  also: [strat-hooks-format-guard-notify, tool-app-deploy-platforms, strat-codebase-onboarding, strat-windows-korean-utf8, feat-plugins-marketplaces, plugin-claude-plugins-official, feat-code-intelligence-lsp, feat-claude-desktop-code-tab, tool-spec-kit, strat-secrets-handling, strat-permission-allowlist-sandbox-yolo]
+
+build-app:
+  group: "Plan & build software"
+  what: "Build a new app, script, bot or feature from an idea, or adopt a complete development method for it."
+  core: [plugin-superpowers, plugin-feature-dev, tool-bmad-method, skill-addyosmani-agent-skills, tool-spec-kit, tool-gsd-core, strat-interview-driven-spec, strat-spec-driven-development-files, strat-small-to-large-staged-build]
+  also: [skill-superpowers-brainstorming, plugin-everything-claude-code, strat-anthropic-claude-code-best-practices, strat-task-start-playbook, skill-humanlayer-rpi, strat-research-plan-implement-fic, tool-app-deploy-platforms, strat-compound-engineering-loop, strat-agent-layer-choice, skill-anthropic-claude-api, strat-verification-feedback-loop-browser, strat-claude-as-local-universal-interface, skill-cook, plugin-ralph-loop, skill-pocock-tdd, model-claude-opus-5-5, plugin-wshobson-agents, skill-ponytail, skill-superpowers-tdd, strat-tdd-failing-tests-first]
+
+understand-code:
+  group: "Plan & build software"
+  what: "Understand an unfamiliar or old codebase."
+  core: [strat-codebase-onboarding, plugin-understand-anything, mcp-serena, tool-graphify, feat-code-intelligence-lsp, skill-humanlayer-show-me]
+  also: [skill-archify, skill-visual-explainer, feat-subagents, skill-humanlayer-rpi, skill-pocock-improve-codebase-architecture, tool-ast-grep, mcp-github, plugin-feature-dev, skill-excalidraw-diagram]
+
+refactor-design:
+  group: "Plan & build software"
+  what: "Improve code structure, choose an architecture, pay down technical debt, or keep code small and simple."
+  core: [skill-pocock-improve-codebase-architecture, skill-ponytail, plugin-engineering, strat-karpathy-coding-guidelines, strat-writer-reviewer-simplify-pass]
+  also: [mcp-serena, tool-ast-grep, plugin-pr-review-toolkit, strat-scripted-batch-edits, feat-code-review, strat-rule-plus-throwaway-skill-migration, skill-addyosmani-agent-skills, feat-code-intelligence-lsp]
+
+library-docs:
+  group: "Plan & build software"
+  what: "Use a library, framework or API correctly in its current version."
+  core: [mcp-context7, feat-web-search-fetch]
+  also: [skill-anthropic-claude-api, mcp-exa, mcp-storybook, feat-code-intelligence-lsp, skill-vercel-react-best-practices, mcp-supabase, skill-remotion-best-practices, skill-storybook-skills]
+
+migrate-upgrade:
+  group: "Plan & build software"
+  what: "Upgrade, migrate, rename or change something across many files or systems."
+  core: [strat-rule-plus-throwaway-skill-migration, strat-scripted-batch-edits, strat-ralph-loop-external-checks, tool-ast-grep, feat-dynamic-workflows]
+  also: [mcp-serena, skill-testmu-agent-skills, src-claude-model-deprecations, mcp-context7, plugin-ralph-loop, model-claude-previous-gen, model-claude-retired, skill-anthropic-claude-api, feat-code-intelligence-lsp, strat-harness-subtraction-per-model]
+
+long-job:
+  group: "Plan & build software"
+  what: "Keep a big job going over many hours or sessions without losing track."
+  core: [strat-anthropic-long-running-harness, skill-planning-with-files, strat-handoff-doc-fresh-session, feat-loop-goal, strat-ralph-loop-external-checks, plugin-ralph-loop, feat-context-compaction]
+  also: [feat-cloud-sessions-projects, tool-gsd-core, feat-dynamic-workflows, skill-cook, strat-research-plan-implement-fic, plugin-claude-mem, strat-spec-prompt-priorities-done-condition, strat-permission-allowlist-sandbox-yolo, model-claude-fable-5-2, feat-remote-control, feat-agent-view-and-teams, model-claude-opus-5-5, strat-orchestrator-workstream-delegation, plugin-ruflo, strat-small-to-large-staged-build, strat-spec-driven-development-files]
+
+parallel-agents:
+  group: "Plan & build software"
+  what: "Run several Claude sessions or coding agents at the same time."
+  core: [strat-parallel-sessions-worktrees, feat-agent-view-and-teams, feat-worktrees, tool-claude-squad, tool-orca, tool-t3-code, strat-orchestrator-workstream-delegation, plugin-ruflo, feat-cloud-sessions-projects]
+  also: [tool-vibe-kanban, strat-agent-pr-wip-limit, strat-local-cloud-handoff-teleport, feat-claude-desktop-code-tab, strat-layout-contract-file-ownership, feat-claude-app-memory-projects, feat-subagents, skill-harness, tool-ego-lite]
+
+delegate-subagents:
+  group: "Plan & build software"
+  what: "Split one task over subagents or an agent team."
+  core: [feat-subagents, feat-agent-view-and-teams, feat-dynamic-workflows, strat-agent-teams-adversarial-review, strat-layout-contract-file-ownership, strat-anthropic-agent-and-tool-design, strat-orchestrator-workstream-delegation, strat-one-agent-many-skills, skill-harness, plugin-ruflo]
+  also: [strat-blind-critic-subagent, strat-task-start-playbook, plugin-wshobson-agents, model-claude-haiku-5-5, feat-worktrees, strat-multi-vendor-orchestration, strat-adversarial-multi-account-security-test, plugin-claude-hud, plugin-superpowers, skill-superpowers-code-review, tool-t3-code]
+
+other-ai-tools:
+  group: "Plan & build software"
+  what: "Use other AI models or coding tools beside Claude, or compare them."
+  core: [strat-multi-vendor-orchestration, strat-cross-model-review-codex, tool-t3-code, tool-pi-coding-agent, tool-cc-switch, strat-fair-model-comparison, tool-orca]
+  also: [tool-claude-squad, tool-creative-asset-generators, strat-claude-director-specialist-generators, strat-lean-claude-md-agents-import, skill-sprite-gen, src-hacker-news-claude-code, tool-vibe-kanban]
+
+review-code:
+  group: "Check & fix software"
+  what: "Review code, a diff or a pull request, or improve automatic reviews."
+  core: [feat-code-review, plugin-pr-review-toolkit, skill-pocock-code-review, strat-writer-reviewer-simplify-pass, skill-superpowers-code-review, strat-cross-model-review-codex, strat-review-system-eval-metrics]
+  also: [feat-ship-steward, plugin-engineering, feat-github-actions, strat-human-readable-agent-prs, skill-trailofbits-skills, strat-agent-teams-adversarial-review, skill-humanlayer-show-me, mcp-github, plugin-claude-security, plugin-gstack, skill-vercel-react-best-practices, skill-addyosmani-agent-skills, strat-multi-vendor-orchestration]
+
+debug:
+  group: "Check & fix software"
+  what: "Find and fix a bug, crash, error message or flaky behaviour."
+  core: [skill-superpowers-systematic-debugging, skill-pocock-diagnosing-bugs, plugin-engineering, feat-code-intelligence-lsp]
+  also: [mcp-chrome-devtools, strat-agent-teams-adversarial-review, skill-testmu-agent-skills, strat-verification-feedback-loop-browser, strat-tdd-failing-tests-first, strat-rewind-instead-of-correcting, strat-windows-korean-utf8, skill-anthropic-webapp-testing, tool-llm-observability, mcp-github, feat-ship-steward, mcp-supabase]
+
+write-tests:
+  group: "Check & fix software"
+  what: "Write tests or decide what to test."
+  core: [skill-superpowers-tdd, skill-pocock-tdd, strat-tdd-failing-tests-first, skill-testmu-agent-skills, skill-anthropic-webapp-testing, plugin-engineering]
+  also: [skill-storybook-skills, skill-playwright-skill, mcp-playwright, plugin-pr-review-toolkit, skill-addyosmani-agent-skills, strat-stop-hook-quality-gate, tool-playwright-cli, strat-llm-app-evals, plugin-superpowers, skill-superpowers-verification-before-completion, strat-adversarial-multi-account-security-test]
+
+test-in-browser:
+  group: "Check & fix software"
+  what: "Check a web app in a real browser — screenshots, clicks, console errors."
+  core: [mcp-playwright, strat-verification-feedback-loop-browser, mcp-chrome-devtools, skill-anthropic-webapp-testing, tool-playwright-cli, feat-browser-chrome, skill-playwright-skill, skill-agent-browser, skill-browserbase-skills, skill-dev-browser]
+  also: [skill-testmu-agent-skills, feat-claude-desktop-code-tab, plugin-gstack, mcp-browser-use, skill-threejs-game-skills]
+
+prove-done:
+  group: "Check & fix software"
+  what: "Make Claude check its own work before it says it is done."
+  core: [skill-superpowers-verification-before-completion, strat-stop-hook-quality-gate, strat-verification-feedback-loop-browser, strat-blind-critic-subagent, strat-spec-prompt-priorities-done-condition, strat-anthropic-claude-code-best-practices, feat-loop-goal]
+  also: [strat-writer-reviewer-simplify-pass, strat-tdd-failing-tests-first, strat-ralph-loop-external-checks, feat-hooks, strat-instrument-unperceivable-quality, plugin-gstack, plugin-ralph-loop, skill-anthropic-webapp-testing, strat-cross-model-review-codex, strat-data-analysis-compute-verify, skill-cook, strat-human-readable-agent-prs, mcp-godot-ai, skill-superpowers-code-review, skill-superpowers-tdd, skill-pocock-code-review, skill-pocock-tdd, strat-anthropic-long-running-harness, strat-karpathy-coding-guidelines]
+
+code-rules:
+  group: "Check & fix software"
+  what: "Enforce code style and rules automatically — linters, type checks, formatting."
+  core: [tool-oxlint, tool-ast-grep, feat-code-intelligence-lsp, feat-hooks, strat-hooks-format-guard-notify, strat-stop-hook-quality-gate]
+  also: [strat-rule-plus-throwaway-skill-migration, skill-pocock-code-review, feat-memory-claude-md, strat-karpathy-coding-guidelines, strat-lean-claude-md-agents-import, skill-vercel-react-best-practices, plugin-everything-claude-code]
+
+security-check:
+  group: "Check & fix software"
+  what: "Find security holes in code, an app or a setup; handle keys and passwords safely."
+  core: [plugin-claude-security, skill-trailofbits-skills, strat-secrets-handling, strat-adversarial-multi-account-security-test, strat-vet-third-party-skills]
+  also: [feat-sandbox-bash, strat-agent-trust-layers, strat-permission-allowlist-sandbox-yolo, mcp-github, skill-addyosmani-agent-skills, plugin-everything-claude-code, feat-code-review, plugin-wshobson-agents, src-shareuhack-skills-ranking]
+
+speed-up:
+  group: "Check & fix software"
+  what: "Make a slow page, app, query or build faster."
+  core: [mcp-chrome-devtools, skill-vercel-react-best-practices, skill-pocock-diagnosing-bugs]
+  also: [skill-addyosmani-agent-skills, skill-vercel-web-design-guidelines, mcp-dbhub, mcp-supabase, tool-oxlint, skill-duckdb-skills, strat-instrument-unperceivable-quality, feat-code-mode]
+
+schedule-task:
+  group: "Automate & deploy"
+  what: "Have Claude do something regularly or at a set time."
+  core: [feat-scheduled-tasks-cloud, feat-cowork-scheduled-tasks, feat-scheduled-tasks-desktop, strat-headless-cron-pipelines, feat-loop-goal]
+  also: [feat-github-actions, feat-headless-agent-sdk, skill-anthropic-morning, mcp-n8n, strat-sns-self-improving-content-loop, tool-postiz, strat-claude-surface-by-delegation-level, feat-claude-managed-agents]
+
+run-in-scripts:
+  group: "Automate & deploy"
+  what: "Run Claude without a chat — scripts, CI, GitHub Actions, bots."
+  core: [feat-headless-agent-sdk, feat-github-actions, strat-headless-cron-pipelines, feat-scheduled-tasks-cloud]
+  also: [strat-agent-layer-choice, strat-ralph-loop-external-checks, feat-loop-goal, feat-claude-managed-agents, feat-scheduled-tasks-desktop, strat-agent-pr-wip-limit]
+
+ship-pr:
+  group: "Automate & deploy"
+  what: "Commit, open a pull request, explain it well and get it merged."
+  core: [feat-ship-steward, strat-human-readable-agent-prs, mcp-github, feat-code-review, skill-humanlayer-show-me, plugin-gstack, plugin-pr-review-toolkit, strat-agent-pr-wip-limit, strat-slash-command-precomputed-context]
+  also: [strat-writer-reviewer-simplify-pass, feat-github-actions, skill-addyosmani-agent-skills]
+
+connect-apps:
+  group: "Automate & deploy"
+  what: "Connect Claude to Slack, Notion, Jira, a CRM, shop, calendar or other service, or automate steps between apps."
+  core: [feat-mcp-connectors, mcp-zapier, mcp-slack, mcp-n8n, mcp-notion, mcp-google-workspace-connectors]
+  also: [mcp-github, plugin-knowledge-work-plugins, strat-cli-skills-vs-mcp-choice, mcp-meeting-notes-connectors, src-mcp-registry, tool-google-workspace-cli, plugin-claude-plugins-official, mcp-canva, feat-claude-in-office-apps, feat-scheduled-tasks-cloud, feat-remote-control, feat-code-mode, mcp-instagram-graph, skill-anthropic-mcp-builder, tool-postiz, mcp-deepl]
+
+deploy-app:
+  group: "Automate & deploy"
+  what: "Put a website or app online and keep it running — hosting, server, database, releases, outages."
+  core: [tool-app-deploy-platforms, tool-static-site-hosting, mcp-supabase, plugin-engineering]
+  also: [strat-secrets-handling, feat-github-actions, mcp-dbhub, strat-adversarial-multi-account-security-test, feat-artifacts, mcp-github]
+
+get-started:
+  group: "Work better with Claude"
+  what: "Set up Claude well, learn good habits, keep the setup fresh after updates."
+  core: [strat-anthropic-claude-code-best-practices, feat-settings-what-claude-can-change, strat-claude-app-context-layers, strat-claude-surface-by-delegation-level, feat-memory-claude-md, skill-anthropic-app-provided-skills, src-ykdojo-claude-code-tips, strat-task-start-playbook, plugin-claude-md-management]
+  also: [feat-doctor-prompt-audit, strat-harness-subtraction-per-model, feat-plugins-marketplaces, src-claude-code-docs-index, feat-permission-modes, feat-skills, plugin-claude-plugins-official, src-claude-youtube-official, strat-hooks-format-guard-notify, src-claude-code-changelog, strat-lean-installed-skill-set, feat-claude-desktop-code-tab, feat-mcp-connectors, plugin-everything-claude-code, src-reddit-claude-communities, feat-claude-app-cowork-unified, src-anthropic-news-engineering]
+
+fix-claude-behavior:
+  group: "Work better with Claude"
+  what: "Claude ignores instructions, makes things up, just agrees with me, does too much or sloppy work, goes in circles."
+  core: [strat-rewind-instead-of-correcting, strat-anthropic-claude-code-best-practices, strat-karpathy-coding-guidelines, skill-superpowers-verification-before-completion, strat-anthropic-prompting-current-models, feat-doctor-prompt-audit, skill-ponytail, strat-cross-model-review-codex, feat-hooks]
+  also: [strat-lean-claude-md-agents-import, strat-ground-in-real-data, strat-code-wins-over-stale-instructions, strat-stop-hook-quality-gate, skill-superpowers-systematic-debugging, mcp-context7, strat-blind-critic-subagent, strat-spec-prompt-priorities-done-condition, feat-effort-levels, feat-memory-claude-md, strat-compound-engineering-loop, strat-kb-push-retrieval-hooks]
+
+project-instructions:
+  group: "Work better with Claude"
+  what: "Write or clean up CLAUDE.md, rules and standing instructions."
+  core: [feat-memory-claude-md, strat-lean-claude-md-agents-import, plugin-claude-md-management, feat-doctor-prompt-audit, strat-code-wins-over-stale-instructions, strat-karpathy-coding-guidelines]
+  also: [strat-anthropic-claude-code-best-practices, strat-claude-app-context-layers, strat-compound-engineering-loop, strat-harness-subtraction-per-model, strat-anthropic-prompting-current-models, feat-skills, strat-codebase-onboarding, strat-human-gate-irreversible-actions]
+
+better-prompts:
+  group: "Work better with Claude"
+  what: "Ask in a way that gets better answers."
+  core: [strat-anthropic-prompting-current-models, strat-spec-prompt-priorities-done-condition, strat-interview-driven-spec, skill-pocock-grill-me, strat-anthropic-claude-code-best-practices]
+  also: [strat-task-start-playbook, strat-deprecated-thinking-keyword-ladder, strat-reference-image-first-build, feat-effort-levels, strat-anthropic-context-engineering, strat-five-line-design-direction, skill-superpowers-brainstorming, strat-rewind-instead-of-correcting]
+
+manage-context:
+  group: "Work better with Claude"
+  what: "Long chats get slow or forgetful — clear, compact, hand over to a new chat."
+  core: [feat-context-compaction, strat-handoff-doc-fresh-session, feat-btw-side-chat, strat-anthropic-context-engineering, strat-rewind-instead-of-correcting, skill-planning-with-files, feat-checkpointing-rewind, feat-subagents]
+  also: [strat-research-plan-implement-fic, strat-compress-command-output-rtk, strat-anthropic-long-running-harness, skill-context-engineering, plugin-claude-hud, tool-ccstatusline, feat-output-styles-statusline, tool-gsd-core, src-ykdojo-claude-code-tips, strat-deprecated-prune-mcp-for-tokens, plugin-claude-mem, skill-anthropic-explain-usage, skill-caveman, strat-cost-reduction-checklist, strat-lean-installed-skill-set, strat-prompt-cache-friendly-sessions]
+
+remember-across-chats:
+  group: "Work better with Claude"
+  what: "Make Claude remember me, my project or my preferences between chats."
+  core: [feat-memory-claude-md, feat-claude-app-memory-projects, plugin-claude-mem, mcp-basic-memory, mcp-memory, strat-claude-app-context-layers, skill-anthropic-app-provided-skills, strat-compound-engineering-loop]
+  also: [strat-obsidian-llm-wiki, strat-handoff-doc-fresh-session, feat-managed-agents-dreams, strat-kb-push-retrieval-hooks, skill-planning-with-files, plugin-ruflo, strat-kb-llm-maintained-wiki]
+
+spend-less:
+  group: "Work better with Claude"
+  what: "Use fewer tokens, hit limits less, pay less."
+  core: [strat-cost-reduction-checklist, feat-usage-costs-limits, skill-anthropic-explain-usage, strat-prompt-cache-friendly-sessions, tool-ccusage, feat-effort-levels, strat-compress-command-output-rtk, skill-caveman, model-claude-haiku-5-5]
+  also: [feat-context-compaction, strat-harness-subtraction-per-model, strat-model-split-build-vs-polish, feat-advisor-tool, strat-scripted-batch-edits, feat-code-mode, skill-ponytail, strat-cli-skills-vs-mcp-choice, strat-deprecated-prune-mcp-for-tokens, feat-btw-side-chat, strat-lean-installed-skill-set, tool-ccstatusline, model-claude-sonnet-5-5, strat-kb-grep-first-catalog-index, tool-graphify, mcp-serena, skill-agent-browser, strat-handoff-doc-fresh-session, strat-slash-command-precomputed-context]
+
+pick-model:
+  group: "Work better with Claude"
+  what: "Choose a model, effort level or speed."
+  core: [feat-effort-levels, model-claude-opus-5-5, model-claude-sonnet-5-5, model-claude-fable-5-2, model-claude-haiku-5-5, feat-fast-mode, strat-task-start-playbook, feat-advisor-tool, strat-model-split-build-vs-polish, model-claude-previous-gen, src-claude-model-deprecations, strat-deprecated-thinking-keyword-ladder, strat-strong-model-for-delegated-agents]
+  also: [strat-fair-model-comparison, model-claude-retired, strat-multi-vendor-orchestration, strat-cost-reduction-checklist, strat-prompt-cache-friendly-sessions]
+
+undo:
+  group: "Work better with Claude"
+  what: "Go back to an earlier version or undo what Claude did."
+  core: [feat-checkpointing-rewind, strat-rewind-instead-of-correcting, feat-worktrees]
+  also: [feat-permission-modes, feat-sandbox-bash, mcp-github]
+
+permissions-safety:
+  group: "Work better with Claude"
+  what: "Be asked for permission less, and stop Claude from deleting, sending or leaking things."
+  core: [feat-permission-modes, strat-permission-allowlist-sandbox-yolo, feat-sandbox-bash, strat-human-gate-irreversible-actions, strat-agent-trust-layers, strat-secrets-handling, strat-deprecated-skip-permissions-on-host, strat-hooks-format-guard-notify]
+  also: [feat-hooks, feat-settings-what-claude-can-change, strat-vet-third-party-skills, plugin-gstack, strat-email-triage-draft-replies, feat-checkpointing-rewind]
+
+hooks:
+  group: "Work better with Claude"
+  what: "Make something always happen automatically — on save, before a command, when Claude finishes."
+  core: [feat-hooks, strat-hooks-format-guard-notify, strat-stop-hook-quality-gate, feat-mods, strat-kb-push-retrieval-hooks]
+  also: [strat-compress-command-output-rtk, plugin-ralph-loop, strat-cross-model-review-codex, strat-kb-usage-telemetry-evals, tool-oxlint, plugin-claude-md-management]
+
+customize-look:
+  group: "Work better with Claude"
+  what: "Change the status line, tone, output style or interface."
+  core: [feat-output-styles-statusline, tool-ccstatusline, plugin-claude-hud, feat-mods]
+  also: [tool-ccusage, feat-claude-desktop-code-tab, skill-caveman, feat-settings-what-claude-can-change, src-awesome-claude-code, tool-t3-code]
+
+which-claude:
+  group: "Work better with Claude"
+  what: "Find out which Claude app, plan or feature does what, and whether it exists."
+  core: [strat-claude-surface-by-delegation-level, feat-claude-app-cowork-unified, feat-claude-app-create-surfaces, feat-claude-app-unconfirmed-claims, feat-claude-app-previews, src-claude-code-docs-index, feat-claude-desktop-code-tab, feat-usage-costs-limits]
+  also: [feat-cloud-sessions-projects, feat-claude-in-office-apps, feat-cowork-scheduled-tasks, feat-claude-app-memory-projects, src-claude-code-changelog, feat-claude-app-research, feat-browser-chrome, feat-fast-mode, feat-cowork-record-a-skill]
+
+work-anywhere:
+  group: "Work better with Claude"
+  what: "Continue from phone, cloud or another computer; talk instead of type."
+  core: [feat-remote-control, feat-cloud-sessions-projects, strat-local-cloud-handoff-teleport, feat-voice-dictation, feat-cowork-scheduled-tasks]
+  also: [tool-orca, feat-scheduled-tasks-cloud, feat-agent-view-and-teams, src-ykdojo-claude-code-tips, strat-handoff-doc-fresh-session, feat-claude-desktop-code-tab]
+
+call-claude-api:
+  group: "Build with AI"
+  what: "Use the Claude API in code — tools, caching, structured output, batches."
+  core: [feat-claude-api-platform-tools, skill-anthropic-claude-api, strat-agent-layer-choice, src-claude-model-deprecations]
+  also: [model-claude-retired, feat-headless-agent-sdk, feat-claude-managed-agents, strat-anthropic-prompting-current-models, model-claude-haiku-5-5, model-claude-sonnet-5-5, feat-web-search-fetch, model-claude-opus-5-5, strat-anthropic-agent-and-tool-design, strat-llm-app-evals, model-claude-previous-gen, feat-managed-agents-dreams, strat-product-rag-retrieval, strat-prompt-cache-friendly-sessions]
+
+design-agent:
+  group: "Build with AI"
+  what: "Design an AI-powered app, chatbot, support or phone bot, or agent — API or SDK, tools, memory, limits, safety."
+  core: [strat-agent-layer-choice, strat-anthropic-agent-and-tool-design, feat-claude-managed-agents, feat-headless-agent-sdk, skill-anthropic-claude-api, strat-anthropic-context-engineering, feat-claude-api-platform-tools, strat-agent-trust-layers, skill-context-engineering, feat-managed-agents-dreams]
+  also: [strat-llm-app-evals, strat-product-rag-retrieval, strat-human-gate-irreversible-actions, tool-llm-observability, strat-one-agent-many-skills, strat-strong-model-for-delegated-agents, strat-anthropic-long-running-harness, mcp-elevenlabs, tool-pi-coding-agent, src-anthropic-news-engineering]
+
+build-mcp:
+  group: "Build with AI"
+  what: "Build an MCP server or tools for an agent."
+  core: [skill-anthropic-mcp-builder, strat-anthropic-agent-and-tool-design, strat-cli-skills-vs-mcp-choice]
+  also: [src-mcp-registry, skill-anthropic-claude-api, feat-mcp-connectors, tool-app-deploy-platforms, strat-anthropic-context-engineering]
+
+search-own-docs:
+  group: "Build with AI"
+  what: "Let Claude or an app answer questions from my own or my company's documents."
+  core: [strat-product-rag-retrieval, strat-kb-grep-first-catalog-index, feat-claude-app-memory-projects, strat-kb-llm-maintained-wiki, mcp-basic-memory, mcp-notion, mcp-google-workspace-connectors]
+  also: [strat-claude-app-context-layers, skill-notebooklm, tool-graphify, feat-claude-api-platform-tools, strat-obsidian-llm-wiki, strat-kb-push-retrieval-hooks, plugin-understand-anything, strat-kb-controlled-vocabulary, strat-kb-usage-telemetry-evals, mcp-slack]
+
+evaluate-ai:
+  group: "Build with AI"
+  what: "Measure, compare or monitor AI output quality."
+  core: [strat-llm-app-evals, tool-llm-observability, strat-fair-model-comparison, feat-plugin-eval, strat-ab-test-skill-before-adoption, strat-kb-usage-telemetry-evals]
+  also: [strat-review-system-eval-metrics, strat-blind-critic-subagent, strat-harness-subtraction-per-model, strat-anthropic-agent-and-tool-design, skill-anthropic-skill-creator, skill-context-engineering, strat-vet-ai-showcase-claims, skill-superpowers-writing-skills, strat-anthropic-skill-authoring, strat-kb-skill-description-triggers, tool-pi-coding-agent]
+
+second-brain:
+  group: "Notes, office & everyday"
+  what: "Keep notes or a personal or team knowledge base, and organize it so that AI finds things in it — Obsidian, Notion, wiki."
+  core: [strat-obsidian-llm-wiki, strat-kb-llm-maintained-wiki, skill-obsidian-skills, mcp-basic-memory, mcp-notion, strat-kb-grep-first-catalog-index, strat-kb-controlled-vocabulary, strat-kb-push-retrieval-hooks, strat-kb-usage-telemetry-evals]
+  also: [skill-video-fetcher-to-markdown, mcp-memory, plugin-understand-anything, feat-claude-app-memory-projects, strat-headless-cron-pipelines]
+
+email:
+  group: "Notes, office & everyday"
+  what: "Sort, answer or write e-mail."
+  core: [strat-email-triage-draft-replies, mcp-google-workspace-connectors, skill-anthropic-morning, tool-google-workspace-cli]
+  also: [skill-humanizer, mcp-zapier, skill-marketingskills, feat-cowork-scheduled-tasks, skill-im-not-ai]
+
+daily-brief:
+  group: "Notes, office & everyday"
+  what: "Get an overview of my day, calendar and tasks."
+  core: [skill-anthropic-morning, mcp-google-workspace-connectors, feat-cowork-scheduled-tasks, feat-scheduled-tasks-desktop, feat-scheduled-tasks-cloud]
+  also: [strat-email-triage-draft-replies, tool-google-workspace-cli, feat-claude-app-previews, mcp-slack, strat-headless-cron-pipelines]
+
+meeting-notes:
+  group: "Notes, office & everyday"
+  what: "Turn a meeting or handwritten notes into minutes and action items."
+  core: [strat-meeting-notes-action-items, mcp-meeting-notes-connectors, tool-faster-whisper]
+  also: [feat-claude-app-previews, mcp-notion, skill-anthropic-docs, strat-korean-translation-localization]
+
+plan-life:
+  group: "Notes, office & everyday"
+  what: "Plan a trip, event, meal, budget, training, schedule or other everyday matter."
+  core: [mcp-google-workspace-connectors, feat-claude-app-create-surfaces]
+  also: [feat-claude-app-research, skill-anthropic-xlsx, feat-claude-app-previews, feat-claude-app-cowork-unified, skill-k-skill, feat-web-search-fetch, skill-anthropic-docs]
+
+korean-things:
+  group: "Notes, office & everyday"
+  what: "Use Korean services, forms, files or Korean text."
+  core: [skill-k-skill, strat-korean-translation-localization, skill-im-not-ai, strat-windows-korean-utf8]
+  also: [mcp-deepl, src-youtube-boss-only-talks, strat-video-production-pipeline, strat-sns-card-news-pipeline]
+
+computer-chores:
+  group: "Notes, office & everyday"
+  what: "Rename, sort, convert, back up or clean up files on my computer, or fix a computer problem."
+  core: [strat-claude-as-local-universal-interface, feat-computer-use, mcp-windows, tool-ffmpeg]
+  also: [skill-duckdb-skills, strat-windows-korean-utf8, strat-scripted-batch-edits, skill-anthropic-pdf, skill-anthropic-xlsx, feat-scheduled-tasks-desktop, strat-human-gate-irreversible-actions]
+
+find-extension:
+  group: "Extend Claude & keep up"
+  what: "Find, judge or install a skill, plugin, MCP server or connector."
+  core: [skill-find-skills, plugin-claude-plugins-official, feat-plugins-marketplaces, src-skills-sh, strat-vet-third-party-skills, src-claude-plugin-directory, src-mcp-registry, strat-ab-test-skill-before-adoption, src-awesome-claude-code, src-voltagent-awesome-agent-skills, src-shareuhack-skills-ranking, strat-lean-installed-skill-set, src-mcpmarket, src-mcpmarket-skills-leaderboard, strat-cli-skills-vs-mcp-choice, feat-mcp-connectors]
+  also: [plugin-knowledge-work-plugins, plugin-wshobson-agents, plugin-claude-md-management, feat-plugin-eval, skill-notebooklm, strat-vet-ai-showcase-claims, feat-skills, src-youtube-boss-only-talks, tool-cc-switch, plugin-everything-claude-code]
+
+write-skill:
+  group: "Extend Claude & keep up"
+  what: "Turn a repeated task into my own skill, slash command or plugin, and test it."
+  core: [skill-anthropic-skill-creator, strat-anthropic-skill-authoring, feat-skills, skill-superpowers-writing-skills, strat-kb-skill-description-triggers, feat-cowork-record-a-skill, feat-plugin-eval, strat-slash-command-precomputed-context]
+  also: [feat-plugins-marketplaces, feat-mods, strat-ab-test-skill-before-adoption, skill-harness, strat-one-agent-many-skills, strat-rule-plus-throwaway-skill-migration, strat-content-repurposing-skill-chain, strat-vet-third-party-skills]
+
+claude-news:
+  group: "Extend Claude & keep up"
+  what: "Keep up with news, changes and tips about Claude and AI tools."
+  core: [src-anthropic-news-engineering, src-claude-code-changelog, src-claude-youtube-official, src-reddit-claude-communities, src-claude-code-docs-index, src-hacker-news-claude-code, src-ykdojo-claude-code-tips, src-youtube-boss-only-talks, strat-vet-ai-showcase-claims]
+  also: [src-awesome-claude-code, src-claude-model-deprecations, src-claude-plugin-directory, feat-claude-app-unconfirmed-claims, feat-claude-app-previews, src-mcpmarket, skill-last30days]

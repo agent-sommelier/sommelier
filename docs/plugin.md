@@ -9,7 +9,7 @@ plugin/skills/recommend/            /sommelier:recommend  (lookup, compare, reco
 plugin/skills/setup/                /sommelier:setup      (install flow, doctor, update, uninstall)
 plugin/CORE.md                      template injected at session start (rules block + this PC's lookup command)
 plugin/scripts/sommelier.py         plugin layer: hooks, setup, onboarding, doctor, update, uninstall, pack-knowledge
-plugin/scripts/onto.py              the engine (find, check, eval, ...), unchanged CLI
+plugin/scripts/onto.py              the engine (needs, find, gap, learn, check, eval, ...); code in onto_*.py
 plugin/scripts/sommelier_sign.py    Ed25519 (RFC 8032) verify/sign in the standard library
 plugin/release-keys.txt             pinned public keys that must have signed LATEST
 knowledge/LATEST                    "<tag> <sha256> engine=<version> ts=<time>" + "ed25519=<signature>" (release.yml)
@@ -18,7 +18,7 @@ tests/fresh_user_sim.py             fresh-user simulation in a throwaway HOME (C
 
 Personal folder (`root`; default `~/sommelier` on Windows and macOS, `$XDG_DATA_HOME/sommelier` or
 `~/.local/share/sommelier` on Linux; never inside the plugin folder, which Claude Code replaces on update):
-`personal/` (the user's choices, rules, decisions, entries, evals, proposals, config.json), `common/` (the current
+`personal/` (the user's choices, rules, decisions, entries, gaps, evals, proposals, config.json), `common/` (the current
 knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage log, inventory), `state/<host>/`,
 `.sommelier-install.json` (what setup created, for uninstall), `.gitignore` lines for everything but `personal/`.
 
@@ -70,7 +70,10 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   `personal/config.json` (the user's yes), which the daily update then uses.
 - **What the user sees.** Session start injects CORE (rules + lookup command), plus at most a few NOTICE lines:
   setup unfinished, knowledge older than 21 days, an update held or failing, a newer engine (weekly at most), weekly
-  doctor findings, pending personal proposals (daily at most).
+  doctor findings, pending personal proposals (daily at most), gaps recorded but never researched (once each). When a
+  session leaves its own gap open, its next prompt gets one reminder line.
+- **Gaps are filled for the user.** Nothing fits a request: the session records the gap, researches it and saves the
+  result as an `unverified` entry in `personal/` (`research ask` makes it ask first). Installs are still always asked.
 - **Settings are never edited by the plugin.** Hooks come with the plugin (installing it is the consent). The only
   settings write is `claude plugin configure` for the plugin's own options, after the user's yes. The old manual hooks
   of the owner's setup are reported by doctor (read-only) and removed by the owner (docs/migration.md).

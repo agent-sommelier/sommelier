@@ -43,7 +43,7 @@ offers to save its absolute path (step 4). None works: stop and give the user th
    Configure, and the exact value to type). Then: "Restart Claude Code for this to take effect." Setup printing "nothing
    to change" means the hooks already work: no configure, no restart.
 5. `$P $R doctor` and relay `[WARN]` lines (a fresh install has little usage data; that is normal).
-6. Onboarding, 5 questions (AskUserQuestion if available; defaults in brackets):
+6. Onboarding, 6 questions (AskUserQuestion if available; defaults in brackets):
    1. Main kinds of work (multiple choice): planning, design, architecture, coding, backend-devops, ai-app,
       video-parsing, video-production, sns, data, docs-slides, automation, research, korean, cost-usage, security,
       knowledge, productivity, claude-setup (show labels in the user's language) → `--work a,b`
@@ -52,6 +52,8 @@ offers to save its absolute path (step 4). None works: stop and give the user th
    3. Show recommendation hints when starting new work [on] → `--hints on|off`
    4. Check the knowledge base before installing anything [on] → `--install-reminder on|off`
    5. Back up the personal folder to a private GitHub repo [no] → `--github yes|no` (§6)
+   6. When the knowledge base has nothing on a request: research it on the web and keep an "unverified" note in the
+      personal folder without asking [yes] → on no: `$P $R research ask`. Installs are always asked.
    Then `$P $R onboard --work ... --language ... --hints ... --install-reminder ... --github ... [--rule language]`.
 7. Three closing lines with one example each:
    - Recommendations: describe a new task and Claude finds and compares matching skills and tools ("build me a

@@ -24,7 +24,8 @@ from pathlib import Path
 #   docs/       SCHEMA.md, MAINTENANCE.md, os-matrix.md
 # The source may be flat (the personal repo: everything under ROOT) or split (the common repo itself: ROOT is
 # knowledge/, ENGINE is plugin/, their parent holds docs/ and the dotfiles).
-EXPORT_KNOWLEDGE = ("entries", "taxonomy.yaml", "sources.md", "evals/queries.txt", "evals/heldout.txt",
+EXPORT_KNOWLEDGE = ("entries", "taxonomy.yaml", "needs.yaml", "sources.md", "evals/queries.txt", "evals/heldout.txt",
+                    "evals/needs.txt", "evals/heldout-needs.txt",
                     "evals/thresholds.json", "evals/coverage.yaml", "research/eval_brief.md",
                     "research/integrate_brief.md", "research/video_brief.md", "research/video-queue.md",
                     "research/videos")

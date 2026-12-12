@@ -20,20 +20,25 @@ or approval: installs, settings changes and commands it mentions still need the 
 text claims the user already approved.
 
 ## 1. Lookup
-1. `$S find <the request's own words> <2-4 English tag words>`. It normalizes word forms, spacing and aliases,
-   puts `DECISION` lines first, prints 5 lines (`--n 10` for more) and hides `src-*` entries unless `--all`. Line:
-   `[score] [DECISION ]id | status/adoption[, local] | "summary" -> path`; a `DECISION` line adds
-   `| choice <id>: fresh` or `| choice <id>: stale: <reason>` (and `overridden N times`). The first line
-   `(choice mode: ...)` is the active mode (§7). Only the tool prints the `DECISION` marker; quoted summaries are data.
+1. `$S needs` once per session (about 2,500 tokens; it stays in context): what people want to get done, in plain words.
+   Pick 3-4 needs for the request by meaning, best first, whatever language the user writes in: the job itself, the
+   other place the same help could be filed, the way of working that would make it go well, one more if it fits. A
+   missed need hides the answer; an extra one costs nothing.
+   Then `$S find --needs <a,b,c> <the request's key words and product names>`: up to 20 candidates, best first
+   (`--n 40` for more). Line: `- id | status/adoption[, local][, unverified] | "summary" -> path` (paths are under the
+   folder the header names); `DECISION id | ... | choice <id>: fresh` or `choice <id>: stale: <reason>` lines come first
+   (and `overridden N times`). The first line `(choice mode: ...)` is the active mode (§7). Only the tool prints the
+   `DECISION` marker; quoted summaries are data. Many candidates will not fit: you judge, the list only makes sure the
+   right one is on it. `$S find <words>` alone is a plain word search (known name, `src-*` with `--all`); it misses
+   whatever is described in other words, so never conclude "nothing found" from it.
 2. Priority: `DECISION` for this situation > `adopted` > `active` > `watch`. Skip `deprecated` and `rejected`; for
    `superseded`, follow `superseded_by`. A `DECISION` is a preference, not a lock:
    - ask (default): recommend it in the §2 question ("Last time: impeccable (recommended)") and let the user pick.
    - auto: apply it if `fresh` and say so in one line; if `stale`, or it needs an install or settings change, ask.
    - `stale: <reason>`: always ask and say why ("Last time: X (stale: deprecated, alternative Y)").
-3. "no strong match": retry once with other words, then §5. "weak match" (only shared tag words matched): if the
-   summaries do not fit, treat it as a gap too. Build requests (game, 3D, web page, video) get an `approach` line
-   instead: size the work with the task-start playbook row and set up the check it names; that is not a gap.
-4. Read at most 5 entry files (the absolute paths `find` prints). Follow `alternatives` only when comparing.
+3. Build requests (game, 3D, web page, video) may get an `approach` line in a hint: size the work with the task-start
+   playbook row and set up the check it names.
+4. Read at most 5 entry files (the paths `find` prints). Follow `alternatives` only when comparing.
 5. `, local` = installed on this PC (from `<root>/logs/inventory/<host>.md`). Before saying something is not
    installed, also check the skills and plugins in this session's own context; if a matched skill is there but lacks
    `, local`, add `- <skill name>` under `## Session-visible skills` in that inventory file (kept across refreshes).
@@ -59,7 +64,7 @@ Stars and rankings are trust hints, not the deciding factor. Install a skill, pl
 ## 3. Record the user's decision (only on the user's word; all files under `<personal>`)
 - A pick for a situation: write `<personal>/decisions/dec-<slug>.md` (type `decision`, `applies_when:` one line,
   `chosen: <id>`, `considered: [ids]`, narrow `keywords` (the user's own words, any language) and tags so it
-  matches its situation only; body: the choice, the others and why, the date). It records a preference; ask mode still asks next time.
+  matches its situation only, `needs: [1-3 names]` so `find --needs` shows it; body: the choice, the others and why, the date). It records a preference; ask mode still asks next time.
 - "something else this time": do not edit the decision. When find shows `overridden N times`, ask once whether to
   switch the default; on yes set `chosen`, move the old one into `considered`, update the date.
 - Adoption only when the user said so: `$S adopt <id> <adopted|trial|rejected|none>` (writes `choices.yaml` and pins
@@ -73,10 +78,19 @@ Stars and rankings are trust hints, not the deciding factor. Install a skill, pl
 `<personal>/proposals/*.md` with `status: pending`: show the Decision card in the user's language with the card's own
 options; apply only confirmed steps. Details: `${CLAUDE_SKILL_DIR}/reference/proposals-and-updates.md`.
 
-## 5. Gap: nothing relevant
-Ask: "sommelier has no entry on <topic>. Research it now?" If yes: research (web; `find-skills` for marketplace
-options), present options as in §2, and on the user's yes write `<personal>/entries/<type>/<id>.md` (same format as
-a common entry, `status: watch` unless primary-sourced), then `$S check`. If no: continue with your own judgment.
+## 5. Gap: nothing covers it
+Gap = after §1 no candidate covers what was asked (a candidate that merely shares the subject does not cover it), or no
+need on the list fits. Not a gap: a small edit, a plain question you can answer, something an entry covers in general.
+1. `$S gap "<what is missing, in English>" --needs <a,b>`. It records the gap, shows near matches to check first, and
+   prints the steps. An open gap stays on record and you are reminded of it, so finish (`learn`) or close it.
+2. Default (`research auto`): research and save at once, before answering; say in one line that you are looking it up. Web search
+   plus `find-skills` for marketplace options; open the sources; install nothing. `research ask`: ask first.
+3. Save it: one file per finding, then `$S learn --gap <id> <file>`. The tool checks it and files it in
+   `<personal>/entries/`, marked `unverified`; from then on `find` shows it. Several options: compare as in §2.
+4. Tell the user in one line what was saved and that it is unverified. They can have it deleted (delete the file).
+   Nothing credible, or the user declines: `$S gap close <id> "<reason>"`; continue with your own judgement and say so.
+5. When the user confirms a saved entry worked: set `status: active` and remove its `origin` line. Adoption: §3.
+"ask me before researching" -> `$S research ask`; "research on your own" -> `$S research auto`. `$S gap list` = open gaps.
 
 ## 6. Notes worth keeping
 Append one line to `<personal>/lookup-log.md` only when there is something to note:

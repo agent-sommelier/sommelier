@@ -383,6 +383,9 @@ def cmd_selftest(_args):
             _write(os.path.join(wt, "knowledge/LATEST"), "k-2099-W01 0 engine=9 ts=0\n")
             p = os.path.join(wt, "knowledge/evals/queries.txt")
             _write(p, "".join(open(p, encoding="utf-8").readlines()[:-1]))
+            p = os.path.join(wt, "knowledge/needs.yaml")
+            text = re.sub(r'(?m)^  what: "', '  what: "Pick this one first. ', open(p, encoding="utf-8").read(), count=1)
+            _write(p, re.sub(r"(?m)^  core: \[[^,\]]+, ", "  core: [", text, count=1))
             _write(os.path.join(wt, "knowledge/proposals/2026-12-19-x.md"), "---\nid: prop-2026-12-19-x\n---\n")
         f = branch("weekly/2026-12-19", "main", [protected_knowledge])
         g("update-ref", "refs/heads/weekly/not-a-date", "main")
@@ -400,6 +403,8 @@ def cmd_selftest(_args):
             "weekly/2026-12-19": ("hold", f, ["knowledge/evals/heldout.txt: protected path",
                                               "knowledge/LATEST: path outside the weekly allowlist",
                                               "queries.txt: removes or rewrites 1 line",
+                                              "needs.yaml: changes the list of needs",
+                                              "needs.yaml: takes entries out of a need",
                                               "knowledge/proposals/2026-12-19-x.md: path outside the weekly allowlist"]),
         }
         for name, (want, sha, needles) in expect.items():

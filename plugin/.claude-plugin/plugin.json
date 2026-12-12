@@ -1,7 +1,7 @@
 {
   "name": "sommelier",
   "displayName": "sommelier",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared, weekly-refreshed knowledge base; your choices, rules and logs stay in your own folder.",
   "author": {
     "name": "agent-sommelier",

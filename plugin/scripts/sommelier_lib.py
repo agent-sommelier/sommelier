@@ -9,7 +9,7 @@ Personal root (userConfig `root`, else a per-OS default; never inside the plugin
                           whole by `update`; the previous one is kept as common.prev/ for rollback
   <root>/common.lock      {"release", "sha256", "fetched_at", "source", "engine"}
   <root>/personal/        the user's layer: config.json, choices.yaml, rules/, decisions/, entries/, evals/,
-                          taxonomy.yaml, proposals/, prefs.json (never touched by update; uninstall keeps it)
+                          taxonomy.yaml, proposals/, gaps.json, prefs.json (never touched by update; uninstall keeps it)
   <root>/logs/            <host>.jsonl usage log, inventory/<host>.md (local, gitignored)
   <root>/state/<host>/    per-PC hook state: session snapshots, corpus cache, maint.json (gitignored)
   <root>/.sommelier-install.json   what setup created (uninstall removes only that)
@@ -379,6 +379,14 @@ def _proposals_pending(P):
     return out
 
 
+def open_gaps(P):
+    """Gaps in personal/gaps.json that were recorded and neither researched nor closed."""
+    g = _read_json(os.path.join(P.personal, "gaps.json"), {})
+    g = g.get("gaps") if isinstance(g, dict) else None
+    return [x for x in (g if isinstance(g, list) else []) if isinstance(x, dict) and x.get("status") == "open"
+            and isinstance(x.get("id"), str) and isinstance(x.get("topic"), str)]
+
+
 def collect_notices(P, consume):
     """NOTICE lines for this session. Blocking problems repeat every session; one-off news is consumed only by a
     session the user opens (startup/resume), not by compaction or /clear."""
@@ -416,6 +424,16 @@ def collect_notices(P, consume):
                    + f" (details: `{SKILL_SETUP}` diagnosis)")
         if consume:
             doc["shown"], changed = True, True
+    told = set(st.get("gaps_told") or [])
+    gaps = [g for g in open_gaps(P) if g["id"] not in told]
+    more = f" (and {len(gaps) - 3} more)" if len(gaps) > 3 else ""
+    gaps = gaps[:3]                             # only what is named counts as told; the others follow next time
+    if gaps:
+        out.append(f"- Gaps recorded earlier but never researched{more}: "
+                   + "; ".join(f"{clean(g['id'], 10)} \"{clean(g['topic'], 80)}\"" for g in gaps)
+                   + f". Offer to research them now (`{SKILL_RECOMMEND}` §5) or to close them.")
+        if consume:
+            st["gaps_told"], changed = sorted(told | {g["id"] for g in gaps}), True
     props = _proposals_pending(P)
     today = time.strftime("%Y-%m-%d")
     if props and st.get("proposals_day") != today:
@@ -492,7 +510,7 @@ def hook_session_start(P):
         pass
     print(render_core(P, E))
     source = str(data.get("source") or "")
-    notices = collect_notices(P, consume=source in ("", "startup", "resume"))
+    notices = collect_notices(P, consume=source in ("", "startup", "resume") and not E.automated_session(data))
     if notices:
         print(notice_head(P))
         print("\n".join(notices))
@@ -501,10 +519,35 @@ def hook_session_start(P):
     return 0
 
 
+def unfinished_gap(P, sid):
+    """One line when this session recorded a gap in an earlier turn and neither saved nor closed it: once per gap, twice
+    when gaps are asked about first (the first time is usually the user's "yes")."""
+    mine = [g for g in open_gaps(P) if sid and g.get("sid") == sid] \
+        if os.path.exists(os.path.join(P.personal, "gaps.json")) else []
+    if not mine:
+        return ""
+    mark = os.path.join(P.state, "gaps-reminded.json")
+    told = _read_json(mark, {})
+    told = [x for x in (told.get("ids") if isinstance(told, dict) else None) or [] if isinstance(x, str)]
+    times = 2 if _read_json(os.path.join(P.personal, "prefs.json"), {}).get("research") == "ask" else 1
+    mine = [g for g in mine if told.count(f"{sid}:{g['id']}") < times]
+    if not mine:
+        return ""
+    try:
+        _write_json(mark, {"ids": (told + [f"{sid}:{g['id']}" for g in mine])[-50:]})
+    except OSError:
+        return ""
+    return (f"sommelier: gap {', '.join(g['id'] for g in mine)} from earlier in this session is still open. Save what you "
+            "found with `learn --gap <id> <file>` (or `gap close <id> \"<reason>\"`), besides the user's request.")
+
+
 def hook_prompt(P):
     data = _hook_input()
     if not hints_on(P) or not os.path.isdir(os.path.join(P.common, "entries")):
         return 0
+    line = unfinished_gap(P, str(data.get("session_id") or ""))
+    if line:
+        print(line)
     E = engine(P)
     _with_stdin(data, E.cmd_suggest)
     return 0
@@ -551,7 +594,7 @@ def quick_findings(P):
         miss = [r for r in s["misses"]] if s else []
         if len(miss) >= 3:
             ex = ", ".join(sorted({(r.get("q") or "")[:30] for r in miss[-5:]})[:2])
-            out.append(f"{len(miss)} lookups found nothing (e.g. {ex}): ask whether to research them")
+            out.append(f"{len(miss)} word searches found nothing (e.g. {ex}): use `find --needs`, else `gap`")
     except Exception:
         pass
     rdir = os.path.join(P.personal, "rules")
@@ -809,15 +852,78 @@ def gate(P):
     rc, out = run_child(P, ["check"], common=P.new)
     if rc:
         return False, "check: " + (out.strip().splitlines() or ["failed"])[-1][:160], ""
-    th = os.path.join(P.common, "evals", "thresholds.json")       # the current release's floors, not the incoming
-    rc_new, out_new = run_child(P, ["eval"] + (["--thresholds", th] if os.path.isfile(th) else []), common=P.new)
+    cur = os.path.isdir(os.path.join(P.common, "entries"))
+    for f in ("needs.yaml", "evals/needs.txt", "evals/heldout-needs.txt") if cur else ():
+        if os.path.isfile(os.path.join(P.common, f)) and not os.path.isfile(os.path.join(P.new, f)):
+            return False, f"the new release has no {f}, which the current one has", ""
+    # floors: the current release's, not the incoming one's. When they were written for other criteria than this engine
+    # measures (an engine update changed them), the new release must not do clearly worse than the current one, measured
+    # by the same engine, and must meet its own floors
+    crit = engine(P).EVAL_CRITERIA
+    old_th, new_th = (os.path.join(d, "evals", "thresholds.json") for d in (P.common, P.new))
+    th, note = old_th, ""
+    if _read_json(old_th, {}).get("criteria") != crit:
+        worse = _worse_than_current(P) if cur else ""
+        if worse:
+            return False, "eval: " + worse, ""
+        if _read_json(new_th, {}).get("criteria") != crit:
+            return True, "", "eval only relative to the current release: no floors for this engine"
+        th = new_th
+    rc_new, out_new = run_child(P, ["eval", "--thresholds", th], common=P.new)
     if rc_new == 0:
-        return True, "", ""
-    if os.path.isdir(os.path.join(P.common, "entries")):
-        rc_cur, _ = run_child(P, ["eval"], common=P.common)
+        return True, "", note
+    failed = ([ln for ln in out_new.splitlines() if "EVAL GATE" in ln] or ["failed"])[0][:200]
+    if cur and th == old_th:
+        rc_cur, _ = run_child(P, ["eval", "--thresholds", th], common=P.common)
         if rc_cur == 0:
-            return False, "eval: " + ([ln for ln in out_new.splitlines() if "EVAL GATE" in ln] or ["failed"])[0][:200], ""
+            return False, "eval: " + failed, ""
+    elif cur:
+        return False, "eval: " + failed, ""
     return True, "", "eval below the floors with the personal layer (also before this release); applied anyway"
+
+
+GATE_DROP = 0.05                        # relative gate: a metric may fall by this much between two releases
+
+
+def _worse_than_current(P):
+    """'' or what the new release does clearly worse than the current one (same engine; each with its own
+    questions, because a release may have changed the language or wording of both)."""
+    got = []
+    for common in (P.common, P.new):
+        path = os.path.join(P.state, "gate-eval.json")
+        try:
+            if os.path.exists(path):
+                os.remove(path)
+            os.makedirs(P.state, exist_ok=True)
+        except OSError:
+            pass
+        run_child(P, ["eval", "--save", path], common=common)
+        m = _read_json(path, {})
+        got.append(m if isinstance(m, dict) else {})
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    old, new = got
+    if not old:
+        return ""                       # the current release cannot be measured: nothing to compare with
+    if not new:
+        return "the new release could not be measured"
+    bad = []
+    # `heldout` (raw word search on unseen questions) is left out: it is what a change of criteria redefines; the new
+    # release's own floors cover it
+    for sec in ("", "needs", "heldout_needs"):
+        a, b = (x.get(sec) if sec else x for x in (old, new))
+        if not isinstance(a, dict):
+            continue
+        if not isinstance(b, dict):
+            bad.append(f"{sec} not measured")
+            continue
+        for k, v in a.items():
+            if isinstance(v, (int, float)) and not k.startswith("grep_") and not k.endswith("false_fires") \
+                    and v - float(b.get(k) or 0) > GATE_DROP:
+                bad.append(f"{(sec + ' ') if sec else ''}{k} {float(b.get(k) or 0):.2f} vs {v:.2f} now")
+    return "; ".join(bad[:4])
 
 
 def foreign_names(P, man=None):
@@ -1184,7 +1290,9 @@ does not delete it.
 - `rules/`: rules (followed in every session; only `always: yes` ones are injected into sessions)
 - `decisions/`: decisions (what you picked last time for a given situation)
 - `choices.yaml`: adopted / rejected record
-- `entries/`: entries you researched and added
+- `entries/`: entries you or Claude researched and added (`status: watch` + `origin: auto-research` = not verified)
+- `gaps.json`: requests the knowledge base had no answer for, and what became of them
+- `prefs.json`: choice mode (ask/auto) and gap research (auto/ask)
 - `taxonomy.yaml`: extra search words, e.g. in your own language (`words:` per tag, `entries:` per entry)
 - `i18n/<lang>/lang.json`: an optional language pack (stop words, word endings; see the repo's docs/SCHEMA.md)
 - `evals/`: your own lookup test questions, weights per kind of work
@@ -1608,7 +1716,7 @@ def _args(args, valued, flags):
 
 
 ROOT_SRC = ["default"]
-PASS_THROUGH = {"find", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
+PASS_THROUGH = {"find", "needs", "gap", "learn", "research", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
 
 
 def main(argv):
