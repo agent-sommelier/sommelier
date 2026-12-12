@@ -11,6 +11,11 @@ Lookup
   python scripts/onto.py learn [--gap <id>] [--replace] <file|->   check a researched entry and save it, unverified, in
                                                    personal/entries/
   python scripts/onto.py research [auto|ask]       research gaps at once (auto, default) or ask the user first
+  python scripts/onto.py used <id> worked|partly|failed [--share|--private]   record that a saved note was really used;
+                                                   --share: others could use it as it is, offer it (if sharing is on)
+  python scripts/onto.py share [on|off|list|drop <id>|send|link <id>]   offer used notes as public GitHub issues
+  python scripts/onto.py notes [restore <id>]      saved notes and the archive; `tidy` (daily) moves notes that are in the
+                                                   shared knowledge, were reviewed as wrong or lay unused to the archive
   python scripts/onto.py suggest                   UserPromptSubmit hook: hook JSON on stdin, prints <=3 hint lines
                                                    (plus the choice mode line, and one line when INDEX.md changed
                                                    mid-session for entries this session used)
@@ -41,6 +46,7 @@ Maintenance
                                                    a commit listed in --fork-ok: ones this PC published as pc-main;
                                                    --split: the common repo (root = <repo>/knowledge/, SPLIT_ALLOW)
   python scripts/onto.py repos                     `owner/repo id1,id2` for every GitHub repo (weekly health check)
+  python scripts/onto.py standard [<id> ...]       entries that do not meet the research standard, and why
   python scripts/onto.py stale [--n 15]            this week's deep re-verification list: adopted/trial first, then
                                                    the oldest last_verified, vendor entries before strategies on
                                                    the same date (remaining ties rotate weekly)
@@ -1038,7 +1044,7 @@ def local_ids(fms):
 
 def _marks(fm, local):
     m = f"{fm.get('status')}/{fm.get('adoption', 'none')}"
-    return m + (", local" if local else "") + (", unverified" if unverified(fm) else "")
+    return m + (", local" if local else "") + (", unverified" if unverified(fm) else "") + (", recheck" if recheck(fm) else "")
 
 
 # ---------------------------------------------------------------- needs (SCHEMA "Needs")
@@ -1063,6 +1069,19 @@ AUTO_ORIGIN = "auto-research"   # `origin:` of entries written by `learn`
 
 def unverified(fm):
     return fm.get("origin") == AUTO_ORIGIN and fm.get("status") == "watch"
+
+
+NOTE_RECHECK_DAYS = 90
+
+
+def recheck(fm):
+    """A personal knowledge entry (only those carry `needs`) whose source was last read over NOTE_RECHECK_DAYS ago."""
+    if fm.get("type") not in KNOWLEDGE_DIRS or not ("needs" in fm or fm.get("origin") == AUTO_ORIGIN):
+        return False
+    try:
+        return (date.today() - date.fromisoformat(str(fm.get("last_verified", "")))).days > NOTE_RECHECK_DAYS
+    except ValueError:
+        return True
 
 
 def load_needs():
@@ -1724,7 +1743,8 @@ def _sid_file(prefix, sid, ext="txt"):
 
 def _read_json(path, default):
     try:
-        v = json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8-sig") as fh:
+            v = json.load(fh)
         return v if isinstance(v, type(default)) else default
     except Exception:
         return default
@@ -1744,6 +1764,42 @@ def prefs_path():
     """personal/prefs.json (personal layer, follows the user); the old per-PC ~/.claude/ontology-state/prefs.json is
     still read when the personal file does not exist."""
     return os.path.join(PERSONAL, "prefs.json")
+
+
+def update_prefs(change):
+    """Change personal/prefs.json under a lock: `change(prefs)` gets the current content and edits it. Returns the new
+    content, or None when nothing was written: a damaged file is left alone (it may hold `share: off`)."""
+    p, lock = prefs_path(), os.path.join(state_dir(), "prefs.lock")
+    try:
+        os.makedirs(state_dir(), exist_ok=True)
+        end = time.time() + 5
+        while True:
+            try:
+                os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+                break
+            except (FileExistsError, PermissionError):
+                try:
+                    if time.time() - os.path.getmtime(lock) > 30:
+                        os.remove(lock)
+                except OSError:
+                    pass
+                if time.time() > end:
+                    return None
+                time.sleep(0.02)
+    except OSError:
+        return None
+    try:
+        prefs = _read_json(p, {"damaged": 1}) if os.path.exists(p) else _read_json(os.path.join(state_dir(), "prefs.json"), {})
+        if "damaged" in prefs:
+            return None
+        change(prefs)
+        _write_json(p, prefs)
+        return prefs if _read_json(p, {}) == prefs else None
+    finally:
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
 
 
 def choice_mode():
@@ -1808,11 +1864,8 @@ def cmd_mode(args):
             print(f"usage: onto.py mode [ask|auto]  (now: {choice_mode()})")
             return 1
         p = prefs_path()
-        prefs = _read_json(p if os.path.exists(p) else os.path.join(state_dir(), "prefs.json"), {})
-        prefs["choice_mode"] = m
-        _write_json(p, prefs)
-        if choice_mode() != m:
-            print(f"could not write {p}")
+        if update_prefs(lambda d: d.update(choice_mode=m)) is None:
+            print(f"could not write {p} (damaged? Repair or rename it)")
             return 1
     print(mode_line())
     return 0
@@ -2730,8 +2783,9 @@ SPLIT_ALLOW = re.compile(
     r"|reports/[0-9]{4}-W[0-9]{2}\.md"
     r"|research/videos/[A-Za-z0-9_-]+\.md|research/video-queue\.md"
     r"|evals/queries\.txt"
+    r"|reviews\.txt"
     r"|INDEX\.md|sources\.md|taxonomy\.yaml|needs\.yaml", re.ASCII)
-_APPEND_ONLY = ("evals/queries.txt", "feedback/lookup-log.md", "personal/lookup-log.md")
+_APPEND_ONLY = ("evals/queries.txt", "reviews.txt", "feedback/lookup-log.md", "personal/lookup-log.md")
 _OVERRIDE_NOTE = re.compile(r"\boverride\s+dec-")
 
 
@@ -3226,6 +3280,8 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=(), pref
             added, removed = _added_removed(old, new)
             if removed:
                 fp.append(f"{path}: removes or rewrites {len(removed)} line(s) (append only)")
+            if _LINE_TRICK.search(new or "") and not _LINE_TRICK.search(old or ""):
+                fp.append(f"{path}: adds a control character (it can hide or join lines)")
             if path.endswith("lookup-log.md") and any(_OVERRIDE_NOTE.search(ln) for ln in added):
                 fp.append(f"{path}: adds DECISION override notes (they change what DECISION lines say; the "
                           "user confirms notes that come from elsewhere)")
@@ -3234,6 +3290,8 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=(), pref
                     fp.append(f"{path}: adds {len(added)} lines (at most {MAX_NEW_QUERIES} per update)")
                 if any(not _QUERY_LINE.fullmatch(ln) for ln in added):
                     fp.append(f"{path}: an added line is not `<query> => <ids>|(none)`")
+            if path == "reviews.txt":
+                fp += review_line_problems(path, old, new, head_set)
             fp += _text_problems(path, added)
         elif path.startswith("feedback/") and not MAIN_EXTRA.fullmatch(path):
             fp += _feedback_problems(path, old, new, head_set)
@@ -3241,8 +3299,214 @@ def guard_problems(base, head="HEAD", main=False, branch=False, fork_ok=(), pref
             fp += _needs_file_problems(path, old, new) + _text_problems(path, _added_removed(old, new)[0])
         else:                                       # (also other PCs' inventory and usage files: text tripwire)                                       # reports, video notes and queue, sources, taxonomy, INDEX
             fp += _text_problems(path, _added_removed(old, new)[0])
+        if prefix and path.startswith("entries/"):
+            fp += new_entry_problems(path, old, new)
+        elif prefix and path.startswith("reports/") and new is not None:
+            fp += [f"{path}: {p}" for p in research_log_problems(
+                new, checklist_ids(next(iter(_cat([f"{base}:{prefix}sources.md"]).values()), "") or ""),
+                idle=not any(p.startswith("entries/") for _, p, _, _ in todo))]
         problems += [prefix + m if prefix and m.startswith(path) else m for m in fp]   # full paths in messages
+    if prefix and any(p.startswith("entries/") for _, p, _, _ in todo) \
+            and not any(p.startswith("reports/") for _, p, _, _ in todo):
+        problems.append("(update): changes entries without a report (knowledge/reports/YYYY-Www.md with its Research log)")
     return problems, len(changes)
+
+
+# ---------------------------------------------------------------- research standard
+# plugin/skills/recommend/reference/research-standard.md: what the tools can check of it. The weekly guard applies it to
+# new entries and to the report, `learn` to a session's notes, `standard` audits what is already there.
+LOG_KEYS = ("checked", "failed", "left out")
+REVIEW_STATES = ("added", "later", "narrow", "wrong")
+REVIEW_LINE = re.compile(r"#([1-9][0-9]{0,8}) \| (added|later|narrow|wrong) \| (-|[a-z0-9][a-z0-9.-]{2,80}) \| ([ -~]{3,200})")
+MAX_NEW_REVIEWS = 40                    # 10 notes a week, each with the issues about the same source
+_USE_HEADING = re.compile(r"(?im)^## (?:when to use|pros|cons|limits|caveats|trust|why outdated)")
+_CHECK_ID = re.compile(r"(?<![\w-])S([0-9]{2})(?:\s*(?:-|\.\.|to)\s*S([0-9]{2}))?(?![\w-])")
+_LINE_TRICK = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x85\u2028\u2029]")
+
+
+def check_ids(text):
+    """The checklist ids a text names, ranges (S01-S05) spelled out."""
+    out = set()
+    for a, b in _CHECK_ID.findall(text):
+        out |= {f"S{i:02d}" for i in range(int(a), int(b or a) + 1)}
+    return out
+
+
+def research_log(text):
+    """{checked, failed, left out: text} of a `## Research log` section; {} without one."""
+    m = re.search(r"(?m)^## Research log[ \t]*\n(.*?)(?=^## |\Z)", text.replace("\r\n", "\n"), flags=re.S)
+    if not m:
+        return {}
+    out, key = {}, ""
+    for ln in m.group(1).splitlines():
+        k = re.match(r"[-*] (?:\*\*)?(checked|failed|left out)(?:\*\*:|:\*\*|:)[ \t]*(.*)", ln.strip(), flags=re.I)
+        if k:
+            key = k.group(1).lower()
+            out[key] = k.group(2).strip()
+        elif key and ln.strip():
+            out[key] = (out[key] + " " + ln.strip()).strip()
+    return out
+
+
+def research_log_problems(text, ids=(), idle=False):
+    """`idle`: a weekly report of a run that changed no entry; it may say that nothing could be opened."""
+    log = research_log(text)
+    if not log:
+        return ["section `## Research log` is missing (checked / failed / left out; `none` is a valid answer for the "
+                "last two)"]
+    out = [f"Research log: `- {k}:` is missing or empty" for k in LOG_KEYS if not log.get(k)]
+    if re.fullmatch(r"(?i)(?:none|-)\.?", log.get("checked") or "") \
+            and not (idle and ids and set(ids) <= check_ids(log.get("failed", ""))):
+        out.append("Research log: nothing was checked")
+    told = check_ids(" ".join(log.get(k, "") for k in ("checked", "failed")))
+    lost = [i for i in ids if i not in told]
+    if lost:
+        out.append("Research log: neither checked nor failed: " + ", ".join(lost[:40]))
+    return out
+
+
+def checklist_ids(sources_text):
+    """The ids (S01, ...) of the `## Weekly checklist` section of sources.md."""
+    m = re.search(r"(?m)^## Weekly checklist[^\n]*\n(.*?)(?=^## |\Z)", sources_text.replace("\r\n", "\n"), flags=re.S)
+    return list(dict.fromkeys(re.findall(r"(?m)^- (S[0-9]{2}) ", m.group(1)))) if m else []
+
+
+def source_owner(url):
+    """Who stands behind an address: host, plus the account on code and publishing hosts. '' when it is no web address."""
+    m = re.match(r"https?://(?:www\.)?([^/\s:]+)(?::\d+)?/?([^/\s?#]*)(?:/([^/\s?#]*))?", str(url or ""))
+    if not m:
+        return ""
+    h, first = m.group(1).lower(), m.group(2).lower()
+    if h == "raw.githubusercontent.com":
+        h = "github.com"
+    if h.endswith(".github.io"):
+        return "github.com/" + h[:-len(".github.io")]
+    if h in ("youtu.be", "youtube.com", "m.youtube.com"):
+        return source_key(url)                                  # another video is usually another author
+    if h in ("github.com", "gitlab.com", "medium.com", "dev.to", "x.com", "huggingface.co", "npmjs.com"):
+        return h + "/" + first
+    if h in ("reddit.com", "old.reddit.com", "news.ycombinator.com"):
+        return source_key(url).lower()
+    labels = h.split(".")                                       # docs.zz.dev and zz.dev are one owner
+    n = 3 if re.search(r"\.(?:co|com|net|org|ac|go|or|ne|gov|edu)\.[a-z]{2}$", h) or _HOSTED.search(h) else 2
+    return ".".join(labels[-n:])
+
+
+_HOSTED = re.compile(r"(?:^|\.)(?:vercel\.app|netlify\.app|pages\.dev|workers\.dev|web\.app|fly\.dev|herokuapp\.com|substack\.com|"
+                     r"medium\.com|blogspot\.com|wordpress\.com|tistory\.com|hashnode\.dev|readthedocs\.io|gitbook\.io|notion\.site)$")
+
+
+def independent_owners(urls):
+    """The owners behind the addresses; a site named after a repository listed with it (or its account) is the same one."""
+    owners = {source_owner(u) for u in urls} - {""}
+    bare = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())                                        # noqa: E731
+    makers = {bare(x) for u in urls for m in [re.match(r"https?://(?:www\.)?git(?:hub|lab)\.com/([\w.-]+)/([\w.-]+)", str(u))] if m
+              for x in m.groups()}
+    out = {o for o in owners if "/" in o or bare(o.split(".")[0]) not in makers}
+    return out or owners
+
+
+_IDLE_PARAM = re.compile(r"(?i)^(?:utm_\w+|ref|ref_src|source|fbclid|gclid|si|t|feature|tab|plain|hl|lang|list|index|pp)(?:=|$)")
+
+
+def source_key(url):
+    """One spelling per address: no scheme, www, fragment, .git or trailing slash, and of the query only what names the
+    page (a video's `v`, a thread's `id`), not how somebody got there."""
+    u, _, query = re.sub(r"#.*$", "", str(url or "").strip()).partition("?")
+    u = re.sub(r"(?i)^https?://(?:www\.|m\.(?=youtube\.com))?", "", u).rstrip("/")
+    host_, _, path = u.partition("/")
+    host_ = host_.lower()
+    if host_ == "youtu.be" and path:
+        return f"youtube.com/watch?v={path}"
+    u = host_ + ("/" + path if path else "")
+    u = re.sub(r"\.git$", "", u.lower() if host_ in ("github.com", "gitlab.com") else u)
+    keep = sorted(q for q in query.split("&") if q and not _IDLE_PARAM.match(q))
+    return u + ("?" + "&".join(keep) if keep else "")
+
+
+def standard_problems(fm, text):
+    """What an entry lacks of the research standard (sections 4 and 5); [] when it meets it."""
+    if fm.get("type") not in KNOWLEDGE_DIRS or fm.get("type") == "source":
+        return []
+    body = _split_body(text.replace("\r\n", "\n"))
+    urls = re.findall(r"https?://[^\s)>\]\"'`;,]+", body.partition("## Sources")[2])
+    out = []
+    if not urls:
+        out.append("no https address under ## Sources")
+    if not _USE_HEADING.search(body):
+        out.append("no section on when to use it and when not")
+    official = str((fm.get("signals") or {}).get("official", "")) if isinstance(fm.get("signals"), dict) else ""
+    owners = independent_owners(urls + [str(fm.get("source_url", ""))])
+    if fm.get("status") == "active" and official not in ("yes", "partial") and len(owners) < 2:
+        out.append("`active` on one unofficial source (needs an official one or a second independent one, else `watch`)")
+    return out
+
+
+def new_entry_problems(path, old, new):
+    """The standard for what a weekly update adds: new entries in full, changed ones for what the change made worse."""
+    if new is None:
+        return []
+    ofm, nfm = parse_frontmatter(old or "") or {}, parse_frontmatter(new) or {}
+    found = standard_problems(nfm, new)
+    if old is not None:
+        before = standard_problems(ofm, old)
+        found = [p for p in found if p not in before]
+    return [f"{path}: research standard: {p}" for p in found]
+
+
+def review_line_problems(path, old, new, head_paths):
+    old, new = ((t or "").replace("\r\n", "\n").rstrip("\n") + "\n" for t in (old, new))
+    if old.strip() and not new.startswith(old):
+        return [f"{path}: changes what is there already (add new lines at the end)"]
+    out, told = [], {}
+    for m in map(REVIEW_LINE.fullmatch, old.split("\n")):
+        if m:
+            told[m.group(1)] = m.group(2)
+    lines = [ln for ln in new[len(old) if old.strip() else 0:].split("\n") if ln.strip() and (old.strip() or ln[0] != "#" or ln[1:2].isdigit())]
+    if len(lines) > MAX_NEW_REVIEWS:
+        out.append(f"{path}: adds {len(lines)} lines (at most {MAX_NEW_REVIEWS} per update)")
+    ids = {p.rsplit("/", 1)[-1][:-3] for p in head_paths if p.startswith("entries/") and p.endswith(".md")}
+    for ln in lines:
+        m = REVIEW_LINE.fullmatch(ln)
+        if not m:
+            out.append(f"{path}: an added line is not `#<issue> | added/later/narrow/wrong | <entry id or -> | <reason>`")
+        elif m.group(2) == "added" and m.group(3) not in ids:
+            out.append(f"{path}: #{m.group(1)} is `added` without an existing entry id")
+        if m:
+            if told.get(m.group(1), "later") != "later":
+                out.append(f"{path}: #{m.group(1)} has a verdict already (only `later` can be followed by another)")
+            told[m.group(1)] = m.group(2)
+    return list(dict.fromkeys(out))
+
+
+def load_reviews(path=None):
+    """{issue number: (state, entry id or '', reason)} from reviews.txt; the last line about an issue counts."""
+    out = {}
+    try:
+        with open(path or os.path.join(ROOT, "reviews.txt"), encoding="utf-8") as fh:
+            for ln in fh:
+                m = REVIEW_LINE.fullmatch(ln.rstrip("\r\n"))
+                if m:
+                    out[int(m.group(1))] = (m.group(2), "" if m.group(3) == "-" else m.group(3), m.group(4))
+    except (OSError, UnicodeDecodeError):
+        pass
+    return out
+
+
+def cmd_standard(args=()):
+    """`standard [id ...]`: the entries that do not meet the research standard, and why."""
+    want, bad, n = {a for a in args if not a.startswith("-")}, 0, 0
+    for path, fm in load_entries():
+        if not fm or (want and fm.get("id") not in want) or fm.get("type") not in KNOWLEDGE_DIRS:
+            continue
+        n += 1
+        found = standard_problems(fm, open(entry_file(path), encoding="utf-8").read()) \
+            if fm.get("status") in ("active", "watch") else []
+        if found:
+            bad += 1
+            print(f"{fm.get('id')}: {'; '.join(found)}")
+    print(f"research standard: {n - bad} of {n} entries meet it, {bad} do not")
+    return 1 if want and bad else 0
 
 
 def cmd_guard(args):
@@ -3939,6 +4203,10 @@ def main(argv):
         return cmd_adopt(args)
     elif cmd == "needs":
         return cmd_needs(args)
+    elif cmd == "standard":
+        return cmd_standard(args)
+    elif cmd in ("used", "share", "tidy", "notes"):
+        return notes_module()["main_" + cmd](args)
     elif cmd in ("gap", "learn", "research"):
         import runpy                                   # rarely used: kept out of the engine the hooks load
         g = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "onto_learn.py"),
@@ -3972,6 +4240,14 @@ def main(argv):
     else:
         print(__doc__)
     return 0
+
+
+def notes_module():
+    """onto_notes.py (notes: use, sharing, clean-up) with the engine's globals, the gap functions included."""
+    import runpy
+    here = os.path.dirname(os.path.abspath(__file__))
+    g = runpy.run_path(os.path.join(here, "onto_learn.py"), init_globals=globals())
+    return runpy.run_path(os.path.join(here, "onto_notes.py"), init_globals=g)
 
 
 def run(argv):

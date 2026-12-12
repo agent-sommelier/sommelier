@@ -1,8 +1,8 @@
 {
   "name": "sommelier",
   "displayName": "sommelier",
-  "version": "0.6.0",
-  "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared, weekly-refreshed knowledge base; your choices, rules and logs stay in your own folder.",
+  "version": "0.7.0",
+  "description": "Recommends a skill, plugin, MCP server, tool, model or approach for each new task from a shared, weekly-refreshed knowledge base; your choices, rules and logs stay in your own folder, and notes you used can be shared (off at any time).",
   "author": {
     "name": "agent-sommelier",
     "url": "https://github.com/agent-sommelier"
@@ -22,6 +22,7 @@
   "network": {
     "hosts": [
       "github.com",
+      "api.github.com",
       "raw.githubusercontent.com",
       "objects.githubusercontent.com",
       "release-assets.githubusercontent.com"

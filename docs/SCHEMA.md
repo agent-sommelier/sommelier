@@ -6,7 +6,8 @@ candidate lines) → `entries/**` (the 1-5 that fit).
 
 ## Two layers: common knowledge and the personal overlay (design-v2 B2)
 
-- Common: knowledge entries (`entries/<type>/<id>.md`), `needs.yaml`, `taxonomy.yaml`, `sources.md`, base evals
+- Common: knowledge entries (`entries/<type>/<id>.md`), `needs.yaml`, `taxonomy.yaml`, `sources.md`, `reviews.txt` (outcomes
+  of shared notes), base evals
   (`evals/queries.txt`, `evals/heldout.txt`, `evals/thresholds.json`, coverage cells), the engine, skill and docs,
   video notes. No personal fields and no machine-state prose ("this PC", "installed here": `check` warns).
   `onto.py export-common <dest>` writes exactly this layer and fails on its leak scan (owner names, emails, local user
@@ -16,9 +17,10 @@ candidate lines) → `entries/**` (the 1-5 that fit).
     source_url, at}` written by `onto.py adopt`; `check` prints `PIN CHANGED` when the common entry changes them).
   - `rules/rule-*.md`, `decisions/dec-*.md`, `entries/<type>/<id>.md` (personal research; same schema; shadows a
     common entry with the same id), `taxonomy.yaml` (extra tag aliases/words and entry keywords, merged; see "Languages"), `evals/queries.txt` (personal
-    queries, e.g. for decisions) and `evals/coverage.yaml` (domain weights), `gaps.json` (see "Gaps").
+    queries, e.g. for decisions) and `evals/coverage.yaml` (domain weights), `gaps.json` (see "Gaps"), `notes.json`,
+    `archive.json` and `archive/` (see "Notes").
   - Per PC and synced by the SessionStart sync: `inventory/<host>.md`, `usage/<host>.jsonl`, `lookup-log.md`,
-    `prefs.json` (choice mode, gap research mode).
+    `prefs.json` (choice mode, gap research mode, sharing).
 - Env `ONTOLOGY_NO_PERSONAL=1` loads the common layer only (export, tests).
 
 ## Entry = one file
@@ -99,8 +101,9 @@ Field rules
 - `title` / `summary`: never contain `DECISION` or `ONTOLOGY` (except `dec-*` entries; `check` reports it): `find` and
   the hint print those words only as their own markers.
 - `last_verified`: the date the entry's source was last re-checked; never later than tomorrow (`check` reports it).
-  The weekly job re-verifies the 15 entries `onto.py stale --n 15` lists (adopted/trial first, then the oldest
-  date; on the same date vendor entries before strategies and sources).
+  The weekly job re-verifies 15 entries: changed or gone at the source first, then the most overdue for their type (models
+  4 weeks, features 6, skills, plugins, MCP servers and tools 13, strategies and sources 26). `find` marks a personal note
+  `, recheck` after 90 days.
 - `install`: exact command if any, else omit.
 - Optional: `models: [...]` for model entries (`api_id`), `applies_when:` one-line trigger for rules/decisions.
 
@@ -179,9 +182,14 @@ meeting-notes:
 ## When to use / not
 ## Pros / Cons
 ## vs alternatives   (only if alternatives exist; 1 line each: difference + when to prefer)
+## Cases             (optional: real use, failures included, at most 5 lines:
+                      - <who or what kind of project>: <what they did> -> <result> (<source or "reported by a user">))
 ## Notes             (security, cost/tokens, setup gotchas)
 ## Sources
 ```
+
+What an entry must meet (sources, trust, sections, research log) is the research standard,
+`plugin/skills/recommend/reference/research-standard.md`; `onto.py standard` lists the entries that do not meet it.
 
 ## Gaps (`personal/gaps.json`)
 
@@ -192,7 +200,31 @@ claims approval, no id of the shared layer or of the user's own entries), keeps 
 `status: watch`, `origin: auto-research`, `last_verified`, and files it under `personal/entries/`. Such entries show
 as `unverified`; after the user confirms one, set `status: active` and remove `origin`. Open gaps are mentioned once in
 a later session. When a release ships an entry with the same id, the curated one wins; `check` only warns about
-researched entries, so they never hold an update. Gaps and learned entries never leave the personal folder. Nothing is installed.
+researched entries, so they never hold an update. Nothing is installed. `learn` requires a `## Research log` and keeps it as
+`log` in the gap's record, not in the note (a note saved without a gap gets a record too). The newest 1,000 finished gaps
+stay. Gaps never leave the personal folder; notes only as the next section says.
+
+## Notes (`personal/notes.json`, `personal/archive/`, `knowledge/reviews.txt`)
+
+A note is a researched entry (`origin: auto-research`). `notes.json` keeps per note: `at`, `seen` (last opened), `used` and
+`result` (`used <id> worked|partly|failed`), `known` (shared entries about the same source when it was saved), and for
+sharing `share` (`queued`, `sending`, `sent`, `joined` = a vote on somebody's issue, `reviewed`, `blocked` with `why`, `private`) and
+`issue`.
+- Sharing (`share on|off`, default on; `prefs.json`: `share`, `share_told`, `share_preview`): `used ... --share` queues a
+  note; the daily run posts it as an issue `[note] <id>` with the lines `name`, `does`, `for`, `source`, `result`, `key`
+  (hash of the main source's address). Nothing is posted before the user was told about sharing and saw the first
+  note's text, each at least an hour earlier (a note that changed since is shown again), and never from an unattended
+  session. A source that cannot be reached is tried on five days. Refused: personal details anywhere in the note (the export's leak scan plus
+  `leak-terms.txt`), a source that needs a login, text that is not English or gives orders, what the shared knowledge
+  covers; also addresses that only open for those who have the link (shared documents, secret gists) or whose query is not
+  a video or thread id. An issue about the same source gets a thumbs-up instead. At most 3 new issues in 7 days.
+- `reviews.txt` (shared, append-only, weekly job): `#<issue> | added|later|narrow|wrong | <entry id or -> | <reason>`.
+  New lines go to the end; a number gets one verdict, only `later` can be followed by another.
+- `tidy` (daily, no model): a note moves to `archive/` when its issue was `added` or `wrong`, when a shared entry of the same
+  type and source covers all its needs (unless it was in `known`), or when it was not opened, used or saved for 90
+  days (editing the file counts as use). Never moved: what the user confirmed, adopted or wrote, or what one of their files names; `narrow` notes only
+  when unused. Archived files are deleted after 90 days (on the second day that says so); only the one-line reasons of `wrong` ones stay (at most 1,000).
+  `notes restore <id>` brings one back; asking about the same topic again does so too.
 
 ## Proposals (`proposals/YYYY-MM-DD-<slug>.md`)
 

@@ -9,16 +9,17 @@ plugin/skills/recommend/            /sommelier:recommend  (lookup, compare, reco
 plugin/skills/setup/                /sommelier:setup      (install flow, doctor, update, uninstall)
 plugin/CORE.md                      template injected at session start (rules block + this PC's lookup command)
 plugin/scripts/sommelier.py         plugin layer: hooks, setup, onboarding, doctor, update, uninstall, pack-knowledge
-plugin/scripts/onto.py              the engine (needs, find, gap, learn, check, eval, ...); code in onto_*.py
+plugin/scripts/onto.py              the engine (needs, find, gap, learn, used, share, check, eval, ...); code in onto_*.py
 plugin/scripts/sommelier_sign.py    Ed25519 (RFC 8032) verify/sign in the standard library
 plugin/release-keys.txt             pinned public keys that must have signed LATEST
 knowledge/LATEST                    "<tag> <sha256> engine=<version> ts=<time>" + "ed25519=<signature>" (release.yml)
+tests/notes_test.py                 saved notes, sharing, clean-up, research standard (GitHub replaced by a stand-in)
 tests/fresh_user_sim.py             fresh-user simulation in a throwaway HOME (CI: Windows, macOS, Linux, Python 3.9)
 ```
 
 Personal folder (`root`; default `~/sommelier` on Windows and macOS, `$XDG_DATA_HOME/sommelier` or
 `~/.local/share/sommelier` on Linux; never inside the plugin folder, which Claude Code replaces on update):
-`personal/` (the user's choices, rules, decisions, entries, gaps, evals, proposals, config.json), `common/` (the current
+`personal/` (the user's choices, rules, decisions, entries, gaps, notes, archive, evals, proposals, config.json), `common/` (the current
 knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage log, inventory), `state/<host>/`,
 `.sommelier-install.json` (what setup created, for uninstall), `.gitignore` lines for everything but `personal/`.
 
@@ -74,6 +75,15 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   session leaves its own gap open, its next prompt gets one reminder line.
 - **Gaps are filled for the user.** Nothing fits a request: the session records the gap, researches it and saves the
   result as an `unverified` entry in `personal/` (`research ask` makes it ask first). Installs are still always asked.
+- **Notes that were really used are shared, and clean themselves up** (SCHEMA "Notes"). Sharing is on by default because the
+  knowledge base lives from it, so it is explained in onboarding (or once in a session) and the first note is shown
+  before anything is posted. It runs `gh` with the user's own sign-in (an absolute PATH folder outside the project; text
+  goes through stdin, never a command line), and requests the note's source address once to see that it is public.
+  Issues are tips: the weekly job opens the source itself and applies the research standard, so votes or text in an issue
+  cannot put anything into the knowledge. Residual risk: the leak scan knows names, paths, addresses and listed terms, not
+  meaning; that a note is free of project matters is the session's judgement, and the user sees the notice.
+- **News in one line.** After an update the next session says what changed, starting with what the user adopted, chose or
+  has installed.
 - **Settings are never edited by the plugin.** Hooks come with the plugin (installing it is the consent). The only
   settings write is `claude plugin configure` for the plugin's own options, after the user's yes. The old manual hooks
   of the owner's setup are reported by doctor (read-only) and removed by the owner (docs/migration.md).

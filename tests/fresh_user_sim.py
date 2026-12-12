@@ -248,10 +248,12 @@ def main():
     show("doctor", out, 60)
     check("doctor runs (read-only)", rc == 0 and "sommelier diagnosis" in out and "common knowledge k-2026-W50" in out, out)
     rc, out = som("onboard", "--work", "design,coding", "--language", "en", "--hints", "on", "--install-reminder", "on",
-                  "--github", "no", "--rule", "language")
+                  "--github", "no", "--share", "off", "--rule", "language")
     show("onboard", out)
     check("onboard writes config, weights and the language rule", rc == 0 and os.path.exists(
         os.path.join(root, "personal", "rules", "rule-answer-language.md")), out)
+    prefs = os.path.join(root, "personal", "prefs.json")
+    check("onboard --share off is stored", json.load(open(prefs, encoding="utf-8")).get("share") == "off", out)
 
     rc, out = hook("SessionStart", {"session_id": "sim-1", "source": "startup", "cwd": tmp},
                    {"SOMMELIER_FOREGROUND": "1"})
@@ -259,6 +261,7 @@ def main():
     check("session start injects CORE with the user's rule and this PC's lookup command",
           "sommelier — CORE" in out and "rule-answer-language" in out and "sommelier.py" in out
           and "--root" in out, out)
+    check("sharing turned off at setup is not brought up again", "sharing is on" not in out, out)
     maint = os.path.join(root, "state", "simhost", "maint.json")
     os.remove(maint)
     t0 = time.time()
@@ -321,7 +324,12 @@ def main():
         fh.write("---\nid: strat-card-positions-first\ntype: strategy\ntitle: Card positions first\nstatus: active\n"
                  "summary: Name the positions of a tarot spread before the cards; answers stay specific.\n"
                  "keywords: [tarot, card reading, spread]\nneeds: [plan-life]\nsource_url: https://example.com/spread\n---\n"
-                 "## What\nPositions first.\n## Sources\n- https://example.com/spread - the method\n")
+                 "## What\nPositions first.\n## When to use / not\nAny spread.\n## Sources\n"
+                 "- https://example.com/spread - the method\n")
+    rc, out = som("learn", "--gap", "g1", good)
+    check("learn refuses a note without a research log", rc == 1 and "Research log" in out, out)
+    with open(good, "a", encoding="utf-8") as fh:
+        fh.write("## Research log\n- checked: example.com, two forums\n- failed: none\n- left out: none\n")
     rc, out = som("learn", "--gap", "g1", good)
     rc2, out2 = som("find", "--needs", "plan-life", "tarot")
     rc3, out3 = som("gap", "Reading tarot cards")
@@ -330,6 +338,24 @@ def main():
           and "already researched as g1" in out3, out + out2[:800] + out3)
     rc, out = som("check")
     check("check passes with the learned entry", rc == 0, out)
+    rc, out = som("used", "strat-card-positions-first", "worked", "--share")
+    rc2, out2 = som("notes")
+    rc3, out3 = som("tidy")
+    check("used is noted, nothing is offered while sharing is off, tidy leaves a fresh note", rc == rc2 == rc3 == 0
+          and "Sharing is off" in out and "1 notes, 0 archived" in out2 and "(0 archived" in out3, out + out2 + out3)
+    som("share", "on")
+    rc, out = som("share")
+    check("share on: says what it is for and that it is public", rc == 0 and "publicly" in out and "tokens" in out, out)
+    keep = json.load(open(prefs, encoding="utf-8"))
+    keep.pop("share_told", None)
+    with open(prefs, "w", encoding="utf-8") as fh:
+        json.dump(keep, fh)
+    _, o1 = hook("SessionStart", {"session_id": "sim-s1", "source": "compact", "cwd": tmp})
+    _, o2 = hook("SessionStart", {"session_id": "sim-s2", "source": "startup", "cwd": tmp})
+    _, o3 = hook("SessionStart", {"session_id": "sim-s3", "source": "startup", "cwd": tmp})
+    check("sharing is explained once, to a session the user opened", "sharing is on" in o2 and "sharing is on" not in o3
+          and "ONTOLOGY NOTICE" in o2, o1 + o2 + o3)
+    som("share", "off")
     note = os.path.join(root, "personal", "entries", "strategy", "strat-card-positions-first.md")
     clash = os.path.join(root, "personal", "entries", "skill", "skill-impeccable.md")
     os.makedirs(os.path.dirname(clash), exist_ok=True)
@@ -393,6 +419,16 @@ def main():
     marker = "SIMULATED RELEASE 2"
     with open(os.path.join(k2, "sources.md"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write(f"\n<!-- {marker} -->\n")
+    src = os.path.join(k2, "entries", "strategy", "strat-meeting-notes-action-items.md")
+    with open(src, encoding="utf-8") as fh:
+        text = fh.read()
+    with open(src.replace("strat-meeting-notes-action-items", "strat-sim-new-one"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text.replace("strat-meeting-notes-action-items", "strat-sim-new-one").replace("title: ", "title: Sim ", 1))
+    ny = os.path.join(k2, "needs.yaml")
+    with open(ny, encoding="utf-8") as fh:
+        text = fh.read()
+    with open(ny, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(re.sub(r"(?m)(^meeting-notes:\n(?:  .*\n)*?  also: \[)", r"\g<1>strat-sim-new-one, ", text, count=1))
     rel2 = os.path.join(tmp, "release-2")
     time.sleep(1.1)                               # a strictly newer ts= than release 1
     run([py, "-I", SRC_SOM, "pack-knowledge", rel2, "--from", k2, "--tag", "k-2026-W51", "--sign-key", key])
@@ -401,6 +437,7 @@ def main():
     check("update to k-2026-W51: applied, previous kept as common.prev",
           rc == 0 and marker in open(os.path.join(root, "common", "sources.md"), encoding="utf-8").read()
           and os.path.isdir(os.path.join(root, "common.prev")), out)
+    check("the update says what is new", "1 new (e.g. strat-sim-new-one)" in out, out)
     rc, out = som("update", "--source", rel1)
     show("update --source <release 1> (older than the installed release)", out, 4)
     check("downgrade refused, k-2026-W51 kept (round 6, M3)", rc == 1 and "older than" in out and json.load(open(

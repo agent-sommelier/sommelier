@@ -1,0 +1,5 @@
+# What became of the notes users shared as GitHub issues. Append only; written by the weekly job, read by every plugin.
+# #<issue> | added | <entry id> | <reason>      in the shared knowledge now
+# #<issue> | later | - | <reason>               not decided: looked at again when more people ask
+# #<issue> | narrow | - | <reason>              true, but for few people: stays with those who saved it
+# #<issue> | wrong | - | <reason>               not true, unsafe, abandoned or not credible

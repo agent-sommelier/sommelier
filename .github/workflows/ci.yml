@@ -106,6 +106,9 @@ jobs:
       - name: fresh-user simulation (Python ${{ matrix.version }})
         run: ${{ matrix.py }} -I tests/fresh_user_sim.py
 
+      - name: saved notes, sharing, research standard (no network, nothing is posted)
+        run: ${{ matrix.py }} -I tests/notes_test.py
+
   merge-weekly-sim:
     # The weekly-branch gate (.github/scripts/merge_weekly.py) on a throwaway copy of this checkout: a benign branch
     # passes; branches touching plugin/ or workflows, rewriting history, carrying a merge commit, an injection or marker
@@ -124,6 +127,9 @@ jobs:
 
       - name: merge-weekly selftest
         run: python3 -I .github/scripts/merge_weekly.py selftest -v
+
+      - name: intake selftest (notes, sources, repositories; no network)
+        run: python3 -I .github/scripts/intake.py selftest
 
   plugin-sim-claude:
     # The same simulation with the real Claude Code CLI (round 6, C1): the README install line WITHOUT --config (asserts

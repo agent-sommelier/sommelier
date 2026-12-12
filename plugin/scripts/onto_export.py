@@ -24,7 +24,7 @@ from pathlib import Path
 #   docs/       SCHEMA.md, MAINTENANCE.md, os-matrix.md
 # The source may be flat (the personal repo: everything under ROOT) or split (the common repo itself: ROOT is
 # knowledge/, ENGINE is plugin/, their parent holds docs/ and the dotfiles).
-EXPORT_KNOWLEDGE = ("entries", "taxonomy.yaml", "needs.yaml", "sources.md", "evals/queries.txt", "evals/heldout.txt",
+EXPORT_KNOWLEDGE = ("entries", "taxonomy.yaml", "needs.yaml", "reviews.txt", "sources.md", "evals/queries.txt", "evals/heldout.txt",
                     "evals/needs.txt", "evals/heldout-needs.txt",
                     "evals/thresholds.json", "evals/coverage.yaml", "research/eval_brief.md",
                     "research/integrate_brief.md", "research/video_brief.md", "research/video-queue.md",
@@ -253,9 +253,11 @@ def leak_patterns(git=None, allowed=None):
             term("repo path", form, word=False)
     extra = Path(PERSONAL, "leak-terms.txt")
     if extra.exists():
-        for ln in extra.read_text(encoding="utf-8").splitlines():
-            if ln.strip() and not ln.startswith("#"):
-                term("listed term", ln)
+        for ln in _decode_any(extra.read_bytes())[0].lstrip("\ufeff").splitlines():
+            words = re.split(r"[\s_-]+", ln.strip())
+            if len(ln.strip()) >= 3 and not ln.startswith("#"):      # also wrapped over a line or written as an id
+                pats.append(("listed term", re.compile(r"(?<![A-Za-z0-9])" + r"[\s_-]+".join(map(re.escape, words))
+                                                       + r"(?![A-Za-z0-9])", re.I)))
     for p, fm in load_raw_entries():
         if fm and p.startswith("personal/"):
             term("personal id", fm.get("id"))

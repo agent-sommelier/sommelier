@@ -1,6 +1,9 @@
 # Brief: integrate video notes into the ontology
 (`<repo>` below = the ontology repo root: the folder that holds this `research/` folder.)
 
+The research standard (`plugin/skills/recommend/reference/research-standard.md`) applies: a video alone is one
+independent source, so an entry that rests on it is `watch`; real use shown in it goes under `## Cases`.
+
 Repo: `<repo>`. First read `SCHEMA.md` (entry format), the "Hard rules" part of
 `MAINTENANCE.md` (incl. the weekly allowlist), and skim `taxonomy.yaml` headers (tag vocabulary). Do not read the whole repo; use
 `python scripts/onto.py find <words>` to locate entries (grep `INDEX.md` only for a known id).

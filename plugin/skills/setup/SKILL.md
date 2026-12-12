@@ -36,14 +36,15 @@ offers to save its absolute path (step 4). None works: stop and give the user th
    lines, `personal/README.md` and `config.json`, downloads and checks the knowledge release). It never edits
    `~/.claude`. Hooks come with the plugin: tell the user what they do (session start: injects the core guidance and
    notices, updates the knowledge once a day in the background · each prompt: at most 3 lines of related entries ·
-   logs reads of knowledge files; data stays in the personal folder only; the `hints` setting turns hints off).
+   logs reads of knowledge files; logs, choices and rules stay in the personal folder; the `hints` setting turns hints
+   off).
 4. Plugin options: only if setup printed "Plugin settings needed" (python unset, broken, or a bare name on macOS; or a
    non-default folder), show the values and on yes run `$P configure --python "<value>" --root "<folder>"` (it calls
    `claude plugin configure`; no claude command, e.g. the desktop app → tell the user: /plugin → sommelier →
    Configure, and the exact value to type). Then: "Restart Claude Code for this to take effect." Setup printing "nothing
    to change" means the hooks already work: no configure, no restart.
 5. `$P $R doctor` and relay `[WARN]` lines (a fresh install has little usage data; that is normal).
-6. Onboarding, 6 questions (AskUserQuestion if available; defaults in brackets):
+6. Onboarding, 7 questions (AskUserQuestion if available; defaults in brackets):
    1. Main kinds of work (multiple choice): planning, design, architecture, coding, backend-devops, ai-app,
       video-parsing, video-production, sns, data, docs-slides, automation, research, korean, cost-usage, security,
       knowledge, productivity, claude-setup (show labels in the user's language) → `--work a,b`
@@ -54,13 +55,20 @@ offers to save its absolute path (step 4). None works: stop and give the user th
    5. Back up the personal folder to a private GitHub repo [no] → `--github yes|no` (§6)
    6. When the knowledge base has nothing on a request: research it on the web and keep an "unverified" note in the
       personal folder without asking [yes] → on no: `$P $R research ask`. Installs are always asked.
-   Then `$P $R onboard --work ... --language ... --hints ... --install-reminder ... --github ... [--rule language]`.
+   7. Share what was researched and really worked with everyone [on] → `--share on|off`. Say all of this before they answer:
+      "What you find is checked and shared with everyone. As such knowledge adds up, the same work no longer has to be
+      researched again, which saves tokens (about 10,000 to 30,000 each time). It is posted as a GitHub issue, publicly,
+      under your GitHub name, without your request, files or personal details. You can turn it off at any time, and you
+      get the shared knowledge either way." It uses the `gh` tool if the user has it and is signed in; without it
+      nothing is posted and everything else works the same.
+   Then `$P $R onboard --work ... --language ... --hints ... --install-reminder ... --github ... --share ... [--rule
+   language]`.
 7. Three closing lines with one example each:
    - Recommendations: describe a new task and Claude finds and compares matching skills and tools ("build me a
      landing page").
    - Decisions and rules: what you pick is remembered as a decision, "from now on, always …" as a rule (after your
      yes).
-   - Your settings: "show my settings" → `$P $R paths` and a summary of `personal/`.
+   - Your settings: "show my settings", "stop sharing" (`$P $R share off`) → `$P $R paths` and a summary of `personal/`.
 
 ## 2. Doctor ("diagnose sommelier", "it doesn't seem to get used")
 `$P $R doctor --python "${user_config.python}"` (read-only). Relay findings to the user; each `→` line is a fix that
@@ -91,7 +99,7 @@ else; see the common repo's `docs/migration.md`).
    personal data.
 
 ## 5. Without GitHub
-Nothing here needs a GitHub account or git: the knowledge comes from public HTTPS downloads, and the plugin can be
+Nothing here needs a GitHub account or git (sharing notes does; without it they simply stay on the PC): the knowledge comes from public HTTPS downloads, and the plugin can be
 installed from a downloaded zip (`claude plugin marketplace add ./<unzipped folder>`). For several PCs, sync the
 `personal/` folder with any folder sync.
 

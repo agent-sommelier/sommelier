@@ -32,6 +32,7 @@ SRC = os.path.dirname(os.path.dirname(HERE))                  # the checkout thi
 BRANCH_RX = re.compile(r"weekly/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[0-9]{1,2})?")
 SHA_RX = re.compile(r"[0-9a-f]{40}")
 MAX_BRANCHES = 3
+MAX_JUDGED = 8                  # the newest ones; older held branches wait until somebody deletes or fixes them
 MAX_COMMITS = 30
 MAX_REASONS = 30
 ISSUE_TITLE = "merge-weekly: held weekly branch"
@@ -181,8 +182,9 @@ def decide(repo, base, refs, max_branches=MAX_BRANCHES, tmp=None):
     try:
         gate = Gate(repo, main_sha, tmp)
         cur = main_sha
-        for name, ref in list_branches(repo, refs):
-            if len(result["merged"]) + len(result["held"]) >= max_branches:
+        found = list_branches(repo, refs)
+        for name, ref in found:         # oldest first (each builds on the one before); held ones do not use up the places
+            if len(result["merged"]) >= max_branches or (name, ref) not in found[-max(MAX_JUDGED, max_branches):]:
                 result["deferred"].append(name)
                 continue
             status, head, reasons = gate.evaluate(name, ref, cur)
@@ -333,6 +335,9 @@ def cmd_selftest(_args):
         first_q = next(ln for ln in open(os.path.join(repo, "knowledge", "evals", "queries.txt"), encoding="utf-8")
                        if " => " in ln and not ln.startswith("#"))
 
+        check_ids = re.findall(r"(?m)^- (S[0-9]{2}) ", open(os.path.join(repo, "knowledge", "sources.md"), encoding="utf-8").read())
+        ok(len(check_ids) >= 10, f"sources.md: weekly checklist with {len(check_ids)} places")
+
         def branch(name, start, edits, index=True, extra=None):
             wt = os.path.join(tmp, "b-" + name.replace("/", "-"))
             g("worktree", "add", "-q", "-b", name, wt, start)
@@ -350,7 +355,9 @@ def cmd_selftest(_args):
         def benign(wt):
             _edit(os.path.join(wt, entry), "\n---\n", "\n---\n- Re-checked the upstream README this week.\n")
             _write(os.path.join(wt, "knowledge/reports/2026-W51.md"),
-                   "# Weekly report 2026-W51\n\n## Summary\n- 1 entry re-checked.\n\n## Ontology quality\n- check 0, eval passed.\n")
+                   "# Weekly report 2026-W51\n\n## Summary\n- 1 entry re-checked.\n\n## Ontology quality\n- check 0, eval passed.\n\n"
+                   f"## Research log\n- checked: {', '.join(check_ids[1:])}\n- failed: {check_ids[0]} (timeout)\n- left out: none\n")
+            _write(os.path.join(wt, "knowledge/reviews.txt"), f"#12 | added | {entry_rel[:-3]} | read at its source\n", mode="a")
             q, ids = first_q.rstrip("\n").split(" => ", 1)
             _write(os.path.join(wt, "knowledge/evals/queries.txt"), f"{q} please => {ids}\n", mode="a")
 
@@ -388,6 +395,19 @@ def cmd_selftest(_args):
             _write(p, re.sub(r"(?m)^  core: \[[^,\]]+, ", "  core: [", text, count=1))
             _write(os.path.join(wt, "knowledge/proposals/2026-12-19-x.md"), "---\nid: prop-2026-12-19-x\n---\n")
         f = branch("weekly/2026-12-19", "main", [protected_knowledge])
+
+        def below_standard(wt):
+            _write(os.path.join(wt, "knowledge/entries/tool/tool-one-blog.md"),
+                   "---\nid: tool-one-blog\ntype: tool\ntitle: One blog\nsummary: A tool one blog post likes.\nstatus: active\n"
+                   "domain: [coding]\ntags: [cli]\nkeywords: [a, b, c]\nsource_url: https://blog.example.com/x\nsuperseded_by: none\n"
+                   "added: 2026-12-19\nlast_verified: 2026-12-19\nsignals: {official: no}\n---\n## What\nA tool.\n\n## Sources\n"
+                   "- https://blog.example.com/x - praise\n")
+            _write(os.path.join(wt, "knowledge/reports/2026-W51.md"),
+                   f"# Weekly report\n\n## Research log\n- checked: {', '.join(check_ids[:-1])}\n- failed: none\n")
+            _write(os.path.join(wt, "knowledge/reviews.txt"), "#13 | added | tool-not-there | fine\n#14 maybe\n", mode="a")
+        h = branch("weekly/2026-12-20", "main", [below_standard])
+        i = branch("weekly/2026-12-21", "main", [
+            lambda wt: _edit(os.path.join(wt, entry), "\n---\n", "\n---\n- Re-checked.\n")])
         g("update-ref", "refs/heads/weekly/not-a-date", "main")
 
         main_sha = g("rev-parse", "main").strip()
@@ -406,6 +426,13 @@ def cmd_selftest(_args):
                                               "needs.yaml: changes the list of needs",
                                               "needs.yaml: takes entries out of a need",
                                               "knowledge/proposals/2026-12-19-x.md: path outside the weekly allowlist"]),
+            "weekly/2026-12-20": ("hold", h, ["tool-one-blog.md: research standard: `active` on one unofficial source",
+                                              "tool-one-blog.md: research standard: no section on when to use it",
+                                              f"Research log: neither checked nor failed: {check_ids[-1]}",
+                                              "Research log: `- left out:` is missing",
+                                              "reviews.txt: #13 is `added` without an existing entry id",
+                                              "reviews.txt: an added line is not"]),
+            "weekly/2026-12-21": ("hold", i, ["changes entries without a report"]),
         }
         for name, (want, sha, needles) in expect.items():
             status, head, reasons = gate.evaluate(name, "refs/heads/" + name, main_sha)
@@ -419,7 +446,7 @@ def cmd_selftest(_args):
         res = decide(repo, "main", "refs/heads/weekly", max_branches=10, tmp=os.path.join(tmp, "decide"))
         ok(res["main_after"] == a and [m["branch"] for m in res["merged"]] == ["weekly/2026-12-14"],
            "decide: only the benign branch moves main")
-        ok(len(res["held"]) == 6, f"decide: {len(res['held'])} held (want 6)")
+        ok(len(res["held"]) == 8, f"decide: {len(res['held'])} held (want 8)")
         body = issue_body(res, "https://example.invalid/run/1")
         if "-v" in _args:
             print(body)
@@ -427,7 +454,7 @@ def cmd_selftest(_args):
         out = os.path.join(tmp, "gh-output")
         write_github_output(out, res, body)
         txt = open(out, encoding="utf-8").read()
-        ok(f"merge_sha={a}" in txt and "held_count=6" in txt and "issue_body<<EOF_" in txt, "GITHUB_OUTPUT written")
+        ok(f"merge_sha={a}" in txt and "held_count=8" in txt and "issue_body<<EOF_" in txt, "GITHUB_OUTPUT written")
         ok(_tree_digest(SRC) == src_state,
            "this checkout untouched (the engine runs from a copy)")
 

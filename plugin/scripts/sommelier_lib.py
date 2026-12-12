@@ -9,7 +9,7 @@ Personal root (userConfig `root`, else a per-OS default; never inside the plugin
                           whole by `update`; the previous one is kept as common.prev/ for rollback
   <root>/common.lock      {"release", "sha256", "fetched_at", "source", "engine"}
   <root>/personal/        the user's layer: config.json, choices.yaml, rules/, decisions/, entries/, evals/,
-                          taxonomy.yaml, proposals/, gaps.json, prefs.json (never touched by update; uninstall keeps it)
+                          taxonomy.yaml, proposals/, gaps.json, notes.json, archive/, prefs.json (never touched by update; uninstall keeps it)
   <root>/logs/            <host>.jsonl usage log, inventory/<host>.md (local, gitignored)
   <root>/state/<host>/    per-PC hook state: session snapshots, corpus cache, maint.json (gitignored)
   <root>/.sommelier-install.json   what setup created (uninstall removes only that)
@@ -17,8 +17,10 @@ Personal root (userConfig `root`, else a per-OS default; never inside the plugin
 Commands (all accept `--root <dir>` first; the hooks read the root from CLAUDE_PLUGIN_OPTION_ROOT):
   hook session-start|prompt|tool     the plugin's SessionStart / UserPromptSubmit / PostToolUse hooks (never fail)
   find|mode|adopt|check|eval|stats|coverage ...   the engine's commands on <root>/common + <root>/personal
+  needs|gap|learn|research|used|share|notes|tidy  lookup by need; researched notes: saving, use, sharing, clean-up
   setup [--check] [--dry-run] [--offline] [--source S] [--tarball F --sha256 H] [--python P] [--use-existing]
-  onboard --work a,b --language en --hints on|off --install-reminder on|off --github yes|no [--rule language]
+  onboard --work a,b --language en --hints on|off --install-reminder on|off --github yes|no --share on|off
+          [--rule language]
   configure [--python P] [--root R] [--dry-run]    save plugin options through `claude plugin configure` (after a yes)
   doctor [--python P]                read-only health check
   update [--source S] [--tarball F --sha256 H [--tag T]] [--force] [--allow-downgrade]   fetch, verify (Ed25519
@@ -52,6 +54,7 @@ MIN_PY = (3, 9)
 MIN_CLAUDE = (2, 1, 323)            # `engines` in plugin.json (docs: requires Claude Code v2.1.323 or later)
 UPDATE_EVERY = 20 * 3600            # knowledge check at most once a day (a little less, so a daily start catches it)
 INVENTORY_EVERY = 86400
+NOTES_EVERY = 20 * 3600             # saved notes: clean-up and sharing, at most once a day
 DOCTOR_EVERY = 7 * 86400            # background usage findings at most once a week
 STALE_DAYS = 21                     # a release older than this is a NOTICE in every session
 LOCK_STALE = 15 * 60
@@ -88,7 +91,7 @@ def _q(p):
 
 def _read_json(path, default):
     try:
-        with open(path, encoding="utf-8") as fh:
+        with open(path, encoding="utf-8-sig") as fh:
             v = json.load(fh)
         return v if isinstance(v, type(default)) else default
     except (OSError, ValueError):
@@ -410,6 +413,21 @@ def collect_notices(P, consume):
                    f"release {clean(lock.get('release', 'none'), 40)}). Mention it in one line.")
         if consume:
             up["shown"], changed = True, True
+    if up.get("status") == "ok" and not up.get("shown"):
+        line = news_line(up.get("release", ""), up.get("news"), clean)
+        if line:
+            out.append(line)
+        if consume:
+            up["shown"], changed = True, True
+    kept = (st.get("notes") or {}).get("lines") or []
+    if kept:
+        out.append("- Your saved notes: " + "; ".join(clean(x, 300) for x in kept[:4]) + ". Mention it in one line.")
+        if consume:
+            st["notes"], changed = {}, True
+    try:
+        out += share_notices(P, consume)
+    except Exception:                           # the other notices and the daily update must not depend on it
+        pass
     eng = st.get("engine") or {}
     latest = eng.get("latest")
     if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400:
@@ -471,7 +489,8 @@ def maintenance_due(P):
     st = _read_json(P.maint, {})
     now = time.time()
     return (now - float(st.get("update_at") or 0) > UPDATE_EVERY or now - float(st.get("inventory_at") or 0)
-            > INVENTORY_EVERY or now - float(st.get("doctor_at") or 0) > DOCTOR_EVERY)
+            > INVENTORY_EVERY or now - float(st.get("doctor_at") or 0) > DOCTOR_EVERY
+            or now - float(st.get("notes_at") or 0) > NOTES_EVERY)
 
 
 def spawn_maintenance(P):
@@ -482,7 +501,7 @@ def spawn_maintenance(P):
         return
     import subprocess
     kw = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL,
-          "close_fds": True, "cwd": P.root}
+          "close_fds": True, "cwd": P.root, "env": dict(os.environ, SOMMELIER_SESSION_DIR=os.getcwd())}
     if os.name == "nt":
         kw["creationflags"] = 0x00000008 | 0x00000200 | 0x08000000   # DETACHED | NEW_PROCESS_GROUP | NO_WINDOW
     else:
@@ -607,6 +626,127 @@ def quick_findings(P):
     return out
 
 
+def daily_notes(P):
+    """Clean up the researched notes and offer the queued ones (onto_notes.py). Lines worth telling the user."""
+    if not os.path.isdir(os.path.join(P.common, "entries")):
+        return []
+    E = engine(P)
+    N, out = E.notes_module(), []
+    with N["GapsLock"]():
+        moved = N["tidy"](say=lambda *_: None)
+    if moved:
+        by = {w: [x for x in moved if x[1] == w] for w in ("added", "wrong", "idle")}
+        if by["added"]:
+            out.append("now in the shared knowledge, so your own copy was put away: "
+                       + ", ".join(f"{x[0]} (as {x[2]})" if x[2] != x[0] else x[0] for x in by["added"][:3]))
+        if by["wrong"]:
+            out.append("reviewed and left out: " + "; ".join(f"{x[0]} ({x[3][:100]})" for x in by["wrong"][:2]))
+        if by["idle"]:
+            out.append(f"{len(by['idle'])} note(s) unused for {N['IDLE_DAYS']} days were put away (`notes` lists them, "
+                       "`notes restore <id>` brings one back)")
+    try:
+        sent, stop = N["share_run"]()
+    except Exception:
+        return out
+    new = [f"{e} (issue #{n})" for e, n, how in sent if how in ("sent", "joined")]
+    if new:
+        out.append("shared publicly on GitHub: " + ", ".join(new[:3]))
+    st = _read_json(os.path.join(P.state, "share.json"), {})
+    if "gh" in stop.split() or "(gh)" in stop:
+        if not st.get("told_gh"):
+            out.append(f"notes are waiting to be shared, but {stop}; sharing can also be turned off (`share off`)")
+            _write_json(os.path.join(P.state, "share.json"), {"told_gh": int(time.time())})
+    return out
+
+
+def share_notices(P, consume):
+    """What must be said before anything is ever uploaded: once that sharing is on, once what the first note contains."""
+    path = os.path.join(P.personal, "prefs.json")
+    prefs = _read_json(path, {"damaged": 1} if os.path.exists(path) else {})
+    if "damaged" in prefs or prefs.get("share") == "off":       # unreadable: it might say off, and is not ours to replace
+        return []
+    now, out, told = time.time(), [], {}
+    if not prefs.get("share_told"):
+        N = engine(P).notes_module()
+        out.append("- New: sharing is on. " + N["BENEFIT"] + " Nothing was posted yet. Tell the user all of this in plain words "
+                   "(2-3 sentences) and that \"turn off sharing\" (`share off`) stops it.")
+        told = {"share_told": now}
+    elif not prefs.get("share_preview"):
+        notes = _read_json(os.path.join(P.personal, "notes.json"), {})
+        notes = notes.get("notes") if isinstance(notes, dict) else None
+        queue = [e for e, m in (notes if isinstance(notes, dict) else {}).items() if isinstance(m, dict)
+                 and m.get("share") == "queued"]
+        if queue:
+            N = engine(P).notes_module()
+            mine = N["my_notes"]()
+            eid = next((e for e in sorted(queue) if e in mine), "")
+            if eid:
+                facts = " | ".join(N["issue_text"](eid, mine[eid][1], notes[eid]).splitlines()[:5])
+                out.append("- The first note will be posted as a public GitHub issue within a day or so, with only this in "
+                           f"it: {engine(P).safe_text(facts, 500)}. Show it to the user; `share drop {eid}` keeps it private, "
+                           "`share off` stops sharing.")
+                told = {"share_preview": now, "share_preview_id": eid,
+                        "share_preview_hash": N["facts_hash"](eid, mine[eid][1], notes[eid])}
+    if out and consume:
+        engine(P).update_prefs(lambda d: d.update(told))        # not written (damaged, busy): said again next time
+    return out
+
+
+def release_news(P):
+    """What a new release changes, for one line to the user: {new, retired, mine: [...]}; {} on a first install."""
+    E = engine(P)
+
+    def entries(base):
+        out = {}
+        for dp, _, files in os.walk(os.path.join(base, "entries")):
+            for f in files:
+                if f.endswith(".md"):
+                    try:
+                        with open(os.path.join(dp, f), encoding="utf-8") as fh:
+                            fm = E.parse_frontmatter(fh.read()) or {}
+                    except (OSError, UnicodeDecodeError):
+                        continue
+                    if fm.get("id") and fm.get("type") != "source":
+                        out[fm["id"]] = fm
+        return out
+    old, new = entries(P.common), entries(P.new)
+    if not old or not new:
+        return {}
+    gone = ("deprecated", "superseded")
+    retired = sorted(i for i, f in new.items() if f.get("status") in gone and i in old and old[i].get("status") not in gone)
+    adoption, _ = E.load_choices()
+    use = {i for i, v in adoption.items() if v in ("adopted", "trial")}
+    for p, fm in E.load_raw_entries():
+        if fm and fm.get("type") == "decision" and fm.get("status") == "active":
+            use |= {str(x) for x in E._as_list(fm.get("chosen"))}
+    try:
+        use |= set(E.local_ids([f for f in old.values()]))
+    except Exception:
+        pass
+    mine = []
+    for i in sorted(use & set(new)):
+        o, n = old.get(i, {}), new[i]
+        if i in retired:
+            by = [x for x in E._as_list(n.get("superseded_by")) if x in new]
+            mine.append(f"{i} is {n.get('status')}" + (f" (use {by[0]})" if by else ""))
+        elif o and str(o.get("install", "")) != str(n.get("install", "")):
+            mine.append(f"{i}: the install line changed")
+    return {"new": sorted(set(new) - set(old)), "retired": retired, "mine": mine}
+
+
+def news_line(tag, news, clean):
+    """One line, what concerns the user first; '' when nothing in it is worth a word."""
+    if not isinstance(news, dict) or not (news.get("new") or news.get("retired") or news.get("mine")):
+        return ""
+    ids = [clean(x, 60) for x in (news.get("new") or [])[:3]]
+    parts = ["yours first: " + "; ".join(clean(x, 120) for x in news["mine"][:3])] if news.get("mine") else []
+    if news.get("new"):
+        parts.append(f"{len(news['new'])} new (e.g. {', '.join(ids)})")
+    if news.get("retired"):
+        parts.append(f"{len(news['retired'])} retired")
+    return f"- The shared knowledge was updated ({clean(tag, 40)}): " + "; ".join(parts) + ". Mention it in one line."
+
+
 def cmd_maintain(P):
     with Lock(P, "maint") as lk:
         if not lk.held:
@@ -628,6 +768,16 @@ def cmd_maintain(P):
             except Exception:
                 pass
             st["inventory_at"] = now
+            _write_json(P.maint, st)
+        if now - float(st.get("notes_at") or 0) > NOTES_EVERY:
+            try:
+                lines = daily_notes(P)
+            except Exception:
+                lines = []
+            st = _read_json(P.maint, {})        # that took a while (network): a session may have written meanwhile
+            if lines:
+                st["notes"] = {"lines": ((st.get("notes") or {}).get("lines") or []) + lines}
+            st["notes_at"] = now
             _write_json(P.maint, st)
         if now - float(st.get("doctor_at") or 0) > DOCTOR_EVERY:
             lines = quick_findings(P)
@@ -996,6 +1146,10 @@ def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, qui
                 res.update(status="hold", msg=f"{tag}: {why}")
                 return res
             _own_all(P)
+            try:
+                res["news"] = release_news(P)
+            except Exception:
+                res["news"] = {}
             swap_in(P)
             _write_json(P.lock, {"release": tag, "sha256": sha, "fetched_at": int(time.time()), "release_ts": L["ts"],
                                  "signed": signed, "source": res["source"], "engine": eng, "files": n})
@@ -1028,6 +1182,9 @@ def cmd_update(P, args):
     label = {"ok": "applied", "same": "up to date", "hold": "held (previous release kept)",
              "fail": "failed (previous release kept)"}[res["status"]]
     print(f"Knowledge update: {label}: {res.get('msg', '')}")
+    line = news_line(res.get("release", ""), res.get("news"), engine(P).safe_text) if res["status"] == "ok" else ""
+    if line:
+        print(line)
     eng = res.get("engine")
     if eng and _vtuple(eng) > _vtuple(plugin_version()):
         print(f"Engine (plugin) v{eng} is available (current v{plugin_version()}): update after the user's yes via /plugin or "
@@ -1409,7 +1566,7 @@ def cmd_setup(P, args):
 
 
 def cmd_onboard(P, args):
-    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--rule"), ())
+    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule"), ())
     if not os.path.isdir(P.personal):
         print("Run setup first")
         return 1
@@ -1434,6 +1591,10 @@ def cmd_onboard(P, args):
         cfg["install_reminder"] = a["--install-reminder"].lower() in yes
     if a.get("--github"):
         cfg["github_backup"] = a["--github"].lower() in yes
+    if a.get("--share"):
+        on = "on" if a["--share"].lower() in yes else "off"
+        done = engine(P).update_prefs(lambda d: d.update(share=on, share_told=time.time()))
+        print(f"Sharing: {on}" if done else "Sharing: not saved, personal/prefs.json cannot be read (nothing is shared)")
     cfg["onboarded"] = time.strftime("%Y-%m-%d")
     _write_json(P.config, cfg)
     print(f"Saved: {fwd(P.config)}")
@@ -1716,7 +1877,7 @@ def _args(args, valued, flags):
 
 
 ROOT_SRC = ["default"]
-PASS_THROUGH = {"find", "needs", "gap", "learn", "research", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
+PASS_THROUGH = {"find", "needs", "gap", "learn", "research", "used", "share", "notes", "tidy", "standard", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
 
 
 def main(argv):

@@ -2,9 +2,27 @@
 
 Detailed source entries live in `entries/source/src-*.md`; this is the quick list. Add new good sources here.
 
-Repo health check (every GitHub `source_url`, same `gh api repos/<owner>/<repo>` call as the star refresh): read `.archived`
-(-> `signals: {archived: yes}` + a Notes line; status change only via proposal) and `.full_name` (a redirect means the
-repo moved -> update `source_url` and Sources). Round-1 eval caught one of each (notebooklm-skill archived, supabase-mcp moved).
+## Weekly checklist
+Every weekly run opens each of these and names each id in the report's Research log, as checked or as failed (with the
+reason). Add a line when a place proves worth a weekly look (next free id); never reuse an id.
+- S01 Claude Code changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+- S02 Claude Code docs, index of pages: https://code.claude.com/docs/llms.txt
+- S03 Anthropic news: https://www.anthropic.com/news
+- S04 Anthropic engineering: https://www.anthropic.com/engineering
+- S05 Claude blog: https://claude.com/blog
+- S06 Claude app changelog: https://claude.com/changelog
+- S07 Model deprecations: https://docs.claude.com/en/docs/about-claude/model-deprecations
+- S08 Claude developer platform, index of pages: https://platform.claude.com/llms.txt
+- S09 Anthropic skills: https://github.com/anthropics/skills
+- S10 Official plugins: https://github.com/anthropics/claude-plugins-official
+- S11 Skill rankings (to find names, not to judge): https://www.shareuhack.com/en/tools/claude-skills-ranking
+- S12 MCP registry: https://registry.modelcontextprotocol.io
+- S13 GitHub, new and fast-growing SKILL.md / Claude Code repositories (search)
+- S14 Hacker News, Claude Code threads of the week (search)
+- S15 Reddit r/ClaudeCode and r/ClaudeAI, top of the week (often blocked: say so)
+- S16 Independent blogs and measured comparisons of the week (search)
+- S17 Problems of the week: security reports, outages, abandoned or hijacked skills, plugins and MCP servers (search)
+- S18 Videos worth queueing for a local session (search by title; the content cannot be opened in the cloud)
 
 ## Official
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
