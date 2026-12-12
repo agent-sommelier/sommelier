@@ -83,7 +83,7 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   they changed. Claude proposes a better fitting pick in one line and never sets it itself; for subagents it picks both.
   `advice off` ends the proposals.
 - **Notes that were really used are shared, and clean themselves up** (SCHEMA "Notes"). Sharing is on by default because the
-  knowledge base lives from it, so it is explained in onboarding (or once in a session) and the first note is shown
+  knowledge base lives from it, so it is asked at setup, and one notice shows the first note
   before anything is posted. It runs `gh` with the user's own sign-in (an absolute PATH folder outside the project; text
   goes through stdin, never a command line), and requests the note's source address once to see that it is public.
   Issues are tips: the weekly job opens the source itself and applies the research standard, so votes or text in an issue

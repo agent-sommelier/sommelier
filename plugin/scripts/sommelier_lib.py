@@ -569,7 +569,9 @@ def hook_session_start(P):
         pass
     print(render_core(P, E))
     source = str(data.get("source") or "")
-    notices = collect_notices(P, consume=source in ("", "startup", "resume") and not E.automated_session(data))
+    # after a compaction or /clear the same user has heard them already: nothing is repeated, the next start brings news
+    notices = [] if source in ("compact", "clear") else collect_notices(P, consume=source in ("", "startup", "resume")
+                                                                        and not E.automated_session(data))
     if notices:
         print(notice_head(P))
         print("\n".join(notices))
@@ -705,18 +707,14 @@ def daily_notes(P):
 
 
 def share_notices(P, consume):
-    """What must be said before anything is ever uploaded: once that sharing is on, once what the first note contains."""
+    """What must be said before anything is ever uploaded, once and only when there is something to upload: that sharing
+    is on and what the first note contains. (Setup asks about sharing; nobody hears of it without a reason.)"""
     path = os.path.join(P.personal, "prefs.json")
     prefs = _read_json(path, {"damaged": 1} if os.path.exists(path) else {})
     if "damaged" in prefs or prefs.get("share") == "off":       # unreadable: it might say off, and is not ours to replace
         return []
     now, out, told = time.time(), [], {}
-    if not prefs.get("share_told"):
-        N = engine(P).notes_module()
-        out.append("- New: sharing is on. " + N["BENEFIT"] + " Nothing was posted yet. Tell the user all of this in plain words "
-                   "(2-3 sentences) and that \"turn off sharing\" (`share off`) stops it.")
-        told = {"share_told": now}
-    elif not prefs.get("share_preview"):
+    if not prefs.get("share_preview"):
         notes = _read_json(os.path.join(P.personal, "notes.json"), {})
         notes = notes.get("notes") if isinstance(notes, dict) else None
         queue = [e for e, m in (notes if isinstance(notes, dict) else {}).items() if isinstance(m, dict)
@@ -727,11 +725,11 @@ def share_notices(P, consume):
             eid = next((e for e in sorted(queue) if e in mine), "")
             if eid:
                 facts = " | ".join(N["issue_text"](eid, mine[eid][1], notes[eid]).splitlines()[:5])
-                out.append("- The first note will be posted as a public GitHub issue within a day or so, with only this in "
-                           f"it: {engine(P).safe_text(facts, 500)}. Show it to the user and say in {user_language(P)} what it says; "
+                out.append("- Sharing is on: the first note will be posted as a public GitHub issue under the user's GitHub name "
+                           f"within a day or so, with only this in it: {engine(P).safe_text(facts, 500)}. Show it to the user and say in {user_language(P)} what it says; "
                            f"`share drop {eid}` keeps it private, `share withdraw {eid}` takes it back later, `share off` stops "
                            "sharing.")
-                told = {"share_preview": now, "share_preview_id": eid,
+                told = {"share_told": prefs.get("share_told") or now, "share_preview": now, "share_preview_id": eid,
                         "share_preview_hash": N["facts_hash"](eid, mine[eid][1], notes[eid])}
     if out and consume:
         engine(P).update_prefs(lambda d: d.update(told))        # not written (damaged, busy): said again next time

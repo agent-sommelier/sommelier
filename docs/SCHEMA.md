@@ -216,7 +216,7 @@ sharing `share` (`queued`, `sending`, `sent`, `joined` = a vote on somebody's is
 - Sharing (`share on|off`, default on; `prefs.json`: `share`, `share_told`, `share_preview`): `used ... --share` queues a
   note; the daily run posts it as an issue `[note] <id>` with the lines `name`, `does`, `for`, `source`, `result`, `key`
   (hash of the main source's address). Nothing is posted before the user was told about sharing and saw the first
-  note's text, each at least an hour earlier (a note that changed since is shown again), and never from an unattended
+  note's text (one notice, only once a note waits to be posted), at least an hour earlier (a note that changed since is shown again), and never from an unattended
   session. A source that cannot be reached is tried on five days. Refused: personal details anywhere in the note (the export's leak scan plus
   `leak-terms.txt`), a source that needs a login, text that is not English or gives orders, what the shared knowledge
   covers; also addresses that only open for those who have the link (shared documents, secret gists) or whose query is not

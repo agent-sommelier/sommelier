@@ -469,9 +469,20 @@ def main():
         json.dump(keep, fh)
     _, o1 = hook("SessionStart", {"session_id": "sim-s1", "source": "compact", "cwd": tmp})
     _, o2 = hook("SessionStart", {"session_id": "sim-s2", "source": "startup", "cwd": tmp})
-    _, o3 = hook("SessionStart", {"session_id": "sim-s3", "source": "startup", "cwd": tmp})
-    check("sharing is explained once, to a session the user opened", "sharing is on" in o2 and "sharing is on" not in o3
-          and "ONTOLOGY NOTICE" in o2, o1 + o2 + o3)
+    check("sharing is not brought up while there is nothing to share", "haring is on" not in o1 + o2, o1 + o2)
+    nj = os.path.join(root, "personal", "notes.json")
+    old_notes = open(nj, encoding="utf-8").read()
+    queued = json.loads(old_notes)           # as `used ... --share` leaves it for a note that may be shared
+    queued["notes"]["strat-card-positions-first"]["share"] = "queued"
+    with open(nj, "w", encoding="utf-8") as fh:
+        json.dump(queued, fh)
+    outs = [hook("SessionStart", {"session_id": "sim-s%d" % i, "source": s, "cwd": tmp})[1]
+            for i, s in enumerate(("compact", "clear", "startup", "compact", "startup"), 3)]
+    check("the first note is announced once, at a start, never after a compaction or /clear",
+          ["Sharing is on" in o for o in outs] == [False, False, True, False, False]
+          and not any("\nONTOLOGY NOTICE (" in outs[i] for i in (0, 1, 3)), "\n----\n".join(o[-900:] for o in outs))
+    with open(nj, "w", encoding="utf-8") as fh:
+        fh.write(old_notes)
     som("share", "off")
     note = os.path.join(root, "personal", "entries", "strategy", "strat-card-positions-first.md")
     clash = os.path.join(root, "personal", "entries", "skill", "skill-impeccable.md")

@@ -219,17 +219,17 @@ def main():
     check("share: nothing goes out before the user was told", not gh.calls and "not been told" in why, why)
 
     lines = S.share_notices(P, consume=False)
-    check("notice: sharing is explained first", len(lines) == 1 and "publicly" in lines[0] and "share off" in lines[0], lines)
+    check("notice: says that sharing is on and shows the first note's text", len(lines) == 1 and "Sharing is on" in lines[0]
+          and "public GitHub issue" in lines[0] and "strat-chess-review" in lines[0] and "share drop" in lines[0]
+          and "`share off`" in lines[0], lines)
     check("notice: an unattended session does not count as told", "share_told" not in S._read_json(os.path.join(P.personal, "prefs.json"), {}))
     S.share_notices(P, consume=True)
     sent, why = N["share_run"]()
     check("share: not within the first hour after telling", not gh.calls and why, why)
     patch_prefs(share_told=time.time() - 7200)
     sent, why = N["share_run"]()
-    check("share: the first note's content must have been shown", not gh.calls and "first shared note" in why, why)
-    lines = S.share_notices(P, consume=True)
-    check("notice: shows the first note's text", len(lines) == 1 and "strat-chess-review" in lines[0] and "share drop" in lines[0], lines)
-    check("notice: each only once", S.share_notices(P, consume=True) == [])
+    check("share: an hour must have passed since the first note was shown", not gh.calls and "first shared note" in why, why)
+    check("notice: only once", S.share_notices(P, consume=True) == [])
     patch_prefs(share_preview=time.time() - 7200)
     prefs_file = os.path.join(P.personal, "prefs.json")
     good = open(prefs_file, encoding="utf-8").read()
