@@ -1,0 +1,21 @@
+# Held-out lookup set: the `find` arguments Claude itself passed for each positive request in heldout.txt,
+# generated blind like lookups.txt. Gated by thresholds.json "heldout_lookup"; never used for tuning.
+every monday automatically run a report schedule automation recurring => feat-scheduled-tasks-cloud, feat-scheduled-tasks-desktop
+should I search my knowledge base with grep or use a vector DB search retrieval rag database => strat-kb-grep-first-catalog-index
+check token usage and cost usage cost tokens monitoring => skill-anthropic-explain-usage, tool-ccusage
+automatically build a 3D scene with blender 3d blender automation mcp => mcp-blender
+make me a logo and a favicon logo favicon design image => skill-logo-design
+run commands in a sandbox with the network blocked sandbox network security isolation => feat-sandbox-bash
+clean up the CLAUDE.md instructions after a model upgrade claude-md instructions model upgrade => feat-doctor-prompt-audit, strat-lean-claude-md-agents-import
+make Korean writing that sounds like AI read naturally korean writing humanize ai-text => skill-im-not-ai
+I installed several design skills and the wrong skill runs design skill conflict routing => strat-lean-installed-skill-set
+claude research feature research deep-research web search => feat-claude-app-research
+use the cook skill to make a landing page identical to a reference site landing-page website clone design => skill-cook
+write the code following the latest Next.js docs nextjs docs coding documentation => mcp-context7
+build a customer support chatbot with the Claude API chatbot claude-api agent sdk => skill-anthropic-claude-api
+I want to show context and token usage in the status line statusline context tokens usage => tool-ccstatusline
+I have a few side project ideas, brainstorm with me which one to start with brainstorm ideas product planning => plugin-product-management, skill-superpowers-brainstorming
+draft a spec document for the feature we launch next month so non-developers can read it spec prd document planning => plugin-product-management, strat-interview-driven-spec
+add an AI voice narration to a video voice narration tts video => mcp-elevenlabs, strat-video-production-pipeline
+the character's walk animation looks awkward. make it natural animation motion character => strat-instrument-unperceivable-quality
+summarize a meeting recording meeting recording transcription summary => mcp-meeting-notes-connectors, strat-meeting-notes-action-items

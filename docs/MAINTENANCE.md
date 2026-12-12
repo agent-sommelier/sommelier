@@ -43,7 +43,7 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
   trailing dot or space; no injection phrasing, tool markers or invisible characters in added lines.
 - Everything else is the maintainer's: `plugin/` (engine, hooks, skills, CORE template, `release-keys.txt`), `docs/`,
   `.github/`, `tests/`, `README.md`, `CLAUDE.md`, every `LICENSE`, `knowledge/evals/heldout.txt`, `thresholds.json`,
-  `coverage.yaml`, `knowledge/research/*_brief.md`, `knowledge/LATEST` (release.yml only), dotfiles. There is no
+  `lookups.txt`, `heldout-lookups.txt`, `coverage.yaml`, `knowledge/research/*_brief.md`, `knowledge/LATEST` (release.yml only), dotfiles. There is no
   `knowledge/proposals/` here (it would ship in every release, and `check` would then resolve the entries'
   `pending_proposal` ids against it): want a behaviour change (CORE, skills, engine, hooks, schema, workflows)? Write
   it as a decision card (SCHEMA "Proposals" card fields) in the report, section Ontology quality > Proposed structural changes, never
@@ -100,7 +100,7 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
    run). Register every unregistered tag from `$E check` (English aliases); merge near-duplicate tags; fix every
    `ALIAS COLLISION`; mark tags used by >30% of entries `expand: no`. Schema, CORE, skill, engine, hook or workflow
    ideas go into the report as decision cards (Proposed structural changes), never into files.
-6. **Validate**: `$E check` (0 problems) -> `$E index` -> `$E eval` must exit 0 (main and held-out sets; floors in
+6. **Validate**: `$E check` (0 problems) -> `$E index` -> `$E eval` must exit 0 (main, held-out and lookup sets; floors in
    `thresholds.json`; never tune against `heldout.txt`; never lower a floor; on failure `eval -v` and fix the tags or
    keywords involved, or revert this run's taxonomy/keyword edits). Note `$E coverage` counts. After the commit
    (step 8): `$E guard origin/main HEAD --branch --split` must exit 0 (the same guard merge-weekly runs, from main's
@@ -119,6 +119,15 @@ For open lines in `knowledge/research/video-queue.md` (up to 5 per sitting): rea
 `knowledge/research/video_brief.md` into `knowledge/research/videos/<id>.md`, integrate per
 `knowledge/research/integrate_brief.md` (`check`, `index`, `eval` must pass), mark the queue line `done <date>` or
 `skip <reason>`, commit.
+
+## Eval (maintainer, local)
+Two paths are measured. Hints read the raw prompt with no model in the loop (`queries.txt`, `heldout.txt`: hint and
+raw `find` metrics). Lookups are what users get: Claude reads the request, in any language, and runs
+`find <the request's words> <2-4 English tag words>` (CORE "Lookup"); `lookups.txt` and `heldout-lookups.txt` hold
+those arguments. Regenerate a lookup file whenever its request set or the CORE lookup rule changes: give a fresh
+session (no repo access) only the rule text and the numbered requests, have it write one argument line per request by
+its own judgement, then pair the lines with the expected ids by order. Never edit a line, never show the session the
+entries or the answers, and never tune against the held-out results.
 
 ## Releases and engine versions
 - Knowledge: run release.yml (branch main) after a merge. Tag `k-YYYY-Www` (`-2` for a second one that week).

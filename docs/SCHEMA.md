@@ -244,6 +244,10 @@ partial matching and a shorter minimum prompt length for hints), so another lang
 - `evals/queries.txt` — retrieval self-test queries with expected ids (`onto.py eval`; the weekly job may append).
   `evals/heldout.txt` — 26 queries never used for tuning, gated with their own floors (`heldout` in thresholds.json);
   nobody edits them to make a change pass. grep@15 (INDEX grep path) is reported, not gated.
+  `evals/lookups.txt`, `evals/heldout-lookups.txt` — the `find` arguments Claude itself passed for the positive
+  requests of those two sets (same order and ids). They measure the path users get (Claude reads the request in any
+  language and runs `find <words> <tag words>`), gated by `lookup` / `heldout_lookup` in thresholds.json. Written by
+  a session that sees only the CORE lookup rule and the requests, never entries or answers; regenerate, never edit.
   `evals/os-matrix.md` — every OS-dependent point and its status.
 - `personal/inventory/<host>.md` — what is available on one PC, rewritten by `onto.py inventory` at SessionStart. Generated
   `## ` sections: user skills (`~/.claude/skills`), synced skills, installed plugins (`installed_plugins.json`),

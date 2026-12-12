@@ -5,7 +5,7 @@
   "mrr": 0.73,
   "negatives_ok": 1.0,
   "hint_recall": 0.73,
-  "hint_precision": 0.90,
+  "hint_precision": 0.9,
   "hint_false_fires": 0,
   "heldout": {
     "recall_at_3": 0.91,
@@ -15,5 +15,16 @@
     "hint_recall": 0.83,
     "hint_precision": 0.88,
     "hint_false_fires": 0
-  }
+  },
+  "lookup": {
+    "recall_at_3": 0.85,
+    "recall_at_8": 0.93,
+    "mrr": 0.72
+  },
+  "heldout_lookup": {
+    "recall_at_3": 0.85,
+    "recall_at_8": 0.93,
+    "mrr": 0.72
+  },
+  "_note_lookup": "lookup / heldout_lookup gate `find` on Claude's own lookup arguments (evals/lookups.txt, evals/heldout-lookups.txt), the path users get. Floors set 2026-12-12 from main and two blind dev sets before the held-out lookup set was ever scored (main .90/.96/.77, dev .92/.98/.84, dev2 .94/.99/.86)."
 }
