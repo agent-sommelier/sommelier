@@ -136,7 +136,7 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
    Updated / retired · Shared notes (numbers and outcomes) · Needs local check · Research log (`- checked:` / `- failed:` /
    `- left out:`, every checklist id named once; without web access `- checked: none` and all ids under `failed`) · Ontology quality (entry count, eval recall@3/@8·MRR·negatives·hint,
    coverage, check result, Proposed structural changes).
-8. **Commit, guard, push**: `git add knowledge && git commit -m "weekly: YYYY-Www research update"`, the guard
+8. **Commit, guard, push**: `git add knowledge && git commit -m "chore(knowledge): YYYY-Www research update"`, the guard
    (step 6), then `git push origin HEAD:refs/heads/weekly/<yyyy-mm-dd>[-N]`. Never push to `main`, never force-push;
    do not open a pull request. merge-weekly checks the branch with main's own engine and fast-forwards main;
    release.yml then publishes the knowledge after the maintainer approves it.
