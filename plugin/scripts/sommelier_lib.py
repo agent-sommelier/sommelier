@@ -532,7 +532,7 @@ def hook_session_start(P):
     if not os.path.isdir(os.path.join(P.common, "entries")):
         print(notice_head(P))
         print(f"- The sommelier plugin is on, but the personal folder is not set up yet ({fwd(P.root)}). Tell the user "
-              f"in one line and, if they want, run the setup with the `{SKILL_SETUP}` skill (\"set up sommelier\").")
+              f"in one line and, if they want, run the setup with the `{SKILL_SETUP}` skill (\"set up sommelier\"; a few easy questions).")
         for name in IGNORED_ENV:
             print(f"- The environment variable {name} is not in the user settings file's env, so it was ignored.")
         return 0
@@ -1596,7 +1596,7 @@ def cmd_setup(P, args):
 
 
 def cmd_onboard(P, args):
-    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule"), ())
+    a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule", "--choice"), ())
     if not os.path.isdir(P.personal):
         print("Run setup first")
         return 1
@@ -1613,8 +1613,17 @@ def cmd_onboard(P, args):
         if work and not os.path.exists(cov):
             _write_text(cov, "# Personal coverage weights (onboarding): 3 = main work. Cells: common evals/coverage.yaml\n"
                         + "".join(f"{w}:\n  weight: 3\n" for w in work))
+    if a.get("--choice") and a["--choice"] not in ("ask", "auto"):
+        print("--choice: ask or auto")
+        return 2
     if a.get("--language"):
+        if not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})?", a["--language"]):
+            print("--language: a code such as en, ko or pt-BR")
+            return 2
         cfg["language"] = a["--language"]
+    if a.get("--choice"):
+        done = engine(P).update_prefs(lambda d: d.update(choice_mode=a["--choice"]))
+        print(f"Choosing tools: {a['--choice']}" if done else "Choosing tools: not saved, personal/prefs.json cannot be read")
     if a.get("--hints"):
         cfg["hints"] = a["--hints"].lower() in yes
     if a.get("--install-reminder"):
@@ -1628,7 +1637,11 @@ def cmd_onboard(P, args):
     cfg["onboarded"] = time.strftime("%Y-%m-%d")
     _write_json(P.config, cfg)
     print(f"Saved: {fwd(P.config)}")
-    if a.get("--rule") == "language":
+    own = [f for f in sorted(os.listdir(os.path.join(P.personal, "rules"))) if "language" in f and f.endswith(".md")
+           and f != "rule-answer-language.md"] if os.path.isdir(os.path.join(P.personal, "rules")) else []
+    if own and not a.get("--rule") and a.get("--language"):
+        print(f"Answer language: the user's own rule {own[0][:-3]} stays as it is; change it there if it says something else")
+    elif a.get("--rule", "language" if a.get("--language") else "") == "language":
         lang = cfg.get("language", "en")
         name = LANG_NAMES.get(lang, lang)
         p = os.path.join(P.personal, "rules", "rule-answer-language.md")
@@ -1636,7 +1649,7 @@ def cmd_onboard(P, args):
 id: rule-answer-language
 type: rule
 title: Answer the user in {name}
-summary: Every reply, question, report or summary shown to the user is in {name}; internal notes may stay in English.
+summary: Think, work, write notes and brief subagents in English; every reply, question and report shown to the user is in {name}.
 keywords: [answer language, reply language, language, {name.lower()}]
 tags:
   activity: [meta]
@@ -1651,8 +1664,8 @@ last_verified: {time.strftime('%Y-%m-%d')}
 The user chose this during sommelier onboarding ({time.strftime('%Y-%m-%d')}).
 """)
         print(f"Rule saved: {fwd(p)}")
-    elif a.get("--rule"):
-        print(f"Unknown rule template: {a['--rule']} (available: language)")
+    elif a.get("--rule") not in (None, "none"):
+        print(f"Unknown rule template: {a['--rule']} (available: language, none)")
         return 2
     rc, out = run_child(P, ["check"])
     print("check: " + (out.strip().splitlines() or [""])[0])

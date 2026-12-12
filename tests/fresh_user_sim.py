@@ -248,12 +248,27 @@ def main():
     show("doctor", out, 60)
     check("doctor runs (read-only)", rc == 0 and "sommelier diagnosis" in out and "common knowledge k-2026-W50" in out, out)
     rc, out = som("onboard", "--work", "design,coding", "--language", "en", "--hints", "on", "--install-reminder", "on",
-                  "--github", "no", "--share", "off", "--rule", "language")
+                  "--github", "no", "--share", "off", "--choice", "ask")
     show("onboard", out)
     check("onboard writes config, weights and the language rule", rc == 0 and os.path.exists(
         os.path.join(root, "personal", "rules", "rule-answer-language.md")), out)
     prefs = os.path.join(root, "personal", "prefs.json")
-    check("onboard --share off is stored", json.load(open(prefs, encoding="utf-8")).get("share") == "off", out)
+    p_ = json.load(open(prefs, encoding="utf-8"))
+    check("onboard --share off and --choice ask are stored", p_.get("share") == "off" and p_.get("choice_mode") == "ask", out)
+    rule = os.path.join(root, "personal", "rules", "rule-answer-language.md")
+    own = os.path.join(root, "personal", "rules", "rule-language-mine.md")
+    rc, out = som("onboard", "--language", "ko")
+    with open(rule, encoding="utf-8") as fh:
+        text = fh.read()
+    check("another answer language changes the rule: work in English, report in that language", rc == 0
+          and "work, write notes and brief subagents in English" in text and "is in Korean" in text, out + text)
+    os.replace(rule, own)
+    rc, out = som("onboard", "--language", "en")
+    check("the user's own language rule is never doubled", "rule-language-mine stays" in out and not os.path.exists(rule), out)
+    os.remove(own)
+    bad = [som("onboard", "--language", "Please answer in Klingon")[0], som("onboard", "--choice", "always")[0]]
+    rc, out = som("onboard", "--language", "en")
+    check("onboard refuses an odd language or choice and can be repeated", bad == [2, 2] and os.path.exists(rule), str(bad) + out)
 
     rc, out = hook("SessionStart", {"session_id": "sim-1", "source": "startup", "cwd": tmp},
                    {"SOMMELIER_FOREGROUND": "1"})
