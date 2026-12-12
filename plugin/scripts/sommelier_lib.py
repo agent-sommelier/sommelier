@@ -368,6 +368,8 @@ def render_core(P, E=None):
                     rules.append(f"- [{fm.get('id')}] {fm.get('summary', '')}")
     block = "\n".join(rules) or "- (none yet)"
     t = re.sub(r"<!-- BEGIN RULES -->\n.*?\n<!-- END RULES -->", lambda m: block, t, flags=re.S)
+    if _read_json(os.path.join(P.personal, "prefs.json"), {}).get("advice") == "off":
+        t = re.sub(r"(?ms)^## Model and effort\n.*?(?=^## |^Entry, hint)", "", t)
     cmd = lookup_command(P)
     t = re.sub(r"python \S+?/scripts/onto\.py", lambda m: cmd, t)
     t = re.sub(r"^(# sommelier — CORE) \([^)\n]*\)", r"\1", t, count=1)
@@ -551,8 +553,8 @@ def hook_session_start(P):
 
 
 def unfinished_gap(P, sid):
-    """One line when this session recorded a gap in an earlier turn and neither saved nor closed it: once per gap, twice
-    when gaps are asked about first (the first time is usually the user's "yes")."""
+    """One line when this session began to research a gap in an earlier turn and neither saved nor closed it: once per
+    gap. A gap whose research was only offered is not open, so it brings no reminder."""
     mine = [g for g in open_gaps(P) if sid and g.get("sid") == sid] \
         if os.path.exists(os.path.join(P.personal, "gaps.json")) else []
     if not mine:
@@ -560,8 +562,7 @@ def unfinished_gap(P, sid):
     mark = os.path.join(P.state, "gaps-reminded.json")
     told = _read_json(mark, {})
     told = [x for x in (told.get("ids") if isinstance(told, dict) else None) or [] if isinstance(x, str)]
-    times = 2 if _read_json(os.path.join(P.personal, "prefs.json"), {}).get("research") == "ask" else 1
-    mine = [g for g in mine if told.count(f"{sid}:{g['id']}") < times]
+    mine = [g for g in mine if f"{sid}:{g['id']}" not in told]
     if not mine:
         return ""
     try:
@@ -580,6 +581,12 @@ def hook_prompt(P):
     if line:
         print(line)
     E = engine(P)
+    try:
+        line = E.now_note(data)
+    except Exception:
+        line = ""
+    if line:
+        print(line)
     _with_stdin(data, E.cmd_suggest)
     return 0
 
@@ -1472,7 +1479,7 @@ does not delete it.
 - `choices.yaml`: adopted / rejected record
 - `entries/`: entries you or Claude researched and added (`status: watch` + `origin: auto-research` = not verified)
 - `gaps.json`: requests the knowledge base had no answer for, and what became of them
-- `prefs.json`: choice mode (ask/auto) and gap research (auto/ask)
+- `prefs.json`: choice mode (ask/auto) and gap research (ask/auto), model advice (on/off)
 - `taxonomy.yaml`: extra search words, e.g. in your own language (`words:` per tag, `entries:` per entry)
 - `i18n/<lang>/lang.json`: an optional language pack (stop words, word endings; see the repo's docs/SCHEMA.md)
 - `evals/`: your own lookup test questions, weights per kind of work
@@ -1900,7 +1907,7 @@ def _args(args, valued, flags):
 
 
 ROOT_SRC = ["default"]
-PASS_THROUGH = {"find", "needs", "gap", "learn", "research", "used", "share", "notes", "tidy", "standard", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
+PASS_THROUGH = {"find", "show", "advice", "needs", "gap", "learn", "research", "used", "share", "notes", "tidy", "standard", "mode", "adopt", "check", "eval", "stats", "coverage", "stale", "inventory"}
 
 
 def main(argv):
@@ -1948,6 +1955,7 @@ def _main(argv):
         if not os.path.isdir(os.path.join(P.common, "entries")):
             print(f"No common knowledge ({fwd(P.common)}): run `sommelier.py setup` (or update) first")
             return 1
+        os.environ["SOMMELIER_LOOKUP"] = lookup_command(P)      # printed where a subagent has to run a command itself
         E = engine(P)
         return E.main(["onto.py", cmd] + args) or 0
     fn = {"setup": cmd_setup, "onboard": cmd_onboard, "configure": cmd_configure, "doctor": cmd_doctor,

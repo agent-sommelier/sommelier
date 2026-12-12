@@ -193,14 +193,17 @@ What an entry must meet (sources, trust, sections, research log) is the research
 
 ## Gaps (`personal/gaps.json`)
 
-A request that no entry covers. `gap "<topic>"` records `{id, topic, needs, at, sid, status}` (`open`, `done` with
-`entries`, `closed` with `reason`) and prints the research steps; `research auto` (default) researches at once, `ask`
-asks first. `learn --gap <id> <file>` checks a researched entry (known needs, https source, no text that gives orders or
+A request that no entry covers. `gap "<topic>"` records `{id, topic, needs, at, sid, status}` (`offered`, `open`
+= research started, `done` with `entries`, `closed` with `reason`). By default (`research ask`) it prints the offer: answer
+first, then offer the research with its cost; `gap research <id>` (the user's yes), `--asked` (the user asked for the
+research) and `research auto` print the steps. From about 150,000 tokens of conversation on they print the hand-over to one
+subagent instead, because every further step would read the whole conversation again. `learn --gap <id> <file>` checks a researched entry (known needs, https source, no text that gives orders or
 claims approval, no id of the shared layer or of the user's own entries), keeps only known fields, sets
 `status: watch`, `origin: auto-research`, `last_verified`, and files it under `personal/entries/`. Such entries show
 as `unverified`; after the user confirms one, set `status: active` and remove `origin`. Open gaps are mentioned once in
-a later session. When a release ships an entry with the same id, the curated one wins; `check` only warns about
-researched entries, so they never hold an update. Nothing is installed. `learn` requires a `## Research log` and keeps it as
+a later session, offered ones never. When a release ships an entry with the same id, the curated one wins; `check` only warns about
+researched entries, so they never hold an update. Nothing is installed. A note with `install:` must name publisher, access and
+main risk. `learn` requires a `## Research log` and keeps it as
 `log` in the gap's record, not in the note (a note saved without a gap gets a record too). The newest 1,000 finished gaps
 stay. Gaps never leave the personal folder; notes only as the next section says.
 

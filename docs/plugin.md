@@ -9,7 +9,7 @@ plugin/skills/recommend/            /sommelier:recommend  (lookup, compare, reco
 plugin/skills/setup/                /sommelier:setup      (install flow, doctor, update, uninstall)
 plugin/CORE.md                      template injected at session start (rules block + this PC's lookup command)
 plugin/scripts/sommelier.py         plugin layer: hooks, setup, onboarding, doctor, update, uninstall, pack-knowledge
-plugin/scripts/onto.py              the engine (needs, find, gap, learn, used, share, check, eval, ...); code in onto_*.py
+plugin/scripts/onto.py              the engine (needs, find, show, gap, learn, advice, used, share, check, eval, ...); code in onto_*.py
 plugin/scripts/sommelier_sign.py    Ed25519 (RFC 8032) verify/sign in the standard library
 plugin/release-keys.txt             pinned public keys that must have signed LATEST
 knowledge/LATEST                    "<tag> <sha256> engine=<version> ts=<time>" + "ed25519=<signature>" (release.yml)
@@ -73,8 +73,14 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   setup unfinished, knowledge older than 21 days, an update held or failing, a newer engine (weekly at most), weekly
   doctor findings, pending personal proposals (daily at most), gaps recorded but never researched (once each). When a
   session leaves its own gap open, its next prompt gets one reminder line.
-- **Gaps are filled for the user.** Nothing fits a request: the session records the gap, researches it and saves the
-  result as an `unverified` entry in `personal/` (`research ask` makes it ask first). Installs are still always asked.
+- **Gaps are filled for the user.** Nothing fits a request: the session answers with what it knows, then offers the research
+  with its cost in one line; after a yes it saves the result as an `unverified` entry in `personal/` (`research auto` does it
+  at once). In a long conversation one subagent does the research. Installs are always asked, with publisher, access and
+  main risk named first.
+- **Model and effort advice.** The prompt hook and `find` read the end of this session's own transcript (model, effort and
+  token counts of the last answer, nothing else; nothing is stored but those three per session) and print one line when
+  they changed. Claude proposes a better fitting pick in one line and never sets it itself; for subagents it picks both.
+  `advice off` ends the proposals.
 - **Notes that were really used are shared, and clean themselves up** (SCHEMA "Notes"). Sharing is on by default because the
   knowledge base lives from it, so it is explained in onboarding (or once in a session) and the first note is shown
   before anything is posted. It runs `gh` with the user's own sign-in (an absolute PATH folder outside the project; text

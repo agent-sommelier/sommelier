@@ -41,6 +41,9 @@ No one can promise that nothing on the web was missed; the log shows what was lo
   What, When to use / not, Sources]
 - Real use, when there is any, under `## Cases`, failures included: `- <who or what kind of project>: <what they did>
   -> <result> (<source or "reported by a user">)`. At most 5; measured results first; never invented.
+- Anything that can be installed: who publishes it (the vendor itself or a third party), what it gets access to (files,
+  accounts, network, commands) and its main risk, in one line under `## Notes`: `- Publisher: ... · Access: ... · Main
+  risk: ...`. What the sources do not say is written as "not stated". [checked when a session saves a note with `install:`]
 - Dates, versions and numbers only as the source states them.
 
 ## 6. The log (no log, no save) [checked]
