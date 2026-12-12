@@ -103,7 +103,7 @@ Field rules
 - `last_verified`: the date the entry's source was last re-checked; never later than tomorrow (`check` reports it).
   The weekly job re-verifies 15 entries: changed or gone at the source first, then the most overdue for their type (models
   4 weeks, features 6, skills, plugins, MCP servers and tools 13, strategies and sources 26). `find` marks a personal note
-  `, recheck` after 90 days.
+  `, recheck` after 90 days; a shared entry gets the mark after one and a half times its re-reading interval.
 - `install`: exact command if any, else omit.
 - Optional: `models: [...]` for model entries (`api_id`), `applies_when:` one-line trigger for rules/decisions.
 
@@ -296,7 +296,7 @@ partial matching and a shorter minimum prompt length for hints), so another lang
 - `taxonomy.yaml` — tag registry (restricted YAML, one tag per line).
 - `personal/lookup-log.md` — append-only notes from sessions: picks that override a DECISION (`override <dec-id> ->
   <id>`) and retrieval problems (format in SKILL §6). Lookups themselves are not written here: `find` logs them.
-- Usage log (personal, per PC): raw `~/.claude/ontology-usage/<host>.jsonl` (session starts, hints, `find` lookups
+- Usage log (personal, per PC): with the plugin `<root>/logs/<host>.jsonl`, without it `~/.claude/ontology-usage/<host>.jsonl` (session starts, hints, `find` lookups
   with words/top ids/hit|weak|miss, ontology-touching tool calls as repo-relative targets; no prompt text, no command
   text, no project paths; `ONTOLOGY_NO_LOG=1` turns it off). `onto.py export-usage` (SessionStart sync) writes a
   sanitized tail to `personal/usage/<host>.jsonl`; `onto.py stats` reads those, `doctor` the raw log. The first

@@ -101,13 +101,15 @@ Every research run, asked for or not, follows one standard: `${CLAUDE_SKILL_DIR}
    then it is offered as a public GitHub issue, and you tell the user so in one line. In doubt leave `--share` out.
    Advice given or research done is not use. Adding to it what happened (`## Cases`) helps the next session.
 6. When the user confirms a saved entry worked: set `status: active` and remove its `origin` line. Adoption: §3.
-7. `, recheck`: its source was last read over 90 days ago. Open the source first, then save it again (`learn --replace`).
+7. `, recheck`: its source was last read too long ago. Open the source before you rely on versions, prices or commands; a
+   note of the user's own is then saved again (`learn --replace`).
 8. Notes clean themselves up once a day (`$S notes` lists them): what the shared knowledge has now, what was reviewed as
    wrong and what lay unused for 90 days moves to an archive that is not searched and is emptied after 90 days
    (`$S notes restore <id>`). What the user confirmed, adopted, wrote or refers to is never moved.
 "research on your own" -> `$S research auto`; "ask me before researching" -> `$S research ask`. `$S gap list` = open gaps.
 "stop sharing" / "share again" -> `$S share off` / `share on`; "what did I share" -> `$S share list`; "keep this one
-private" -> `$S share drop <id>`. `$S share` explains what it is for: say it in the user's language when they ask.
+private" -> `$S share drop <id>`; "take that post back" -> `$S share withdraw <id>`. Posts are in English: whenever one is shown
+or listed, say in the user's language what it says. `$S share` explains what it is for: say it in the user's language when they ask.
 
 ## 6. Notes worth keeping
 Append one line to `<personal>/lookup-log.md` only when there is something to note:

@@ -369,7 +369,7 @@ def render_core(P, E=None):
     block = "\n".join(rules) or "- (none yet)"
     t = re.sub(r"<!-- BEGIN RULES -->\n.*?\n<!-- END RULES -->", lambda m: block, t, flags=re.S)
     if _read_json(os.path.join(P.personal, "prefs.json"), {}).get("advice") == "off":
-        t = re.sub(r"(?ms)^## Model and effort\n.*?(?=^## |^Entry, hint)", "", t)
+        t = re.sub(r"(?ms)^## Model and effort\n.*?(?=^## |^You are a subagent)", "", t)
     cmd = lookup_command(P)
     t = re.sub(r"python \S+?/scripts/onto\.py", lambda m: cmd, t)
     t = re.sub(r"^(# sommelier — CORE) \([^)\n]*\)", r"\1", t, count=1)
@@ -404,6 +404,10 @@ def open_gaps(P):
             and isinstance(x.get("id"), str) and isinstance(x.get("topic"), str)]
 
 
+NOTICE_MAX = 3                  # one-off lines per session; what is left over comes at the next session
+PROPOSALS_EVERY = 7 * 86400
+
+
 def collect_notices(P, consume):
     """NOTICE lines for this session. Blocking problems repeat every session; one-off news is consumed only by a
     session the user opens (startup/resume), not by compaction or /clear."""
@@ -427,31 +431,33 @@ def collect_notices(P, consume):
                    f"release {clean(lock.get('release', 'none'), 40)}). Mention it in one line.")
         if consume:
             up["shown"], changed = True, True
-    if up.get("status") == "ok" and not up.get("shown"):
+    if up.get("status") == "ok" and not up.get("shown") and len(out) < NOTICE_MAX:
         line = news_line(up.get("release", ""), up.get("news"), clean)
         if line:
             out.append(line)
         if consume:
             up["shown"], changed = True, True
     kept = (st.get("notes") or {}).get("lines") or []
-    if kept:
+    if kept and len(out) < NOTICE_MAX:
         out.append("- Your saved notes: " + "; ".join(clean(x, 300) for x in kept[:4]) + ". Mention it in one line.")
         if consume:
             st["notes"], changed = {}, True
     try:
-        out += share_notices(P, consume)
+        if len(out) < NOTICE_MAX:
+            out += share_notices(P, consume)
     except Exception:                           # the other notices and the daily update must not depend on it
         pass
     eng = st.get("engine") or {}
     latest = eng.get("latest")
-    if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400:
+    if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400 \
+            and len(out) < NOTICE_MAX:
         out.append(f"- sommelier engine v{clean(latest, 20)} is available (current v{plugin_version()}). Update only when "
                    f"the user wants: /plugin → sommelier → Update, or after a yes `claude plugin update {PLUGIN_ID}` "
                    "(applies from the next session).")
         if consume:
             eng["notified_at"], changed = now, True
     doc = st.get("doctor") or {}
-    if doc.get("lines") and not doc.get("shown"):
+    if doc.get("lines") and not doc.get("shown") and len(out) < NOTICE_MAX:
         out.append("- Usage check: " + "; ".join(clean(x, 120) for x in doc["lines"][:3])
                    + f" (details: `{SKILL_SETUP}` diagnosis)")
         if consume:
@@ -460,19 +466,18 @@ def collect_notices(P, consume):
     gaps = [g for g in open_gaps(P) if g["id"] not in told]
     more = f" (and {len(gaps) - 3} more)" if len(gaps) > 3 else ""
     gaps = gaps[:3]                             # only what is named counts as told; the others follow next time
-    if gaps:
+    if gaps and len(out) < NOTICE_MAX:
         out.append(f"- Gaps recorded earlier but never researched{more}: "
                    + "; ".join(f"{clean(g['id'], 10)} \"{clean(g['topic'], 80)}\"" for g in gaps)
                    + f". Offer to research them now (`{SKILL_RECOMMEND}` §5) or to close them.")
         if consume:
             st["gaps_told"], changed = sorted(told | {g["id"] for g in gaps}), True
     props = _proposals_pending(P)
-    today = time.strftime("%Y-%m-%d")
-    if props and st.get("proposals_day") != today:
+    if props and now - float(st.get("proposals_at") or 0) > PROPOSALS_EVERY and len(out) < NOTICE_MAX:
         out.append(f"- {len(props)} personal proposal(s) await a decision (e.g. {', '.join(clean(p, 60) for p in props[:3])}). "
                    f"Say only the count and offer a review (`{SKILL_RECOMMEND}`).")
         if consume:
-            st["proposals_day"], changed = today, True
+            st["proposals_at"], changed = now, True
     if changed:
         st["update"], st["engine"], st["doctor"] = up, eng, doc
         try:
@@ -702,8 +707,9 @@ def share_notices(P, consume):
             if eid:
                 facts = " | ".join(N["issue_text"](eid, mine[eid][1], notes[eid]).splitlines()[:5])
                 out.append("- The first note will be posted as a public GitHub issue within a day or so, with only this in "
-                           f"it: {engine(P).safe_text(facts, 500)}. Show it to the user; `share drop {eid}` keeps it private, "
-                           "`share off` stops sharing.")
+                           f"it: {engine(P).safe_text(facts, 500)}. Show it to the user and say in {user_language(P)} what it says; "
+                           f"`share drop {eid}` keeps it private, `share withdraw {eid}` takes it back later, `share off` stops "
+                           "sharing.")
                 told = {"share_preview": now, "share_preview_id": eid,
                         "share_preview_hash": N["facts_hash"](eid, mine[eid][1], notes[eid])}
     if out and consume:

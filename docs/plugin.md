@@ -71,7 +71,8 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   `personal/config.json` (the user's yes), which the daily update then uses.
 - **What the user sees.** Session start injects CORE (rules + lookup command), plus at most a few NOTICE lines:
   setup unfinished, knowledge older than 21 days, an update held or failing, a newer engine (weekly at most), weekly
-  doctor findings, pending personal proposals (daily at most), gaps recorded but never researched (once each). When a
+  doctor findings, pending personal proposals (weekly at most), research begun but never finished (once each); at most three
+  one-off lines per session, the rest waits for the next one. When a
   session leaves its own gap open, its next prompt gets one reminder line.
 - **Gaps are filled for the user.** Nothing fits a request: the session answers with what it knows, then offers the research
   with its cost in one line; after a yes it saves the result as an `unverified` entry in `personal/` (`research auto` does it

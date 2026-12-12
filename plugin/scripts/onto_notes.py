@@ -537,7 +537,7 @@ def _share_run():
 
 
 def main_share(args):
-    """`share` (status) | `share on|off` | `share list` | `share drop <id>` | `share link <id>` | `share send`"""
+    """`share` (status) | `share on|off` | `share list` | `share drop <id>` | `share withdraw <id>` | `share link <id>` | `share send`"""
     if not PERSONAL_ON:
         print("notes are personal: the personal layer is off (ONTOLOGY_NO_PERSONAL)")
         return 1
@@ -558,7 +558,7 @@ def _share(args):
             print(f"could not write {prefs_path()} (damaged? Repair or rename it; while it cannot be read nothing is shared)")
             return 1
         print("Sharing is on. " + BENEFIT if cmd == "on" else "Sharing is off: nothing is offered from now on. Issues that "
-              "were already posted stay public (the user can close them on GitHub).")
+              "were already posted stay public; `share list` shows them, `share withdraw <id>` takes one back.")
         return 0
     if cmd == "drop" and len(args) == 2:
         with GapsLock():
@@ -568,7 +568,7 @@ def _share(args):
                 print(f"unknown note {args[1]} (`share list`)")
                 return 1
             if m.get("issue"):
-                print(f"already public as issue #{m['issue']}; the user can close it on GitHub")
+                print(f"already public as issue #{m['issue']}; `share withdraw {args[1]}` takes it back")
                 return 1
             if m.get("share") == "sending" and os.path.exists(os.path.join(state_dir(), "share.lock")):
                 print("it is being posted right now; look again in a minute (`share list`)")
@@ -576,6 +576,26 @@ def _share(args):
             m["share"] = "private"
             _save_map(NOTES_JSON, "notes", notes)
         print(f"{args[1]} stays private")
+        return 0
+    if cmd == "withdraw" and len(args) == 2:            # only on the user's word
+        m = _load_map(NOTES_JSON, "notes").get(args[1]) or {}
+        if m.get("share") != "sent" or not m.get("issue"):
+            print("only a vote was added to someone else's issue; the user can remove the thumbs-up there" if m.get("share") == "joined"
+                  else f"{args[1]} was not posted (`share list`)")
+            return 1
+        try:
+            gh_api("PATCH", f"repos/{NOTES_REPO}/issues/{int(m['issue'])}", {
+                "title": "[note] withdrawn", "body": "Withdrawn by its author.", "state": "closed", "state_reason": "not_planned"})
+        except ShareError as e:
+            print(f"not withdrawn: {e}")
+            return 1
+        with GapsLock():
+            notes = _load_map(NOTES_JSON, "notes")
+            m = notes.setdefault(args[1], {})
+            m["withdrawn"], m["share"] = m.pop("issue", None), "private"
+            _save_map(NOTES_JSON, "notes", notes)
+        print(f"issue #{m['withdrawn']} is closed and emptied, and {args[1]} stays private. GitHub keeps the old text in the issue's "
+              "edit history: the user can delete it there (edited -> the revision -> delete).")
         return 0
     notes = _load_map(NOTES_JSON, "notes")
     if cmd == "link" and len(args) == 2:                # no gh: the user opens it, signs in and submits it
@@ -597,14 +617,14 @@ def _share(args):
         print(f"({len(done)} offered" + (f"; stopped: {stop}" if stop else "") + ")")
         return 0
     if cmd not in ("", "list") or len(args) > 1:
-        print("usage: share [on|off|list|drop <id>|link <id>|send]")
+        print("usage: share [on|off|list|drop <id>|withdraw <id>|link <id>|send]")
         return 2
     rows = {e: m for e, m in notes.items() if m.get("share")}
     print(f"(sharing: {'on' if share_on() else 'off'}; {sum(m['share'] == 'queued' for m in rows.values())} queued, "
           f"{sum(m['share'] in ('sent', 'joined') for m in rows.values())} offered)")
     if cmd == "list":
         for e, m in sorted(rows.items()):
-            print(f"- {e}: {m['share']}" + (f" #{m['issue']}" if m.get("issue") else "")
+            print(f"- {e}: {m['share']}" + (f" https://github.com/{NOTES_REPO}/issues/{m['issue']}" if m.get("issue") else "")
                   + (f" ({safe_text(m['why'], 200)})" if m.get("why") else ""))
     elif share_on():
         print(BENEFIT)

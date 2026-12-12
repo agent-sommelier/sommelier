@@ -16,7 +16,7 @@ Lookup
   python scripts/onto.py advice [on|off]           propose a better fitting model or effort (default on); prints the current one
   python scripts/onto.py used <id> worked|partly|failed [--share|--private]   record that a saved note was really used;
                                                    --share: others could use it as it is, offer it (if sharing is on)
-  python scripts/onto.py share [on|off|list|drop <id>|send|link <id>]   offer used notes as public GitHub issues
+  python scripts/onto.py share [on|off|list|drop <id>|withdraw <id>|send|link <id>]   offer used notes as public GitHub issues
   python scripts/onto.py notes [restore <id>]      saved notes and the archive; `tidy` (daily) moves notes that are in the
                                                    shared knowledge, were reviewed as wrong or lay unused to the archive
   python scripts/onto.py suggest                   UserPromptSubmit hook: hook JSON on stdin, prints <=3 hint lines
@@ -1075,14 +1075,18 @@ def unverified(fm):
 
 
 NOTE_RECHECK_DAYS = 90
+# shared entries: one and a half times the interval in which the weekly job wants to re-read them (MAINTENANCE)
+SHARED_RECHECK_DAYS = {"model": 42, "feature": 63, "skill": 137, "plugin": 137, "mcp": 137, "tool": 137, "strategy": 273}
 
 
 def recheck(fm):
-    """A personal knowledge entry (only those carry `needs`) whose source was last read over NOTE_RECHECK_DAYS ago."""
-    if fm.get("type") not in KNOWLEDGE_DIRS or not ("needs" in fm or fm.get("origin") == AUTO_ORIGIN):
+    """An entry whose source was last read too long ago to rely on its details: a personal one (only those carry `needs`)
+    after NOTE_RECHECK_DAYS, a shared one after the time for its type."""
+    if fm.get("type") not in KNOWLEDGE_DIRS:
         return False
+    limit = NOTE_RECHECK_DAYS if "needs" in fm or fm.get("origin") == AUTO_ORIGIN else SHARED_RECHECK_DAYS.get(fm["type"], 273)
     try:
-        return (date.today() - date.fromisoformat(str(fm.get("last_verified", "")))).days > NOTE_RECHECK_DAYS
+        return (date.today() - date.fromisoformat(str(fm.get("last_verified", "")))).days > limit
     except ValueError:
         return True
 

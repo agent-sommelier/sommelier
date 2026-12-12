@@ -104,6 +104,10 @@ class GitHub:
         if m:
             self.votes.append(int(m.group(1)))
             return {"id": 1}
+        m = re.search(r"issues/(\d+)$", path)
+        if method == "PATCH" and m:
+            next(i for i in self.issues if i["number"] == int(m.group(1))).update(payload)
+            return {"id": 1}
         self.issues.append({"number": 100 + len(self.issues), "state": "open", **payload})
         return self.issues[-1]
 
@@ -394,6 +398,31 @@ def main():
     gh.down = ""
     run("share", "drop", "strat-odd")
     os.remove(odd)
+    sent_before = dict(data("notes.json", "notes")["strat-chess-review"])
+    num = sent_before["issue"]
+    rc, out = run("share", "withdraw", "strat-chess-review")
+    was = next(i for i in gh.issues if i["number"] == num)
+    now_ = data("notes.json", "notes")["strat-chess-review"]
+    check("share withdraw: the issue is emptied and closed, the note stays private", rc == 0 and was["state"] == "closed"
+          and was["body"] == "Withdrawn by its author." and "chess" not in was["title"] and now_["share"] == "private"
+          and "issue" not in now_ and now_["withdrawn"] == num, (out, was, now_))
+    rc, out = run("share", "withdraw", "strat-more-2")
+    rc2, out2 = run("share", "withdraw", "strat-chess-review")
+    check("share withdraw: someone else's issue and a second time are refused", rc == rc2 == 1 and "someone else's" in out
+          and "not posted" in out2, (out, out2))
+    patch_note("strat-chess-review", withdrawn=None, **sent_before)
+    old = {"type": "model", "id": "model-x", "last_verified": days_ago(43)}
+    check("recheck: shared entries by type, personal ones after 90 days", E.recheck(old)
+          and not E.recheck(dict(old, last_verified=days_ago(40))) and not E.recheck(dict(old, type="strategy"))
+          and not E.recheck(dict(old, needs=["x"])) and E.recheck(dict(old, needs=["x"], last_verified=days_ago(91)))
+          and not E.recheck({"type": "decision", "last_verified": days_ago(900)}))
+    maint = S._read_json(P.maint, {})
+    S._write_json(P.maint, dict(maint, update={"status": "fail", "msg": "x"}, notes={"lines": ["a moved"]},
+                                engine={"latest": "99.0.0"}, doctor={"lines": ["quiet week"]}))
+    first, second = S.collect_notices(P, True), S.collect_notices(P, True)
+    check("notices: at most three at once, the rest at the next session", len(first) == 3 and any("quiet week" in x for x in second)
+          and not any("quiet week" in x for x in first), (first, second))
+    S._write_json(P.maint, maint)
     os.environ["CI"] = "1"
     n = len(gh.calls)
     S.daily_notes(P)
