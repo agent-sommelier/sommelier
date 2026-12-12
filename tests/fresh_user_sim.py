@@ -419,10 +419,10 @@ def main():
     marker = "SIMULATED RELEASE 2"
     with open(os.path.join(k2, "sources.md"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write(f"\n<!-- {marker} -->\n")
-    src = os.path.join(k2, "entries", "strategy", "strat-meeting-notes-action-items.md")
-    with open(src, encoding="utf-8") as fh:
+    old_one = os.path.join(k2, "entries", "strategy", "strat-meeting-notes-action-items.md")
+    with open(old_one, encoding="utf-8") as fh:
         text = fh.read()
-    with open(src.replace("strat-meeting-notes-action-items", "strat-sim-new-one"), "w", encoding="utf-8", newline="\n") as fh:
+    with open(old_one.replace("strat-meeting-notes-action-items", "strat-sim-new-one"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text.replace("strat-meeting-notes-action-items", "strat-sim-new-one").replace("title: ", "title: Sim ", 1))
     ny = os.path.join(k2, "needs.yaml")
     with open(ny, encoding="utf-8") as fh:
