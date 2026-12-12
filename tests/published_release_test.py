@@ -53,7 +53,8 @@ def main():
         print(f"[{'PASS' if ok else 'FAIL'}] the installed knowledge is the signed release {lock.get('release', '(none)')}")
         failed += step("needs lists what people want to get done", ["needs"], lambda o: "- design-ui:" in o)
         failed += step("find --needs finds entries", ["find", "--needs", "design-ui", "landing", "page"],
-                       lambda o: "-> entries/" in o)
+                       lambda o: o.count("\n- ") >= 10)
+        failed += step("show prints an entry", ["show", "skill-impeccable"], lambda o: "## What" in o)
         failed += step("a second update has nothing to do", ["update"], lambda o: "up to date" in o)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
