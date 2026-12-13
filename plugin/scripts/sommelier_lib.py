@@ -380,7 +380,7 @@ topic: how hard is the work, how easily is a mistake seen, and how much more of 
 a second such request in a row counts as 6 more to come, also after a proposal they did not answer).
 - Sure that another pick fits, and about 6 or more steps of it lie ahead: change it yourself before going on.
 - Not sure, or one quick request that a smaller pick would do as well: do it, then propose the pick in one line (propose only once per kind of work; after a no, leave it).
-- It fits: say nothing.
+- It fits, or it is one quick request in the middle of other work: say nothing.
 - How: `mcp__ccd_session_mgmt__set_session_effort` (`effort`) and `mcp__ccd_session_mgmt__set_session_model` (`model`: an id; a wrong
   one returns the list), both with `session_id` `self`. Desktop app only; deferred: load them with ToolSearch.
 - Effort (low, medium, high) first: it keeps the cache. A model change reads everything again, the start-up text too.
@@ -391,7 +391,7 @@ a second such request in a row counts as 6 more to come, also after a proposal t
   switch up FIRST. Going back to a model used within the hour is cheap, so a wrong guess costs little.
 - Say each change in one line with its reason.
 - Only propose, in one line, and go on (a yes is enough to set it): xhigh, then max or Fable; anything else than the level the user set or named for this work
-  (once, when it clearly does not fit what they ask); any change when the tools are missing, refused or declined (then call neither again in this session).
+  (once, when it clearly does not fit what they ask, and do the work meanwhile); any change when the tools are missing, refused or declined (then call neither again in this session).
 """
 
 
