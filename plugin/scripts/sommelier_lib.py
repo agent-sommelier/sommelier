@@ -626,10 +626,10 @@ def hook_prompt(P):
         print(line)
     E = engine(P)
     try:
-        line = E.now_note(data)
+        lines = [E.compact_note(data), E.now_note(data)]
     except Exception:
-        line = ""
-    if line:
+        lines = []
+    for line in filter(None, lines):
         print(line)
     _with_stdin(data, E.cmd_suggest)
     return 0
@@ -1520,7 +1520,7 @@ does not delete it.
 - `choices.yaml`: adopted / rejected record
 - `entries/`: entries you or Claude researched and added (`status: watch` + `origin: auto-research` = not verified)
 - `gaps.json`: requests the knowledge base had no answer for, and what became of them
-- `prefs.json`: choice mode (ask/auto) and gap research (ask/auto), model advice (on/auto/off)
+- `prefs.json`: choice mode (ask/auto) and gap research (ask/auto), model advice (on/auto/off), compact advice (on/off)
 - `taxonomy.yaml`: extra search words, e.g. in your own language (`words:` per tag, `entries:` per entry)
 - `i18n/<lang>/lang.json`: an optional language pack (stop words, word endings; see the repo's docs/SCHEMA.md)
 - `evals/`: your own lookup test questions, weights per kind of work
@@ -1643,12 +1643,12 @@ def cmd_setup(P, args):
 
 # setup's "recommended" answer: Claude does by itself what it can. Installs, settings changes and deletions are asked in any case.
 RECOMMENDED = {"--choice": "auto", "--research": "auto", "--advice": "auto", "--share": "on", "--hints": "on",
-               "--install-reminder": "on"}
+               "--install-reminder": "on", "--compact-tip": "on"}
 
 
 def cmd_onboard(P, args):
     a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule", "--choice",
-                     "--research", "--advice", "--preset"), ())
+                     "--research", "--advice", "--compact-tip", "--preset"), ())
     if not os.path.isdir(P.personal):
         print("Run setup first")
         return 1
@@ -1659,7 +1659,7 @@ def cmd_onboard(P, args):
             print("--preset: recommended")
             return 2
         a = {**RECOMMENDED, **a}                  # an option named next to the preset wins
-    for k, ok in (("--research", ("ask", "auto")), ("--advice", ("on", "auto", "off"))):
+    for k, ok in (("--research", ("ask", "auto")), ("--advice", ("on", "auto", "off")), ("--compact-tip", ("on", "off"))):
         if a.get(k) and a[k] not in ok:
             print(f"{k}: {' or '.join(ok)}")
             return 2
@@ -1690,6 +1690,9 @@ def cmd_onboard(P, args):
             done = engine(P).update_prefs(lambda d: d.update({k: a["--" + k]}))
             said = {"on": "suggest only", "off": "say nothing"}.get(a["--" + k], a["--" + k])
             print(f"{name}: {said}" if done else f"{name}: not saved, personal/prefs.json cannot be read")
+    if a.get("--compact-tip"):
+        done = engine(P).update_prefs(lambda d: d.update(compact_tip=a["--compact-tip"]))
+        print(f"Advice to compact: {a['--compact-tip']}" if done else "Advice to compact: not saved, personal/prefs.json cannot be read")
     if a.get("--hints"):
         cfg["hints"] = a["--hints"].lower() in yes
     if a.get("--install-reminder"):

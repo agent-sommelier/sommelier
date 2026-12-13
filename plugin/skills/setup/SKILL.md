@@ -61,6 +61,7 @@ One look, one question, one run. Recommended settings need a single answer; cust
    | 2 | Share what worked with everyone? | yes · no | `--share on\|off` |
    | 2 | Short hints under my prompts when something fits? | yes · no | `--hints on\|off` |
    | 2 | Check the knowledge before an install? | yes · no | `--install-reminder on\|off` |
+   | 3 | When a conversation is long and larger work begins | suggest `/compact` first, it saves usage · say nothing | `--compact-tip on\|off` |
    | 3 | Keep a private GitHub backup of your personal folder? | no · yes | asked here, done after the setup (§6) |
    Ask all three forms before the call and pass every answer. "Another folder": ask for the path if they gave none, look again (1) with it as `$R` and say which folder it
    is now; naming a usable folder is the yes. Relay only `[WARN]` lines that need the user. `--language` also saves the
@@ -84,6 +85,7 @@ Show the current ones (missing in the files = ask, offer, suggest, on) (`$P $R p
 | Sharing | on | `$P $R share on\|off` |
 | Nothing known about a task | research it at once | `$P $R research ask\|auto` |
 | A better fitting model or effort | change it by itself | `$P $R advice auto\|on\|off` (on = suggest only) |
+| Suggest `/compact` before larger work | on | `$P $R advice compact on\|off` |
 | Hints under prompts | on | `$P $R onboard --hints on\|off` |
 | Check the knowledge before installs | on | `$P $R onboard --install-reminder on\|off` |
 | Private GitHub backup | off | §6 |

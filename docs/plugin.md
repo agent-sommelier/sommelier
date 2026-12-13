@@ -85,6 +85,15 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   uses the desktop app's own session tools, so elsewhere it falls back to a proposal, and the app may ask for each change.
   Measured 2026-12: an effort change kept the whole cache (4 tokens written again), a model change wrote all 137k tokens
   again, so the model only changes early in a conversation. xhigh, max and Fable are never set by itself.
+- **Advice to compact before larger work** (`advice compact on|off`, on by default). The prompt hook looks at the size and the time
+  of the last answer, which costs no tokens. From 200k tokens after a break of over an hour (the prompt cache has expired), or from 250k
+  otherwise (once until the next compaction), it adds one line; Claude then gives the user a `/compact …` command to copy, only when
+  the message is typed by the user and starts larger work. Nobody but the user can send `/compact`. Measured 2026-12 on one PC:
+  Claude Code compacts idle conversations by itself about 55 minutes after the last answer, but after 23 of 44 long breaks it had not (the PC
+  was off, for one); compacting then would have saved about 5% of a Pro 5-hour window each (median, calculated). A hook that holds the prompt back would
+  save about 1% more, but it cannot tell a typed prompt from a scheduled one and could stop unattended work, so it never does.
+  What follows `/compact` matters a little: of 24 facts the next request needed, the summary kept 20 without and 22.5 with it (two
+  conversations, one run each); a text Claude wrote for the case did no better than the fixed one.
 - **Notes that were really used are shared, and clean themselves up** (SCHEMA "Notes"). Sharing is on by default because the
   knowledge base lives from it, so it is asked at setup, and one notice shows the first note
   before anything is posted. It runs `gh` with the user's own sign-in (an absolute PATH folder outside the project; text

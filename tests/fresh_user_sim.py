@@ -341,10 +341,11 @@ def main():
     os.makedirs(tdir, exist_ok=True)
     tpath = os.path.join(tdir, "sim-now.jsonl")
 
-    def turn(model="claude-opus-5-5", effort="high", tokens=100_000, side=False, kind="assistant"):
+    def turn(model="claude-opus-5-5", effort="high", tokens=100_000, side=False, kind="assistant", ago=60):
         if kind != "assistant":
             return json.dumps({"type": "system", "subtype": kind})
-        return json.dumps({"type": "assistant", "isSidechain": side, "effort": effort, "message": {
+        at = time.strftime("%Y-%m-%dT%H:%M:%S.123Z", time.gmtime(time.time() - ago))
+        return json.dumps({"type": "assistant", "isSidechain": side, "effort": effort, "timestamp": at, "message": {
             "model": model, "role": "assistant", "content": [{"type": "text", "text": "x" * 50}],
             "usage": {"input_tokens": 2, "cache_read_input_tokens": tokens - 102, "cache_creation_input_tokens": 0,
                       "output_tokens": 100}}})
@@ -393,6 +394,30 @@ def main():
     check("advice auto: a change the user made is to be kept", "the user did: keep it" in o1, o1)
     check("advice: an unknown value is refused", som("advice", "always")[0] == 2)
     som("advice", "on")
+
+    # advice to compact: by size and the time of the last answer, once per long stretch and after every long break
+    def tip(*lines, **kw):
+        transcript(*lines)
+        return "/compact My next request" in hook("UserPromptSubmit", {**say, "session_id": "sim-c1", **kw})[1]
+    seen = [tip(turn(tokens=190_000, ago=9000)), tip(turn(tokens=249_000)), tip(turn(tokens=251_000)), tip(turn(tokens=252_000)),
+            tip(turn(tokens=205_000, ago=3500)), tip(turn(tokens=205_000, ago=3700)), tip(turn(tokens=256_000)),
+            tip(turn(tokens=256_000), turn(kind="compact_boundary")), tip(turn(tokens=256_000), agent_id="a1"), tip(turn(tokens=256_000))]
+    check("advice to compact: from 250k once, from 200k after a break of an hour, again only after a compaction, never in a subagent",
+          seen == [False, False, True, False, False, True, False, False, False, True], str(seen))
+    transcript(turn(tokens=205_000, ago=7300))
+    _, o1 = hook("UserPromptSubmit", say)
+    check("advice to compact: names size and break, leaves scheduled and small prompts alone, and blocks nothing", "205k tokens here, last answer 2 h ago" in o1
+          and "scheduled" in o1 and '"decision"' not in o1, o1)
+    rc, out = som("advice", "compact", "off")
+    off = tip(turn(tokens=300_000, ago=9000))
+    check("advice to compact: off is off, the model advice stays", rc == 0 and not off and "before larger work: off" in out
+          and "a better fitting pick is proposed" in out and som("advice", "compact")[0] == 2, out)
+    rc, out = som("onboard", "--compact-tip", "on")
+    check("advice to compact: setup turns it on and refuses nonsense", rc == 0 and tip(turn(tokens=300_000, ago=9000))
+          and som("onboard", "--compact-tip", "maybe")[0] == 2, out)
+    broken = json.loads(turn(tokens=260_000))
+    broken["timestamp"] = "yesterday"
+    check("advice to compact: an unreadable time is no break", not tip(json.dumps(broken), session_id="sim-c1") and tip(json.dumps(broken), session_id="sim-c2"))
     os.remove(tpath)
     som("gap", "close", "g1", "end of this part")
     os.remove(os.path.join(root, "personal", "gaps.json"))

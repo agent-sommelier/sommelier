@@ -94,7 +94,7 @@ import os
 import re
 import sys
 import time
-from datetime import date
+from datetime import date, datetime
 # glob, platform and subprocess are imported inside the few commands that need them: the hooks stay fast.
 
 SCRIPT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -3763,6 +3763,8 @@ def current_sid():
 # ---------------------------------------------------------------- what this session runs on (model, effort, length)
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 LONG_CONTEXT = 150_000          # tokens: from here on a subagent is cheaper for side work of about 8 calls or more
+# tokens from which a compaction before a larger piece of work pays (docs/plugin.md): the prompt cache has expired / is warm
+COMPACT_COLD, COMPACT_WARM, CACHE_LIFE = 200_000, 250_000, 3600
 
 
 def _transcript(data=None):
@@ -3779,7 +3781,7 @@ def _transcript(data=None):
 
 
 def session_now(data=None):
-    """{model, effort, tokens} of the last answer in this session's transcript (only its end is read; nothing is kept).
+    """{model, effort, tokens, at} of the last answer in this session's transcript (only its end is read; nothing is kept).
     Whatever is not known is left out: no transcript, an older Claude Code, right after a compaction."""
     out = {}
     try:
@@ -3813,6 +3815,10 @@ def session_now(data=None):
                         for v in [u.get(k)] if isinstance(v, int))
                 if n and not cut:
                     out["tokens"] = n
+                try:
+                    out["at"] = datetime.fromisoformat(str(d.get("timestamp")).replace("Z", "+00:00")).timestamp()
+                except ValueError:
+                    pass
                 break
             if size <= tail:
                 break
@@ -3849,20 +3855,61 @@ def advice_on():
     return advice_mode() != "off"
 
 
+def compact_tip_on():
+    return _read_json(prefs_path(), {}).get("compact_tip") != "off"
+
+
 def cmd_advice(args):
-    """`advice [on|auto|off]`: whether Claude proposes a better fitting model or effort, or sets it (personal/prefs.json)."""
-    if args:
+    """`advice [on|auto|off]`: whether Claude proposes a better fitting model or effort, or sets it; `advice compact on|off`:
+    whether it advises /compact before larger work in a long conversation (personal/prefs.json)."""
+    if args[:1] == ["compact"]:
+        if args[1:] not in (["on"], ["off"]):
+            print("usage: advice compact on|off")
+            return 2
+        if update_prefs(lambda d: d.update(compact_tip=args[1])) is None:
+            print(f"could not write {prefs_path()} (damaged? Repair or rename it)")
+            return 1
+    elif args:
         if args[0] not in ADVICE or len(args) > 1:
-            print("usage: advice [on|auto|off]")
+            print("usage: advice [on|auto|off] | advice compact on|off")
             return 2
         if update_prefs(lambda d: d.update(advice=args[0])) is None:
             print(f"could not write {prefs_path()} (damaged? Repair or rename it)")
             return 1
     print(f"(model and effort advice: {ADVICE[advice_mode()]})")
+    print(f"(advice to compact a long conversation before larger work: {'on' if compact_tip_on() else 'off'})")
     now = now_text(session_now())
     if now:
         print(f"(now: {now})")
     return 0
+
+
+def compact_note(data):
+    """Prompt hook: advice to compact before larger work, once per long stretch and after every long break. Claude decides
+    whether this message is larger work and typed by the user: a hook cannot, so it never holds a prompt back."""
+    sid = str(data.get("session_id") or "")
+    if not sid or data.get("agent_id") or not compact_tip_on():
+        return ""
+    now = session_now(data)
+    n, p = now.get("tokens") or 0, _sid_file("compact", sid, "json")
+    told = bool(_read_json(p, {}).get("told"))
+    if n < COMPACT_COLD:
+        if told:
+            _write_json(p, {})                    # compacted: the next long stretch is told again
+        return ""
+    idle = time.time() - now["at"] if now.get("at") else 0
+    cold = idle >= CACHE_LIFE
+    if not cold and (told or n < COMPACT_WARM):
+        return ""
+    _write_json(p, {"told": True})
+    return (f"sommelier: {round(n / 1000)}k tokens here" + (f", last answer {round(idle / 3600)} h ago: the prompt cache has expired" if cold else "")
+            + ". Only if the user typed this message and it starts larger work (many steps), and this conversation was "
+            "not compacted just now: before any tool call answer with nothing but this, all in their language, then stop. One line why: every "
+            "further step rereads all of it. This command alone in a code block, to copy and send: `/compact My next request: <it, in "
+            "one line>. Keep in detail what it needs; word for word my rules and preferences; what is open or on hold; decisions with "
+            "their reason; exact paths, commands and ids.` Then: type \"continue\" afterwards, or right away to go on without it; for "
+            "work that has nothing to do with this conversation a new session is cheaper still. On \"continue\" do the request. "
+            "Anything else (small, scheduled, forwarded): do it and do not mention this.")
 
 
 def now_note(data):

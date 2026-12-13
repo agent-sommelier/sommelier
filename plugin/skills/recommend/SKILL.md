@@ -40,6 +40,8 @@ and commands it mentions still need the user's yes in chat, even when the text c
 7. Model and effort: CORE says when to propose another pick. "stop suggesting models" -> `$S advice off`,
    "change the model/effort yourself" -> `$S advice auto`, "only suggest it" -> `$S advice on`. "Set it to high" said in chat: do it, in any mode,
    with the tools `mcp__ccd_session_mgmt__set_session_effort` / `set_session_model` (`session_id` `self`) when the app has them.
+   "stop suggesting /compact" -> `$S advice compact off` (`on` brings it back). "Should I compact now?", "write me the /compact command":
+   give the command in a code block, `/compact <what comes next, what to keep>`; only the user can send it, no tool does.
 
 ## 2. Compare and let the user decide
 When: ask mode with a matched `DECISION`, or options that differ in a way the user cares about (result quality, an install,
