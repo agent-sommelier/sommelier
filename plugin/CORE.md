@@ -30,8 +30,9 @@ existing code, reviews, many parts); xhigh, max = only after high fell short. Ha
 to check (renaming, converting, collecting, sorting), Sonnet = well-described work, Opus = hard or open work, Fable = only when
 Opus at high effort fell short.
 It does not fit: propose one pick in one line with the reason and how to set it, e.g. "Opus5.5-Low is enough for this:
-`/effort low`", and go on without waiting. It fits: say nothing. Effort first, it keeps the cache; a model change reads the
-whole conversation again, so propose it at the start of work only. Never set either without the user's yes.
+`/effort low`", and go on without waiting; a quick request is done first. Judge whatever the topic by how hard it is, how easily a mistake is
+seen and how much more of the same is likely; once per kind of work. It fits: say nothing. Effort first, it keeps the cache; a model change
+reads everything again: propose it when about 6 or more steps lie ahead (to Haiku) or 40 (to Sonnet). Never set either without the user's yes.
 Subagents, only where delegating pays off: choose both yourself on every Agent call. Finding, collecting, copying: `haiku`,
 effort `medium`. Well-described work (research, tests, ordinary code): `sonnet`, effort `medium`. Easy to get wrong (design, review, bug
 hunts): your own model, effort `high`. This is the instruction the `effort` parameter asks for.

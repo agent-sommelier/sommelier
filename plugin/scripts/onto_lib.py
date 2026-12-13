@@ -3763,8 +3763,9 @@ def current_sid():
 # ---------------------------------------------------------------- what this session runs on (model, effort, length)
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 LONG_CONTEXT = 150_000          # tokens: from here on a subagent is cheaper for side work of about 8 calls or more
-# tokens from which a compaction before a larger piece of work pays (docs/plugin.md): the prompt cache has expired / is warm
-COMPACT_COLD, COMPACT_WARM, COMPACT_AGAIN, CACHE_LIFE = 200_000, 250_000, 50_000, 3600
+# tokens from which a compaction before a larger piece of work pays (docs/plugin.md): the prompt cache has expired / is warm. Counted without
+# the start-up text (instructions, tools, skills: 20k to 150k, different on every PC), which a compaction cannot shorten.
+COMPACT_COLD, COMPACT_WARM, COMPACT_AGAIN, CACHE_LIFE = 115_000, 165_000, 50_000, 3600
 
 
 def _transcript(data=None):
@@ -3827,6 +3828,30 @@ def session_now(data=None):
     if not data and os.environ.get("CLAUDE_EFFORT") in EFFORTS:
         out["effort"] = os.environ["CLAUDE_EFFORT"]
     return out
+
+
+def start_tokens(data):
+    """Length of this session's first request, from the head of its transcript: the start-up text and the first message (0: not found)."""
+    try:
+        with open(_transcript(data), "rb") as fh:
+            lines = fh.read(1 << 22).split(b"\n")
+        for raw in lines:
+            if b'"assistant"' not in raw or b'"usage"' not in raw:
+                continue
+            try:
+                d = json.loads(raw)
+            except ValueError:
+                continue
+            m = d.get("message") if isinstance(d, dict) else None
+            if d.get("type") != "assistant" or d.get("isSidechain") or not isinstance(m, dict) or not isinstance(m.get("usage"), dict):
+                continue
+            n = sum(v for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+                    for v in [m["usage"].get(k)] if isinstance(v, int))
+            if n:
+                return n
+    except (OSError, ValueError, AttributeError):
+        pass
+    return 0
 
 
 def now_text(now):
@@ -3894,13 +3919,14 @@ def compact_note(data, now=None):
     now = session_now(data) if now is None else now
     n, p = now.get("tokens") or 0, _sid_file("compact", sid, "json")
     told = _read_json(p, {}).get("told") or 0       # the length at the last advice
-    if n < COMPACT_COLD:
+    own = n - (start_tokens(data) or 85_000) if n >= COMPACT_COLD else 0      # 85k: measured on one PC with many tools
+    if own < COMPACT_COLD:
         if told:
             _write_json(p, {})                    # compacted: the next long stretch is told again
         return ""
     idle = time.time() - now["at"] if now.get("at") else 0
     cold = idle >= CACHE_LIFE
-    if not cold and (n < COMPACT_WARM or told and n < told + COMPACT_AGAIN):
+    if not cold and (own < COMPACT_WARM or told and n < told + COMPACT_AGAIN):
         return ""
     _write_json(p, {"told": n})
     return (f"sommelier: {round(n / 1000)}k tokens here" + (f", last answer {round(idle / 3600)} h ago: the prompt cache has expired" if cold else "")
@@ -3929,7 +3955,7 @@ def now_note(data, now=None):
     _write_json(p, state)
     moved = last and any(state[k] != last.get(k) for k in ("model", "effort"))
     return (f"sommelier: this session runs on {now_text(now)}."
-            + (" If you did not change this yourself, the user did: keep it until they start other work."
+            + (" If you did not change this yourself, the user did: keep it until they start other work; it clearly does not fit what they ask: propose a better pick once."
                if moved and advice_mode() == "auto" else "")
             + (" It is long: give research and other side work of many steps to a subagent." if long else ""))
 

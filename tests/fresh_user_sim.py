@@ -524,8 +524,9 @@ def main():
     som("advice", "on")
 
     # advice to compact: by size and the time of the last answer, once per 50k of growth and after every long break
-    def tip(*lines, **kw):
-        transcript(*lines)
+    start = turn(tokens=85_100)                     # the first answer: 85k of start-up text
+    def tip(*lines, first=start, **kw):
+        transcript(first, *lines)
         return "/compact My next request" in hook("UserPromptSubmit", {**say, "session_id": "sim-c1", **kw})[1]
     seen = [tip(turn(tokens=190_000, ago=9000)), tip(turn(tokens=249_000)), tip(turn(tokens=251_000)), tip(turn(tokens=252_000)),
             tip(turn(tokens=205_000, ago=3500)), tip(turn(tokens=205_000, ago=3700)), tip(turn(tokens=256_000)),
@@ -533,7 +534,10 @@ def main():
             tip(turn(tokens=300_000)), tip(turn(tokens=307_000)), tip(turn(tokens=308_000))]
     check("advice to compact: from 250k once, from 200k after a break of an hour, again after a compaction or 50k more, never in a subagent",
           seen == [False, False, True, False, False, True, True, False, False, True, False, True, False], str(seen))
-    transcript(turn(tokens=205_000, ago=7300))
+    by_start = [tip(turn(tokens=n, ago=a), first=turn(tokens=f), session_id=f"sim-s{i}") for i, (f, n, a) in enumerate(
+        [(25_100, 195_000, 0), (25_100, 180_000, 0), (25_100, 145_000, 3700), (150_100, 260_000, 0), (150_100, 260_000, 3700), (150_100, 320_000, 0)])]
+    check("advice to compact: the start-up text does not count, a compaction cannot shorten it", by_start == [True, False, True, False, False, True], str(by_start))
+    transcript(start, turn(tokens=205_000, ago=7300))
     _, o1 = hook("UserPromptSubmit", say)
     check("advice to compact: names size and break, leaves scheduled and small prompts alone, and blocks nothing", "205k tokens here, last answer 2 h ago" in o1
           and "scheduled" in o1 and '"decision"' not in o1, o1)

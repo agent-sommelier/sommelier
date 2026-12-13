@@ -98,8 +98,9 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
 - **Status shows, setup changes.** `sommelier.py status` prints everything in one call, with the command per setting, so the skill needs no
   further reads; a new setting belongs in `setting_rows`, the setup table and the custom form.
 - **Advice to compact before larger work** (`advice compact on|off`, on by default). The prompt hook looks at the size and the time
-  of the last answer, which costs no tokens. From 200k tokens after a break of over an hour (the prompt cache has expired), or from 250k
-  otherwise (once until the next compaction), it adds one line; Claude then gives the user a `/compact …` command to copy, only when
+  of the last answer, which costs no tokens. Counted without the start-up text (instructions, tools, skills: 20k to 150k tokens, different on
+  every PC and not shortened by a compaction; read from the session's first answer), from 115k tokens after a break of over an hour (the prompt
+  cache has expired), or from 165k otherwise (again after 50k more), it adds one line; Claude then gives the user a `/compact …` command to copy, only when
   the message is typed by the user and starts larger work. Nobody but the user can send `/compact`. Measured 2026-12 on one PC:
   Claude Code compacts idle conversations by itself about 55 minutes after the last answer, but after 23 of 44 long breaks it had not (the PC
   was off, for one); compacting then would have saved about 5% of a Pro 5-hour window each (median, calculated). A hook that holds the prompt back would

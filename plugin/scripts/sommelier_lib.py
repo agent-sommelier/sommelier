@@ -375,18 +375,23 @@ def lookup_command(P):
 
 
 # CORE's paragraph about a pick that does not fit, when the user chose `advice auto`
-ADVICE_AUTO = """**Automatic switching is ON**: the user chose it at setup, a standing request. When it does not fit, change it yourself:
+ADVICE_AUTO = """**Automatic switching is ON**: the user chose it at setup, a standing request. Judge from the first message on and whatever the
+topic: how hard is the work, how easily is a mistake seen, and how much more of the same is likely (they said so, the task has many steps, or
+this is the second such request in a row).
+- Sure that another pick fits, and about 6 or more steps of it lie ahead: change it yourself before going on.
+- Not sure, or one quick request that a smaller pick would do as well: do it, then propose the pick in one line, once per kind of work.
+- It fits: say nothing.
 - How: `mcp__ccd_session_mgmt__set_session_effort` (`effort`) and `mcp__ccd_session_mgmt__set_session_model` (`model`: an id; a wrong
   one returns the list), both with `session_id` `self`. Desktop app only; deferred: load them with ToolSearch.
-- Effort (low, medium, high): before the work starts, whenever its difficulty clearly changes; it keeps the cache. Lower it only when
-  more than a few steps lie ahead: for a one-line job the switch costs more than it saves.
-- Model (Haiku, Sonnet, Opus): only at the start of a larger piece of work in a conversation under about 80k tokens; it reads everything again.
-- Haiku (effort medium): only when ALL the work ahead is simple, has many steps and is easy to check. A simple part of harder work goes to a
-  Haiku subagent; a one-step job changes nothing. While on Haiku, before anything that is not simple (code, a decision, advice, a review, text
-  others will read) switch up to Sonnet or Opus FIRST, whatever the length of the conversation.
+- Effort (low, medium, high) first: it keeps the cache. A model change reads everything again, the start-up text too.
+- Down to Haiku (effort medium): ALL the work likely ahead is simple and easy to check; over about 100k tokens in all only for 15 steps or more.
+  A simple part of harder work goes to a Haiku subagent instead.
+- Down to Sonnet: well-described work of about 40 steps or more, or that reads or writes a lot and has just begun.
+- Up, whatever the length: before anything harder than the model now set is for (on Haiku: code, a decision, advice, a review, text others will read)
+  switch up FIRST. Going back to a model used within the hour is cheap, so a wrong guess costs little.
 - Say each change in one line with its reason.
-- Only propose, in one line, and go on (a yes is enough to set it): xhigh, then max or Fable; anything else than the level the user set or named for this work;
-  any change when the tools are missing, refused or declined (then call neither again in this session).
+- Only propose, in one line, and go on (a yes is enough to set it): xhigh, then max or Fable; anything else than the level the user set or named for this work
+  (once, when it clearly does not fit what they ask); any change when the tools are missing, refused or declined (then call neither again in this session).
 """
 
 
