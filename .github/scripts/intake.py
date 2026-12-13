@@ -5,7 +5,7 @@
   python3 -I .github/scripts/intake.py close [--dry-run]
   python3 -I .github/scripts/intake.py selftest
 
-collect (read-only token; intake.yml, Friday 12:43 KST) writes
+collect (read-only token; intake.yml, Saturday 00:17 KST) writes
   digest.txt  at most MAX_NOTES shared notes to review, most requested first (GitHub issues titled `[note] ...`; format
               checked, grouped by source, what the knowledge base covers already left out, with the facts GitHub has
               about the repository and the start of its README), the RECHECK entries whose source should be read again

@@ -22,11 +22,12 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
   approval in the `release` environment). Hold: the branch stays; one open issue "merge-weekly: held weekly branch"
   lists the reasons (closed again when nothing is held). Local test: `python3 -I .github/scripts/merge_weekly.py
   selftest` (CI job `merge-weekly-sim`).
-- Before it, `.github/workflows/intake.yml` (Friday 03:43 UTC = 12:43 KST, early because GitHub may start it many hours late; no model, so no tokens) collects
+- Before it, `.github/workflows/intake.yml` (Friday 15:17 UTC = Saturday 00:17 KST, early because GitHub may start it hours late; no model, so no tokens) collects
   what a program can and puts it on the branch `intake`: `digest.txt` (shared notes to review, sources to read again,
   repositories that moved or are gone), `repos.txt` (stars and last push of every repository), `seen.json`. After a merge,
   merge-weekly answers and closes the notes that `knowledge/reviews.txt` settled. Local test:
   `python3 -I .github/scripts/intake.py selftest`.
+- Everything weekly runs on the weekend (KST), never on a weekday: the maintainer needs the token limits for work then.
 - The scheduled task is on since 2026-12-13; the first run is Saturday 2026-12-19.
 - Releases: `.github/workflows/release.yml` (manual, main only) packs `knowledge/` into `knowledge.tar.gz`, signs
   `knowledge/LATEST`, publishes the tarball as a GitHub release asset and commits LATEST. Installed plugins download

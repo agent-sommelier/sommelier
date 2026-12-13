@@ -1,4 +1,4 @@
-# intake: prepares the weekly research run (docs/MAINTENANCE.md) without a model, about 18 hours before it starts.
+# intake: prepares the weekly research run (docs/MAINTENANCE.md) without a model, about 7 hours before it starts.
 #
 #   collect (contents, issues: read): main's own .github/scripts/intake.py reads the open `[note]` issues, the sources of
 #     the entries and the repositories behind them, and writes digest.txt, repos.txt and seen.json. Issue text, READMEs
@@ -11,8 +11,9 @@ name: intake
 
 on:
   schedule:
-    - cron: "43 3 * * 5"         # Friday 03:43 UTC = 12:43 KST; the research starts Saturday 07:00 KST, and GitHub can
-                                   # start a scheduled run many hours late (14 h once): the digest must be there by then
+    - cron: "17 15 * * 5"        # Friday 15:17 UTC = Saturday 00:17 KST: everything weekly runs on the weekend (the
+                                   # maintainer's decision), and this as early as that allows, because GitHub can start
+                                   # a scheduled run hours late; the research starts at 07:00 KST
   workflow_dispatch:
 
 permissions: {}
