@@ -3906,8 +3906,7 @@ def compact_note(data):
             + ". Only if the user typed this message and it starts larger work (many steps), and this conversation was "
             "not compacted just now: before any tool call answer with nothing but this, all in their language, then stop. One line why: every "
             "further step rereads all of it. This command alone in a code block, to copy and send: `/compact My next request: <it, in "
-            "one line>. Keep in detail what it needs; word for word my rules and preferences; what is open or on hold; decisions with "
-            "their reason; exact paths, commands and ids.` Then: type \"continue\" afterwards, or right away to go on without it; for "
+            "one line>. Keep in detail what it needs.` Then: type \"continue\" afterwards, or right away to go on without it; for "
             "work that has nothing to do with this conversation a new session is cheaper still. On \"continue\" do the request. "
             "Anything else (small, scheduled, forwarded): do it and do not mention this.")
 

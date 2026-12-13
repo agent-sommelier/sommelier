@@ -94,6 +94,8 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   save about 1% more, but it cannot tell a typed prompt from a scheduled one and could stop unattended work, so it never does.
   What follows `/compact` matters a little: of 24 facts the next request needed, the summary kept 20 without and 22.5 with it (two
   conversations, one run each); a text Claude wrote for the case did no better than the fixed one.
+  The tested text also asked for rules, open points, decisions and paths; Claude Code's own instructions cover those and no gain showed,
+  so only the next request is left. The short text was not measured by itself.
 - **Notes that were really used are shared, and clean themselves up** (SCHEMA "Notes"). Sharing is on by default because the
   knowledge base lives from it, so it is asked at setup, and one notice shows the first note
   before anything is posted. It runs `gh` with the user's own sign-in (an absolute PATH folder outside the project; text
