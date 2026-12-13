@@ -3764,7 +3764,7 @@ def current_sid():
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 LONG_CONTEXT = 150_000          # tokens: from here on a subagent is cheaper for side work of about 8 calls or more
 # tokens from which a compaction before a larger piece of work pays (docs/plugin.md): the prompt cache has expired / is warm
-COMPACT_COLD, COMPACT_WARM, CACHE_LIFE = 200_000, 250_000, 3600
+COMPACT_COLD, COMPACT_WARM, COMPACT_AGAIN, CACHE_LIFE = 200_000, 250_000, 50_000, 3600
 
 
 def _transcript(data=None):
@@ -3884,24 +3884,25 @@ def cmd_advice(args):
     return 0
 
 
-def compact_note(data):
-    """Prompt hook: advice to compact before larger work, once per long stretch and after every long break. Claude decides
+def compact_note(data, now=None):
+    """Prompt hook: advice to compact before larger work, once per COMPACT_AGAIN tokens of growth (the prompt that got it
+    may have been a small one, which says nothing to the user) and after every long break. Claude decides
     whether this message is larger work and typed by the user: a hook cannot, so it never holds a prompt back."""
     sid = str(data.get("session_id") or "")
     if not sid or data.get("agent_id") or not compact_tip_on():
         return ""
-    now = session_now(data)
+    now = session_now(data) if now is None else now
     n, p = now.get("tokens") or 0, _sid_file("compact", sid, "json")
-    told = bool(_read_json(p, {}).get("told"))
+    told = _read_json(p, {}).get("told") or 0       # the length at the last advice
     if n < COMPACT_COLD:
         if told:
             _write_json(p, {})                    # compacted: the next long stretch is told again
         return ""
     idle = time.time() - now["at"] if now.get("at") else 0
     cold = idle >= CACHE_LIFE
-    if not cold and (told or n < COMPACT_WARM):
+    if not cold and (n < COMPACT_WARM or told and n < told + COMPACT_AGAIN):
         return ""
-    _write_json(p, {"told": True})
+    _write_json(p, {"told": n})
     return (f"sommelier: {round(n / 1000)}k tokens here" + (f", last answer {round(idle / 3600)} h ago: the prompt cache has expired" if cold else "")
             + ". Only if the user typed this message and it starts larger work (many steps), and this conversation was "
             "not compacted just now: before any tool call answer with nothing but this, all in their language, then stop. One line why: every "
@@ -3911,12 +3912,12 @@ def compact_note(data):
             "Anything else (small, scheduled, forwarded): do it and do not mention this.")
 
 
-def now_note(data):
+def now_note(data, now=None):
     """Prompt hook: one line when the model, the effort or `long` differs from what this session was told last."""
     sid = str(data.get("session_id") or "")
     if not sid or not advice_on() or data.get("agent_id"):
         return ""
-    now = session_now(data)
+    now = session_now(data) if now is None else now
     if not now.get("model"):
         return ""
     p = _sid_file("now", sid, "json")

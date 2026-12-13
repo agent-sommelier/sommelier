@@ -43,8 +43,7 @@ forked subagent that inherits full context, `/tasks` to monitor (shows each suba
 - v2.1.339: Claude is "less likely to pick a costlier model than your session's without being asked".
 - Harness rule (Agent tool text, observed in a Desktop session 2026-12-11): Claude may pass a cheaper or equal model
   on its own; it sets `effort`, or names a costlier model, only when the user or an instruction (CLAUDE.md, a skill)
-  explicitly asks. A per-task selection table for this ontology -> pending proposal
-  proposals/2026-12-11-subagent-model-effort-rule.md (until decided: cheaper models by judgment, no `effort`).
+  explicitly asks.
 
 ## When to use / not
 - Use: high-volume reads/searches/log digging whose raw output you won't reuse; enforced tool limits; parallel

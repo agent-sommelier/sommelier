@@ -33,8 +33,7 @@ Long contexts degrade; auto-compaction summarises whatever it thinks matters. Co
 - Use: multi-hour tasks, debugging marathons, anything you'll resume tomorrow.
 - Not: short sessions; when the plan file (strat-research-plan-implement-fic) already holds the state.
 - Knowledge: inside Claude Code Projects threads compact automatically and the coordinator works from recent
-  messages, threads and project memory (Anthropic: "we don't manage context anymore"). Whether Projects replaces
-  manual handoffs as the default -> pending proposal proposals/2026-12-11-out-of-the-loop-workflow.md.
+  messages, threads and project memory (Anthropic: "we don't manage context anymore").
 
 ## Pros / Cons
 - Pros: you decide what survives; handoff doubles as documentation; better quality after reset.

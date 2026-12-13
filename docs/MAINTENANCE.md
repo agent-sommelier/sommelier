@@ -14,7 +14,7 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
 ## Status (2026-12-12)
 - Weekly flow in this repo: a cloud scheduled task (Opus, WebSearch/WebFetch, Saturday 07:00 KST) runs the routine
   prompt in the appendix (the same text alone: `docs/routine-prompt.txt`) and pushes only `weekly/YYYY-MM-DD[-N]`.
-  `.github/workflows/merge-weekly.yml` (Saturday 00:13 UTC = 09:13 KST, and by hand from main) judges each weekly
+  `.github/workflows/merge-weekly.yml` (Saturday 00:13 UTC = 09:13 KST, again 12:13 UTC, and by hand from main) judges each weekly
   branch with main's own `.github/scripts/merge_weekly.py` and a copy of main's engine, never the branch's scripts:
   fast-forward of main, `onto.py guard --branch --split` (the allowlist below), then `check`, `index` (INDEX.md must
   already match), `eval` (main's queries, thresholds and metrics) and `leak-scan`. Pass: main is pushed to the branch
@@ -22,12 +22,12 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
   approval in the `release` environment). Hold: the branch stays; one open issue "merge-weekly: held weekly branch"
   lists the reasons (closed again when nothing is held). Local test: `python3 -I .github/scripts/merge_weekly.py
   selftest` (CI job `merge-weekly-sim`).
-- Before it, `.github/workflows/intake.yml` (Friday 20:43 UTC = Saturday 05:43 KST; no model, so no tokens) collects
+- Before it, `.github/workflows/intake.yml` (Friday 03:43 UTC = 12:43 KST, early because GitHub may start it many hours late; no model, so no tokens) collects
   what a program can and puts it on the branch `intake`: `digest.txt` (shared notes to review, sources to read again,
   repositories that moved or are gone), `repos.txt` (stars and last push of every repository), `seen.json`. After a merge,
   merge-weekly answers and closes the notes that `knowledge/reviews.txt` settled. Local test:
   `python3 -I .github/scripts/intake.py selftest`.
-- Until the maintainer repoints the scheduled task here, the old job keeps running against the personal repository.
+- The scheduled task is on since 2026-12-13; the first run is Saturday 2026-12-19.
 - Releases: `.github/workflows/release.yml` (manual, main only) packs `knowledge/` into `knowledge.tar.gz`, signs
   `knowledge/LATEST`, publishes the tarball as a GitHub release asset and commits LATEST. Installed plugins download
   it at most once a day (B4) and refuse anything not signed by a key pinned in `plugin/release-keys.txt`.
@@ -139,7 +139,7 @@ their own personal folders (design-v2 B2). Do not ask for them and do not write 
    Updated / retired · Shared notes (numbers and outcomes) · Needs local check · Research log (`- checked:` / `- failed:` /
    `- left out:`, every checklist id named once; without web access `- checked: none` and all ids under `failed`) · Ontology quality (entry count, eval recall@3/@8·MRR·negatives·hint,
    coverage, check result, Proposed structural changes).
-8. **Commit, guard, push**: `git add knowledge && git commit -m "chore(knowledge): YYYY-Www research update"`, the guard
+8. **Commit, guard, push**: `git add knowledge`, commit as "chore(knowledge): YYYY-Www research update" (author: routine prompt, step 5), the guard
    (step 6), then `git push origin HEAD:refs/heads/weekly/<yyyy-mm-dd>[-N]`. Never push to `main`, never force-push;
    do not open a pull request. merge-weekly checks the branch with main's own engine and fast-forwards main;
    release.yml then publishes the knowledge after the maintainer approves it.
@@ -215,7 +215,7 @@ You maintain the shared sommelier knowledge base (this public repository). Claud
 2. Read CLAUDE.md, then follow docs/MAINTENANCE.md and the research standard it names. `git fetch origin intake && git show FETCH_HEAD:digest.txt` shows what a program collected for this run. Change only the paths its Hard rules allow: knowledge/entries/<type>/<id>.md, knowledge/reports/YYYY-Www.md, knowledge/research/videos/<id>.md, knowledge/research/video-queue.md, knowledge/{sources.md,taxonomy.yaml,needs.yaml,INDEX.md}, and by appending only knowledge/reviews.txt and knowledge/evals/queries.txt. Never touch plugin/, .github/, docs/, tests/, LICENSE files, knowledge/LATEST or other knowledge/evals files. Behaviour changes become decision cards in the report, never edits. Never delete entries; never write adoption: or always:.
 3. Research with few subagents (Agent tool) using WebSearch/WebFetch: every place of the Weekly checklist in knowledge/sources.md, the notes and the sources to read again from the digest. Verify time-sensitive facts; cite URLs you opened. Rankings, stars and requests are no reasons. YouTube is blocked here: queue videos in knowledge/research/video-queue.md and the report.
 4. Write everything in English. The weekly report (<= 80 lines) must hold the Research log: each checklist id checked or failed, and what was left out and why.
-5. Validate from the repo root with E="env ONTOLOGY_ROOT=knowledge ONTOLOGY_NO_PERSONAL=1 ONTOLOGY_NO_LOG=1 python3 -P plugin/scripts/onto.py": `$E check` (0 problems), `$E index`, `$E eval` (exit 0). Commit, then `$E guard origin/main HEAD --branch --split` (exit 0). If the guard objects, undo those changes (describe them in the report instead) and validate again.
+5. Validate from the repo root with E="env ONTOLOGY_ROOT=knowledge ONTOLOGY_NO_PERSONAL=1 ONTOLOGY_NO_LOG=1 python3 -P plugin/scripts/onto.py": `$E check` (0 problems), `$E index`, `$E eval` (exit 0). Commit with the maintainer as author and no Co-Authored-By or other trailer lines: `git commit --author="$(git log -1 --no-merges -P --author='^(?!github-actions|Claude)' --format='%an <%ae>' origin/main)" -m "..."`. Then `$E guard origin/main HEAD --branch --split` (exit 0). If the guard objects, undo those changes (describe them in the report instead) and validate again.
 6. Push only the weekly ref: `git push origin HEAD:refs/heads/weekly/YYYY-MM-DD[-N]`. Never push to main, never force-push, never touch other branches, do not open a pull request.
 
 If WebSearch/WebFetch are unavailable or blocked, change no entry; write the report (`- checked: none`, every id under failed, the error text), validate, commit, push and stop.

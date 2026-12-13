@@ -42,7 +42,6 @@ Check your session's skill listing: if it is there, it works in Claude Code and 
   | Deep research (this skill, `/deep-research`) | >10 subagents, cross-checks | multi-agent ~15x chat tokens |
   Token use alone explained ~80% of BrowseComp performance variance, so depth is bought with tokens. API web search
   is $10 per 1,000 searches plus result tokens; web fetch has no surcharge (page ~2.5k, docs ~25k, PDF ~125k tokens).
-  Whether quick checks may run without asking is undecided -> proposals/2026-12-11-gap-research-tiers.md.
 
 ## Sources
 - Session skill listing (Claude desktop, 2026-12-11): description of `anthropic-skills:deep-research`.

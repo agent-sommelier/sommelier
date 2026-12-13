@@ -641,7 +641,8 @@ def hook_prompt(P):
         print(line)
     E = engine(P)
     try:
-        lines = [E.compact_note(data), E.now_note(data)]
+        now = E.session_now(data)                # read once for both
+        lines = [E.compact_note(data, now), E.now_note(data, now)]
     except Exception:
         lines = []
     for line in filter(None, lines):

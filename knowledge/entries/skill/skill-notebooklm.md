@@ -30,8 +30,7 @@ questions; answers come only from the uploaded sources, reducing hallucination a
 ## Notes
 - Repo archived Sep 2026 (README: no longer maintained; `gh api` archived=true, checked 2026-12-11). Do not install;
   use a maintained fork (check its activity first) or an alternative: put the documents into a Claude Project
-  (feat-claude-app-memory-projects) or load them directly. Deprecation needs user approval (status stays `watch`) -> pending proposal
-  proposals/2026-12-11-deprecate-notebooklm.md.
+  (feat-claude-app-memory-projects) or load them directly.
 - `watch`: unofficial browser automation of a Google product (may break; ToS grey area); stores a Google session
 locally - use a dedicated account. Install: clone into ~/.claude/skills and `pip install -r requirements.txt`.
 

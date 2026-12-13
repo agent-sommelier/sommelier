@@ -22,13 +22,11 @@ last_verified: 2026-12-11
    most valuable line in CLAUDE.md. Ask for evidence (the command and its output), not "tests pass".
 2. CLAUDE.md = only what Claude can't learn from the repo: exact test/typecheck/lint commands, misleading code,
    team decisions, anything corrected twice. No architecture tours, and (Nov 2026) no stack or "where to look" lines
-   either. The doc suggests pruning with `/doctor prompt-audit` after each model upgrade (feat-doctor-prompt-audit);
-   making that this ontology's default is undecided -> pending proposal proposals/2026-12-11-claude-md-prompt-hygiene.md.
+   either. The doc suggests pruning with `/doctor prompt-audit` after each model upgrade (feat-doctor-prompt-audit).
 3. Make non-negotiables deterministic: hooks, deny rules, sandbox, `/goal` for unattended runs. Layered gates:
    PostToolUse lint per edit, TaskCompleted tests per task, Stop full suite; scripts must exit 2 (exit 1 is
    non-blocking - the task just completes). If a CLAUDE.md line needs more emphasis, it should be a hook.
-   (Layered gates as the default vs today's single Stop hook: pending proposal
-   proposals/2026-12-11-out-of-the-loop-workflow.md; strat-stop-hook-quality-gate.)
+   (A single Stop hook is the simpler start: strat-stop-hook-quality-gate.)
    Keep the enforced set small: hooks for mere preferences (e.g. report tone) -> delete; "at forty" most are
    preferences. Personal prefs -> gitignored `CLAUDE.local.md`.
 4. Team procedures -> skills; area-specific rules -> path-scoped `.claude/rules/`.
@@ -40,8 +38,8 @@ last_verified: 2026-12-11
 8. Planning. Earlier editions: "plan mode for unfamiliar or multi-file changes" - still this ontology's default until
    the user decides. What the Nov 2026 page says instead (knowledge): unclear WHAT -> "interview me until you could
    write the spec, write SPEC.md", then build in a fresh session; clear WHAT -> one full brief (goal, constraints,
-   done-check, context Claude can't see); plan mode is no longer listed as a default step. Switching the default is
-   undecided -> pending proposal proposals/2026-12-11-plan-mode-guidance.md (feat-permission-modes). Auto mode
+   done-check, context Claude can't see); plan mode is no longer listed as a default step. See
+   feat-permission-modes. Auto mode
    instead of skip-permissions.
 9. Defaults (Opus 5.5, medium effort, auto-delegation, auto-compaction) are "good enough to leave alone" until a task
    costs too much time, tokens or interruptions - then check `/usage` before changing them.
@@ -49,7 +47,7 @@ last_verified: 2026-12-11
   words?) and "before you show me, mark each line pass or fail with the evidence". "Is it professional?" is not a check.
 
 ## Out-of-the-loop mapping (Lydia Hallie, Anthropic, AIE Nov 2026)
-Knowledge; adopting it as the default workflow is undecided -> pending proposal proposals/2026-12-11-out-of-the-loop-workflow.md.
+Her view of where the work goes, not a default here.
 Every duty that needed a human moves to the model, harness or environment: steering -> model (Opus 5.5 default,
 stop mid-session correcting); approving -> auto mode; saying no -> deny rules + sandbox/cloud environment;
 checking -> tests, hooks, CI (every session ends in a PR; CI autofix; auto-merge only for low-risk PRs); starting

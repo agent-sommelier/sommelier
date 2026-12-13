@@ -26,9 +26,8 @@ Community consensus in 2026 (Reddit roundups, marmelab, ykdojo, guides):
 - Hygiene: ask Claude to add a rule whenever you repeat yourself; periodically prune with a review prompt such as
   ykdojo `/dx:review-claudemd`; `.claude/rules/` with path globs for area-specific rules. Re-prune after every model
   release (strat-harness-subtraction-per-model). The official `/doctor prompt-audit` (v2.1.283+,
-  feat-doctor-prompt-audit) now does this audit; making it the default tool is undecided -> pending proposal
-  proposals/2026-12-11-claude-md-prompt-hygiene.md.
-- Anthropic update (Nov 2026, Opus 5.5; knowledge - covered by the same pending proposal): emphatic/generic lines ("Think hard and be thorough", "Keep going until it's
+  feat-doctor-prompt-audit) now does this audit.
+- Anthropic update (Nov 2026, Opus 5.5): emphatic/generic lines ("Think hard and be thorough", "Keep going until it's
   done", "IMPORTANT: always use the auth helper") and stack facts ("We're on Node 18") are noise that can cause more
   tool calls and worse results; even stack/"where to look" descriptions are no longer needed. Keep exact commands and
   facts the code can't show (e.g. "src/legacy still serves our mobile apps").

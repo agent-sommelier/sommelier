@@ -45,8 +45,7 @@ Author: use it only to iterate conversationally while watching Blender.
   instance only; license GPL-3.0 from v2.4.0 (MIT up to 2.3.4).
 
 ## vs alternatives
-- skill-blender-skills: headless bpy + mesh QA checks; measured far fewer defects for game-ready assets. Making it
-  the default over this MCP is undecided -> pending proposal proposals/2026-12-11-blender-mcp-vs-skills.md.
+- skill-blender-skills: headless bpy + mesh QA checks; measured far fewer defects for game-ready assets.
 - strat-agent-readable-artifact-formats: plain bpy scripts in the repo are diffable and need no live session.
 - tool-creative-asset-generators: standalone generators when you don't need Blender at all.
 

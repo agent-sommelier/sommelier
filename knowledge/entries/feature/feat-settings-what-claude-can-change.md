@@ -62,9 +62,7 @@ Deferred tool list (computer-use, claude-in-chrome, scheduled-tasks, connectors)
 `/usage` > `f` applies `/effort` rows itself and asks Claude to "show you each change before making it" for the rest.
 
 ## Notes
-- Which of these keys are set differs per setup (check `/config` and the settings files); permission-mode choice
-  and a setup advisor are pending proposals (proposals/2026-12-11-permission-mode-choice.md,
-  proposals/2026-12-11-task-start-and-setup-advisor.md).
+- Which of these keys are set differs per setup (check `/config` and the settings files).
 - Desktop tool texts are session-observed facts; re-check them in a local session (the cloud job cannot see them).
 
 ## Sources

@@ -27,8 +27,7 @@ last_verified: 2026-12-11
 - Truly unattended loops: `--dangerously-skip-permissions` only in a container/VM/devcontainer with no prod
   credentials (ykdojo tip 19 `safeclaw`), or the built-in sandbox.
 - Pair with deny rules/PreToolUse hooks for secrets and destructive commands.
-- Knowledge, not yet this ontology's default (-> pending proposal
-  proposals/2026-12-11-safety-layers-sandbox-deny-automode.md): Anthropic's layered setup and its test for what
+- Anthropic's layered setup and its test for what
   becomes a deny rule (Lydia Hallie, Nov 2026): "if Claude gets this wrong once, can I take
   it back?" Reversible (code/tests/docs edits, anything git reverts) -> leave to the model and auto mode. Not reversible
   (permanent deletes, exposing a secret, sending something outside) -> a rule, e.g.

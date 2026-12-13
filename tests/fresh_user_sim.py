@@ -523,15 +523,16 @@ def main():
     check("advice: an unknown value is refused", som("advice", "always")[0] == 2)
     som("advice", "on")
 
-    # advice to compact: by size and the time of the last answer, once per long stretch and after every long break
+    # advice to compact: by size and the time of the last answer, once per 50k of growth and after every long break
     def tip(*lines, **kw):
         transcript(*lines)
         return "/compact My next request" in hook("UserPromptSubmit", {**say, "session_id": "sim-c1", **kw})[1]
     seen = [tip(turn(tokens=190_000, ago=9000)), tip(turn(tokens=249_000)), tip(turn(tokens=251_000)), tip(turn(tokens=252_000)),
             tip(turn(tokens=205_000, ago=3500)), tip(turn(tokens=205_000, ago=3700)), tip(turn(tokens=256_000)),
-            tip(turn(tokens=256_000), turn(kind="compact_boundary")), tip(turn(tokens=256_000), agent_id="a1"), tip(turn(tokens=256_000))]
-    check("advice to compact: from 250k once, from 200k after a break of an hour, again only after a compaction, never in a subagent",
-          seen == [False, False, True, False, False, True, False, False, False, True], str(seen))
+            tip(turn(tokens=256_000), turn(kind="compact_boundary")), tip(turn(tokens=256_000), agent_id="a1"), tip(turn(tokens=256_000)),
+            tip(turn(tokens=300_000)), tip(turn(tokens=307_000)), tip(turn(tokens=308_000))]
+    check("advice to compact: from 250k once, from 200k after a break of an hour, again after a compaction or 50k more, never in a subagent",
+          seen == [False, False, True, False, False, True, True, False, False, True, False, True, False], str(seen))
     transcript(turn(tokens=205_000, ago=7300))
     _, o1 = hook("UserPromptSubmit", say)
     check("advice to compact: names size and break, leaves scheduled and small prompts alone, and blocks nothing", "205k tokens here, last answer 2 h ago" in o1

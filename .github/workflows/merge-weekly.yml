@@ -23,6 +23,7 @@ name: merge-weekly
 on:
   schedule:
     - cron: "13 0 * * 6"
+    - cron: "13 12 * * 6"         # again at 21:13 KST, for research that finished late; does nothing when all is merged
   workflow_dispatch:
     inputs:
       dry_run:

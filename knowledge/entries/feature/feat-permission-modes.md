@@ -45,9 +45,8 @@ Switch: `Shift+Tab`, `--permission-mode <mode>`, Desktop/VS Code mode selector.
   (HN, ~Sep 2026): plan mode is "a little reminder" added to each message and never changed the toolset (prompt
   cache); with Fable and Opus 5.5 he no longer uses it - planning happens interactively in chat. The Nov 2026
   best-practices page no longer recommends plan mode; for unclear WHAT it suggests an interview -> SPEC.md ->
-  fresh session. Still useful when you want a hard gate before any edit. Whether this ontology stops recommending plan
-  mode for unfamiliar/multi-file changes is undecided -> pending proposal proposals/2026-12-11-plan-mode-guidance.md
-  (until then: plan mode for unfamiliar or multi-file changes).
+  fresh session. Still useful when you want a hard gate before any edit. This knowledge base still
+  recommends plan mode for unfamiliar or multi-file changes.
 - default: sensitive repos. dontAsk + allowlist: headless CI.
 
 ## Notes

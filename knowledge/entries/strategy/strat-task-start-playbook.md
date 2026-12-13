@@ -48,13 +48,6 @@ agents, workflows, prompt caching, long-running harness, unhobbling post); the r
   model or effort, costlier subagent models or subagent `effort` (harness rule; see feat-subagents), cloud sessions,
   installing planning skills, settings changes (feat-settings-what-claude-can-change).
 
-## Pending proposals that overlap (they stay authoritative)
-- Making this playbook a default SKILL step: proposals/2026-12-11-task-start-and-setup-advisor.md.
-- "Unknown WHAT" row and plan mode: proposals/2026-12-11-plan-mode-guidance.md (until decided, entries keep "plan
-  mode for unfamiliar or multi-file changes"). Handoff vs Projects: proposals/2026-12-11-out-of-the-loop-workflow.md.
-- Research row tiers: proposals/2026-12-11-gap-research-tiers.md (until decided: ask before any research).
-- Subagent model/effort table: proposals/2026-12-11-subagent-model-effort-rule.md.
-
 ## Sources
 - https://code.claude.com/docs/en/costs (Work efficiently on complex tasks; Why usage climbs in a long session)
 - https://code.claude.com/docs/en/agents.md (choose subagents / agent view / teams / workflows)

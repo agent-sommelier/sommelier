@@ -38,8 +38,8 @@ last_verified: 2026-12-11
   agent prompts, the model is more likely to skip a search, stop early, or skip a check at `low`". Sonnet 5.5 -
   `medium` for well-specified agentic tasks, `high` for harder or longer ones. A subagent on another model does not
   inherit the session effort (v2.1.317): set `effort` in its definition or `CLAUDE_CODE_SUBAGENT_EFFORT`.
-  Claude may set a subagent's `effort` only when the user or an instruction asks (harness rule) -> pending proposal
-  proposals/2026-12-11-subagent-model-effort-rule.md (selection table); until decided, no `effort` by judgment.
+  Claude may set a subagent's `effort` only when the user or an instruction asks (harness rule),
+  so without such a word it stays unset.
 - Escalation order (official, Nov 2026): Opus 5.5 medium -> raise effort (keeps the prompt cache; a model switch
   re-reads the conversation uncached) -> only then switch to Fable 5.2.
 

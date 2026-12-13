@@ -22,12 +22,10 @@ Boris Cherny's widely copied setup (Jan 2026): ~5 terminal sessions + 5-10 web s
    tools like workmux pair each worktree with a tmux window.
 2. Tabs numbered 1-5; system notifications (Notification hook) tell you which one needs input.
 3. Each session started in plan mode (Jan 2026). Knowledge: by Sep 2026 Boris no longer uses plan mode
-   (feat-permission-modes); changing this step to "start from a brief or SPEC.md" -> pending proposal
-   proposals/2026-12-11-plan-mode-guidance.md.
+   (feat-permission-modes) and starts from a brief or SPEC.md instead.
 4. Shell aliases to hop between sessions; merge via PRs.
 - 2026 built-ins: `claude --bg "<task>"` + `claude agents` dashboard (background sessions in own worktrees).
-- Anthropic's direction (knowledge; making cloud sessions the default for parallel work -> pending proposal
-  proposals/2026-12-11-out-of-the-loop-workflow.md) (Lydia Hallie, Nov 2026): once one session is trustworthy alone, start several in the cloud -
+- Anthropic's direction (Lydia Hallie, Nov 2026): once one session is trustworthy alone, start several in the cloud -
   each has its own VM, so "we don't really have to think about worktrees"; Anthropic runs dozens for hours, gated by
   CI and an orchestrator (feat-cloud-sessions-projects). Local worktrees remain the way for local-only work.
 - Where worktrees stop scaling (Factory, Nov 2026, 30-50 agents): services binding the same ports, wiring URLs

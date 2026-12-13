@@ -24,8 +24,7 @@ git diff --quiet && git diff --cached --quiet && exit 0                  # nothi
 out=$(npm test --silent 2>&1) || { echo "$out" | tail -30 >&2; exit 2; } # fail -> Claude keeps working
 ```
 - Register under `hooks.Stop` (no matcher).
-- Knowledge, not yet the default here (-> pending proposal proposals/2026-12-11-out-of-the-loop-workflow.md):
-  Anthropic's three layers (Lydia Hallie, Nov 2026): every edit -> lint (`PostToolUse`, matcher `Edit|Write`; exit 2
+- Anthropic's three layers (Lydia Hallie, Nov 2026): every edit -> lint (`PostToolUse`, matcher `Edit|Write`; exit 2
   just shows the errors, the edit stays); every task marked complete -> that area's tests (`TaskCompleted`, exit 2 keeps
   the task open); end of the turn -> the whole suite (`Stop`). Prompting "always run tests" is not a guarantee.
 - Exit code matters: test tools exit 1 on failure, and exit 1 is non-blocking - the task "just gets marked as
