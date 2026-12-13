@@ -64,6 +64,106 @@ def check(name, cond, detail=""):
     print(f"[{'PASS' if cond else 'FAIL'}] {name}" + (f": {detail[-600:]}" if detail and not cond else ""))
 
 
+def engine_update_tests(tmp):
+    """The plugin's own update with Claude Code and the network replaced by stand-ins."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sommelier_lib_sim", os.path.join(PLUGIN_SRC, "scripts", "sommelier_lib.py"))
+    L = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(L)
+    base = os.path.join(tmp, "engine")
+    cfg, project, tools = (os.path.join(base, d) for d in ("cfg", "project", "tools"))
+    for d in (os.path.join(cfg, "plugins"), project, tools, os.path.join(base, "root", "personal")):
+        os.makedirs(d)
+    name = "claude.exe" if os.name == "nt" else "claude"
+    for d in (project, tools):
+        open(os.path.join(d, name), "w").close()
+    P, calls, state = L.Paths(os.path.join(base, "root")), [], {"new": "9.1.0", "rc": 0, "moves": True}
+    files = {"installed_plugins.json": {"plugins": {L.PLUGIN_ID: [{"version": "0.9.0"}]}},
+             "known_marketplaces.json": {"sommelier": {"source": {"source": "github", "repo": L.COMMON_REPO}}}}
+
+    def put(n, data, d=os.path.join(cfg, "plugins")):
+        with open(os.path.join(d, n), "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+
+    def reset(**kw):
+        calls.clear()
+        state.update({"new": "9.1.0", "rc": 0, "moves": True}, **kw)
+        for n, d in files.items():
+            put(n, d)
+        put("config.json", {}, P.personal)
+        put("settings.json", {}, cfg)
+        for k in ("DISABLE_UPDATES", "DISABLE_AUTOUPDATER", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "FORCE_AUTOUPDATE_PLUGINS"):
+            os.environ.pop(k, None)
+        os.environ.update({"CLAUDE_CONFIG_DIR": cfg, "CLAUDE_PROJECT_DIR": project, "CLAUDE_CODE_ENTRYPOINT": "cli",
+                           "CLAUDE_CODE_EXECPATH": os.path.join(tools, name)})
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        if cmd[2] == "update" and state["moves"]:
+            put("installed_plugins.json", {"plugins": {L.PLUGIN_ID: [{"version": state["new"]}]}})
+        return subprocess.CompletedProcess(cmd, state["rc"], "", "no such thing" if state["rc"] else "")
+
+    def fake_get(url, limit=0, timeout=0):
+        if state["new"] == "offline":
+            raise OSError("offline")
+        return json.dumps({"version": state["new"]}).encode()
+    real_run, real_env = subprocess.run, dict(os.environ)
+    L._https_get, subprocess.run = fake_get, fake_run
+    try:
+        reset()
+        res = L.update_engine(P)
+        check("plugin update: a newer version is installed through Claude Code's two commands", res["status"] == "ok" and res["latest"] == "9.1.0"
+              and [c[1:] for c in calls] == [["plugin", "marketplace", "update", "sommelier"], ["plugin", "update", L.PLUGIN_ID]]
+              and calls[0][0] == os.path.join(tools, name), str(res) + str(calls))
+        st = {"engine": {"latest": "0.7.0"}}
+        L.record_engine(st, res)
+        L.note_latest(st, "0.8.0")
+        check("plugin update: what happened is recorded, an older version in a knowledge release changes nothing",
+              st["engine"]["updated"]["to"] == "9.1.0" and st["engine"]["latest"] == "9.1.0", str(st))
+        L._write_json(P.maint, st)
+        before = [n for n in L.collect_notices(P, True) if "plugin updated" in n or "engine v" in n]
+        L.plugin_version = lambda: "9.1.0"
+        after = [[n for n in L.collect_notices(P, True) if "updated itself" in n] for _ in range(2)]
+        check("plugin update: told once, in the first session that runs the new version", not before and len(after[0]) == 1 and not after[1],
+              str(before) + str(after))
+        seen = []
+        for kw, env, conf in (({"new": "0.9.0"}, {}, {}), ({}, {}, {"plugin_update": "ask"}), ({}, {"DISABLE_UPDATES": "1"}, {}),
+                              ({}, {"DISABLE_AUTOUPDATER": "1"}, {}), ({"new": "offline"}, {}, {}), ({"new": "9; rm"}, {}, {})):
+            reset(**kw)
+            os.environ.update(env)
+            put("config.json", conf, P.personal)
+            seen.append((L.update_engine(P)["status"], len(calls)))
+        check("plugin update: nothing newer, ask mode, updates turned off, offline and an odd answer run no command",
+              seen == [("same", 0), ("off", 0), ("off", 0), ("off", 0), ("fail", 0), ("fail", 0)], str(seen))
+        reset()
+        put("config.json", {"plugin_update": "ask"}, P.personal)
+        check("plugin update: ask mode still updates when the user asks", L.update_engine(P, asked=True)["status"] == "ok" and len(calls) == 2)
+        reset()
+        os.environ.update({"DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_ENTRYPOINT": "claude-desktop"})
+        desk = L.update_engine(P)["status"]
+        reset()
+        os.environ.update({"DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_ENTRYPOINT": "claude-desktop"})
+        put("settings.json", {"env": {"DISABLE_AUTOUPDATER": "1"}}, cfg)
+        check("plugin update: the desktop app's own DISABLE_AUTOUPDATER does not stop it, the user's does",
+              (desk, L.update_engine(P)["status"]) == ("ok", "off"), desk)
+        reset()
+        put("known_marketplaces.json", {"sommelier": {"source": {"source": "directory", "path": "/x"}}})
+        check("plugin update: a copy from a folder or another repo is left alone", L.update_engine(P, asked=True)["status"] == "off" and not calls)
+        reset()
+        os.environ.update({"CLAUDE_CODE_EXECPATH": os.path.join(project, name), "PATH": project})
+        check("plugin update: a claude command inside the project is never run", L.update_engine(P)["status"] == "fail" and not calls, str(calls))
+        reset(rc=1, moves=False)
+        a = L.update_engine(P)
+        reset(moves=False)
+        b = L.update_engine(P)
+        check("plugin update: a failing or ineffective command is a failure, not a success", a["status"] == b["status"] == "fail"
+              and "no such thing" in a["msg"] and "still v0.9.0" in b["msg"], str(a) + str(b))
+    finally:
+        subprocess.run = real_run
+        os.environ.clear()
+        os.environ.update(real_env)
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -78,7 +178,7 @@ def main():
     os.makedirs(home)
     cfgdir = os.path.join(home, ".claude")
     env = {k: v for k, v in os.environ.items()
-           if not k.startswith(("CLAUDE_PLUGIN_", "ONTOLOGY_", "SOMMELIER_", "CLAUDE_CODE_", "CLAUDE_EFFORT"))}
+           if not k.startswith(("CLAUDE_PLUGIN_", "ONTOLOGY_", "SOMMELIER_", "CLAUDE_CODE_", "CLAUDE_EFFORT", "DISABLE_"))}
     env.update({"HOME": home, "USERPROFILE": home, "CLAUDE_CONFIG_DIR": cfgdir, "ONTOLOGY_HOST": "simhost",
                 "PYTHONUTF8": "0"})
     env.pop("XDG_DATA_HOME", None)
@@ -114,6 +214,8 @@ def main():
     check("pack-knowledge builds knowledge.tar.gz + a signed LATEST", rc == 0 and "ed25519=" in latest1, out)
     rc, out = run([py, "-I", SRC_SOM, "verify-selftest"])
     check("Ed25519 implementation passes the RFC 8032 vectors", rc == 0, out)
+
+    engine_update_tests(tmp)
 
     # 1. the manifest contract (round 6, C1): no hook may rely on a userConfig default
     man = json.load(open(os.path.join(PLUGIN_SRC, ".claude-plugin", "plugin.json"), encoding="utf-8"))
@@ -241,6 +343,8 @@ def main():
     rc2, out2 = som("--root", moved, "setup", "--dry-run", "--python", py, extra={"CLAUDE_PLUGIN_OPTION_ROOT": moved})
     check("setup --dry-run: another folder has to be saved and needs a restart, a saved one does not",
           rc == rc2 == 0 and "save the root value" in out and "restart" in out and "nothing to change" in out2, out + out2)
+    rc, out = som("status")
+    check("status before setup points to setup and writes nothing", rc == 0 and "not set up yet" in out and not os.path.exists(root), out)
     rc, out = som("setup", "--source", rel1, "--python", py)
     show("setup --source <local release> --python <working absolute path>", out)
     check("setup leaves a working python setting alone (beginner M3)", "save the python value" not in out, out)
@@ -286,6 +390,30 @@ def main():
         fh.write(keep)
     rc, out = som("onboard", "--language", "en")
     check("onboard refuses an odd language or choice and can be repeated", bad == [2, 2, 2, 2] and os.path.exists(rule), str(bad) + out)
+
+    def tree():
+        return {os.path.join(d, f): h(os.path.join(d, f)) for d, _, fs in os.walk(os.path.join(root, "personal")) for f in fs}
+    was = tree()
+    rc, out = som("status")
+    show("status", out, 60)
+    labels = ("Answer language: English", "Choosing a tool: asks you", "Nothing known about a task: answers first", "Better fitting model or effort: suggests",
+              "/compact advice before larger work: on (default)", "Hints under your messages: on", "Knowledge check before an install: on",
+              "Sharing what worked: off", "Plugin updates: by themselves |", "GitHub backup of the personal folder: off")
+    check("status shows every setting, the knowledge release and the rules, and changes nothing", rc == 0 and all(x in out for x in labels)
+          and "k-2026-W50" in out and "rule-answer-language" in out and was == tree(), str([x for x in labels if x not in out]) + out)
+    changed = [som("onboard", "--plugin-update", "ask", "--hints", "off")[0], som("mode", "auto")[0], som("research", "auto")[0],
+               som("advice", "auto")[0], som("advice", "compact", "off")[0]]
+    rc, out = som("status")
+    check("status follows the settings, with the commands it names", changed == [0] * 5 and "Plugin updates: only when you ask |" in out
+          and "Hints under your messages: off" in out and "Choosing a tool: picks for you |" in out and "researches at once |" in out
+          and "switches by itself |" in out and "larger work: off |" in out and som("onboard", "--plugin-update", "never")[0] == 2, out)
+    with open(prefs, "w", encoding="utf-8") as fh:
+        fh.write("{broken")
+    rc, out = som("status")
+    check("status with an unreadable prefs.json says so", rc == 0 and "prefs.json cannot be read" in out and "Sharing what worked: off" in out, out)
+    with open(prefs, "w", encoding="utf-8") as fh:
+        fh.write(keep)
+    som("onboard", "--plugin-update", "auto", "--hints", "on")
 
     rc, out = hook("SessionStart", {"session_id": "sim-1", "source": "startup", "cwd": tmp},
                    {"SOMMELIER_FOREGROUND": "1"})

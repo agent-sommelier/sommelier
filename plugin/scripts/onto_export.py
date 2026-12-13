@@ -507,7 +507,7 @@ def main_selftest(args):
         for f in (pl / "skills").glob("*/SKILL.md"):
             m = re.search(r"(?m)^name: (\S+)", f.read_text(encoding="utf-8"))
             names.add(m.group(1) if m else "?")
-        ok("skills: recommend, setup", names == {"recommend", "setup"}, str(names))
+        ok("skills: recommend, setup, status", names == {"recommend", "setup", "status"}, str(names))
         top = pl.parent
         if (top / "knowledge").is_dir() and (top / ".git").exists():
             hits = [h for h in leak_scan(top) if not re.match(r"LEAK [^:]+: knowledge/research/raw/", h)]

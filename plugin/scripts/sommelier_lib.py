@@ -22,9 +22,11 @@ Commands (all accept `--root <dir>` first; the hooks read the root from CLAUDE_P
   onboard --work a,b --language en --hints on|off --install-reminder on|off --github yes|no --share on|off
           [--rule language]
   configure [--python P] [--root R] [--dry-run]    save plugin options through `claude plugin configure` (after a yes)
+  status                             versions, every setting, what is stored, what needs attention (read-only)
   doctor [--python P]                read-only health check
   update [--source S] [--tarball F --sha256 H [--tag T]] [--force] [--allow-downgrade]   fetch, verify (Ed25519
                                      signature of LATEST, sha256, no downgrade) and swap the knowledge release
+  update --plugin                    install a newer plugin version now, through `claude plugin update`
   uninstall [--yes] [--purge-logs] [--delete-personal <root path again>]   dry run unless --yes; backup first
   pack-knowledge <outdir> [--from <knowledge dir>] [--tag T] [--sign-key F | --sign-key-env NAME]
                                      build knowledge.tar.gz + signed LATEST (release.yml, tests)
@@ -43,9 +45,11 @@ import sys
 import time
 
 PLUGIN_ID = "sommelier@sommelier"
+MARKETPLACE = "sommelier"
 COMMON_REPO = "agent-sommelier/sommelier"
 DEFAULT_SOURCE = "github:" + COMMON_REPO
-SKILL_RECOMMEND, SKILL_SETUP = "sommelier:recommend", "sommelier:setup"
+PLUGIN_JSON_URL = f"https://raw.githubusercontent.com/{COMMON_REPO}/main/plugin/.claude-plugin/plugin.json"
+SKILL_RECOMMEND, SKILL_SETUP, SKILL_STATUS = "sommelier:recommend", "sommelier:setup", "sommelier:status"
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 PLUGIN_DIR = os.path.dirname(SCRIPTS)
 ONTO_PY = os.path.join(SCRIPTS, "onto.py")
@@ -54,6 +58,7 @@ MIN_PY = (3, 9)
 MIN_CLAUDE = (2, 1, 323)            # `engines` in plugin.json (docs: requires Claude Code v2.1.323 or later)
 UPDATE_EVERY = 20 * 3600            # knowledge check at most once a day (a little less, so a daily start catches it)
 INVENTORY_EVERY = 86400
+ENGINE_EVERY = 20 * 3600            # plugin version check, at most once a day
 NOTES_EVERY = 20 * 3600             # saved notes: clean-up and sharing, at most once a day
 DOCTOR_EVERY = 7 * 86400            # background usage findings at most once a week
 STALE_DAYS = 21                     # a release older than this is a NOTICE in every session
@@ -375,7 +380,10 @@ ADVICE_AUTO = """**Automatic switching is ON**: the user chose it at setup, a st
   one returns the list), both with `session_id` `self`. Desktop app only; deferred: load them with ToolSearch.
 - Effort (low, medium, high): before the work starts, whenever its difficulty clearly changes; it keeps the cache. Lower it only when
   more than a few steps lie ahead: for a one-line job the switch costs more than it saves.
-- Model (Sonnet, Opus): only at the start of a larger piece of work in a conversation under about 80k tokens; it reads everything again.
+- Model (Haiku, Sonnet, Opus): only at the start of a larger piece of work in a conversation under about 80k tokens; it reads everything again.
+- Haiku (effort medium): only when ALL the work ahead is simple, has many steps and is easy to check. A simple part of harder work goes to a
+  Haiku subagent; a one-step job changes nothing. While on Haiku, before anything that is not simple (code, a decision, advice, a review, text
+  others will read) switch up to Sonnet or Opus FIRST, whatever the length of the conversation.
 - Say each change in one line with its reason.
 - Only propose, in one line, and go on (a yes is enough to set it): xhigh, then max or Fable; anything else than the level the user set or named for this work;
   any change when the tools are missing, refused or declined (then call neither again in this session).
@@ -486,8 +494,15 @@ def collect_notices(P, consume):
         pass
     eng = st.get("engine") or {}
     latest = eng.get("latest")
-    if latest and _vtuple(latest) > _vtuple(plugin_version()) and now - float(eng.get("notified_at") or 0) > 7 * 86400 \
-            and len(out) < NOTICE_MAX:
+    done = eng.get("updated") if isinstance(eng.get("updated"), dict) else {}
+    if done.get("to") and not done.get("shown") and _vtuple(plugin_version()) >= _vtuple(done["to"]) and len(out) < NOTICE_MAX:
+        out.append(f"- The sommelier plugin updated itself from v{clean(done.get('from'), 20)} to v{clean(done['to'], 20)} (it does so "
+                   "by itself; \"ask me before plugin updates\" changes that). Mention it in one line.")
+        if consume:
+            done["shown"], changed = True, True
+    waiting = done.get("to") and latest and _vtuple(done["to"]) >= _vtuple(latest)      # on disk, loads by itself
+    if latest and not waiting and _vtuple(latest) > _vtuple(plugin_version()) \
+            and now - float(eng.get("notified_at") or 0) > 7 * 86400 and len(out) < NOTICE_MAX:
         out.append(f"- sommelier engine v{clean(latest, 20)} is available (current v{plugin_version()}). Update only when "
                    f"the user wants: /plugin → sommelier → Update, or after a yes `claude plugin update {PLUGIN_ID}` "
                    "(applies from the next session).")
@@ -546,7 +561,7 @@ def maintenance_due(P):
     now = time.time()
     return (now - float(st.get("update_at") or 0) > UPDATE_EVERY or now - float(st.get("inventory_at") or 0)
             > INVENTORY_EVERY or now - float(st.get("doctor_at") or 0) > DOCTOR_EVERY
-            or now - float(st.get("notes_at") or 0) > NOTES_EVERY)
+            or now - float(st.get("notes_at") or 0) > NOTES_EVERY or now - float(st.get("engine_at") or 0) > ENGINE_EVERY)
 
 
 def spawn_maintenance(P):
@@ -619,7 +634,7 @@ def unfinished_gap(P, sid):
 
 def hook_prompt(P):
     data = _hook_input()
-    if not hints_on(P) or not os.path.isdir(os.path.join(P.common, "entries")):
+    if not os.path.isdir(os.path.join(P.common, "entries")):
         return 0
     line = unfinished_gap(P, str(data.get("session_id") or ""))
     if line:
@@ -631,7 +646,8 @@ def hook_prompt(P):
         lines = []
     for line in filter(None, lines):
         print(line)
-    _with_stdin(data, E.cmd_suggest)
+    if hints_on(P):                             # the lines above have settings of their own
+        _with_stdin(data, E.cmd_suggest)
     return 0
 
 
@@ -819,8 +835,15 @@ def cmd_maintain(P):
             st["update_at"] = now
             if res.get("status") != "same":
                 st["update"] = res
-            if res.get("engine"):
-                st.setdefault("engine", {})["latest"] = res["engine"]
+            note_latest(st, res.get("engine"))
+            _write_json(P.maint, st)
+        if now - float(st.get("engine_at") or 0) > ENGINE_EVERY:
+            try:
+                res = update_engine(P)
+            except Exception as e:
+                res = {"status": "fail", "msg": type(e).__name__}
+            st = _read_json(P.maint, {})        # that took a while (network): a session may have written meanwhile
+            record_engine(st, res)
             _write_json(P.maint, st)
         if now - float(st.get("inventory_at") or 0) > INVENTORY_EVERY:
             try:
@@ -845,6 +868,215 @@ def cmd_maintain(P):
             st["doctor_at"] = now
             _write_json(P.maint, st)
     return 0
+
+
+# ---------------------------------------------------------------- the plugin's own update, through Claude Code
+def note_latest(st, version):
+    """Remember the newest plugin version seen; a knowledge release names the one of its own day, which may be older."""
+    eng = st.setdefault("engine", {})
+    if version and _vtuple(version) > _vtuple(eng.get("latest") or "0"):
+        eng["latest"] = version
+
+
+def record_engine(st, res):
+    """Store what `update_engine` did in maint.json's `engine` part."""
+    st["engine_at"] = time.time()
+    note_latest(st, res.get("latest"))
+    eng = st["engine"]
+    eng["last"] = {k: res[k] for k in ("status", "msg") if k in res}
+    if res["status"] == "ok":
+        eng["updated"] = {"from": plugin_version(), "to": res["latest"], "at": int(time.time())}
+
+
+def plugin_auto(P):
+    """Plugin updates install themselves unless the user chose `ask`; a config that cannot be read might say so."""
+    return _read_json(P.config, {"plugin_update": "ask"}).get("plugin_update") != "ask"
+
+
+def updates_forbidden():
+    """The variable by which the user or their organisation turned Claude Code's updates off, else ''. The desktop app sets
+    DISABLE_AUTOUPDATER for its own copy of Claude Code; there it counts only when the user's settings file says it too."""
+    def on(v):
+        return str(v or "").strip().lower() in ("1", "true", "yes", "on")
+    if on(os.environ.get("FORCE_AUTOUPDATE_PLUGINS")):
+        return ""
+    for name in ("DISABLE_UPDATES", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "DISABLE_AUTOUPDATER"):
+        if on(os.environ.get(name)):
+            own = _read_json(user_settings_path(), {}).get("env")
+            if name != "DISABLE_AUTOUPDATER" or os.environ.get("CLAUDE_CODE_ENTRYPOINT") != "claude-desktop" \
+                    or on(own.get(name) if isinstance(own, dict) else ""):
+                return name
+    return ""
+
+
+def claude_exe():
+    """The claude command: the one this session runs on (the desktop app has none on PATH), else an absolute PATH folder.
+    Never one inside the current project, which could bring its own."""
+    names = ("claude.exe", "claude.cmd") if os.name == "nt" else ("claude",)
+    ours = [d for d in (os.environ.get("CLAUDE_PROJECT_DIR"), os.environ.get("SOMMELIER_SESSION_DIR"), os.getcwd()) if d]
+    cand = [os.environ.get("CLAUDE_CODE_EXECPATH") or ""]
+    cand += [os.path.join(d.strip('"'), n) for d in (os.environ.get("PATH") or "").split(os.pathsep) if d for n in names]
+    for c in cand:
+        if c and os.path.isabs(c) and os.path.basename(c).lower() in names and os.path.isfile(c) and not any(
+                _inside(x, d) for x in (c, os.path.realpath(c)) for d in ours):
+            return c
+    return ""
+
+
+def installed_version():
+    """(version Claude Code will load next, where the marketplace comes from): its own records, '' when not installed so."""
+    base = os.path.join(os.path.dirname(user_settings_path()), "plugins")
+    rows = (_read_json(os.path.join(base, "installed_plugins.json"), {}).get("plugins") or {}).get(PLUGIN_ID) or []
+    rows = [str(r.get("version") or "") for r in rows if isinstance(r, dict)]
+    src = (_read_json(os.path.join(base, "known_marketplaces.json"), {}).get(MARKETPLACE) or {}).get("source") or {}
+    return max(rows, key=_vtuple, default=""), (src.get("repo") or src.get("path") or src.get("url") or "")
+
+
+def update_engine(P, asked=False):
+    """Install a newer plugin version with Claude Code's own commands (`plugin marketplace update`, `plugin update`); it
+    loads in the next session. Only for the copy installed from the public repo. {"status": ok|same|off|fail, ...}"""
+    import subprocess
+    if not asked and updates_forbidden():
+        return {"status": "off", "msg": f"{updates_forbidden()} is set"}
+    have, src = installed_version()
+    if not have or src != COMMON_REPO:
+        return {"status": "off", "msg": "not installed from the public repo: update it the way it was installed"}
+    try:
+        new = str(json.loads(_https_get(PLUGIN_JSON_URL, 64 * 1024).decode("utf-8")).get("version") or "")
+    except Exception as e:
+        return {"status": "fail", "msg": f"could not look for a new version ({type(e).__name__})"}
+    if not _VERSION.fullmatch(new):
+        return {"status": "fail", "msg": "the published version is not readable"}
+    if _vtuple(new) <= _vtuple(have):
+        return {"status": "same", "msg": f"v{have} is the newest", "latest": new}
+    if not asked and not plugin_auto(P):
+        return {"status": "off", "msg": "plugin updates are set to ask first", "latest": new}
+    exe = claude_exe()
+    if not exe:
+        return {"status": "fail", "msg": "no claude command found", "latest": new}
+    kw = {"creationflags": 0x08000000} if os.name == "nt" else {}
+    for cmd in (["marketplace", "update", MARKETPLACE], ["update", PLUGIN_ID]):
+        try:
+            p = subprocess.run([exe, "plugin", *cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=240, **kw)
+        except (OSError, subprocess.SubprocessError) as e:
+            return {"status": "fail", "msg": f"`claude plugin {cmd[0]}` did not run ({type(e).__name__})", "latest": new}
+        if p.returncode:
+            return {"status": "fail", "msg": f"`claude plugin {cmd[0]}` failed: " + _ascii((p.stderr or p.stdout).strip(), 120),
+                    "latest": new}
+    now_have = installed_version()[0]
+    if _vtuple(now_have) <= _vtuple(have):
+        return {"status": "fail", "msg": f"still v{have} after the update", "latest": new}
+    return {"status": "ok", "msg": f"v{have} -> v{now_have}, loads in the next session", "latest": now_have}
+
+
+# ---------------------------------------------------------------- status: everything set and stored, read-only
+def _count(folder):
+    try:
+        names = [f for f in os.listdir(folder) if f.endswith(".md")]
+    except OSError:
+        return 0
+    return len(names)
+
+
+def _day(ts):
+    try:
+        return time.strftime("%Y-%m-%d %H:%M", time.localtime(float(ts))) if ts else "never"
+    except (TypeError, ValueError, OverflowError, OSError):
+        return "unknown"
+
+
+def setting_rows(P, E):
+    """[(label, value now, set by the user?, what the user can say to change it, command)]: every setting of the plugin."""
+    cfg, prefs = config(P), _read_json(os.path.join(P.personal, "prefs.json"), {})
+    onoff = {True: "on", False: "off"}
+    research, advice = prefs.get("research"), E.advice_mode()
+    auto = plugin_auto(P)
+    return [
+        ("Answer language", lang_name(str(cfg.get("language") or "en")), "language" in cfg,
+         "answer me in <language>", "onboard --language <code>"),
+        ("Choosing a tool", {"ask": "asks you each time", "auto": "picks for you"}[E.choice_mode()], "choice_mode" in prefs,
+         "pick tools for me / ask me each time", "mode auto|ask"),
+        ("Nothing known about a task", "researches at once" if research == "auto" else "answers first, then offers research",
+         "research" in prefs, "research unknown topics at once / ask first", "research auto|ask"),
+        ("Better fitting model or effort", {"on": "suggests it", "auto": "switches by itself", "off": "says nothing"}[advice],
+         "advice" in prefs, "switch model and effort by yourself / only suggest / stop", "advice auto|on|off"),
+        ("/compact advice before larger work", onoff[E.compact_tip_on()], "compact_tip" in prefs,
+         "stop suggesting /compact / suggest it again", "advice compact on|off"),
+        ("Hints under your messages", onoff[hints_on(P)], "hints" in cfg, "turn hints off / on", "onboard --hints on|off"),
+        ("Knowledge check before an install", onoff[cfg.get("install_reminder", True) is not False], "install_reminder" in cfg,
+         "stop / start checking before installs", "onboard --install-reminder on|off"),
+        ("Sharing what worked", onoff[E.notes_module()["share_on"]()], "share" in prefs, "stop sharing / share again", "share on|off"),
+        ("Plugin updates", "by themselves" if auto else "only when you ask", "plugin_update" in cfg,
+         "update the plugin by yourself / ask me before plugin updates", "onboard --plugin-update auto|ask"),
+        ("Knowledge updates", "by themselves, once a day", False, "(always on)", ""),
+        ("GitHub backup of the personal folder", onoff[bool(cfg.get("github_backup"))], "github_backup" in cfg,
+         "back up my sommelier folder", "setup skill, section 6"),
+    ]
+
+
+def cmd_status(P, args):
+    """Everything in one look: versions, every setting, what is stored, and whether something needs attention."""
+    print("sommelier status (read-only)")
+    st, lock = _read_json(P.maint, {}), _read_json(P.lock, {})
+    if not os.path.isdir(os.path.join(P.common, "entries")):
+        print(f"- plugin v{plugin_version()}, not set up yet ({fwd(P.root)}): offer the `{SKILL_SETUP}` skill")
+        return 0
+    E = engine(P)
+    clean = E.safe_text
+    eng, up = st.get("engine") or {}, st.get("update") or {}
+    here, latest = plugin_version(), clean(eng.get("latest") or "", 20)
+    disk = installed_version()[0]
+    attention = []
+    if disk and _vtuple(disk) > _vtuple(here):
+        state = f"v{clean(disk, 20)} is installed and loads in the next session"
+    elif latest and _vtuple(latest) > _vtuple(here):
+        state = f"v{latest} is available"
+        last = eng.get("last") or {}
+        attention.append(f"plugin v{latest} is not installed yet" + (f" ({clean(last.get('msg'), 160)})" if last.get("msg") else "")
+                         + ": \"update sommelier\"")
+    else:
+        state = "the newest version" if eng.get("last", {}).get("status") in ("ok", "same") else "not compared with the newest version yet"
+    print("\n## Versions")
+    print(f"- Plugin: v{here}, {state}; last checked: {_day(st.get('engine_at'))}")
+    born = lock.get("release_ts") or lock.get("fetched_at")
+    print(f"- Knowledge: {clean(lock.get('release') or '?', 40)}, {_count_entries(P.common)} entries, published {_day(born)}; "
+          f"last checked: {_day(st.get('update_at'))}")
+    if born and (time.time() - float(born)) / 86400 > STALE_DAYS:
+        attention.append(f"the knowledge is older than {STALE_DAYS} days: \"update sommelier\"")
+    if up.get("status") in ("fail", "hold"):
+        attention.append(f"the last knowledge update was not applied ({clean(up.get('msg', ''), 160)}): \"update sommelier\"")
+    print("\n## Settings (now | say this to change it | command)")
+    for label, value, chosen, say, cmd in setting_rows(P, E):
+        print(f"- {label}: {value}{'' if chosen or not cmd else ' (default)'} | {say}" + (f" | {cmd}" if cmd else ""))
+    print(f"\n## Saved in {fwd(P.personal)}")
+    per = P.personal
+    marks = E.load_choices()[0]
+    picks = [v for k, v in marks.items() if not str(k).startswith("rule-")]
+    notes = _read_json(os.path.join(per, "notes.json"), {}).get("notes")
+    shared = sum(1 for n in (notes.values() if isinstance(notes, dict) else []) if isinstance(n, dict) and n.get("issue"))
+    rules = [ln[2:] for ln in render_core(P, E).split("## Rules", 1)[-1].split("\n## ", 1)[0].splitlines() if ln.startswith("- [")]
+    print(f"- Rules: {_count(os.path.join(per, 'rules'))}" + "".join(f"\n  - {clean(r, 300)}" for r in rules))
+    print(f"- Earlier choices for a kind of task: {_count(os.path.join(per, 'decisions'))}")
+    print(f"- Tools marked adopted: {picks.count('adopted')}, on trial: {picks.count('trial')}, rejected: {picks.count('rejected')}")
+    print(f"- Own researched entries: {_count_entries(per)}" + (f", shared with everyone: {shared}" if shared else ""))
+    gaps, props = open_gaps(P), _proposals_pending(P)
+    print(f"- Research begun but not finished: {len(gaps)}" + "".join(f"; {clean(g['topic'], 80)}" for g in gaps[:3]))
+    print(f"- Proposals waiting for a decision: {len(props)}")
+    if P.personal and os.path.exists(os.path.join(per, "prefs.json")) and "damaged" in _read_json(
+            os.path.join(per, "prefs.json"), {"damaged": 1}):
+        attention.append("personal/prefs.json cannot be read: the defaults are used and nothing is shared")
+    now = E.now_text(E.session_now())
+    if now:
+        print(f"\n## This session\n- {now}")
+    print("\n## Needs attention")
+    print("\n".join(f"- {x}" for x in attention) or "- nothing")
+    print(f"\nFull check of the installation: `doctor` (`{SKILL_SETUP}`).")
+    return 0
+
+
+def _count_entries(base):
+    return sum(_count(d) for d, _, _ in os.walk(os.path.join(base, "entries")))
 
 
 # ---------------------------------------------------------------- knowledge release: fetch, verify, extract, swap
@@ -1238,7 +1470,15 @@ def do_update(P, source=None, tarball=None, sha=None, tag=None, force=False, qui
 
 
 def cmd_update(P, args):
-    a = _args(args, ("--source", "--tarball", "--sha256", "--tag"), ("--force", "--allow-downgrade"))
+    a = _args(args, ("--source", "--tarball", "--sha256", "--tag"), ("--force", "--allow-downgrade", "--plugin"))
+    if a.get("--plugin"):
+        res = update_engine(P, asked=True)
+        st = _read_json(P.maint, {})
+        record_engine(st, res)
+        if os.path.isdir(P.root):
+            _write_json(P.maint, st)
+        print(f"Plugin update: {res['status']}: {res.get('msg', '')}")
+        return 1 if res["status"] == "fail" else 0
     res = do_update(P, a.get("--source"), a.get("--tarball"), a.get("--sha256"), a.get("--tag"), a.get("--force"),
                     allow_downgrade=a.get("--allow-downgrade"))
     st = _read_json(P.maint, {})
@@ -1246,8 +1486,7 @@ def cmd_update(P, args):
     res["shown"] = True                                         # the user sees this output
     if res.get("status") != "same":
         st["update"] = res
-    if res.get("engine"):
-        st.setdefault("engine", {})["latest"] = res["engine"]
+    note_latest(st, res.get("engine"))
     if os.path.isdir(P.root):
         _write_json(P.maint, st)
     label = {"ok": "applied", "same": "up to date", "hold": "held (previous release kept)",
@@ -1258,8 +1497,8 @@ def cmd_update(P, args):
         print(line)
     eng = res.get("engine")
     if eng and _vtuple(eng) > _vtuple(plugin_version()):
-        print(f"Engine (plugin) v{eng} is available (current v{plugin_version()}): update after the user's yes via /plugin or "
-              f"`claude plugin update {PLUGIN_ID}`")
+        print(f"Engine (plugin) v{eng} is available (current v{plugin_version()}): it installs itself within a day, or now with "
+              "`update --plugin` (after the user's yes)")
     return 0 if res["status"] in ("ok", "same") else 1
 
 
@@ -1643,12 +1882,12 @@ def cmd_setup(P, args):
 
 # setup's "recommended" answer: Claude does by itself what it can. Installs, settings changes and deletions are asked in any case.
 RECOMMENDED = {"--choice": "auto", "--research": "auto", "--advice": "auto", "--share": "on", "--hints": "on",
-               "--install-reminder": "on", "--compact-tip": "on"}
+               "--install-reminder": "on", "--compact-tip": "on", "--plugin-update": "auto"}
 
 
 def cmd_onboard(P, args):
     a = _args(args, ("--work", "--language", "--hints", "--install-reminder", "--github", "--share", "--rule", "--choice",
-                     "--research", "--advice", "--compact-tip", "--preset"), ())
+                     "--research", "--advice", "--compact-tip", "--plugin-update", "--preset"), ())
     if not os.path.isdir(P.personal):
         print("Run setup first")
         return 1
@@ -1659,7 +1898,8 @@ def cmd_onboard(P, args):
             print("--preset: recommended")
             return 2
         a = {**RECOMMENDED, **a}                  # an option named next to the preset wins
-    for k, ok in (("--research", ("ask", "auto")), ("--advice", ("on", "auto", "off")), ("--compact-tip", ("on", "off"))):
+    for k, ok in (("--research", ("ask", "auto")), ("--advice", ("on", "auto", "off")), ("--compact-tip", ("on", "off")),
+                  ("--plugin-update", ("auto", "ask"))):
         if a.get(k) and a[k] not in ok:
             print(f"{k}: {' or '.join(ok)}")
             return 2
@@ -1697,6 +1937,9 @@ def cmd_onboard(P, args):
         cfg["hints"] = a["--hints"].lower() in yes
     if a.get("--install-reminder"):
         cfg["install_reminder"] = a["--install-reminder"].lower() in yes
+    if a.get("--plugin-update"):
+        cfg["plugin_update"] = a["--plugin-update"]
+        print(f"Plugin updates: {'by themselves' if a['--plugin-update'] == 'auto' else 'only when asked'}")
     if a.get("--github"):
         cfg["github_backup"] = a["--github"].lower() in yes
     if a.get("--share"):
@@ -2041,7 +2284,7 @@ def _main(argv):
         E = engine(P)
         return E.main(["onto.py", cmd] + args) or 0
     fn = {"setup": cmd_setup, "onboard": cmd_onboard, "configure": cmd_configure, "doctor": cmd_doctor,
-          "update": cmd_update, "uninstall": cmd_uninstall, "pack-knowledge": cmd_pack,
+          "update": cmd_update, "status": cmd_status, "uninstall": cmd_uninstall, "pack-knowledge": cmd_pack,
           "release-keygen": cmd_keygen, "sign-latest": cmd_sign_latest,
           "maintain": lambda P_, a_: cmd_maintain(P_)}.get(cmd)
     if fn:

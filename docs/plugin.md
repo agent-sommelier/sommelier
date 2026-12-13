@@ -6,7 +6,8 @@
 plugin/.claude-plugin/plugin.json   name, version, engines, network hosts, userConfig: python, root, hints
 plugin/hooks/hooks.json             SessionStart, UserPromptSubmit, PostToolUse (matcher Read|Grep|Glob|Skill|Bash|PowerShell)
 plugin/skills/recommend/            /sommelier:recommend  (lookup, compare, record choices, choice mode)
-plugin/skills/setup/                /sommelier:setup      (install flow, doctor, update, uninstall)
+plugin/skills/setup/                /sommelier:setup      (install flow, settings, doctor, update, uninstall)
+plugin/skills/status/               /sommelier:status     (read-only: versions, every setting, what is stored, what needs attention)
 plugin/CORE.md                      template injected at session start (rules block + this PC's lookup command)
 plugin/scripts/sommelier.py         plugin layer: hooks, setup, onboarding, doctor, update, uninstall, pack-knowledge
 plugin/scripts/onto.py              the engine (needs, find, show, gap, learn, advice, used, share, check, eval, ...); code in onto_*.py
@@ -70,7 +71,7 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   named in one NOTICE line and in doctor. Roots from options or env must be absolute. `setup --source S` records S in
   `personal/config.json` (the user's yes), which the daily update then uses.
 - **What the user sees.** Session start injects CORE (rules + lookup command), plus at most a few NOTICE lines:
-  setup unfinished, knowledge older than 21 days, an update held or failing, a newer engine (weekly at most), weekly
+  setup unfinished, knowledge older than 21 days, an update held or failing, a plugin update installed (once) or waiting (weekly at most), weekly
   doctor findings, pending personal proposals (weekly at most), research begun but never finished (once each); at most three
   one-off lines per session, the rest waits for the next one. When a
   session leaves its own gap open, its next prompt gets one reminder line.
@@ -84,7 +85,18 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   (`advice auto`, part of the recommended setup) or says nothing (`advice off`); for subagents it picks both. Automatic switching
   uses the desktop app's own session tools, so elsewhere it falls back to a proposal, and the app may ask for each change.
   Measured 2026-12: an effort change kept the whole cache (4 tokens written again), a model change wrote all 137k tokens
-  again, so the model only changes early in a conversation. xhigh, max and Fable are never set by itself.
+  again, so the model only changes early in a conversation. xhigh, max and Fable are never set by itself. Haiku is, for work that is simple
+  from start to end: the cheapest model is also the one that must notice when the work gets harder, so CORE tells it to switch up
+  first. Paper test 2026-12: Haiku 5.5 at low and at medium effort judged 14 cases each, all 28 as intended.
+- **The plugin updates itself** (`onboard --plugin-update auto|ask`, default auto). Claude Code updates third-party marketplaces only
+  when the user turned that on, and the desktop app starts Claude Code with `DISABLE_AUTOUPDATER=1`, which switches it off altogether.
+  So the daily background job reads the version on `main` and, when it is newer, runs `claude plugin marketplace update` and
+  `claude plugin update` (the claude binary this session runs on, or an absolute PATH folder outside the project). Only a copy installed
+  from the public repo is updated; `DISABLE_UPDATES`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` and the user's own `DISABLE_AUTOUPDATER` are
+  respected. The trust is the same as with Claude Code's own auto-update: whoever can push to `main` ships code to users, so a push
+  that raises `version` is a release. Plugin code is not signed, unlike the knowledge.
+- **Status shows, setup changes.** `sommelier.py status` prints everything in one call, with the command per setting, so the skill needs no
+  further reads; a new setting belongs in `setting_rows`, the setup table and the custom form.
 - **Advice to compact before larger work** (`advice compact on|off`, on by default). The prompt hook looks at the size and the time
   of the last answer, which costs no tokens. From 200k tokens after a break of over an hour (the prompt cache has expired), or from 250k
   otherwise (once until the next compaction), it adds one line; Claude then gives the user a `/compact …` command to copy, only when

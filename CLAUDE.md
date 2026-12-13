@@ -4,7 +4,7 @@ Shared knowledge base plus its engine. No personal data ever goes into this repo
 names, local paths, session ids, usage logs, inventories, personal rules or decisions.
 
 - Layout: `knowledge/` (data only; the weekly job may change only this), `plugin/` (the Claude Code plugin
-  `sommelier`: `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/recommend` and `skills/setup`, the `CORE.md`
+  `sommelier`: `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/recommend`, `skills/setup` and `skills/status`, the `CORE.md`
   template, `scripts/` = the engine `onto.py` plus the plugin layer `sommelier.py`), `.claude-plugin/marketplace.json`,
   `tests/fresh_user_sim.py`, `tests/notes_test.py`, `tests/published_release_test.py` (network: a new install against the
   published release), `.github/scripts/merge_weekly.py` (the weekly-branch gate

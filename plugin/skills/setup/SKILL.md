@@ -1,7 +1,7 @@
 ---
 name: setup
-description: set up sommelier, install the ontology, diagnose/update/remove sommelier - first-run setup of the sommelier plugin (prerequisites, personal folder, first knowledge download, onboarding), plus doctor, update and uninstall.
-when_to_use: The user asks to install, set up, diagnose, update or remove the ontology / sommelier; a NOTICE says setup is unfinished, the knowledge is stale or an update was held; an engine update is offered. Not for picking a tool (that is sommelier:recommend).
+description: Installs sommelier (ontology plugin) on this computer and looks after it - first-run setup, changing settings, diagnosis, update, backup, uninstall.
+when_to_use: "set up sommelier", "install the ontology", "change my sommelier settings", "it does not work", "update / remove sommelier"; a NOTICE says setup is unfinished, the knowledge is stale or an update was held. Only looking at settings and versions is sommelier:status; picking a tool is sommelier:recommend.
 ---
 
 # sommelier: setup, doctor, update, uninstall
@@ -41,11 +41,11 @@ One look, one question, one run. Recommended settings need a single answer; cust
 3. One question (AskUserQuestion, else a numbered list): "How should I set it up?"
    - "Recommended for most people": "I do as much as possible by myself: pick fitting tools, look up what I do not know yet, and
      choose the model and effort that fit the work. Installs, settings changes and deletions are still asked."
-   - "Custom, for advanced users": "You decide every option (9 short questions)."
+   - "Custom, for advanced users": "You decide every option (10 short questions)."
    - "Not now": change nothing, say how to come back (`/sommelier:setup`).
    They said already which one they want ("decide everything myself"): skip this question and go on with it.
    Before the form, say in one line each what "recommended" includes: answers in <the language they write in>; the folder from
-   step 2; worked notes shared as described (the first one is shown before it is posted); research of an unknown topic costs about
+   step 2; new versions of this plugin install themselves once a day and load in the next session; worked notes shared as described (the first one is shown before it is posted); research of an unknown topic costs about
    1-2% of a Pro plan's 5-hour limit each time; switching model and effort works in the desktop app, which may ask for each
    change, elsewhere I only suggest it.
 4. Recommended, in one call: `$P $R setup --python "${user_config.python}" && $P $R onboard --language <code> --preset recommended
@@ -62,6 +62,7 @@ One look, one question, one run. Recommended settings need a single answer; cust
    | 2 | Short hints under my prompts when something fits? | yes · no | `--hints on\|off` |
    | 2 | Check the knowledge before an install? | yes · no | `--install-reminder on\|off` |
    | 3 | When a conversation is long and larger work begins | suggest `/compact` first, it saves usage · say nothing | `--compact-tip on\|off` |
+   | 3 | When a new version of this plugin is out | install it by itself · ask me first | `--plugin-update auto\|ask` |
    | 3 | Keep a private GitHub backup of your personal folder? | no · yes | asked here, done after the setup (§6) |
    Ask all three forms before the call and pass every answer. "Another folder": ask for the path if they gave none, look again (1) with it as `$R` and say which folder it
    is now; naming a usable folder is the yes. Relay only `[WARN]` lines that need the user. `--language` also saves the
@@ -76,8 +77,8 @@ One look, one question, one run. Recommended settings need a single answer; cust
    Then: "Open a new session to start: the guide and automatic switching load when a session begins."
 
 ### Settings ("change my sommelier settings")
-Show the current ones (missing in the files = ask, offer, suggest, on) (`$P $R paths`,
-`personal/config.json`, `personal/prefs.json`) in a small table and change what the user names:
+They named one: change it with its command. Otherwise show the current ones as the `sommelier:status` skill does (`$P $R status`
+prints every setting, its value and its command) and change what the user names:
 | Setting | Recommended setup | Command |
 |---|---|---|
 | Answer language | chosen at setup | `$P $R onboard --language <code>` |
@@ -88,6 +89,7 @@ Show the current ones (missing in the files = ask, offer, suggest, on) (`$P $R p
 | Suggest `/compact` before larger work | on | `$P $R advice compact on\|off` |
 | Hints under prompts | on | `$P $R onboard --hints on\|off` |
 | Check the knowledge before installs | on | `$P $R onboard --install-reminder on\|off` |
+| Plugin updates | by themselves | `$P $R onboard --plugin-update auto\|ask` |
 | Private GitHub backup | off | §6 |
 
 ## 2. Doctor ("diagnose sommelier", "it doesn't seem to get used")
@@ -100,8 +102,9 @@ else; see the common repo's `docs/migration.md`).
 - Knowledge: `$P $R update` (also runs by itself at most once a day). It downloads the public release over HTTPS
   (no account), checks the sha256, extracts only text files under `knowledge/`, runs check and eval with the personal
   layer, and swaps it in; on failure the previous release stays. Personal files are never touched.
-- Engine (this plugin): only on the user's yes: /plugin → sommelier → Update, or `claude plugin update
-  sommelier@sommelier`; effective next session. Users without GitHub who installed from a downloaded folder: download
+- This plugin: installs itself at most once a day (setting "Plugin updates"), through Claude Code's own update commands, and
+  loads in the next session; one line then says so. Now, or with the setting on "ask": on the user's yes `$P $R update --plugin`. It
+  does not work: /plugin → sommelier → Update, or `claude plugin update sommelier@sommelier`. Users without GitHub who installed from a downloaded folder: download
   the new release zip (with the user's yes), unzip it over a new folder, `claude plugin marketplace add <folder>`,
   then update.
 

@@ -1,7 +1,7 @@
 ---
 name: recommend
-description: sommelier, ontology, which skill/plugin/MCP/tool/model should I use, recommend, latest approach, turn on auto mode/ask me every time/what mode is this - look up the shared sommelier knowledge base before choosing a skill, plugin, MCP, tool, model or approach; compare options, record the user's choice, switch the choice mode.
-when_to_use: New kind of work (design, planning, coding, research, YouTube/video, SNS, data, docs, automation); an ONTOLOGY HINT, NOTICE or UPDATE appeared; the user approves, rejects or defers an option; the user asks to toggle or check the choice mode (auto mode / ask every time); reviewing personal proposals. Not for small edits or plain Q&A. Install, diagnosis, updates and removal are `sommelier:setup`.
+description: Finds and compares the skill, plugin, MCP server, tool, model or way of working that fits a task, from the shared sommelier knowledge base (ontology); remembers what the user picks and researches what is not known yet.
+when_to_use: Before new kinds of work (design, planning, coding, research, YouTube/video, SNS, data, docs, automation); "which skill/tool/model should I use", "recommend", "latest approach"; an ONTOLOGY HINT, NOTICE or UPDATE appeared; the user approves, rejects or defers an option; they switch how choices are made (auto mode / ask me every time) or review personal proposals. Not for small edits or plain Q&A. Seeing the settings is sommelier:status; install, other settings, diagnosis, update, removal are sommelier:setup.
 ---
 
 # sommelier: recommend

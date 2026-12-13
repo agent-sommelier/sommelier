@@ -16,7 +16,7 @@ the published release on every change.
 
 | Layer | Where | Who changes it |
 |---|---|---|
-| Engine | `plugin/`: the Claude Code plugin `sommelier` (stdlib-only Python in `plugin/scripts/`, hooks, the skills `sommelier:recommend` and `sommelier:setup`, the `CORE.md` template) | Maintainer only, as versioned releases. Updates need your action. |
+| Engine | `plugin/`: the Claude Code plugin `sommelier` (stdlib-only Python in `plugin/scripts/`, hooks, the skills `sommelier:recommend`, `sommelier:setup` and `sommelier:status`, the `CORE.md` template) | Maintainer only, as versioned releases. They install themselves (or ask first, your setting). |
 | Shared knowledge | `knowledge/` (entries, tag taxonomy, retrieval evals, research notes, generated `INDEX.md`) | The weekly research job and the maintainer. Data only: no code runs from here. |
 | Personal | A folder on your machine (`~/sommelier`; Linux `~/.local/share/sommelier`), never in this repo or the plugin folder: your adoptions, rules, decisions, personal entries and evals, usage logs | Only you. |
 
@@ -44,8 +44,15 @@ value every hook reports "Plugin option python isn't set" (harmless; nothing is 
 until it is saved. Then restart Claude Code and say "set up sommelier": the `sommelier:setup` skill checks Python,
 shows what it would do, asks one question (recommended settings, where Claude does as much as possible by itself, or custom settings,
 where you decide every option), then downloads the knowledge and runs a health check. Nothing is written before your yes. Installing the plugin is consent to its three hooks
-(session start, prompt hints, read logging). Knowledge updates arrive by themselves at most once a day;
-engine updates stay manual (`claude plugin update sommelier@sommelier`).
+(session start, prompt hints, read logging). Knowledge and plugin updates arrive by themselves at most
+once a day; a new plugin version loads in the next session. Say "ask me before plugin updates" to decide each time, or turn off
+Claude Code's own updates (`DISABLE_UPDATES=1`), which the plugin respects.
+
+| Skill | What it does | Say |
+|---|---|---|
+| `sommelier:recommend` | finds and compares what fits a task, remembers your choice, researches what is unknown | "which tool should I use for a landing page?" |
+| `sommelier:setup` | installs, changes settings, diagnoses, updates, backs up, removes | "set up sommelier", "turn sharing off" |
+| `sommelier:status` | shows versions, every setting and what is saved; changes nothing | "show my sommelier settings" |
 
 Remove: say "remove sommelier" (removes what setup created, backs up first, keeps your personal folder), then close
 Claude Code and run `claude plugin uninstall sommelier@sommelier` and `claude plugin marketplace remove sommelier`.
