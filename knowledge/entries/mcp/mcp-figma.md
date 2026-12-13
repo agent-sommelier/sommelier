@@ -30,8 +30,8 @@ creates and edits native content in Figma files.
 
 ## Pros / Cons
 - + Official, richest data (Code Connect, variables), OAuth instead of personal tokens.
-- - Writing: Professional, Education, Organization or Enterprise plan, edit access, a Full seat outside drafts; it cannot add new
-  images, and fonts must be in the Figma account (2026-12-13). Starter and View/Collab seats: up to 20 tool calls a month.
+- - Writing: Professional, Education, Organization or Enterprise plan, edit access, a Full seat outside drafts; `use_figma` alone
+  adds no new images, and fonts must be in the Figma account (2026-12-13). Starter and View/Collab seats: up to 20 tool calls a month.
 - - Seat/plan gating and rate limits; large frames produce big context payloads.
 
 ## vs alternatives
