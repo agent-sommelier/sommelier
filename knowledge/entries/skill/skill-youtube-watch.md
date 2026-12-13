@@ -8,7 +8,7 @@ tags:
   activity: [video-parsing, research]
   object: [youtube]
   technique: []
-status: active
+status: watch
 alternatives: [tool-yt-dlp]
 implements: [strat-video-to-notes-transcript-frames]
 superseded_by: none
@@ -38,5 +38,9 @@ No public upstream found: appears to be a locally authored skill (hard-coded loc
 Takes minutes per video (download + Whisper); run in background. Reading every frame/contact sheet is image-token heavy.
 Members-only videos need `--cookies`.
 
+`watch`: no independent source found; locally authored, no public upstream (December 2026). Its parts are public.
+
 ## Sources
 - ~/.claude/skills/youtube-watch/SKILL.md (local install)
+- https://github.com/yt-dlp/yt-dlp (downloader it wraps; maintained, pushed 2026-12-13)
+- https://github.com/SYSTRAN/faster-whisper (speech-to-text it uses; states up to 4x faster than openai/whisper, NVIDIA GPU needs CUDA 12 + cuDNN 9, CPU works)

@@ -14,7 +14,7 @@ superseded_by: none
 source_url: https://github.com/LambdaTest/agent-skills
 install: "/plugin marketplace add LambdaTest/agent-skills && /plugin install testmu-web-e2e@testmu-agent-skills"
 signals: {stars: 407, last_commit: 2026-12-09, official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 One skill per framework, named `<framework>-skill` (`playwright-skill`, `cypress-skill`, `selenium-skill`,
@@ -25,6 +25,10 @@ Claude Code: grouped into 8 plugins by job (`testmu-web-e2e`, `testmu-mobile`, `
 `/plugin marketplace add LambdaTest/agent-skills`, then `/plugin install <plugin>@testmu-agent-skills`.
 Single skill: `npx skills add LambdaTest/agent-skills --skill playwright-skill`.
 Cypress also publishes cypress-io/ai-toolkit (cypress-author).
+
+## When to use / not
+- Use: writing or migrating tests in one specific framework (Cypress, Jest, Selenium...) and you want its idioms; moving a suite to the TestMu cloud.
+- Not: ad-hoc browser checks, or when you do not want a TestMu AI account: the README setup asks for TestMu username and access key and cloud-grid examples assume them.
 
 ## vs alternatives
 - skill-anthropic-webapp-testing: ad-hoc verification, not suite authoring.

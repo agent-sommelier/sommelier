@@ -52,7 +52,14 @@ Never ask for "raw footage in, finished video out" in one go. Folder `raw/`, `re
 - Variant posting (recolors/alt hooks as Instagram Trial Reels) is covered with its policy risk in
   strat-sns-self-improving-content-loop.
 
+## Cases
+- A different creator's short-form workflow also reviews the generated cut list (a TSV of start, end, shot size, label) before
+  the final render, because fixing timestamps there is faster than re-editing; jump cuts can clip words and graphics can cover
+  the speaker, so watch the full render (ChatPRD "How I AI" page; per-beat clips are not covered there).
+
 ## Sources
+- https://www.chatprd.ai/how-i-ai/workflows/claude-code-short-form-video-editing (ChatPRD, workflow shown by Brooke Lacey; review the
+  cut list before render, limits; undated page, publisher is a product company)
 - https://www.youtube.com/watch?v=EYzW3slyG24 (Chase AI, 2026-12-07; sells the skill; workflow [01:32]-[03:53], setup
   [04:10], rough cut [06:16]-[08:30], storyboard [08:34]-[10:05], per-beat build [10:46]-[12:23], render numbers
   [11:17]-[11:58], sound [15:03]-[16:24], hardware [16:33]-[17:34], templates [17:41]-[18:27])

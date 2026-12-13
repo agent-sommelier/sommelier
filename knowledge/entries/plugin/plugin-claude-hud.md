@@ -8,13 +8,13 @@ tags:
   activity: [meta]
   object: [claude-code, usage-cost]
   technique: [context-management]
-status: active
+status: watch
 alternatives: [tool-ccstatusline, tool-ccusage, skill-anthropic-explain-usage]
 superseded_by: none
 source_url: https://github.com/jarrodwatts/claude-hud
 install: "/plugin marketplace add jarrodwatts/claude-hud then /plugin install claude-hud and run /hud"
 signals: {stars: 29371, last_commit: 2026-12-08, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Multi-line status line: context window %, tools in flight, subagents running, todo progress, git info. `/hud` wires
@@ -31,6 +31,10 @@ your statusLine setting after asking. Needs Node.js >= 22.18.
 ## vs alternatives
 - tool-ccstatusline: highly configurable widget-based statusline (npx); prefer for custom layouts/powerline.
 - tool-ccusage: historical usage/cost reports; complementary, not a HUD.
+
+## Notes
+- `watch`: no independent source found (December 2026).
+- Publisher: third party (jarrodwatts) | Access: reads session data, transcript and git metadata; replaces the statusLine setting | Main risk: runs on every refresh; the README says it runs in a restricted Node process.
 
 ## Sources
 - https://github.com/jarrodwatts/claude-hud

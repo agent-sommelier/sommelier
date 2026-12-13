@@ -13,7 +13,7 @@ alternatives: []
 superseded_by: none
 source_url: https://code.claude.com/docs/en/costs
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 A router over existing entries: classify the task in one line before starting, say it to the user (e.g. "Task size:
@@ -30,6 +30,13 @@ agents, workflows, prompt caching, long-running harness, unhobbling post); the r
 | Fan-out | Same step over > ~10 items, audits, migrations | Offer a dynamic workflow (the user opts in), run a small slice first, mind the size guideline | The small slice is reviewed before the rest runs | feat-dynamic-workflows |
 | Research | "Find out / compare" | Today: ask before researching (ontology SKILL gap step). Deep multi-source research: state cost in the question, then `/deep-research` or the deep-research skill. Quick inline check without asking only if the research-tiers proposal is adopted | Every claim has a source that was opened; unverified ones are marked | skill-anthropic-deep-research, feat-web-search-fetch |
 | Unknown WHAT | Requirements unclear | Interview -> spec file -> fresh session | The user confirms the spec before building | strat-interview-driven-spec |
+
+## When to use / not
+- Use: the start of any task beyond a one-line question, when unsure how much planning, checking or delegation it needs.
+- Not: XS tasks (answer directly), or when the user already named the approach, model or effort.
+- Limits: the size labels and times are rules of thumb compiled from the cited docs, not measured thresholds; the costs page
+  (re-read 2026-12-13) supports the habits (plan mode for complex work, verification targets, `/clear` between tasks,
+  subagents for verbose output, model matched to the job), not the XS-L boundaries.
 
 ## Cross-cutting defaults (each already in an entry)
 - Pick model and fast mode before the first message; never switch the main model mid-task (cache rebuild). Raise

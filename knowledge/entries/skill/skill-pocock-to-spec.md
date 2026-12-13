@@ -33,3 +33,4 @@ last_verified: 2026-12-11
 
 ## Sources
 - https://github.com/mattpocock/skills
+- https://buildtolaunch.substack.com/p/grill-me-skill-better-ai-results (Jenny Ouyang, 2026-08-05; used grill-me on her own projects, then /to-spec turned decisions into 13 tickets; results self-reported, one-question-at-a-time pace can feel slow)

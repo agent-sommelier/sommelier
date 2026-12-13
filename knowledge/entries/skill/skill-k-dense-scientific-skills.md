@@ -8,14 +8,14 @@ tags:
   activity: [research, data-analysis, ai-engineering]
   object: [spreadsheet]
   technique: []
-status: active
+status: watch
 alternatives: []
 related: [strat-data-analysis-compute-verify]
 superseded_by: none
 source_url: https://github.com/K-Dense-AI/scientific-agent-skills
 install: "npx skills add K-Dense-AI/scientific-agent-skills"
 signals: {stars: 60174, last_commit: 2026-12-07, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Formerly claude-scientific-skills. Includes general data skills (exploratory-data-analysis, statistical-analysis,
@@ -32,6 +32,9 @@ timesfm-forecasting, markitdown) plus 100+ domain skills (scanpy, rdkit, biopyth
 
 ## Notes
 Repo ships scan_skills.py (Cisco skill-scanner) for its own security checks; some skills call paid external APIs.
+`watch`: no independent source found (December 2026). The maintainers' own paper (arXiv 2609.00065) states it
+reports no task-level evaluation; their own blog study found a gain on one skill only, and the README now says 177 skills.
 
 ## Sources
-- https://github.com/K-Dense-AI/scientific-agent-skills
+- https://github.com/K-Dense-AI/scientific-agent-skills (README v2.72.0, opened 2026-12-13)
+- https://huggingface.co/papers/2609.00065 (maintainers' resource paper; own corpus-level numbers, no task evaluation)

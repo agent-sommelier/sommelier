@@ -14,7 +14,7 @@ related: [feat-subagents, strat-task-start-playbook]
 superseded_by: none
 source_url: https://code.claude.com/docs/en/permission-modes.md
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 "Settings rules are enforced by the client regardless of what Claude decides to do"; CLAUDE.md (and this
@@ -61,6 +61,12 @@ Deferred tool list (computer-use, claude-in-chrome, scheduled-tasks, connectors)
 `session_connectors_status`, `inventory/<PC>.md`, reading `~/.claude/settings.json`. Anthropic's own pattern:
 `/usage` > `f` applies `/effort` rows itself and asks Claude to "show you each change before making it" for the rest.
 
+## When to use / not
+- Use: before proposing or applying any settings, permission, connector or plugin change, and when answering "turn X on for me".
+- Not: ordinary file edits inside the project, or questions about what a setting does (read the docs for that).
+- Permission-modes page re-read 2026-12-13: protected paths are writable in bypass mode, and `auto` or `bypassPermissions`
+  as `defaultMode` in project settings files has no effect (the session starts in Manual mode).
+
 ## Notes
 - Which of these keys are set differs per setup (check `/config` and the settings files).
 - Desktop tool texts are session-observed facts; re-check them in a local session (the cloud job cannot see them).
@@ -68,7 +74,7 @@ Deferred tool list (computer-use, claude-in-chrome, scheduled-tasks, connectors)
 ## Sources
 - https://code.claude.com/docs/en/permission-modes.md (Protected paths, bypass warning, defaultMode)
 - https://code.claude.com/docs/en/desktop.md (computer use toggle, mode selector, bypass setting)
-- https://code.claude.com/docs/en/computer-use.md · https://code.claude.com/docs/en/chrome.md
-- https://code.claude.com/docs/en/workflows.md (Pro enable, size guideline) · https://code.claude.com/docs/en/costs (/usage f)
+- https://code.claude.com/docs/en/computer-use.md ; https://code.claude.com/docs/en/chrome.md
+- https://code.claude.com/docs/en/workflows.md (Pro enable, size guideline) ; https://code.claude.com/docs/en/costs (/usage f)
 - https://code.claude.com/docs/en/memory.md (CLAUDE.md is guidance, settings are enforced)
 - Claude Desktop session tool descriptions (ccd_settings, set_session_*, Agent tool), observed 2026-12-11

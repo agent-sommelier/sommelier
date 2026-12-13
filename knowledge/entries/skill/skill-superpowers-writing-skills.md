@@ -34,3 +34,4 @@ Ships only as part of the Superpowers plugin (15 skills as of 2026-12 auto-trigg
 
 ## Sources
 - https://github.com/obra/superpowers
+- https://www.mejba.me/blog/superpowers-plugin-claude-code-review (Engr Mejba Ahmed, 2026-04-14, revised 2026-08-14; weekly user of Superpowers 6.3.0, no benchmarks; used writing-skills to build project-specific skills that fit the orchestration layer; little detail given)

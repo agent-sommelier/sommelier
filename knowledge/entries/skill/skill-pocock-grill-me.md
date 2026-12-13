@@ -37,3 +37,4 @@ Plain markdown, no scripts. Run `/setup-matt-pocock-skills` once per repo (track
 
 ## Sources
 - https://github.com/mattpocock/skills ; https://skills.sh/
+- https://buildtolaunch.substack.com/p/grill-me-skill-better-ai-results (Jenny Ouyang, 2026-08-05; used grill-me on her own projects, results self-reported, one-question-at-a-time pace can feel slow)

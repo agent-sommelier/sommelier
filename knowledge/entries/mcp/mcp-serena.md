@@ -15,10 +15,10 @@ superseded_by: none
 source_url: https://github.com/oraios/serena
 install: "/plugin install serena@claude-plugins-official"
 signals: {stars: 32104, last_commit: 2026-12-10, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
-Uses language servers (30+ languages) to expose find_symbol, find_referencing_symbols, replace_symbol_body,
+Uses language servers (README: over 40 languages) to expose find_symbol, find_referencing_symbols, replace_symbol_body,
 insert_after_symbol, project memories, onboarding. Partner plugin in the official marketplace.
 
 ## When to use / not
@@ -28,6 +28,7 @@ insert_after_symbol, project memories, onboarding. Partner plugin in the officia
 ## Pros / Cons
 - + Precise symbol-level edits, big token savings on large repos, free/open source.
 - - Many tools (context), language-server setup per language, its own dashboard process.
+- - No token-saving benchmark exists in the repo; an independent review calls the efficiency claim qualitative and notes the shell tool has no sandbox.
 
 ## vs alternatives
 - Official `*-lsp` plugins: lighter, diagnostics + navigation only; prefer if you just need go-to-definition.
@@ -36,3 +37,4 @@ insert_after_symbol, project memories, onboarding. Partner plugin in the officia
 
 ## Sources
 - https://github.com/oraios/serena
+- https://pantheon-org.github.io/agentic-context/analysis/oraios-serena/ (Agentic Context Research, 2026-04-13; source review of v1.1.1: accuracy bound by each language server, no token benchmark, unsandboxed shell tool, symbol-path addressing)

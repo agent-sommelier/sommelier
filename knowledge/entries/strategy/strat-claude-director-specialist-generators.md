@@ -38,11 +38,19 @@ Rules seen:
 - Pros: best-in-class assets; Claude's context stays on orchestration; humans touch only taste decisions.
 - Cons: more accounts, keys and costs (often undisclosed in showcases); generator variance; audio still needs ears.
 
+## Cases
+- Solo creator (AI Werewolf video): Claude Code with a "Director" skill chained OpenAI/Google images, Seedance/Veo/Kling
+  video, ElevenLabs voice and ffmpeg edits; total spend $45 ($27.76 for the final video), retries a large share; Claude
+  could not watch the result so timing drifted; the human chose style, narrator voice by ear and approved outputs; a
+  stray `git reset` wiped two months of uncommitted assets (hiper2d, DEV Community).
+
 ## vs alternatives
 - tool-creative-asset-generators: the catalogue of tools; this entry is how to direct them.
 - strat-agent-readable-artifact-formats: keep assets/timelines in text formats Claude can edit.
 
 ## Sources
+- https://dev.to/hiper2d/my-video-generation-pipeline-that-built-itself-459n (Aliaksei Zelianouski, DEV Community; Claude Code
+  as director over image, video, voice and ffmpeg tools; costs, limits, what the human did)
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #44 creator reply + storyboard sheet, #33, #15, #12, #21)
 - https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; #44 [02:43]-[03:08], template 1-3 [04:30], #33 [07:58]-[08:15],
   #15 [15:37], #12 [16:51], technique ranking [23:50], limits [26:14])

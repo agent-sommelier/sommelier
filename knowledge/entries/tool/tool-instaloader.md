@@ -14,7 +14,7 @@ superseded_by: none
 source_url: https://github.com/instaloader/instaloader
 install: "pip install instaloader"
 signals: {stars: 14094, last_commit: 2026-12-01, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 `instaloader profile <name>` downloads media + captions + metadata JSON; supports hashtags, stories (logged in),
@@ -26,7 +26,7 @@ comments, resume, fast-update.
 
 ## Pros / Cons
 - + Free, local, read-only, mature.
-- - Instagram aggressively rate-limits/blocks; logging in risks checkpoints on your account; scraping breaches Instagram ToS - use a non-primary account or official API.
+- - Instagram aggressively rate-limits/blocks (anonymous use reportedly about 1-2 requests per 30 s; stories hit limits sooner); logging in risks checkpoints on your account; scraping breaches Instagram ToS - use a non-primary account or official API.
 
 ## vs alternatives
 - mcp-apify: hosted scrapers with proxies; prefer for scale (paid).
@@ -35,3 +35,4 @@ comments, resume, fast-update.
 
 ## Sources
 - https://github.com/instaloader/instaloader
+- https://bellingcat.gitbook.io/toolkit/more/all-tools/instaloader (Bellingcat Toolkit, checked 2026-10-29; use and limits: HTTP 429, login needed for hashtags and comments, account can be locked or banned, use a dedicated account)

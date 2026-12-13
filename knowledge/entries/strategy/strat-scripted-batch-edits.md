@@ -29,5 +29,16 @@ reading whole files. Strong models chained 2.2-3.7 commands per call and cut tok
 - Edits made through Bash are not tracked by checkpoints / `/rewind` (feat-checkpointing-rewind): commit or stash first.
 - Code Mode (feat-code-mode) does the same inside Claude Code with tracked `edit()` calls.
 
+## Cases
+- Measured elsewhere, smaller gain: a 53-file logging refactor, three runs each, with batched tool execution cut model
+  round trips from 14.3 to 10.3 and time by about 18%, cost about the same ($1.43 vs $1.32); the author notes a shell
+  script can already batch edits and that such edits need a repository diff to review (Better Stack, 2026-11-23).
+- Restricting an agent to script-only work: on a Claude model, edit-heavy repairs cost about 40% more output tokens
+  because every edit must be written as a script, while computation tasks cost about 25% less; pass rates tied (arXiv 2607.10569).
+  Treat the "3x" above as a best case from one talk.
+
 ## Sources
+- https://betterstack.com/community/guides/ai/claude-code-code-mode/ (Stanley Ulili, Better Stack, updated 2026-11-23; six measured
+  runs of batched versus per-call edits)
+- https://www.alphaxiv.org/abs/2607.10569.md (Yang, Yu, Desell, KDD 2026 workshop paper; summary page read, PDF text not readable)
 - https://youtu.be/AnUH-wLTizU (AI Engineer, talk 2026-11-11; two paths [02:04], bash payoff [10:44]-[13:08])

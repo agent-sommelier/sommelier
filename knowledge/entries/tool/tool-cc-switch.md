@@ -15,7 +15,7 @@ superseded_by: none
 source_url: https://github.com/farion1231/cc-switch
 install: "download release from https://github.com/farion1231/cc-switch/releases (official site ccswitch.io)"
 signals: {stars: 160354, last_commit: 2026-12-10, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Tauri desktop app (Windows/macOS/Linux): one-click switching of API endpoints/keys (Anthropic, relays, other model
@@ -35,3 +35,4 @@ vendors), plus GUI management of MCP servers, skills and system prompts across a
 
 ## Sources
 - https://github.com/farion1231/cc-switch
+- https://docs.siliconflow.cn/en/usercases/use-siliconcloud-in-ccswitch (SiliconFlow docs, undated; third-party setup guide: provider presets, one model mapped to all Claude slots by default, usage tracking needs the local proxy turned on)

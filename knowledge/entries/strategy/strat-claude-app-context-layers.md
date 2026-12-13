@@ -40,8 +40,12 @@ and for a slot it could not check it wrote two variants because the rules said b
 - feat-skills: the skill mechanism itself.
 
 ## Notes
+- Anthropic's own blog states the same split (Projects = what to know, Skills = how to do it); the video's account
+  instructions layer and Design System layer are not covered there.
 - Customer-facing text: add "address every complaint, add nothing not stated, ask before offering compensation" -
   a bare request invented a cause and promised a free redo (strat-anthropic-prompting-current-models).
 
 ## Sources
+- https://claude.com/blog/skills-explained (Anthropic, 2026-03-05; Projects hold background for one body of work, Skills hold
+  procedures across chats, "copying the same instructions across multiple Projects" is the sign to make a skill)
 - https://www.youtube.com/watch?v=Z2alL7ve3bg (Greenkokki AI, 2026-11-14; layers [12:40]-[17:35], rule [17:28], review demo [02:31]-[05:05]; detail in research/videos/Z2alL7ve3bg.md)

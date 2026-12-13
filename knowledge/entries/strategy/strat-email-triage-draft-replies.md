@@ -14,7 +14,7 @@ related: [strat-human-gate-irreversible-actions, strat-meeting-notes-action-item
 superseded_by: none
 source_url: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
 signals: {official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 1. Connect Gmail (mcp-google-workspace-connectors; or tool-google-workspace-cli for scripted runs).
@@ -33,5 +33,12 @@ last_verified: 2026-12-11
   behind approval (the connector asks by default) and no secrets in the same session (strat-agent-trust-layers).
 - Check names, dates and amounts in drafts against the thread before sending.
 
+- Limits of the Gmail connector: attachments over about 12 MB cannot be opened; some advanced filters are unsupported.
+  In Auto mode, send/reply/forward can run without asking, so keep approval on for mail.
+- An independent write-up also warns that hidden text in an incoming mail can steer Claude and that prompt injection cannot be
+  fully ruled out, so the approval step and specific instructions matter (Engadget, 2026-09-06).
+
 ## Sources
-- https://support.claude.com/en/articles/10166901-use-google-workspace-connectors (draft/send approval behaviour)
+- https://support.claude.com/en/articles/10166901-use-google-workspace-connectors (draft/send approval behaviour; opened 2026-12-13)
+- https://engadget.com/2247891/claude-help-manage-emails-risks-involved (Isaac Egbon, Engadget, 2026-09-06; keep ask-before-send,
+  prompt-injection and hallucination risks of letting Claude handle Gmail)

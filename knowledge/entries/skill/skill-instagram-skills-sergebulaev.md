@@ -23,6 +23,11 @@ Optional auto-post goes through the bundle's own `lib/publora_client.py` (`PUBLO
 `ig-audience-insights` reads niche/profile data via Apify (`APIFY_TOKEN`). Also installs as a plugin:
 `/plugin marketplace add sergebulaev/instagram-skills`, then `/plugin install instagram-skills@instagram-skills`.
 
+## When to use / not
+- Use: drafting captions, hooks, hashtags and a weekly plan in your voice, with you posting by hand.
+- Not: unattended posting; nothing here reviews images or video, you supply the media. Auto-post and niche
+  data need third-party accounts (Publora, Apify).
+
 ## vs alternatives
 - tool-postiz: alternative publishing/scheduling backend.
 - skill-instagram-agent-skill: richer command set and hook formulas, but unmaintained; prefer for drafting depth.

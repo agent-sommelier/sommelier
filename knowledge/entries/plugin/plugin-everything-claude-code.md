@@ -8,13 +8,13 @@ tags:
   activity: [coding, meta, security]
   object: [claude-code, codebase]
   technique: [subagent, hooks, memory, skill]
-status: active
+status: watch
 alternatives: [plugin-superpowers, plugin-wshobson-agents, plugin-ruflo, plugin-feature-dev]
 superseded_by: none
 source_url: https://github.com/affaan-m/ECC
 install: "/plugin marketplace add affaan-m/ECC (see README for current install)"
 signals: {stars: 320743, last_commit: 2026-12-10, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Formerly "everything-claude-code", now "ECC - the agent harness performance optimization system": dozens of
@@ -35,6 +35,7 @@ agents and skills, hooks (session memory, continuous learning "instincts"), lang
 - plugin-ruflo: swarm/orchestration-centric with MCP server; prefer for multi-agent swarms.
 
 ## Notes
+- `watch`: no independent source found (December 2026); one Medium review was not readable (HTTP 403).
 - Read hooks before enabling. Star growth is extreme; treat stars as popularity, not quality proof.
 
 ## Sources

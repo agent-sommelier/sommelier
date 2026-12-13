@@ -8,7 +8,7 @@ tags:
   activity: [writing, data-analysis, presentation]
   object: [diagram, codebase]
   technique: []
-status: active
+status: watch
 alternatives: []
 implements: [strat-human-readable-agent-prs]
 superseded_by: none
@@ -30,6 +30,9 @@ before/after diffs) and opens it in the browser. Commands for diff review, plan 
 - skill-kami: print/PDF-oriented documents.
 - skill-humanlayer-show-me: lighter, chat-sized visuals (call trees, pseudocode) on demand.
 - In Claude apps, artifacts can serve the same purpose without a skill.
+
+## Notes
+- `watch`: no independent source found (December 2026). The one blog found (webreactiva.com, 2026-05-22) was written from the repository, not from use.
 
 ## Sources
 - https://github.com/nicobailon/visual-explainer

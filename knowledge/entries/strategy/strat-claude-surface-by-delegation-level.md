@@ -36,5 +36,13 @@ Claude Code. Payments, passwords, logins, transfers, submits stay manual.
 - Local sessions stop when the laptop sleeps; for work that must survive use cloud sessions/scheduled tasks
   (the creator uses an always-on Mac mini instead).
 
+## Cases
+- Sales-team member tested one task per surface: terms summary in claude.ai (accurate on spot-check, missed an
+  auto-renewal nuance); slide condensing in Cowork (under 3 min, some figures wrong); CSV merge to Excel in Claude Code
+  (about 8 min, one duplicate missed). Conclusion: chat for thinking, Cowork for document deliverables, Claude Code for
+  heavy data and file operations; agentic surfaces use more of the plan (Classmethod, 2026-04-20).
+
 ## Sources
+- https://dev.classmethod.jp/articles/claude-ai-vs-cowork-vs-code-comparison/ (Classmethod DevelopersIO, 2026-04-20; same
+  task types tried on claude.ai, Cowork and Claude Code; usage cost differs by surface)
 - https://youtu.be/FXmf7Du3564 (Honjaps, 2026-11-20, 789k views; map [00:45], Cowork vs Code [05:25]-[05:45], team [06:36]-[07:21])

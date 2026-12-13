@@ -36,3 +36,4 @@ Superpowers (336k stars) is the most-starred skills framework; ships as one plug
 
 ## Sources
 - https://github.com/obra/superpowers
+- https://www.mejba.me/blog/superpowers-plugin-claude-code-review (Engr Mejba Ahmed, 2026-04-14, revised 2026-08-14; weekly user of Superpowers 6.3.0, no benchmarks; describes the TDD enforcement and notes it annoys developers who do not test, which matters for team rollout)

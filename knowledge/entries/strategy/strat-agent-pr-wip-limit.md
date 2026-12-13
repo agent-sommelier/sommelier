@@ -8,7 +8,7 @@ tags:
   activity: [code-review, devops, automation]
   object: [github]
   technique: [scheduling, verification]
-status: active
+status: watch
 alternatives: [strat-human-readable-agent-prs]
 related: [strat-anthropic-claude-code-best-practices, strat-orchestrator-workstream-delegation]
 superseded_by: none
@@ -38,6 +38,14 @@ When many agents ship PRs, 10-30 open PRs thrash CI and review bots and drown re
 - Pros: CI and reviewers see a steady trickle; stale drafts rebase cheaply before promotion.
 - Cons: slows raw throughput; auto-merge needs trustworthy required checks and branch protection.
 
+## Notes
+- `watch`: only the principle has a second source; the 2-PR cap and the 15-min sweep come from one talk whose page gave
+  no transcript in this run (December 2026). The second source has no measurements.
+- Independent view: once agents make coding cheap, human code review becomes the constraint, so give review a visible
+  column with a tight limit and lower downstream limits (Scrum.org, opinion piece, no figures).
+
 ## Sources
+- https://www.scrum.org/resources/blog/you-need-tighter-wip-limits-ai (Mary Iqbal, Scrum.org, 2026-10-12; review as the new
+  bottleneck, tight WIP limit on the review step; no numbers)
 - https://www.youtube.com/watch?v=OU0iA4Xo3Xw (Factory/Dex Horthy 2026-11-10; WIP limit [26:37]-[27:08],
   [28:29]-[28:38]; merge automation text [30:25]-[30:55]; 37 PRs [56:00])

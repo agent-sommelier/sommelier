@@ -14,7 +14,7 @@ superseded_by: none
 source_url: https://github.com/ccusage/ccusage
 install: "npx ccusage@latest daily"
 signals: {stars: 19819, last_commit: 2026-12-10, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Reads `~/.claude/projects/**/*.jsonl` locally; commands `daily`, `monthly`, `session`, `blocks --live` (5h window),
@@ -26,7 +26,7 @@ Reads `~/.claude/projects/**/*.jsonl` locally; commands `daily`, `monthly`, `ses
 
 ## Pros / Cons
 - + Fully local, no account access, de-facto standard.
-- - Cost figures are API-price estimates (subscription users pay flat); depends on log format staying stable.
+- - Cost figures are API-price estimates (subscription users pay flat); depends on log format staying stable; sees only local logs, not other devices or claude.ai.
 
 ## vs alternatives
 - plugin-claude-hud: live context/agent HUD; complementary.
@@ -35,3 +35,5 @@ Reads `~/.claude/projects/**/*.jsonl` locally; commands `daily`, `monthly`, `ses
 
 ## Sources
 - https://github.com/ccusage/ccusage
+- https://dev.to/stevengonsalvez/ccusage-finally-know-how-much-claude-code-is-actually-costing-you-1873 (Steven Gonsalvez, April/July, year not shown; uses it for historical per-project cost, reads only local logs; no measured figures)
+- https://code.claude.com/docs/en/costs (Anthropic Claude Code docs, read 2026-12-13; session cost is computed locally at list price and is not relevant for billing on Pro and Max)

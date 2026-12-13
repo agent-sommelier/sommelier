@@ -14,7 +14,7 @@ superseded_by: none
 source_url: https://github.com/yt-dlp/yt-dlp
 install: "winget install yt-dlp.yt-dlp (or pip install -U yt-dlp)"
 signals: {stars: 214455, last_commit: 2026-12-09, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 `yt-dlp --write-auto-subs --skip-download URL` for captions, `-x --audio-format mp3` for audio, `--dump-json` for
@@ -26,7 +26,7 @@ metadata; supports playlists, channels, Instagram/TikTok public posts; needs ffm
 
 ## Pros / Cons
 - + Robust, frequently updated against site changes, free, local.
-- - Downloading may violate platform ToS/copyright; YouTube may require cookies/PO tokens; update often.
+- - Downloading may violate platform ToS/copyright; YouTube may require cookies/PO tokens and, since late 2025, an external JavaScript runtime (Deno recommended); update often.
 
 ## vs alternatives
 - mcp-youtube-transcript: captions only via MCP; prefer for quick text when captions exist.
@@ -34,3 +34,4 @@ metadata; supports playlists, channels, Instagram/TikTok public posts; needs ffm
 
 ## Sources
 - https://github.com/yt-dlp/yt-dlp
+- https://gigazine.net/gsc_news/en/20250925-yt-dlp-deno-javascript-runtime (GIGAZINE, 2025-09-25; YouTube downloads move to a JavaScript-based extractor that needs Deno, Node.js or Bun)

@@ -14,7 +14,7 @@ superseded_by: none
 source_url: https://github.com/sirmalloc/ccstatusline
 install: "npx ccstatusline@latest"
 signals: {stars: 13768, last_commit: 2026-12-07, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Runs a config TUI, writes `statusLine` into settings.json; widgets for model, git branch/changes, token counts,
@@ -34,3 +34,4 @@ context length/percent, cost, session clock, custom commands; multiple lines and
 
 ## Sources
 - https://github.com/sirmalloc/ccstatusline
+- https://code.claude.com/docs/en/statusline (Anthropic Claude Code docs, read 2026-12-13; names it among community projects with pre-built themed configurations, next to the built-in custom status line)

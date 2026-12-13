@@ -38,7 +38,14 @@ Models invent plausible facts (years, dimensions, history). Supply the truth ins
 - Pros: credibility; fewer embarrassing errors (community notes, 30 cm wall errors spotted by viewers).
 - Cons: finding/cleaning data takes time; licences of datasets.
 
+## Notes
+- Anthropic's guidance on hallucinations says the same for text: restrict Claude to the documents you give it, have it
+  cite a supporting quote for each claim and remove claims it cannot support, and allow "I don't know"; it adds that these
+  techniques reduce but do not remove errors, so validate critical facts. The video's main page could not be read in this run.
+
 ## Sources
+- https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations (Anthropic docs, opened 2026-12-13;
+  grounding in provided material, quotes, citations, external-knowledge restriction)
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit, 2026-12-11: #32, #29, #20, #9, #5, #3 card text, #2)
 - https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16: 50 top X works made with Fable 5.2, prompts and repos analysed;
   #32 [08:22], #29 [10:00], #20 [13:47], #5 [20:34], #3 [21:30], #2 [21:53], limits [26:14])

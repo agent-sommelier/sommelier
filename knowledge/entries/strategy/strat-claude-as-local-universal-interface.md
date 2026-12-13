@@ -14,7 +14,7 @@ related: [tool-ffmpeg]
 superseded_by: none
 source_url: https://github.com/ykdojo/claude-code-tips
 signals: {evidence: medium, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 - Describe the outcome, let Claude pick the tool: "cut 0:30-1:10 from this video and make a 720p GIF" (ffmpeg),
@@ -33,8 +33,19 @@ last_verified: 2026-12-11
 - Pros: no need to remember tool syntax; builds reusable personal tooling over time.
 - Cons: permission prompts; risk of deleting the wrong thing - ask for a plan/dry-run first.
 
+## Cases
+- Every's team: CSV of a year of content performance analysed, card transactions turned into a categorised expense page
+  (Every, 2025-10-09). Advice there: start Claude Code in a dedicated folder, not the root, since it can reach whatever
+  folder it starts in.
+- Cleanup gone wrong: one user report (unverified, via AI Incident Database 1719, 2026-09-19) says a sub-agent repairing
+  copies followed Windows directory junctions into the live project and deleted about 48,000 files. Deletions made
+  through Bash are not covered by `/rewind`.
+
 ## vs alternatives
 - strat-agent-readable-artifact-formats: design the files/tools so Claude can operate them well.
 
 ## Sources
-- https://github.com/ykdojo/claude-code-tips (tips 10, 29, 33, 37)
+- https://github.com/ykdojo/claude-code-tips (tips 10, 29, 33, 37; opened 2026-12-13, not archived)
+- https://every.to/source-code/how-to-use-claude-code-for-everyday-tasks-no-programming-required (Katie Parrott, Every,
+  2025-10-09; non-coding local use: CSV analysis, expense report, folder-scope warning)
+- https://incidentdatabase.ai/cite/1719/ (AI Incident Database; single unverified report of mass deletion)

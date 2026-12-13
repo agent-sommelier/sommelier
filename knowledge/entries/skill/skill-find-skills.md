@@ -37,6 +37,8 @@ Installs to `~/.claude/skills/find-skills`; copying the SKILL.md alone (vercel-l
 
 ## vs alternatives
 - skill-anthropic-skill-creator: builds/evaluates your own skill; prefer when nothing credible exists.
+- Snyk's audit rates find-skills medium risk (indirect prompt injection from third-party content); other scanners rate copies differently.
 
 ## Sources
 - https://github.com/vercel-labs/skills ; https://skills.sh/
+- https://snyk.io/blog/snyk-vercel-securing-agent-skill-ecosystem (Randall Degges, Snyk, 2026-02-17; names find-skills, shows a medium-risk indirect prompt injection finding from third-party skills.sh/GitHub content; Snyk announces the scanning together with Vercel)

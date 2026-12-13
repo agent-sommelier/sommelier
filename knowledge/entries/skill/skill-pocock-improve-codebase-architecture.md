@@ -8,7 +8,7 @@ tags:
   activity: [architecture, coding]
   object: [codebase]
   technique: []
-status: active
+status: watch
 alternatives: []
 superseded_by: none
 source_url: https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
@@ -27,6 +27,9 @@ Applies Ousterhout's "deep modules" idea: finds shallow seams, proposes deepenin
 ## vs alternatives
 - skill-addyosmani-agent-skills (api-and-interface-design, documentation-and-adrs): broader SDLC framing; prefer for API contracts and ADR discipline.
 - skill-pocock-grill-me (grill-with-docs): records decisions as ADRs during planning.
+
+## Notes
+- `watch`: no independent source found (December 2026). A third-party review (dev.to, yim_rei) only praised the sibling skill codebase-design after reading it, without running it.
 
 ## Sources
 - https://github.com/mattpocock/skills

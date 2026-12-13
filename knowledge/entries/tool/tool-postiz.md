@@ -8,13 +8,13 @@ tags:
   activity: [sns-management, automation, writing]
   object: [instagram, youtube]
   technique: [mcp, plugin, scheduling, human-gate]
-status: active
+status: watch
 alternatives: [tool-sns-automation-apis, tool-youtube-data-api]
 superseded_by: none
 source_url: https://github.com/gitroomhq/postiz-app
 install: "/plugin install postiz@claude-plugins-official (or self-host via Docker)"
 signals: {stars: 43494, last_commit: 2026-12-10, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 "Agentic social media scheduling tool": calendar, multi-channel posting, analytics, team approval; exposes an
@@ -34,6 +34,10 @@ MCP/agent interface (postiz.com/claude-code). Listed in both official and knowle
 - Ayrshare plugin / PostEverywhere: hosted unified social APIs (paid).
 - tool-sns-automation-apis: hosted Blotato (posting + IG/FB comment-to-DM + analytics API), plus X/social data APIs.
 - tool-youtube-data-api: Google's official upload/captions/thumbnail API; prefer when YouTube is the only target.
+
+## Notes
+- `watch`: no independent source found (December 2026); Anthropic's official marketplace lists the postiz plugin, which only shows it is listed.
+- Publisher: third party (gitroomhq) | Access: your social accounts via OAuth, posts in your name | Main risk: a wrong or unreviewed post goes public; AGPL-3.0 licence.
 
 ## Sources
 - https://github.com/gitroomhq/postiz-app

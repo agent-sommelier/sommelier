@@ -29,3 +29,4 @@ last_verified: 2026-12-11
 
 ## Sources
 - https://github.com/obra/superpowers
+- https://www.mejba.me/blog/superpowers-plugin-claude-code-review (Engr Mejba Ahmed, 2026-04-14, revised 2026-08-14; weekly user of Superpowers 6.3.0, no benchmarks; names it the one skill to keep if limited to one: evidence before assertions)

@@ -8,7 +8,7 @@ tags:
   activity: [ai-engineering, architecture]
   object: [claude-api]
   technique: [context-management, subagent, memory]
-status: active
+status: watch
 alternatives: [skill-harness]
 related: [skill-huggingface-skills]
 superseded_by: none
@@ -28,6 +28,9 @@ context-optimization, memory-systems, multi-agent-patterns, tool-design, evaluat
 ## vs alternatives
 - skill-anthropic-claude-api: concrete API usage; prefer when writing calls.
 - skill-harness: generates Claude Code agent teams; prefer for in-Claude-Code workflows.
+
+## Notes
+- `watch`: no independent source found (December 2026).
 
 ## Sources
 - https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering

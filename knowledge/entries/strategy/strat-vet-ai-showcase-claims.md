@@ -43,7 +43,14 @@ Also flag: promo posts by tool vendors, hype wording ("Rockstar 8 years vs Fable
 ## vs alternatives
 - strat-ground-in-real-data: the build-side counterpart (feed real data so outputs survive fact-checks).
 
+## Notes
+- The same failure kinds are named in the research literature: single runs and chosen settings hide variance (best and worst
+  of 10 runs differ by about 10% on one benchmark), results that cannot be reproduced, and demos that overclaim from narrow
+  tests (Leech et al., arXiv 2407.12220).
+
 ## Sources
+- https://arxiv.org/html/2407.12220v2 (Leech, Vazquez, Kupper, Yagudin, Aitchison, "Questionable practices in machine learning",
+  v2 2024-10-30; overclaiming, cherry-picking, irreproducibility; not about social-media demos specifically)
 - research/videos/5xOdW1uoqLg-cases.md (per-case audit of all 50 works with badges and caveats, 2026-12-11)
 - https://youtu.be/5xOdW1uoqLg (Boss Only Talks, 2026-11-16; badges on work cards, #30 [09:37], #8 hype flag [18:47]-[19:44],
   numbers [23:21], limits [26:14]-[26:44])

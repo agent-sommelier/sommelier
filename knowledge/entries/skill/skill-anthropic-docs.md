@@ -14,7 +14,7 @@ related: [skill-anthropic-google-workspace]
 superseded_by: none
 source_url: https://claude.ai
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 `anthropic-skills:docs` drives the "Claude Docs" connector: makes a claude.ai Doc (editable, shareable, comment
@@ -22,6 +22,8 @@ threads) for reports, proposals, resumes, letters, policies, guides. Exports to 
 "I need a file to send" is not a reason to pick .docx. Flow: call the connector guide first, create the doc with
 headings only, then fill it.
 Available when it appears in your session's skill listing and the connector is connected.
+Per the help center: docs start private, share by link or invite, export to Word, PDF, Markdown, HTML,
+plain text or Google Docs; charts do not refresh by themselves; not available in Claude Code.
 
 ## When to use / not
 - Use: any document meant to be kept, shared, commented on, printed or signed.
@@ -34,4 +36,5 @@ Available when it appears in your session's skill listing and the connector is c
 - skill-anthropic-doc-coauthoring: a writing workflow, not a storage/sharing surface.
 
 ## Sources
+- https://support.claude.com/en/articles/16923645-get-started-with-claude-docs (official help center: Claude Docs, plans, sharing, export, limits)
 - Session skill listing (Claude desktop, 2026-12-11): description of `anthropic-skills:docs`; Claude Docs connector instructions.

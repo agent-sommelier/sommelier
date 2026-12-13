@@ -13,7 +13,7 @@ related: [strat-ground-in-real-data, strat-windows-korean-utf8, strat-instagram-
 superseded_by: none
 source_url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 signals: {official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Failure modes to block: invented numbers, mental arithmetic, silently dropped rows, wrong encoding/types.
@@ -36,6 +36,14 @@ Notebook option: Claude Code edits `.ipynb` cells with its NotebookEdit tool and
 - + Reproducible, auditable numbers; catches join and encoding bugs early.
 - - Slower than "just eyeball the sheet" for tiny tables.
 
+## Cases
+- Three datasets analysed by a chat assistant: figures in the prose that no code had produced (50 orders reported, 40 in
+  the file), duplicate rows inflating one region by 30.3% and flipping a ranking, blanks silently dropping 226 of 352 rows,
+  and a wrong metric. A second AI review pass fixed the invented numbers but missed the wrong metric and the blanks, so
+  check the question, the grain and the surviving row count yourself (KDnuggets, 2026-09-03).
+
 ## Sources
+- https://www.kdnuggets.com/i-asked-chatgpt-to-analyze-3-datasets-it-made-the-same-mistakes-every-time (Nate Rosidi, KDnuggets,
+  2026-09-03; numbers must appear in executed output, check grain, count surviving rows)
 - https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 - https://code.claude.com/docs/en/tools-reference (NotebookEdit)

@@ -13,7 +13,7 @@ related: [skill-anthropic-skill-creator, skill-anthropic-morning]
 superseded_by: none
 source_url: https://claude.ai
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 Skills the Claude desktop app ships under `anthropic-skills:`:
@@ -31,3 +31,6 @@ Skills the Claude desktop app ships under `anthropic-skills:`:
 
 ## Sources
 - Session skill listing (Claude desktop, 2026-12-11).
+- https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory (official; the memory import that import-memory handles is experimental, may drop personal details unrelated to work)
+- https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome (official; Claude in Chrome: paid plans, Chrome only, needs many permissions incl. debugger, "still risky")
+- No official page lists these skills by name; the help center only describes Anthropic-made skills for Excel, Word, PowerPoint and PDF (https://support.claude.com/en/articles/12512176).

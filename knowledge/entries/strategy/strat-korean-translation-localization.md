@@ -14,7 +14,7 @@ alternatives: []
 superseded_by: none
 source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 signals: {official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 No extra tool is needed - current Claude models translate Korean<->English well; quality comes from the process.
@@ -42,6 +42,14 @@ No extra tool is needed - current Claude models translate Korean<->English well;
   ffmpeg subtitles) or Hangul falls back to boxes; on Windows read/write with UTF-8 (strat-windows-korean-utf8).
 - UI strings: keep a key -> string file (JSON/ICU) so length checks and placeholder checks can be scripted.
 
+- Independent case (Microsoft's Co-op Translator, documentation translated in chunks): labelled chunks that must come back
+  intact, rejected and retried on missing or reordered labels; a chunk-join bug broke Markdown tables; long documents were
+  sometimes shortened; meaning, terminology and readability still needed human review. That post does not mention a
+  glossary, so the glossary step here rests on this entry's own reasoning (Microsoft Developer Community, 2026-10-22).
+
 ## Sources
-- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview (clear context, examples, chunking)
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview (Anthropic; now an overview that points to
+  "Prompting best practices" for techniques; opened 2026-12-13)
+- https://techcommunity.microsoft.com/blog/azuredevcommunityblog/what-production-taught-us-about-reviewing-ai-translations/4566948
+  (MinseokSong, Microsoft Developer Community Blog, 2026-10-22; chunked LLM translation with integrity checks, failures, human review)
 - feedback/eval/round-1/coverage.md (gap 2026-12-11)

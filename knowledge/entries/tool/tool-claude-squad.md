@@ -15,7 +15,7 @@ superseded_by: none
 source_url: https://github.com/smtg-ai/claude-squad
 install: "brew install claude-squad (needs tmux; WSL on Windows)"
 signals: {stars: 8960, last_commit: 2026-11-13, official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 `cs` creates an isolated worktree per task, launches the agent in a tmux pane, lets you switch, diff, auto-yes, and
@@ -35,3 +35,4 @@ commit/push per session.
 
 ## Sources
 - https://github.com/smtg-ai/claude-squad
+- https://dev.to/stevengonsalvez/claude-squad-run-multiple-ai-agents-in-parallel-without-the-mess-1hfl (Steven Gonsalvez, April/July, year not shown; runs several agents in one repo, reviews each diff; for independent tasks only, needs tmux, AGPL licence; impressions, no measurements)

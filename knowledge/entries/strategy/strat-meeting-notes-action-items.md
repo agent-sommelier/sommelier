@@ -13,7 +13,7 @@ alternatives: []
 superseded_by: none
 source_url: https://claude.com/connectors/fireflies
 signals: {official: no}
-last_verified: 2026-12-11
+last_verified: 2026-12-13
 ---
 ## What
 1. Transcript: from mcp-meeting-notes-connectors, or record and transcribe locally with tool-faster-whisper
@@ -30,5 +30,11 @@ last_verified: 2026-12-11
 ## Notes
 - Long meetings: chunk by agenda item and merge; keep the transcript file, not just the summary.
 
+- Why the quote-and-verify steps: academic work reports that LLM meeting summaries remain error-prone, with hallucinated
+  content and omissions as the main error types (Kirstein et al., arXiv 2509.15901, 2025-11); no published error rate for
+  owners or due dates was found, so check every owner and date against the quoted line.
+
 ## Sources
-- https://claude.com/connectors/fireflies ; https://claude.com/connectors/granola (connector listings)
+- https://claude.com/connectors/fireflies (connector listing, opened 2026-12-13: transcripts with speakers, timestamps, summaries,
+  action items) ; https://claude.com/connectors/granola (listing, not re-opened)
+- https://arxiv.org/html/2509.15901v2 (Kirstein, Kumar, Ruas, Gipp, Univ. Goettingen; hallucination and omission in LLM meeting summaries)
