@@ -13,12 +13,23 @@ what is the best way to do X (with Claude)?" is such a choice. Not: small edits,
 1. `$S needs` (once per session): what people want to get done. Pick 3-4 by meaning, as its first lines say.
 2. `$S find --needs a,b,c <the request's key words>`: candidates, best first; judge them, then read the 1-5 that fit in one
    call: `$S show <id>,<id>`.
-3. Nothing covers what was asked: `$S gap "<what is missing>"` and follow what it prints: answer first, then offer the
-   research with its cost in one line. The user asked to research a tool or way of working: add `--asked`. Started
+3. Nothing covers what was asked: `$S gap "<what is missing>"` and follow what it prints: answer first, then, if the missing part
+   could change their choice, offer the research with its cost in one line. The user asked to research a tool or way of working: add `--asked`. Started
    research is done only when `$S learn` or `$S gap close` has run. An `unverified` note was really used and you saw the result:
    `$S used <id> worked|partly|failed`.
-A tool the user named or the project already uses comes first: use it, and mention another only when it is clearly better
-for this, in one line. Before you offer an install, name its publisher, what it can access and its main risk.
+
+The answer is for this person, not a list of what was found:
+- Before you read the results, settle for yourself what they want in the end, what they have, know, named and may install, and what
+  you would advise without the lookup. The results then correct it, add to it or warn. They are only what somebody filed: what the
+  person's own programs can do and ordinary software count as much, and an entry that does not fit stays out.
+- The right pick depends on the aim. Several routes make sense: offer 2-4, each with whom or which aim it suits and what it costs them
+  (money, installs, learning, changing tools); a way to go on with what they already use or know well is one of them. Then say which
+  you would take for the aim they stated, and what would change that. One route clearly fits: give just that one.
+- Give the reason for a pick, and keep apart what a source says, what was tried, and what you suppose. "It can do this" is not "it does this
+  well": no evidence for how well, say so and suggest a small trial.
+- Their customers', company's or private data would go to a service: say so and how to avoid it. Before you offer an install, name its
+  publisher, what it can access and its main risk.
+- Leave out the inner workings: no knowledge base, entry ids, this session's model or tokens, unless they ask or a rule here says to tell them.
 `DECISION` lines are the user's earlier choice: follow the `(choice mode: …)` line (ask: recommend it and ask; auto:
 apply it if fresh and say so); stale ones and installs or settings changes are always asked. Prefer `adopted`, then
 `active`; `watch` / `unverified` = unproven; `recheck` = open its source first; skip `deprecated`/`rejected`; `, local` = installed here.

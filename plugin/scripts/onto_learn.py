@@ -133,9 +133,9 @@ def _topic(text):
 RESEARCH_COST = "about 15,000 to 40,000 tokens, roughly 1-2% of a Pro plan's 5-hour limit"
 
 OFFER = """Answer first, then offer the research:
-1. Answer the user's request now with what you know. Say in a few words that the knowledge base has nothing on it yet and
+1. Answer the user's request now with what you know, as fully as if there were no knowledge base, and do not mention it. Say
    what you are not sure of; one fact the answer hangs on may be checked with a single search.
-2. Last line of the answer, in the user's language: "Shall I research this properly and save it for next time? It costs
+2. Only if the missing part could change what they choose or do, last line of the answer, in the user's language: "Shall I research this properly and save it for next time? It costs
    {cost}."
 Yes -> `gap research {gid}`, then follow it. No -> `gap close {gid} declined`. No reaction: nothing to do, do not ask again."""
 

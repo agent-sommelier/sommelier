@@ -75,8 +75,11 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   doctor findings, pending personal proposals (weekly at most), research begun but never finished (once each); at most three
   one-off lines per session, the rest waits for the next one. When a
   session leaves its own gap open, its next prompt gets one reminder line.
-- **Gaps are filled for the user.** Nothing fits a request: the session answers with what it knows, then offers the research
-  with its cost in one line; after a yes it saves the result as an `unverified` entry in `personal/` (`research auto` does it
+- **The answer is for the person, not a list of hits** (CORE, 0.10.3). A blind comparison of 0.10.2 (2026-12: 8 tool-choice requests, 2 runs, 2 judges)
+  preferred the answers without the plugin 22 to 6 with 4 ties: answers were built from the entries found, so what the person had or knew dropped out.
+  Since then Claude first settles its own advice, uses the lookup to correct and add, offers routes by aim, and says what is evidence and what is not.
+- **Gaps are filled for the user.** Nothing fits a request: the session answers with what it knows, then, when the missing part
+  could change the choice, offers the research with its cost in one line; after a yes it saves the result as an `unverified` entry in `personal/` (`research auto` does it
   at once). In a long conversation one subagent does the research. Installs are always asked, with publisher, access and
   main risk named first.
 - **Model and effort advice.** The prompt hook and `find` read the end of this session's own transcript (model, effort and

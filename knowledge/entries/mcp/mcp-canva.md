@@ -2,7 +2,7 @@
 id: mcp-canva
 type: mcp
 title: Canva AI Connector / MCP server (official)
-summary: "Official Canva MCP: create, edit, autofill, export designs (card news, thumbnails, decks); any plan, brand/autofill/resize need Pro+."
+summary: "Official Canva MCP: create, edit, autofill, export designs (card news, thumbnails, decks); any plan; brand/autofill/resize need a paid one."
 keywords: [canva, card news, thumbnail, carousel, poster, instagram post, brand template, canva design, autofill design, resize design, social graphics, canva export, make a banner, presentation design, marketing graphics]
 tags:
   activity: [design, sns-management]
@@ -35,6 +35,10 @@ the command above).
 - skill-instagram-agent-skill (watch): HTML carousel generator inside a wider Instagram skill pack.
 
 ## Notes
+- How well Claude designs through it is not evidenced here: the sources say what it can do, not how good the result is. Try one real
+  design first; for someone at home in another design tool it also means changing tools.
+- Which plan autofill and brand templates need is unclear: Canva's pages disagree (paid plans on the help pages, Enterprise only on
+  the MCP page, as search results show them; the pages refuse programs, 2026-12-13). Let the user check their own plan first.
 - Canva side (canva.dev MCP access/tools pages, 2026-12-11): connecting works on all plans; free = standard-quality export.
   Pro/Business/Enterprise only: autofill, brand templates/kits, `resize-design`. The help page lists Pro/Teams/Business/
   Nonprofit for the AI Connector (it refuses automated fetches) - re-check; team admins may need to allow the connector.
