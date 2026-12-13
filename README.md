@@ -25,9 +25,26 @@ on, the migration from the manual setup), `tests/` (fresh-user simulation), `.gi
 
 ## Install
 
-Needs Claude Code 2.1.323+ and Python 3.9+ (standard library only). The plugin's one required setting is the full
-path of your Python, so it works however Claude Code is started (an app's PATH differs from a terminal's). In a
-terminal:
+Needs Claude Code 2.1.323+ and Python 3.9+ (standard library only).
+
+### The easy way: let Claude do it
+
+Paste this into Claude Code (terminal or desktop app). It finds your Python, installs the plugin and sets it up in the same conversation:
+
+```text
+Install the Claude Code plugin "sommelier" (https://github.com/agent-sommelier/sommelier) for me and set it up. Ask me before anything not named here.
+1. Find Python 3.9 or newer on this computer and note its full path (sys.executable; the Microsoft Store placeholder does not count). If there is none, offer to install it and wait for my answer.
+2. Run: claude plugin marketplace add agent-sommelier/sommelier
+   Then: claude plugin install sommelier@sommelier --config python="<that full path>"
+   ("2 userConfig options not yet set" is normal: they have defaults.) If "claude" is not found, use the program named in the environment variable CLAUDE_CODE_EXECPATH instead.
+3. Get the plugin's installPath from: claude plugin list --json
+   Read skills/setup/SKILL.md in that folder and do its first-run setup with me.
+```
+
+### By hand
+
+The plugin's one required setting is the full path of your Python, so it works however Claude Code is started (an app's PATH
+differs from a terminal's). In a terminal:
 
 ```
 claude plugin marketplace add agent-sommelier/sommelier

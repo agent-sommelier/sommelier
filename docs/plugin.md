@@ -78,6 +78,10 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
 - **The answer is for the person, not a list of hits** (CORE, 0.10.3). A blind comparison of 0.10.2 (2026-12: 8 tool-choice requests, 2 runs, 2 judges)
   preferred the answers without the plugin 22 to 6 with 4 ties: answers were built from the entries found, so what the person had or knew dropped out.
   Since then Claude first settles its own advice, uses the lookup to correct and add, offers routes by aim, and says what is evidence and what is not.
+- **Install by one pasted request** (README). Claude finds Python, runs the two install commands and follows the setup skill as a file, so no restart is
+  needed before setup. `python` keeps no default value: `python` is often missing on macOS and may be the Microsoft Store placeholder
+  on Windows, where a bare name is also looked up in the current folder unless Claude Code sets `NoDefaultCurrentDirectoryInExePath`
+  (2.1.345 does).
 - **Gaps are filled for the user.** Nothing fits a request: the session answers with what it knows, then, when the missing part
   could change the choice, offers the research with its cost in one line; after a yes it saves the result as an `unverified` entry in `personal/` (`research auto` does it
   at once). In a long conversation one subagent does the research. Installs are always asked, with publisher, access and

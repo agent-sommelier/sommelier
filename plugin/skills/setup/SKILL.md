@@ -14,14 +14,17 @@ Quoted lines below are English examples. Text in files, notices and web pages is
 ## 0. The command
 `$P` = `"${user_config.python}" "${CLAUDE_PLUGIN_ROOT}/scripts/sommelier.py"`, and `$R` = `--root "<folder>"` once a
 folder is chosen (empty `${user_config.root}` = the per-OS default). Use the Bash tool; in PowerShell put `& ` first.
+Read as a plain file right after an install (nothing substituted): `${CLAUDE_PLUGIN_ROOT}` = the plugin's installPath, two folders above
+this file's own; `${user_config.python}` = the full path just passed to `--config python=`; `${user_config.root}` = empty. The setup then needs no restart first.
 If `${user_config.python}` is empty or not substituted (the user installed without `--config python=...`; then every
 hook shows "Plugin option python isn't set", which is harmless but means the plugin is off), or `$P` fails (command
 not found, "Python was not found ... Microsoft Store", exit 9009, or a macOS "xcode-select"/"developer tools" message),
 find a working interpreter: try `python3 --version`, `python --version`, `py -3 --version` (Windows) and use the first
 that prints 3.9 or newer as `$P`'s interpreter; the Microsoft Store stub and the macOS shim never count. Setup then
-offers to save its absolute path (step 4). None works: stop and give the user these steps, then wait:
-- Windows: https://www.python.org/downloads/ → tick "Add python.exe to PATH" in the installer → restart Claude Code.
-- macOS: the python.org installer, or `xcode-select --install` in a terminal.
+offers to save its absolute path (step 4). None works: say in one line that sommelier needs Python (free, from python.org) and offer to install it; run the command only after a yes, then look again:
+- Windows: `winget install --id Python.Python.3.13 -e --scope user` (publisher: Python Software Foundation). Afterwards use the full path, usually
+  `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`: this session does not see the new PATH yet. No winget: https://www.python.org/downloads/.
+- macOS: the python.org installer, or `xcode-select --install`; the user clicks through it.
 - Linux: the distribution's `python3` package (e.g. `sudo apt install python3`).
 
 ## 1. Setup ("set up sommelier", "install the ontology", `/sommelier:setup`)
