@@ -376,10 +376,10 @@ def lookup_command(P):
 
 # CORE's paragraph about a pick that does not fit, when the user chose `advice auto`
 ADVICE_AUTO = """**Automatic switching is ON**: the user chose it at setup, a standing request. Judge from the first message on and whatever the
-topic: how hard is the work, how easily is a mistake seen, and how much more of the same is likely (they said so, the task has many steps, or
-this is the second such request in a row).
+topic: how hard is the work, how easily is a mistake seen, and how much more of the same is likely (they said so, or the task has many steps;
+a second such request in a row counts as 6 more to come, also after a proposal they did not answer).
 - Sure that another pick fits, and about 6 or more steps of it lie ahead: change it yourself before going on.
-- Not sure, or one quick request that a smaller pick would do as well: do it, then propose the pick in one line, once per kind of work.
+- Not sure, or one quick request that a smaller pick would do as well: do it, then propose the pick in one line (propose only once per kind of work; after a no, leave it).
 - It fits: say nothing.
 - How: `mcp__ccd_session_mgmt__set_session_effort` (`effort`) and `mcp__ccd_session_mgmt__set_session_model` (`model`: an id; a wrong
   one returns the list), both with `session_id` `self`. Desktop app only; deferred: load them with ToolSearch.
