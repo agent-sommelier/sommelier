@@ -3939,7 +3939,8 @@ def compact_note(data, now=None):
 
 
 def now_note(data, now=None):
-    """Prompt hook: one line when the model, the effort or `long` differs from what this session was told last."""
+    """Prompt hook: one line when the model, the effort or `long` differs from what this session was told last;
+    with automatic switching on also a short reminder at the user's other messages."""
     sid = str(data.get("session_id") or "")
     if not sid or not advice_on() or data.get("agent_id"):
         return ""
@@ -3951,11 +3952,15 @@ def now_note(data, now=None):
     long = now["tokens"] >= LONG_CONTEXT if now.get("tokens") else bool(last.get("long"))
     state = {"model": now["model"], "effort": now.get("effort", ""), "long": long}
     if state == last:
-        return ""
+        # a long list of work goes on through short messages ("continue"): without this line the level of the last piece is kept unseen.
+        # Only where Claude may act on it, and not on forwarded or automatic messages, which begin with a tag
+        if advice_mode() != "auto" or str(data.get("prompt") or "").lstrip()[:1] in ("", "<"):
+            return ""
+        return f"sommelier: still {now_text({**now, 'tokens': 0})}. If a new piece of work starts here, first judge whether that fits it."
     _write_json(p, state)
     moved = last and any(state[k] != last.get(k) for k in ("model", "effort"))
     return (f"sommelier: this session runs on {now_text(now)}."
-            + (" If you did not change this yourself, the user did: keep it until they start other work; it clearly does not fit what they ask: propose a better pick once."
+            + (" If you did not change this yourself, the user did: keep it for this piece of work (it clearly does not fit: propose a better pick once) and judge the next piece anew."
                if moved and advice_mode() == "auto" else "")
             + (" It is long: give research and other side work of many steps to a subagent." if long else ""))
 

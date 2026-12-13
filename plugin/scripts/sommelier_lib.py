@@ -387,11 +387,15 @@ a second such request in a row counts as 6 more to come, also after a proposal t
 - Down to Haiku (effort medium): ALL the work likely ahead is simple and easy to check; over about 100k tokens in all only for 15 steps or more.
   A simple part of harder work goes to a Haiku subagent instead.
 - Down to Sonnet: well-described work of about 40 steps or more, or that reads or writes a lot and has just begun.
-- Up, whatever the length: before anything harder than the model now set is for (on Haiku: code, a decision, advice, a review, text others will read)
+- Effort up to high, however short: BEFORE a piece of work that is easy to get wrong, on the same model. The level suited the piece before; that
+  says nothing about this one. Not for work that is only long: publishing, running checks, filling in a template, a change whose slip is seen at once.
+- Effort back to medium: the hard piece is done and about 6 or more ordinary steps follow.
+- Model up, whatever the length: before anything harder than the model now set is for (on Haiku: code, a decision, advice, a review, text others will read)
   switch up FIRST. Going back to a model used within the hour is cheap, so a wrong guess costs little.
 - Say each change in one line with its reason.
 - Only propose, in one line, and go on (a yes is enough to set it): xhigh, then max or Fable; anything else than the level the user set or named for this work
-  (once, when it clearly does not fit what they ask, and do the work meanwhile); any change when the tools are missing, refused or declined (then call neither again in this session).
+  (once, when it clearly does not fit what they ask, and do the work meanwhile; a level set during earlier, other work does not bind the next
+  piece, words like "stay on it" or "today" do); any change when the tools are missing, refused or declined (then call neither again in this session).
 """
 
 

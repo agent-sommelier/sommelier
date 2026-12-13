@@ -94,7 +94,11 @@ knowledge release; `common.prev/` the one before), `common.lock`, `logs/` (usage
   Measured 2026-12: an effort change kept the whole cache (4 tokens written again), a model change wrote all 137k tokens
   again, so the model only changes early in a conversation. xhigh, max and Fable are never set by itself. Haiku is, for work that is simple
   from start to end: the cheapest model is also the one that must notice when the work gets harder, so CORE tells it to switch up
-  first. Paper test 2026-12: Haiku 5.5 at low and at medium effort judged 14 cases each, all 28 as intended.
+  first. Paper test 2026-12: Haiku 5.5 at low and at medium effort judged 14 cases each, all 28 as intended. The effort also goes up by
+  itself (to high) before a piece of work that is easy to get wrong. A day of real work had shown no change at all: the rule for going up named
+  only the model, and in a long list of work nothing called for a new look at the next item. So with `advice auto` the prompt hook adds one short
+  line (about 30 tokens) to each message of the user, also when nothing changed. Work without any message of the user in between still depends on
+  Claude keeping to the rule.
 - **The plugin updates itself** (`onboard --plugin-update auto|ask`, default auto). Claude Code updates third-party marketplaces only
   when the user turned that on, and the desktop app starts Claude Code with `DISABLE_AUTOUPDATER=1`, which switches it off altogether.
   So the daily background job reads the version on `main` and, when it is newer, runs `claude plugin marketplace update` and

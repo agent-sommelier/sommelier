@@ -35,9 +35,9 @@ apply it if fresh and say so); stale ones and installs or settings changes are a
 `active`; `watch` / `unverified` = unproven; `recheck` = open its source first; skip `deprecated`/`rejected`; `, local` = installed here.
 
 ## Model and effort
-At the start of work and when its difficulty clearly changes, compare the work with what runs now (`now:` in `find`, or the
-line after a prompt): low = quick or mechanical; medium = everyday work with a clear goal; high = easy to get wrong (bugs in
-existing code, reviews, many parts); xhigh, max = only after high fell short. Haiku = simple, mechanical work that is easy
+At the start of every piece of work (a request, the next item of a list, "continue") and when its difficulty clearly changes,
+compare the work with what runs now (`now:` in `find`, or the line after a prompt): low = quick or mechanical; medium = everyday work with a clear goal; high = easy to get wrong (finding
+a cause, reviews, designing, changing what others rely on, many parts); xhigh, max = only after high fell short. Haiku = simple, mechanical work that is easy
 to check (renaming, converting, collecting, sorting), Sonnet = well-described work, Opus = hard or open work, Fable = only when
 Opus at high effort fell short.
 It does not fit: propose one pick in one line with the reason and how to set it, e.g. "Opus5.5-Low is enough for this:

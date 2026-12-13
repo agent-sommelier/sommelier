@@ -519,7 +519,18 @@ def main():
     check("advice auto: CORE says how to switch by itself and what stays a proposal", "set_session_effort" in core_auto
           and "propose one pick" not in core_auto and "Subagents, only where" in core_auto and "switching is ON" in core_auto and "set it): xhigh" in core_auto
           and "set_session_effort" not in core_on and "propose one pick" in core_on, core_auto)
-    check("advice auto: a change the user made is to be kept", "the user did: keep it" in o1, o1)
+    check("advice auto: a change the user made is kept for this piece of work, the next one is judged anew", "the user did: keep it for this piece" in o1
+          and "judge the next piece anew" in o1, o1)
+    check("advice auto: raising the effort is spelled out, every piece of work is judged", "Effort up to high" in core_auto
+          and "next item of a list" in core_auto and "Effort up to high" not in core_on, core_auto)
+    (_, o1), (_, o2) = hook("UserPromptSubmit", say), hook("UserPromptSubmit", {**say, "prompt": "<task-notification> done"})
+    (_, o3) = hook("UserPromptSubmit", {**say, "agent_id": "a1"})
+    check("advice auto: a short reminder at the user's later messages, none at automatic ones or in a subagent", "still Opus5.5-High. If a new piece" in o1
+          and "tokens" not in o1 and "still" not in o2 and "still" not in o3, o1 + o2 + o3)
+    som("advice", "on")
+    _, o1 = hook("UserPromptSubmit", say)
+    check("advice on: no reminder", "still Opus" not in o1, o1)
+    som("advice", "auto")
     check("advice: an unknown value is refused", som("advice", "always")[0] == 2)
     som("advice", "on")
 
