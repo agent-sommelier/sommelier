@@ -23,7 +23,7 @@ A workflow is a JavaScript script (`export const meta = {name, description}` + b
 and intermediate results, so the main context only gets the final answer. Can adversarially verify findings.
 - Trigger: put `ultracode` in a prompt, or say "use a workflow"; `/effort ultracode` makes Claude plan a workflow for
   every substantive task (more tokens). Bundled: `/deep-research <question>` (cited, cross-checked web research).
-- Monitor: `/workflows` (p pause, x stop, r restart agent, s save as `/name` in `.claude/workflows/` or `~/.claude/workflows/`).
+- Monitor: `/workflows` (p pause, and p also resumes a workflow that failed or that you stopped (2.1.345), x stop, r restart agent, s save as `/name` in `.claude/workflows/` or `~/.claude/workflows/`).
 - Plugins can ship `workflows/`. Load `/workflow-authoring` skill before editing scripts.
 
 ## When to use / not
@@ -44,6 +44,7 @@ and intermediate results, so the main context only gets the final answer. Can ad
 - feat-subagents: Claude orchestrates turn by turn, few agents. feat-agent-view-and-teams: long-lived peers.
 
 ## Sources
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.345)
 - https://code.claude.com/docs/en/workflows.md
 - https://code.claude.com/docs/en/agents.md
 - https://www.youtube.com/watch?v=8Aoq6mJeAXI (Claude Platform team 2026-11-24; workflows [04:49]-[06:50])

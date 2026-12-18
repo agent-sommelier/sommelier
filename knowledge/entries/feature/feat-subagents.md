@@ -52,6 +52,7 @@ forked subagent that inherits full context, `/tasks` to monitor (shows each suba
   delegation adds ~55% cost without accuracy gain).
 
 ## Notes
+- Concurrent subagents: default limit 64 (32 with 4 GB of memory or less), up from 20; `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (2.1.349).
 - Each subagent costs its own tokens; brief it fully (it only knows the prompt). Keep descriptions short
   (>15k tokens of agent descriptions triggers a warning).
 - Use `isolation: worktree` when parallel agents edit files.
@@ -66,6 +67,7 @@ forked subagent that inherits full context, `/tasks` to monitor (shows each suba
 - feat-agent-view-and-teams: long-running peer sessions you or a lead coordinate.
 
 ## Sources
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.349)
 - https://code.claude.com/docs/en/sub-agents.md (built-in models, model order, effort order; checked 2026-12-11)
 - https://code.claude.com/docs/en/agents.md
 - https://code.claude.com/docs/en/costs (Choose the right model; Delegate verbose operations)

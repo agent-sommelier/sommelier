@@ -11,9 +11,9 @@ tags:
 status: active
 alternatives: []
 superseded_by: none
-source_url: https://github.com/VoltAgent/awesome-agent-skills
-signals: {stars: 37979, last_commit: 2026-12-07, official: no}
-last_verified: 2026-12-11
+source_url: https://github.com/VoltAgent/claude-code-skills
+signals: {stars: 38214, last_commit: 2026-12-15, official: no}
+last_verified: 2026-12-18
 ---
 ## What
 Curated README grouped by publisher. The vendor sections are the fastest way to find official skills for a
@@ -26,4 +26,4 @@ Typefully, Expo, Microsoft, OpenAI...). Community section groups by need (market
 - Separates vendor-official from community entries, which is the main trust signal.
 
 ## Sources
-- https://github.com/VoltAgent/awesome-agent-skills (fetched 2026-12-11)
+- https://github.com/VoltAgent/claude-code-skills (moved from VoltAgent/awesome-agent-skills; opened 2026-12-18)

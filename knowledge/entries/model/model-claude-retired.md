@@ -27,7 +27,7 @@ last_verified: 2026-12-11
 | id | retired | replacement |
 |---|---|---|
 | claude-sonnet-4-5-20250929 (`claude-sonnet-4-5`) | 2026-11-30 (Bedrock runtime still serves) | claude-sonnet-5-5 |
-| claude-opus-4-1-20250805 | 2026-08-05 | claude-opus-4-8 -> prefer claude-opus-5-5 |
+| claude-opus-4-1-20250805 | 2026-08-05 (Vertex 2026-09-14; Bedrock retires 2027-01-08) | claude-opus-4-8 -> prefer claude-opus-5-5 |
 | claude-opus-4-20250514, claude-sonnet-4-20250514 | 2026-06-15 | claude-opus-5-5 / claude-sonnet-5-5 |
 | claude-3-haiku-20240307 | 2026-04-20 | claude-haiku-5-5 |
 | claude-3-5-haiku-20241022, claude-3-7-sonnet-20250219 | 2026-02-19 | claude-haiku-5-5 / claude-sonnet-5-5 |
@@ -44,5 +44,6 @@ last_verified: 2026-12-11
 - Migration guides: platform.claude.com model migration guides (e.g. Opus 5.5 guide "Migrating from Opus 4.5").
 
 ## Sources
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.353: Opus 4.1 on Bedrock and Vertex)
 - https://platform.claude.com/docs/en/about-claude/model-deprecations
 - https://platform.claude.com/docs/en/about-claude/models/overview

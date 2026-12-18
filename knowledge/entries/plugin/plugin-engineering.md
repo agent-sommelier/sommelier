@@ -3,7 +3,7 @@ id: plugin-engineering
 type: plugin
 title: engineering plugin (knowledge-work-plugins)
 summary: "Installed Anthropic role plugin: ADR, system design, code review, debug, test strategy, tech debt, deploy checklist, incident, standup, docs"
-keywords: [system design, adr, architecture decision, testing strategy, test coverage, tech debt, postmortem, ci logs, deploy checklist, incident response, architecture review, service architecture, compare technologies, on-call incident, daily standup]
+keywords: [system design, adr, architecture decision, testing strategy, test coverage, tech debt, review design document, design system architecture, deploy checklist, incident response, architecture review, service architecture, compare technologies, on-call incident, daily standup]
 tags:
   activity: [architecture, devops, debugging]
   object: []
@@ -33,7 +33,7 @@ Datadog, Google Calendar, Gmail; locally only GitHub, PagerDuty, Datadog appear 
 needs `/mcp` OAuth; idle until authorized.
 
 ## When to use / not
-- Use: structured engineering deliverables (ADR, postmortem, test plan, checklist) where a template helps.
+- Use: structured engineering deliverables (ADR, review design document, test plan, checklist) where a template helps.
 - Not: a full implementation methodology (plugin-superpowers / plugin-feature-dev) or automatic PR review (feat-code-review).
 
 ## Sources

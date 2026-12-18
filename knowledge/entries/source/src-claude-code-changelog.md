@@ -13,12 +13,12 @@ alternatives: [src-claude-code-docs-index, src-claude-youtube-official]
 superseded_by: none
 source_url: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-18
 ---
 ## What
 - Raw file: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (newest first; ~1.6 MB, so
   read only the top ~100 KB). Docs mirror: https://code.claude.com/docs/en/changelog.md.
-- Versions ship several times a week (2.1.334 -> 2.1.341 in roughly the first half of Dec 2026).
+- Versions ship several times a week (2.1.345 -> 2.1.353 between 2026-12-10 and 2026-12-18, per npm dates).
 
 ## How the weekly job should use it
 - Read entries newer than the last checked version; note new commands, settings, renames ("routines" -> "cloud
@@ -26,7 +26,8 @@ last_verified: 2026-12-11
 - Watch for features moving research preview -> GA (status watch -> active) and removals (-> deprecated).
 
 ## Notes
-- Last read: v2.1.341 (sandbox credential isolation, `/compact` direct summaries, subagents resume after cloud restart).
+- Last read: v2.1.353 (2026-12-18; Skills from MCP servers GA, self-hosted agent proxy beta). In-app: `/changelog`
+  (renamed from `/release-notes` in 2.1.345).
 
 ## Sources
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md

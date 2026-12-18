@@ -37,6 +37,8 @@ last_verified: 2026-12-11
 - Leave out: architecture tours, what Claude can read from code, rules needing enforcement (use hooks), long procedures (skills).
 
 ## Notes
+- Breaking (2.1.347): with `CLAUDE_CONFIG_DIR` set, `~/.claude` instructions stop loading.
+- `MEMORY.md` is no longer presented as instructions Claude must follow exactly (2.1.348): put strict rules in `CLAUDE.md`.
 - Target < 200 lines per file; contradictions make Claude pick arbitrarily. Path-scoped rules save context.
 - Root CLAUDE.md, unscoped rules and auto memory survive compaction.
 - Anthropic (Nov 2026): tell Claude what memory is for, not rigid write rules; store only what can't be recovered
@@ -58,6 +60,7 @@ last_verified: 2026-12-11
 - feat-skills: on-demand procedures. feat-hooks: deterministic enforcement.
 
 ## Sources
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.347, 2.1.348)
 - https://code.claude.com/docs/en/memory.md
 - https://code.claude.com/docs/en/best-practices.md
 - https://www.anthropic.com/engineering/components-of-agent-memory

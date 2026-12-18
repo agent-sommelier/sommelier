@@ -13,10 +13,10 @@ alternatives: [tool-graphify]
 related: [skill-pocock-improve-codebase-architecture]
 implements: [strat-codebase-onboarding]
 superseded_by: none
-source_url: https://github.com/Egonex-AI/Understand-Anything
-install: "/plugin marketplace add Egonex-AI/Understand-Anything then /plugin install understand-anything"
-signals: {stars: 96128, last_commit: 2026-12-08, official: no}
-last_verified: 2026-12-11
+source_url: https://github.com/KnowifyLab/Understand-Anything
+install: "/plugin marketplace add KnowifyLab/Understand-Anything then /plugin install understand-anything"
+signals: {stars: 96943, last_commit: 2026-12-18, official: no}
+last_verified: 2026-12-18
 ---
 ## What
 Commands: `/understand` (build graph; incremental later), `/understand-dashboard` (web UI with layers, search, node
@@ -35,7 +35,7 @@ read-only viewer via npx; graph can be committed for the team. MIT; also runs in
 
 ## Notes
 - watch: very popular (shareuhack top-31 #12) but not A/B-tested here; building the graph runs many subagents - check
-  token cost on a mid-size repo first. Repo moved from Lum1104/ to Egonex-AI/.
+  token cost on a mid-size repo first. Repo moved from Lum1104/ to Egonex-AI/, then to KnowifyLab/ (Dec 2026).
 
 ## Sources
-- https://github.com/Egonex-AI/Understand-Anything (README 2026-12-11) ; https://www.shareuhack.com/en/tools/claude-skills-ranking
+- https://github.com/KnowifyLab/Understand-Anything (README 2026-12-18) ; https://www.shareuhack.com/en/tools/claude-skills-ranking

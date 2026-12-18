@@ -15,13 +15,15 @@ related: [strat-agent-pr-wip-limit]
 superseded_by: none
 source_url: https://code.claude.com/docs/en/ship-command.md
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2026-12-18
 ---
 ## What
 - `/ship [low|medium|high|xhigh|max] [PR] [+botname] [origin/main]`: commit, push, open PR, run `/code-review`, then
   a "watch" that fixes CI failures, conflicts and review comments until merged/closed (up to 7 days). Never merges by design.
-- `/steward`: skip review, just watch your open PR. `stop` ends a watch.
-- Needs Claude Code v2.1.330+, `gh` 2.63+, git 2.38+. User-typed only (Claude must not invoke them itself).
+- Hosts: GitHub, GitLab, Bitbucket, Azure DevOps; self-hosted GitLab / Bitbucket Data Center via `/ship <repo-url>`.
+  `/ship origin/develop` targets another base branch; default effort is `high`; no watch starts in plan mode.
+- `/steward`: skip review, just watch your open PR. `/ship stop` ends a watch; it also ends when PR Steward labels the PR.
+- Needs Claude Code v2.1.333+ for GitHub, v2.1.348+ for the other hosts; `gh` 2.63+, git 2.38+. User-typed only (Claude must not invoke them itself).
 - PR Steward (managed) and Claude Approvals (public beta, Team/Enterprise, github.com): `.claude/approvals.yml`
   policy (rules with `paths`, `verdict: {claude: comments|approves, seats: N}`, `mode: observe`), billed in usage credits.
 

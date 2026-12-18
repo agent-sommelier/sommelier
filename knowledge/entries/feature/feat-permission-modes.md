@@ -50,6 +50,9 @@ Switch: `Shift+Tab`, `--permission-mode <mode>`, Desktop/VS Code mode selector.
 - default: sensitive repos. dontAsk + allowlist: headless CI.
 
 ## Notes
+- From 2027-02-16 auto mode requires server-side safety checks: Claude Code 2.1.345+, Desktop 19.9903.1+, Agent SDK
+  0.3.345+ (TS) / 0.2.192+ (Python), GitHub Actions @v1 or v1.0.298+; remove `CLAUDE_CODE_AUTO_MODE_SERVER=0`.
+- Deny/ask rules can match one MCP tool parameter, e.g. `mcp__github__create_pull_request(repo:acme*)` (2.1.352).
 - Auto mode classifier requests count toward usage on Enterprise/API. It reduces prompts but is not a guarantee:
   Anthropic study (Aug 2026, 1,053 paid testers, one dangerous command swapped in per session) - humans caught 13.6%,
   auto mode blocked 89%; humans fell to ~5% after 50+ prompts. ~1 in 10 still gets through -> keep deny rules + sandbox.
@@ -64,6 +67,8 @@ Switch: `Shift+Tab`, `--permission-mode <mode>`, Desktop/VS Code mode selector.
 - feat-hooks: deterministic per-tool allow/deny logic on top of any mode.
 
 ## Sources
+- https://claude.com/changelog/auto-mode-changes-february-16 (2026-12-18)
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.352)
 - https://code.claude.com/docs/en/permission-modes.md (fallback thresholds, plan mode mechanics; checked 2026-12-11)
 - https://news.ycombinator.com/item?id=49850929 (bcherny: "plan mode was useful, and is no longer useful")
 - https://www.youtube.com/watch?v=O7DN7V65F4k (Maddy Zhang 2026-12-06; plan mode post [04:45]-[05:11], fallback + Oct 22 update [05:17]-[05:59])

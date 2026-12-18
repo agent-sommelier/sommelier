@@ -43,6 +43,8 @@ last_verified: 2026-12-11
 - `/simplify` is for cleanups, not bugs.
 
 ## Notes
+- `/eval-builder` (beta, paid plans, 2.1.347) tests `/code-review` on your past PRs and shows whether a `REVIEW.md`
+  change helps; `/code-review --stack` reviews a branch stack with findings grouped by branch (2.1.352).
 - `/rewind` doesn't undo background `--fix` edits; use git.
 - Stop Claude auto-starting reviews: `skillOverrides: {"code-review": "user-invocable-only"}`.
 - Before deploying a site, also run `/security-review` and ask Claude to try reading another user's data in your own
@@ -52,6 +54,7 @@ last_verified: 2026-12-11
 - feat-ship-steward: wraps commit/push/PR + review + CI watch. feat-dynamic-workflows: custom audit fan-outs.
 
 ## Sources
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.347, 2.1.352)
 - https://code.claude.com/docs/en/code-review-local.md
 - https://code.claude.com/docs/en/ultrareview.md
 - https://code.claude.com/docs/en/code-review.md
