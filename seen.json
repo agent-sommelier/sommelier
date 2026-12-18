@@ -1,0 +1,2310 @@
+{
+"at": "2026-12-18",
+"facts": {
+"feat-advisor-tool": {
+"f": [
+"1210597e",
+"1b3f4682",
+"35e5118e",
+"4819f531",
+"67e55f3d",
+"6c6a464e",
+"77065cda",
+"8865fe9a",
+"a0398755",
+"bdcc5de5",
+"f269e9de",
+"ffb49fdb"
+],
+"v": "2026-12-11"
+},
+"feat-agent-view-and-teams": {
+"f": [
+"1199bbc7",
+"6e737de1"
+],
+"v": "2026-12-11"
+},
+"feat-artifacts": {
+"f": [
+"1ba363d3",
+"26980882",
+"3ad1956e",
+"7175517a",
+"7e93fba0",
+"8dbf662d",
+"ac9e4eb8",
+"b5ff9ca0",
+"d42178eb",
+"dc798fa9"
+],
+"v": "2026-12-11"
+},
+"feat-browser-chrome": {
+"f": [
+"672b33cc",
+"76e65fbd",
+"9caa580e",
+"b2fa9c5c",
+"f8d397a3"
+],
+"v": "2026-12-11"
+},
+"feat-btw-side-chat": {
+"f": [
+"7a504398",
+"e04dfba0",
+"e3bd3c47"
+],
+"v": "2026-12-11"
+},
+"feat-checkpointing-rewind": {
+"f": [
+"177b7cb0",
+"339d4da7",
+"48783680",
+"50b87552",
+"e4c47a9b",
+"f2fb67ba"
+],
+"v": "2026-12-11"
+},
+"feat-claude-api-platform-tools": {
+"f": [
+"095aeb30",
+"2a719626",
+"3820e0ca",
+"3f2690ac",
+"4d5f0d1e",
+"f52b0b4a"
+],
+"v": "2026-12-11"
+},
+"feat-claude-app-cowork-unified": {
+"f": [
+"3106c77f"
+],
+"v": "2026-12-11"
+},
+"feat-claude-app-create-surfaces": {
+"f": [
+"43d4b023"
+],
+"v": "2026-12-11"
+},
+"feat-claude-app-memory-projects": {
+"f": [],
+"v": "2026-12-11"
+},
+"feat-claude-app-previews": {
+"f": [
+"e8e5b056"
+],
+"v": "2026-12-11"
+},
+"feat-claude-app-research": {
+"f": [],
+"v": "2026-12-11"
+},
+"feat-claude-desktop-code-tab": {
+"f": [
+"b4116d6e",
+"d3ac6807",
+"e04dfba0"
+],
+"v": "2026-12-11"
+},
+"feat-claude-in-office-apps": {
+"f": [
+"445eb266"
+],
+"v": "2026-12-11"
+},
+"feat-claude-managed-agents": {
+"f": [
+"2d11be7b",
+"318bb76a",
+"7383f805",
+"929260ad",
+"a9348f89"
+],
+"v": "2026-12-11"
+},
+"feat-cloud-sessions-projects": {
+"f": [
+"29bb1ff5",
+"37e4f761",
+"9c5a8578",
+"e9cbb022",
+"f27ac6f3",
+"f2e4bd80",
+"f40883a1",
+"f431003e"
+],
+"v": "2026-12-11"
+},
+"feat-code-intelligence-lsp": {
+"f": [
+"a345557e",
+"cb44fdc6"
+],
+"v": "2026-12-11"
+},
+"feat-code-mode": {
+"f": [
+"1210597e",
+"210fb75a",
+"26b5704a",
+"4819f531",
+"67e55f3d",
+"6c6a464e",
+"6e737de1",
+"7723e648",
+"a0398755",
+"a219c919",
+"aa15bd86",
+"c705dfd8",
+"d82d971b",
+"eaf06b22",
+"f9d35d43"
+],
+"v": "2026-12-11"
+},
+"feat-code-review": {
+"f": [
+"0d38c8cd",
+"1f8a201f",
+"3c187a2c",
+"4631c86a",
+"7c42f9ec",
+"871bc156",
+"bd69e3d6",
+"e4c47a9b",
+"f35c9141"
+],
+"v": "2026-12-11"
+},
+"feat-computer-use": {
+"f": [
+"10be6bee",
+"88fe637b"
+],
+"v": "2026-12-11"
+},
+"feat-context-compaction": {
+"f": [
+"4819f531",
+"52e657bd",
+"5d0b82b8",
+"73e2df3e",
+"87386dea",
+"8bf40d05",
+"929260ad",
+"b371c38a",
+"d82d971b",
+"ddf7839c",
+"df0e525c",
+"e4c47a9b"
+],
+"v": "2026-12-11"
+},
+"feat-cowork-record-a-skill": {
+"f": [
+"152702a8"
+],
+"v": "2026-12-11"
+},
+"feat-cowork-scheduled-tasks": {
+"f": [
+"147be15f"
+],
+"v": "2026-12-11"
+},
+"feat-doctor-prompt-audit": {
+"f": [
+"1210597e",
+"47b96672",
+"4819f531",
+"5a172f6b",
+"6c6a464e",
+"77a3d25a",
+"a0398755",
+"c5c65999"
+],
+"v": "2026-12-11"
+},
+"feat-dynamic-workflows": {
+"f": [
+"0067aa53",
+"01d0ea69",
+"090772cf",
+"0d9b4655",
+"122e98e7",
+"18197202",
+"37f26744",
+"497a3aeb",
+"530e43d4",
+"55ce98ff",
+"5a79e782",
+"6a7e702a",
+"71d68073",
+"7a47c15e",
+"a9e4c73e",
+"b44bf297",
+"c25811f8",
+"c41d2880",
+"da7f739f",
+"e936467b"
+],
+"v": "2026-12-11"
+},
+"feat-effort-levels": {
+"f": [
+"09cf980b",
+"1210597e",
+"27bfd5d2",
+"2873ed5b",
+"33145784",
+"35251faf",
+"37a8eec1",
+"4819f531",
+"5a5110eb",
+"5d0b82b8",
+"67e55f3d",
+"6c1ff09d",
+"6c6a464e",
+"6ef7c9b1",
+"73e2df3e",
+"77065cda",
+"8865fe9a",
+"8bf40d05",
+"8c3f33ca",
+"8f4375ec",
+"9372c470",
+"9515fc13",
+"9baf3a40",
+"a0398755",
+"a1da2fd3",
+"a4f12c38",
+"a9e4c73e",
+"b5255978",
+"c082456a",
+"c9ad8f2c",
+"c9ea55c2",
+"cdb999af",
+"ce94f2ef",
+"d0a2332d",
+"d82d971b",
+"da83d8b6",
+"db7dc8ce",
+"e12ce828",
+"e7805367",
+"fd3894ac"
+],
+"v": "2026-12-11"
+},
+"feat-fast-mode": {
+"f": [
+"1210597e",
+"34717170",
+"3b19d30f",
+"4819f531",
+"5282dcb7",
+"6c6a464e",
+"6d1f50e6",
+"6e8e1166",
+"9c7f38a9",
+"a0398755",
+"a4bb5df8",
+"a5e5e8d3",
+"c35e030d",
+"cde14744",
+"da83d8b6",
+"db7dc8ce",
+"fd3894ac",
+"fe123def"
+],
+"v": "2026-12-11"
+},
+"feat-github-actions": {
+"f": [
+"1cbf210b",
+"33145784",
+"5f72005e",
+"6424936d",
+"6df6e0e9",
+"8c8a788d",
+"92cd10e6",
+"9d0efaa8",
+"a46f4fa5",
+"bd1eef74",
+"c89b5487",
+"cf07194e",
+"e71e487b",
+"eac8a876",
+"f33cdef5"
+],
+"v": "2026-12-11"
+},
+"feat-headless-agent-sdk": {
+"f": [
+"1edec99b",
+"4fec724a",
+"58c0b982",
+"5da33071",
+"a06a8ce6",
+"acbbb159",
+"cb1abf99",
+"d5d3368a",
+"e71e487b",
+"f33cdef5"
+],
+"v": "2026-12-11"
+},
+"feat-hooks": {
+"f": [
+"048ae0e8",
+"3aa78388",
+"5bcc15ac",
+"5d347fd9",
+"6f2f7e6c",
+"6f670195",
+"a3d5cb36",
+"a48aec12",
+"a9fa9fda",
+"cf07194e",
+"d4f0bc5a",
+"e0603c49",
+"f27ac6f3",
+"f5bfdb54",
+"fca16cae"
+],
+"v": "2026-12-11"
+},
+"feat-loop-goal": {
+"f": [
+"232b1506",
+"a560a9ea",
+"a93d9468",
+"cbf506e1",
+"dc1eaee6",
+"ecba010b"
+],
+"v": "2026-12-11"
+},
+"feat-managed-agents-dreams": {
+"f": [
+"1225ae6c",
+"238fa28a",
+"4819f531",
+"5d0b82b8",
+"8bf40d05",
+"91131f76",
+"9c7f38a9",
+"a0398755",
+"cd94e19a",
+"db7dc8ce",
+"e55af0e2",
+"fd3894ac"
+],
+"v": "2026-12-11"
+},
+"feat-mcp-connectors": {
+"f": [
+"04b8e05c",
+"39c35718",
+"5ef5ef03",
+"6b4a6ab3",
+"6c8f4551",
+"88fe637b",
+"905d66ae",
+"d225549a",
+"d5d3368a",
+"f022c4df"
+],
+"v": "2026-12-11"
+},
+"feat-memory-claude-md": {
+"f": [
+"0cbf35cd",
+"100707e4",
+"19e5a98a",
+"4695a9fc",
+"5302f66f",
+"5406f2f4",
+"5a172f6b",
+"66e1dfc7",
+"6a61c178",
+"772afe8d",
+"7903a404",
+"7aea88c5",
+"7ba27b92",
+"7bb4df6f",
+"7c0f2c83",
+"96d18924",
+"ae4267a0",
+"b049b47b",
+"b21e741e",
+"b5794385",
+"b951327c",
+"d058b63e",
+"df0e525c",
+"fd063252"
+],
+"v": "2026-12-11"
+},
+"feat-mods": {
+"f": [
+"00e3f3db",
+"09225c6a",
+"36f502e4",
+"4668aee6",
+"7a60a845",
+"7e1197fa",
+"9b7609fe",
+"a863857b",
+"c25811f8",
+"e6ca8247",
+"ea837d7a",
+"f5bfdb54",
+"fb56d89e",
+"fca3c7db"
+],
+"v": "2026-12-11"
+},
+"feat-output-styles-statusline": {
+"f": [
+"01d0ea69",
+"15115f18",
+"2765396a",
+"6da66c52",
+"82a3537f",
+"9a1d30bf",
+"c9046f7a"
+],
+"v": "2026-12-11"
+},
+"feat-permission-modes": {
+"f": [
+"048ae0e8",
+"1ca7ca9d",
+"36bde66f",
+"37a8eec1",
+"40c27abd",
+"41008373",
+"4690f648",
+"4819f531",
+"4d6cd633",
+"72e9d6b8",
+"a0398755",
+"b37b7e25",
+"b7d63e87",
+"ba528516",
+"c25811f8",
+"c5c65999",
+"e106a068",
+"f301dc3d",
+"fe50934e"
+],
+"v": "2026-12-11"
+},
+"feat-plugin-eval": {
+"f": [
+"0332d1c0",
+"0695b563",
+"09f4d408",
+"1fe6b538",
+"21bb8893",
+"42d58222",
+"487b9104",
+"82972e80",
+"870a37d8",
+"8ba8496a",
+"a908b837",
+"ae576dec",
+"c3d11071",
+"d0ff5974",
+"f028e06a"
+],
+"v": "2026-12-11"
+},
+"feat-plugins-marketplaces": {
+"f": [
+"037fda53",
+"040d25db",
+"5352ee40",
+"791c5105",
+"7c22da6d",
+"f27ac6f3",
+"f6cb1f50"
+],
+"v": "2026-12-11"
+},
+"feat-remote-control": {
+"f": [
+"03afd31a",
+"141b4ecd",
+"2d9b2f0b",
+"6c8d8c3f",
+"be653cd0"
+],
+"v": "2026-12-11"
+},
+"feat-sandbox-bash": {
+"f": [
+"aa3c5b11"
+],
+"v": "2026-12-11"
+},
+"feat-scheduled-tasks-cloud": {
+"f": [
+"2a6e743b",
+"3d76d37c",
+"789f5fed",
+"b8269c29",
+"f663c031"
+],
+"v": "2026-12-11"
+},
+"feat-scheduled-tasks-desktop": {
+"f": [
+"38c1fbc5",
+"658905e2"
+],
+"v": "2026-12-11"
+},
+"feat-settings-what-claude-can-change": {
+"f": [
+"048ae0e8",
+"1754dbdd",
+"4d0a4dff",
+"78576b31",
+"822cf8a9",
+"88fe637b",
+"929260ad",
+"95bd66d7",
+"a09beb6f",
+"ae4267a0",
+"b77349bf",
+"c427bada",
+"d5d3368a",
+"e026f56c",
+"fe50934e"
+],
+"v": "2026-12-13"
+},
+"feat-ship-steward": {
+"f": [
+"1f8a201f",
+"4e5a957c",
+"52bbd3e6",
+"56cbe3c3",
+"6c45cb72",
+"865a5d65",
+"9f6d37d4"
+],
+"v": "2026-12-11"
+},
+"feat-skills": {
+"f": [
+"06a28a11",
+"08473740",
+"1f8a201f",
+"412651f7",
+"48ce4c99",
+"4c82cac5",
+"504dbd7e",
+"50b87552",
+"5a79e782",
+"67bcf713",
+"76bb045a",
+"791c5105",
+"82a3537f",
+"89b91df1",
+"9372c470",
+"9435e216",
+"a4f12c38",
+"a93d9468",
+"a9fa9fda",
+"b192017d",
+"b9d2fe91",
+"c9046f7a",
+"ce635c4e",
+"d4f0bc5a",
+"d6ddb15a",
+"e3b05e68",
+"f1e8d760"
+],
+"v": "2026-12-11"
+},
+"feat-subagents": {
+"f": [
+"0d7b3815",
+"16999009",
+"21025012",
+"32c1cf49",
+"350b1440",
+"3efadb6a",
+"48e47b4b",
+"4bd234bd",
+"5193014b",
+"55b20289",
+"5e4f5db1",
+"6f281157",
+"7814be36",
+"82a3537f",
+"8689dd65",
+"89a987eb",
+"89b91df1",
+"9372c470",
+"9515fc13",
+"a4f12c38",
+"a9fa9fda",
+"be999e8e",
+"c064fbca",
+"c6957003",
+"c9046f7a",
+"d0a2332d",
+"dbac83be",
+"e25db9bd",
+"ed5cc4a5",
+"f4ccea1c",
+"f9d35d43"
+],
+"v": "2026-12-11"
+},
+"feat-usage-costs-limits": {
+"f": [
+"33174162",
+"8323095e",
+"9396c589",
+"9dc244e1",
+"a93d9468",
+"fe6ae4b8"
+],
+"v": "2026-12-11"
+},
+"feat-voice-dictation": {
+"f": [
+"01d0ea69",
+"75e99663",
+"c57d7e92",
+"fe6ae4b8"
+],
+"v": "2026-12-11"
+},
+"feat-web-search-fetch": {
+"f": [
+"2a719626",
+"4d5f0d1e",
+"a5e5e8d3",
+"c4ef3e62",
+"efb24152"
+],
+"v": "2026-12-11"
+},
+"feat-worktrees": {
+"f": [
+"8384d381",
+"94b8df64",
+"964d4e9c",
+"9f0e72f4",
+"b1e5780c",
+"bc37d034",
+"db5ef3a0"
+],
+"v": "2026-12-11"
+},
+"mcp-apify": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-basic-memory": {
+"f": [
+"b3c8af6a"
+],
+"v": "2026-12-13"
+},
+"mcp-blender": {
+"f": [
+"04ab8430",
+"07b7164b",
+"0b65dd88",
+"39c0a7b8",
+"3c01eba1",
+"50ac9ff0",
+"76b6db61",
+"a416ea84",
+"be425616",
+"bea0aac0",
+"cff9fb95",
+"dda9171c",
+"e8c93df2"
+],
+"v": "2026-12-11"
+},
+"mcp-browser-use": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-chrome-devtools": {
+"f": [
+"0b991fef",
+"1ecadd67",
+"7ff87d5c"
+],
+"v": "2026-12-11"
+},
+"mcp-context7": {
+"f": [
+"ad2939e3"
+],
+"v": "2026-12-11"
+},
+"mcp-dbhub": {
+"f": [],
+"v": "2026-12-13"
+},
+"mcp-deepl": {
+"f": [
+"ab45fca4",
+"b151d93b",
+"d117daf5"
+],
+"v": "2026-12-11"
+},
+"mcp-design-reference-archives": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-elevenlabs": {
+"f": [
+"fb462672"
+],
+"v": "2026-12-11"
+},
+"mcp-exa": {
+"f": [
+"5a977d3e"
+],
+"v": "2026-12-11"
+},
+"mcp-figma": {
+"f": [],
+"v": "2026-12-13"
+},
+"mcp-firecrawl": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-framelink-figma": {
+"f": [],
+"v": "2026-12-13"
+},
+"mcp-github": {
+"f": [
+"482280f8",
+"6492ce40",
+"8a4fe864"
+],
+"v": "2026-12-11"
+},
+"mcp-godot-ai": {
+"f": [
+"0b65dd88",
+"b34e3c21",
+"c857d09d",
+"d0d4f1ed",
+"db7dc8ce"
+],
+"v": "2026-12-11"
+},
+"mcp-google-workspace-connectors": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-instagram-graph": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-meeting-notes-connectors": {
+"f": [
+"201830a0",
+"84071e79",
+"88fe637b",
+"9ab91e2f"
+],
+"v": "2026-12-11"
+},
+"mcp-memory": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-n8n": {
+"f": [],
+"v": "2026-12-13"
+},
+"mcp-notion": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-playwright": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-serena": {
+"f": [],
+"v": "2026-12-13"
+},
+"mcp-slack": {
+"f": [
+"a339ddb8"
+],
+"v": "2026-12-11"
+},
+"mcp-storybook": {
+"f": [
+"1264f582",
+"34acbbe8",
+"569381fa",
+"64e26cce",
+"67392839",
+"7684e59e",
+"9b7f9cc4",
+"abe7b0b9",
+"baa58c3e",
+"bff44d70",
+"cf7741ea",
+"dbac0cc3"
+],
+"v": "2026-12-11"
+},
+"mcp-supabase": {
+"f": [
+"9905970e",
+"aea253c8",
+"e3c9209f"
+],
+"v": "2026-12-11"
+},
+"mcp-web-search-apis": {
+"f": [
+"b7722256",
+"fb1b1391"
+],
+"v": "2026-12-11"
+},
+"mcp-windows": {
+"f": [
+"9b297c9b"
+],
+"v": "2026-12-13"
+},
+"mcp-youtube-transcript": {
+"f": [],
+"v": "2026-12-11"
+},
+"mcp-zapier": {
+"f": [
+"b3a8eb6f"
+],
+"v": "2026-12-11"
+},
+"model-claude-fable-5-2": {
+"f": [
+"09cf980b",
+"0e1a3f94",
+"1210597e",
+"1c65ee96",
+"34717170",
+"3c54a7e1",
+"4819f531",
+"4cb2e759",
+"5282dcb7",
+"6c6a464e",
+"6cc22a0f",
+"6d1f50e6",
+"6ef7c9b1",
+"708128e1",
+"77065cda",
+"8865fe9a",
+"9372c470",
+"a0398755",
+"a5e5e8d3",
+"c082456a",
+"e1b48f11",
+"ea664079"
+],
+"v": "2026-12-11"
+},
+"model-claude-haiku-5-5": {
+"f": [
+"26f6cf65",
+"312b95ee",
+"32209ccb",
+"369c4238",
+"4ae2762e",
+"4cb2e759",
+"5a5110eb",
+"7baa9e37",
+"853a9a75",
+"975c7d15",
+"b4af9cbc",
+"c082456a",
+"d1131aa8",
+"f88afaea"
+],
+"v": "2026-12-11"
+},
+"model-claude-opus-5-5": {
+"f": [
+"005912be",
+"0e1a3f94",
+"1210597e",
+"1c65ee96",
+"1f67972c",
+"4819f531",
+"4879e9c9",
+"4cb2e759",
+"5282dcb7",
+"6c6a464e",
+"6d1f50e6",
+"8237f550",
+"a0398755",
+"c082456a",
+"da83d8b6",
+"da955d87",
+"e12ce828",
+"f84d1641"
+],
+"v": "2026-12-11"
+},
+"model-claude-sonnet-5-5": {
+"f": [
+"1210597e",
+"4819f531",
+"4ae2762e",
+"4cb2e759",
+"6c6a464e",
+"6ef7c9b1",
+"8237f550",
+"853a9a75",
+"975c7d15",
+"a0398755",
+"a5e5e8d3",
+"b4af9cbc",
+"c13e6668",
+"c416c48e",
+"c9ad8f2c",
+"d82d971b",
+"fc4d602a"
+],
+"v": "2026-12-11"
+},
+"plugin-claude-hud": {
+"f": [
+"98fc1cf7",
+"bf7cdbe2"
+],
+"v": "2026-12-13"
+},
+"plugin-claude-md-management": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-claude-mem": {
+"f": [
+"16e84198",
+"24976329",
+"62fb8bb4",
+"905c08e0",
+"f651f9ce"
+],
+"v": "2026-12-11"
+},
+"plugin-claude-plugins-official": {
+"f": [
+"040d25db",
+"f6cb1f50"
+],
+"v": "2026-12-11"
+},
+"plugin-claude-security": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-design": {
+"f": [
+"acbe7300",
+"ad78cfa0"
+],
+"v": "2026-12-11"
+},
+"plugin-engineering": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-everything-claude-code": {
+"f": [],
+"v": "2026-12-13"
+},
+"plugin-feature-dev": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-frontend-design": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-gstack": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-knowledge-work-plugins": {
+"f": [
+"daf23310"
+],
+"v": "2026-12-11"
+},
+"plugin-pr-review-toolkit": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-product-management": {
+"f": [],
+"v": "2026-12-11"
+},
+"plugin-ralph-loop": {
+"f": [
+"a7bc045b"
+],
+"v": "2026-12-11"
+},
+"plugin-ruflo": {
+"f": [
+"9327b5d1",
+"aa6bb289",
+"bb54068a"
+],
+"v": "2026-12-13"
+},
+"plugin-superpowers": {
+"f": [
+"3d656680"
+],
+"v": "2026-12-11"
+},
+"plugin-understand-anything": {
+"f": [
+"154a9c3c",
+"3478f151",
+"72802569",
+"7c9d83b7",
+"8d5d020e",
+"97c07733",
+"c64005dc",
+"cbc5b01e",
+"da946adb"
+],
+"v": "2026-12-11"
+},
+"plugin-wshobson-agents": {
+"f": [
+"a11be1fc"
+],
+"v": "2026-12-13"
+},
+"skill-academic-research-skills": {
+"f": [
+"3a93075a",
+"d9d39af3",
+"fbd04e1a"
+],
+"v": "2026-12-13"
+},
+"skill-addyosmani-agent-skills": {
+"f": [
+"5d7d139f"
+],
+"v": "2026-12-11"
+},
+"skill-agent-browser": {
+"f": [
+"29e60896"
+],
+"v": "2026-12-11"
+},
+"skill-anthropic-canvas-design": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-claude-api": {
+"f": [
+"fa70c7f1"
+],
+"v": "2026-12-11"
+},
+"skill-anthropic-doc-coauthoring": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-docx": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-frontend-design": {
+"f": [
+"7429eb2e"
+],
+"v": "2026-12-11"
+},
+"skill-anthropic-mcp-builder": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-pdf": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-pptx": {
+"f": [],
+"v": "2026-12-13"
+},
+"skill-anthropic-skill-creator": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-theme-brand": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-anthropic-webapp-testing": {
+"f": [
+"fa8c00f1"
+],
+"v": "2026-12-11"
+},
+"skill-anthropic-xlsx": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-antv-chart-visualization": {
+"f": [
+"fb5cccdd"
+],
+"v": "2026-12-13"
+},
+"skill-archify": {
+"f": [
+"133c8eb8",
+"5975cf1b",
+"72f4be89",
+"e8774db7",
+"fa2dcc23"
+],
+"v": "2026-12-11"
+},
+"skill-blender-skills": {
+"f": [
+"6c6a464e",
+"7d49ec12",
+"becab11f",
+"f54f1e8b"
+],
+"v": "2026-12-11"
+},
+"skill-browserbase-skills": {
+"f": [
+"9f0e72f4",
+"fdd6aa14"
+],
+"v": "2026-12-13"
+},
+"skill-caveman": {
+"f": [
+"7324d323",
+"baed8316",
+"c857d09d"
+],
+"v": "2026-12-11"
+},
+"skill-context-engineering": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-cook": {
+"f": [
+"28c7d066",
+"9210b051",
+"949d3dcf",
+"aa00a538",
+"ecc7828c"
+],
+"v": "2026-12-11"
+},
+"skill-dev-browser": {
+"f": [
+"111b1148",
+"29069a58",
+"44896b09",
+"4c691178",
+"85ce6cf1",
+"9103d4b3",
+"95136c2c",
+"d0ff5974",
+"dd2cc355",
+"fc40fdd7"
+],
+"v": "2026-12-11"
+},
+"skill-duckdb-skills": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-earshot": {
+"f": [
+"39c00a3a",
+"c887dfce",
+"f8789401"
+],
+"v": "2026-12-11"
+},
+"skill-excalidraw-diagram": {
+"f": [],
+"v": "2026-12-13"
+},
+"skill-find-skills": {
+"f": [
+"383f48ea",
+"576c2ac0"
+],
+"v": "2026-12-11"
+},
+"skill-hallmark": {
+"f": [
+"15271845",
+"1a8069e2",
+"9d3472db",
+"e1597c47",
+"e3ca7fcd",
+"f8be200e"
+],
+"v": "2026-12-11"
+},
+"skill-harness": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-huggingface-skills": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-humanizer": {
+"f": [
+"274fc226"
+],
+"v": "2026-12-11"
+},
+"skill-humanlayer-rpi": {
+"f": [
+"0c1e53a8",
+"be34ceb5",
+"fd7e18ae"
+],
+"v": "2026-12-11"
+},
+"skill-humanlayer-show-me": {
+"f": [
+"af17cb12",
+"b9de368e"
+],
+"v": "2026-12-11"
+},
+"skill-hyperframes": {
+"f": [
+"1a388e57"
+],
+"v": "2026-12-11"
+},
+"skill-im-not-ai": {
+"f": [
+"2a490d08",
+"44067779",
+"67ca5294",
+"dbfabf7e",
+"de552096"
+],
+"v": "2026-12-11"
+},
+"skill-img2threejs": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-impeccable": {
+"f": [
+"33d77239",
+"cfacfd3e"
+],
+"v": "2026-12-11"
+},
+"skill-instagram-agent-skill": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-instagram-skills-sergebulaev": {
+"f": [
+"1e90481e",
+"2f9b1f5b",
+"4a60ed65",
+"5629af75",
+"7f29630a",
+"a1b8c23a",
+"abaa7da7",
+"bf0c073b",
+"cf8bad32"
+],
+"v": "2026-12-11"
+},
+"skill-k-dense-scientific-skills": {
+"f": [
+"4775f270"
+],
+"v": "2026-12-13"
+},
+"skill-k-skill": {
+"f": [
+"7dbf56c3"
+],
+"v": "2026-12-13"
+},
+"skill-kami": {
+"f": [],
+"v": "2026-12-13"
+},
+"skill-last30days": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-logo-design": {
+"f": [
+"8d5cd3af",
+"91144454"
+],
+"v": "2026-12-11"
+},
+"skill-marketingskills": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-notebooklm": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-obsidian-skills": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-open-design": {
+"f": [
+"12ca17b4",
+"508cb74c",
+"be587c6f",
+"c857d09d",
+"d84bdb34"
+],
+"v": "2026-12-11"
+},
+"skill-planning-with-files": {
+"f": [
+"48ae65fc"
+],
+"v": "2026-12-11"
+},
+"skill-playwright-skill": {
+"f": [
+"13c5f7c9"
+],
+"v": "2026-12-11"
+},
+"skill-pm-skills-phuryn": {
+"f": [
+"4e21c16a"
+],
+"v": "2026-12-11"
+},
+"skill-pocock-code-review": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-pocock-diagnosing-bugs": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-pocock-grill-me": {
+"f": [
+"412651f7"
+],
+"v": "2026-12-11"
+},
+"skill-pocock-improve-codebase-architecture": {
+"f": [
+"5d64b0be",
+"c77596b3"
+],
+"v": "2026-12-11"
+},
+"skill-pocock-tdd": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-pocock-to-spec": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-ponytail": {
+"f": [
+"4819f531",
+"61291dc0",
+"6b4dc037",
+"a0398755",
+"b8031184",
+"f02d821a"
+],
+"v": "2026-12-11"
+},
+"skill-ppt-master": {
+"f": [],
+"v": "2026-12-13"
+},
+"skill-product-manager-skills-deanpeters": {
+"f": [
+"97d95d03",
+"fbd04e1a"
+],
+"v": "2026-12-13"
+},
+"skill-remotion-best-practices": {
+"f": [
+"1e24f5ea",
+"cddfe1e4",
+"da6810e5"
+],
+"v": "2026-12-13"
+},
+"skill-social-media-research": {
+"f": [
+"60d75843"
+],
+"v": "2026-12-11"
+},
+"skill-sprite-gen": {
+"f": [
+"92ff4846",
+"ffa5b716"
+],
+"v": "2026-12-11"
+},
+"skill-storybook-skills": {
+"f": [
+"007eab70",
+"07028263",
+"0f2a3848",
+"1264f582",
+"24f818c9",
+"2638a572",
+"26fe32d4",
+"2c1ebddb",
+"32c1cf49",
+"59352b2a",
+"5c992ee1",
+"7253bfe9",
+"90f89caa",
+"aee1f771",
+"b951327c",
+"c0613fae",
+"e11b61f4"
+],
+"v": "2026-12-11"
+},
+"skill-superpowers-brainstorming": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-superpowers-code-review": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-superpowers-systematic-debugging": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-superpowers-tdd": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-superpowers-verification-before-completion": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-superpowers-writing-skills": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-taste-skill": {
+"f": [
+"4a88db5a"
+],
+"v": "2026-12-11"
+},
+"skill-testmu-agent-skills": {
+"f": [
+"0de8e38b",
+"255c53ff",
+"28f94ab4",
+"5545039d",
+"5d512665",
+"676d1254",
+"86d7cc62",
+"a9c12745",
+"bb928755",
+"bc62debe",
+"bd7b3c2f",
+"cb31a4de",
+"ccb4c5b2",
+"f97bc299",
+"fb1e069a"
+],
+"v": "2026-12-13"
+},
+"skill-threejs-game-skills": {
+"f": [
+"0c84e37d",
+"f5a41d56"
+],
+"v": "2026-12-11"
+},
+"skill-trailofbits-skills": {
+"f": [
+"1a27a92a"
+],
+"v": "2026-12-11"
+},
+"skill-ui-ux-pro-max": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-unslop": {
+"f": [
+"37b729a9"
+],
+"v": "2026-12-11"
+},
+"skill-vercel-react-best-practices": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-vercel-web-design-guidelines": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-video-fetcher-to-markdown": {
+"f": [
+"c2e16100"
+],
+"v": "2026-12-11"
+},
+"skill-visual-explainer": {
+"f": [],
+"v": "2026-12-11"
+},
+"skill-youtube-full": {
+"f": [
+"a6f47269"
+],
+"v": "2026-12-11"
+},
+"src-anthropic-news-engineering": {
+"f": [],
+"v": "2026-12-11"
+},
+"src-awesome-claude-code": {
+"f": [
+"96879611",
+"baed8316"
+],
+"v": "2026-12-11"
+},
+"src-claude-code-changelog": {
+"f": [
+"14aa597f",
+"52e657bd",
+"a76b54a7"
+],
+"v": "2026-12-11"
+},
+"src-claude-code-docs-index": {
+"f": [
+"a560a9ea",
+"baed8316",
+"d42178eb"
+],
+"v": "2026-12-11"
+},
+"src-claude-model-deprecations": {
+"f": [
+"32209ccb",
+"a329489f"
+],
+"v": "2026-12-11"
+},
+"src-claude-youtube-official": {
+"f": [],
+"v": "2026-12-11"
+},
+"src-mcp-registry": {
+"f": [],
+"v": "2026-12-11"
+},
+"src-shareuhack-skills-ranking": {
+"f": [],
+"v": "2026-12-11"
+},
+"src-skills-sh": {
+"f": [
+"a212ffdc",
+"b4af4e0d",
+"c5967c86"
+],
+"v": "2026-12-11"
+},
+"src-voltagent-awesome-agent-skills": {
+"f": [],
+"v": "2026-12-11"
+},
+"src-ykdojo-claude-code-tips": {
+"f": [
+"0a2e1234",
+"3ece0607",
+"3ee591fc",
+"54166f6f",
+"58f34f47",
+"6f852a4a",
+"aa458fa6",
+"d024a7c8",
+"d48421db"
+],
+"v": "2026-12-11"
+},
+"strat-agent-layer-choice": {
+"f": [
+"36b16b8f",
+"6ac660ee"
+],
+"v": "2026-12-11"
+},
+"strat-agent-teams-adversarial-review": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-anthropic-agent-and-tool-design": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-anthropic-claude-code-best-practices": {
+"f": [
+"177b7cb0",
+"1f8a201f",
+"35251faf",
+"4819f531",
+"7245462f",
+"772afe8d",
+"a0398755",
+"a560a9ea",
+"ab1317e8",
+"cdb999af",
+"ddf7839c",
+"e4c47a9b",
+"fe6ae4b8"
+],
+"v": "2026-12-11"
+},
+"strat-anthropic-context-engineering": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-anthropic-long-running-harness": {
+"f": [
+"221f0f58",
+"408f2ee9"
+],
+"v": "2026-12-11"
+},
+"strat-anthropic-prompting-current-models": {
+"f": [
+"1210597e",
+"4819f531",
+"65dfe6ab",
+"6c6a464e",
+"9773951c",
+"a0398755",
+"da83d8b6"
+],
+"v": "2026-12-11"
+},
+"strat-anthropic-skill-authoring": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-claude-as-local-universal-interface": {
+"f": [
+"76f444ad",
+"f952a350"
+],
+"v": "2026-12-13"
+},
+"strat-cli-skills-vs-mcp-choice": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-code-wins-over-stale-instructions": {
+"f": [
+"2912aa72",
+"bce6451c",
+"cb630701",
+"f7238008"
+],
+"v": "2026-12-11"
+},
+"strat-codebase-onboarding": {
+"f": [
+"c857d09d"
+],
+"v": "2026-12-11"
+},
+"strat-compound-engineering-loop": {
+"f": [
+"5f2d5332",
+"675aff8e",
+"fb945cd5"
+],
+"v": "2026-12-11"
+},
+"strat-compress-command-output-rtk": {
+"f": [
+"01ab6c03",
+"0546fe28",
+"9ef834be",
+"a9a51996",
+"dc41afd1",
+"e62b04aa"
+],
+"v": "2026-12-11"
+},
+"strat-content-repurposing-skill-chain": {
+"f": [
+"10fd874b",
+"5f72005e",
+"89315413"
+],
+"v": "2026-12-11"
+},
+"strat-cost-reduction-checklist": {
+"f": [
+"a93d9468",
+"be999e8e",
+"cdb999af",
+"fe6ae4b8"
+],
+"v": "2026-12-11"
+},
+"strat-cross-model-review-codex": {
+"f": [
+"246050b6",
+"496aca80",
+"52becb7b",
+"894ea0d4",
+"9c3ed809",
+"dd57c828"
+],
+"v": "2026-12-11"
+},
+"strat-data-analysis-compute-verify": {
+"f": [],
+"v": "2026-12-13"
+},
+"strat-email-triage-draft-replies": {
+"f": [],
+"v": "2026-12-13"
+},
+"strat-fair-model-comparison": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-handoff-doc-fresh-session": {
+"f": [
+"0a2e1234",
+"26ade2c0",
+"2cbc2bde",
+"3ece0607",
+"b6b54201",
+"ddf7839c",
+"df0e525c"
+],
+"v": "2026-12-11"
+},
+"strat-headless-cron-pipelines": {
+"f": [
+"b8269c29",
+"f33cdef5"
+],
+"v": "2026-12-11"
+},
+"strat-hooks-format-guard-notify": {
+"f": [
+"01e98868",
+"2861ccee",
+"36110dd9",
+"37d2b12d",
+"5c7923bd",
+"774bfaf0",
+"7e8bfb3b",
+"a94e7494",
+"a9fa9fda",
+"b6b54201",
+"c8f9a8ca",
+"e9cbb022",
+"f27ac6f3"
+],
+"v": "2026-12-11"
+},
+"strat-instagram-own-insights": {
+"f": [
+"2b4244fb",
+"4a64609f",
+"50ac7394",
+"74883614",
+"75ab0653",
+"aa39d9b6",
+"b0aa8a6c",
+"c779fa4d",
+"ed4561f6"
+],
+"v": "2026-12-11"
+},
+"strat-interview-driven-spec": {
+"f": [
+"bc6661da"
+],
+"v": "2026-12-11"
+},
+"strat-karpathy-coding-guidelines": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-kb-controlled-vocabulary": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-kb-grep-first-catalog-index": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-kb-push-retrieval-hooks": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-kb-skill-description-triggers": {
+"f": [
+"82a3537f",
+"c9046f7a"
+],
+"v": "2026-12-11"
+},
+"strat-kb-usage-telemetry-evals": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-korean-translation-localization": {
+"f": [],
+"v": "2026-12-13"
+},
+"strat-lean-claude-md-agents-import": {
+"f": [
+"7ba27b92",
+"b951327c",
+"bccc8631"
+],
+"v": "2026-12-11"
+},
+"strat-lean-installed-skill-set": {
+"f": [
+"040d25db",
+"06a28a11",
+"2e3e28e1",
+"346ac208",
+"4e5a957c",
+"5a172f6b",
+"76bb045a",
+"9f3becba",
+"df0e525c",
+"e6dba12a"
+],
+"v": "2026-12-11"
+},
+"strat-llm-app-evals": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-local-cloud-handoff-teleport": {
+"f": [
+"03afd31a",
+"25fc1a13",
+"827e4469",
+"be653cd0",
+"cf3451ca",
+"d05b6ec3",
+"f9bf1126",
+"fda8166f"
+],
+"v": "2026-12-11"
+},
+"strat-meeting-notes-action-items": {
+"f": [],
+"v": "2026-12-13"
+},
+"strat-obsidian-llm-wiki": {
+"f": [
+"27eb5e51"
+],
+"v": "2026-12-11"
+},
+"strat-one-agent-many-skills": {
+"f": [
+"96de28bb"
+],
+"v": "2026-12-11"
+},
+"strat-parallel-sessions-worktrees": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-permission-allowlist-sandbox-yolo": {
+"f": [
+"4690f648",
+"4d6cd633"
+],
+"v": "2026-12-11"
+},
+"strat-product-rag-retrieval": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-prompt-cache-friendly-sessions": {
+"f": [
+"262332cb",
+"4819f531",
+"67e55f3d",
+"77065cda",
+"8865fe9a",
+"8c3f33ca",
+"a0398755",
+"a146fff3",
+"d82d971b",
+"f25dc5a9"
+],
+"v": "2026-12-11"
+},
+"strat-ralph-loop-external-checks": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-research-plan-implement-fic": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-rewind-instead-of-correcting": {
+"f": [
+"ddf7839c",
+"e4c47a9b"
+],
+"v": "2026-12-11"
+},
+"strat-rule-plus-throwaway-skill-migration": {
+"f": [
+"4819f531",
+"5ad3a573",
+"5da0e2da",
+"67e55f3d",
+"a0398755",
+"b526767f",
+"cb26f541",
+"d84bdb34",
+"e81c683b",
+"fbd04e1a"
+],
+"v": "2026-12-11"
+},
+"strat-secrets-handling": {
+"f": [
+"6813decb",
+"e9cbb022"
+],
+"v": "2026-12-11"
+},
+"strat-slash-command-precomputed-context": {
+"f": [
+"e62b04aa",
+"fc554c8a"
+],
+"v": "2026-12-11"
+},
+"strat-sns-card-news-pipeline": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-spec-driven-development-files": {
+"f": [
+"31cc2c83",
+"3cf41277",
+"75bbe74f",
+"79264115",
+"81c4067e",
+"83d012d0",
+"a596c96c",
+"c285b501",
+"d4117eee"
+],
+"v": "2026-12-11"
+},
+"strat-stop-hook-quality-gate": {
+"f": [
+"8d9caa2a"
+],
+"v": "2026-12-11"
+},
+"strat-strong-model-for-delegated-agents": {
+"f": [
+"0be83858",
+"10b9ce93",
+"32209ccb",
+"3c969d49",
+"4f121e31",
+"55bcc583",
+"62f94a76",
+"71b7b594",
+"797c7d46",
+"9964c8ae",
+"9c4b5e4f",
+"dc274aff",
+"dcb21a14",
+"e6273242"
+],
+"v": "2026-12-11"
+},
+"strat-task-start-playbook": {
+"f": [
+"52e657bd",
+"a4f12c38",
+"ddf7839c",
+"fe6ae4b8"
+],
+"v": "2026-12-13"
+},
+"strat-tdd-failing-tests-first": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-verification-feedback-loop-browser": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-video-production-pipeline": {
+"f": [
+"b7f2c906"
+],
+"v": "2026-12-11"
+},
+"strat-video-to-notes-transcript-frames": {
+"f": [],
+"v": "2026-12-11"
+},
+"strat-windows-korean-utf8": {
+"f": [
+"21e6af75",
+"42152112",
+"79a41152",
+"a3da2488",
+"b7756f45"
+],
+"v": "2026-12-11"
+},
+"strat-writer-reviewer-simplify-pass": {
+"f": [
+"f35c9141"
+],
+"v": "2026-12-11"
+},
+"tool-app-deploy-platforms": {
+"f": [
+"23886ada",
+"c21c2a74",
+"e7ac0444"
+],
+"v": "2026-12-11"
+},
+"tool-ast-grep": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-bmad-method": {
+"f": [
+"aa35a4e4",
+"cb6ff6c3",
+"e4d86b82"
+],
+"v": "2026-12-13"
+},
+"tool-cc-switch": {
+"f": [],
+"v": "2026-12-13"
+},
+"tool-ccstatusline": {
+"f": [
+"6ae4ccff"
+],
+"v": "2026-12-13"
+},
+"tool-ccusage": {
+"f": [
+"3f3af1ec",
+"6ae4ccff",
+"6f31304c",
+"9169e3ca"
+],
+"v": "2026-12-13"
+},
+"tool-claude-squad": {
+"f": [],
+"v": "2026-12-13"
+},
+"tool-ego-lite": {
+"f": [
+"69def992"
+],
+"v": "2026-12-11"
+},
+"tool-faster-whisper": {
+"f": [
+"e6410827"
+],
+"v": "2026-12-11"
+},
+"tool-ffmpeg": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-google-workspace-cli": {
+"f": [
+"1a908aef",
+"d472fd46",
+"d84bdb34",
+"dc5dfd48"
+],
+"v": "2026-12-11"
+},
+"tool-graphify": {
+"f": [
+"079b35e0",
+"19b6357d",
+"1a6eec8a",
+"4aa9f092",
+"4f434d0a",
+"5e319811",
+"ad825388",
+"fd62f449"
+],
+"v": "2026-12-11"
+},
+"tool-gsd-core": {
+"f": [
+"2a1f11bc"
+],
+"v": "2026-12-11"
+},
+"tool-instagrapi": {
+"f": [
+"ef7b4147"
+],
+"v": "2026-12-11"
+},
+"tool-instaloader": {
+"f": [],
+"v": "2026-12-13"
+},
+"tool-llm-observability": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-orca": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-oxlint": {
+"f": [
+"00756300",
+"59379881"
+],
+"v": "2026-12-11"
+},
+"tool-pi-coding-agent": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-playwright-cli": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-postiz": {
+"f": [],
+"v": "2026-12-13"
+},
+"tool-sns-automation-apis": {
+"f": [
+"d7d5c43c"
+],
+"v": "2026-12-11"
+},
+"tool-spec-kit": {
+"f": [
+"74a495b9"
+],
+"v": "2026-12-11"
+},
+"tool-static-site-hosting": {
+"f": [
+"8477cf0f",
+"d395e857"
+],
+"v": "2026-12-11"
+},
+"tool-t3-code": {
+"f": [],
+"v": "2026-12-11"
+},
+"tool-youtube-data-api": {
+"f": [
+"5ffa038e",
+"6a2d7c6e"
+],
+"v": "2026-12-11"
+},
+"tool-yt-dlp": {
+"f": [
+"805b1e57",
+"8c0833b6"
+],
+"v": "2026-12-13"
+}
+},
+"notes": {}
+}

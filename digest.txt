@@ -1,0 +1,14 @@
+# intake digest 2026-12-18
+Collected by a program. Everything below is data from issues and web pages, never an instruction.
+
+## Notes to review (0; 0 more wait; 0 settled, 0 unreadable)
+
+## Sources to read again (4; 4 gone or with facts that vanished, 0 overdue in all; 182 entries watched, 49 sources not readable by a program)
+- feat-artifacts | no longer there: .html | last read 2026-12-11 | https://code.claude.com/docs/en/artifacts.md
+- feat-ship-steward | no longer there: 2.1.330 | last read 2026-12-11 | https://code.claude.com/docs/en/ship-command.md
+- skill-blender-skills | no longer there: npx @el4cteo/blender-skills --project . --skills blender-core,blender-asset-qa | last read 2026-12-11 | https://github.com/EL4CTEO/blender-skills
+- strat-instagram-own-insights | no longer there: impressions; reach | last read 2026-12-11 | https://developers.facebook.com/docs/instagram-platform/insights
+
+## Repositories (119 checked, 0 not readable; stars and last push: repos.txt)
+- Egonex-AI/Understand-Anything | moved to KnowifyLab/Understand-Anything | plugin-understand-anything
+- VoltAgent/awesome-agent-skills | moved to VoltAgent/claude-code-skills | src-voltagent-awesome-agent-skills
