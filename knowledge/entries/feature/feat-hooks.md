@@ -43,6 +43,9 @@ TaskCompleted, TeammateIdle, MessageDisplay, PreSkillShellCommand.
 - Hooks run with your credentials; review project hooks. `claude -p` runs project hooks even in untrusted folders unless `--bare`.
 - `${CLAUDE_PROJECT_DIR}` stays at launch root inside worktrees; read `cwd` from input JSON.
 - `"disableAllHooks": true` turns off hooks, mods and custom status line.
+- v2.1.354: `mcp_tool` hooks retry instead of blocking (`"onFailure": "block"` restores it); managed PostToolUse
+  hooks can no longer turn a failed call into a success; reverted: SubagentStop hooks can no longer block or read
+  structured output - use a PreToolUse hook on `StructuredOutput`.
 
 ## vs alternatives
 - feat-mods: in-process JS, can draw UI and rewrite events. feat-memory-claude-md: advisory, not enforced.
@@ -51,4 +54,5 @@ TaskCompleted, TeammateIdle, MessageDisplay, PreSkillShellCommand.
 - https://code.claude.com/docs/en/hooks-guide.md
 - https://code.claude.com/docs/en/best-practices.md
 - https://code.claude.com/docs/en/hooks.md (exit code table)
+- https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.354 hook changes)
 - https://www.youtube.com/watch?v=vlfCjWuv4es (Lydia Hallie, AIE 2026-11-12; hooks [12:20]-[13:19])

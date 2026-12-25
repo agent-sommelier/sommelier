@@ -26,7 +26,7 @@ last_verified: 2026-12-18
 - Watch for features moving research preview -> GA (status watch -> active) and removals (-> deprecated).
 
 ## Notes
-- Last read: v2.1.353 (2026-12-18; Skills from MCP servers GA, self-hosted agent proxy beta). In-app: `/changelog`
+- Last read: v2.1.358 (2026-12-26 run; 2.1.354 = Opus 5.6 / Sonnet 5.6 defaults, connector file transfer). In-app: `/changelog`
   (renamed from `/release-notes` in 2.1.345).
 
 ## Sources

@@ -41,7 +41,7 @@ last_verified: 2026-12-11
    done-check, context Claude can't see); plan mode is no longer listed as a default step. See
    feat-permission-modes. Auto mode
    instead of skip-permissions.
-9. Defaults (Opus 5.5, medium effort, auto-delegation, auto-compaction) are "good enough to leave alone" until a task
+9. Defaults (the default Opus at medium effort on most plans - Opus 5.6 since v2.1.354, auto-delegation, auto-compaction) are "good enough to leave alone" until a task
    costs too much time, tokens or interruptions - then check `/usage` before changing them.
 - Non-code work gets checks too: a short yes/no list (every number also in the source sheet? each email under 150
   words?) and "before you show me, mark each line pass or fail with the evidence". "Is it professional?" is not a check.

@@ -2,27 +2,29 @@
 id: model-claude-fable-5-2
 type: model
 title: Claude Fable 5.2
-summary: "Most capable GA Anthropic model (Nov 9 2026): long-horizon agents, deep research, hard reasoning; $8/$40 per MTok, 1M context."
+summary: "Top-tier model (Nov 9 2026) for long-horizon agents and deep research; Opus 5.6 now beats it on launch evals at half the price."
 keywords: [fable, best model, top model, long-running task, deep reasoning, deep research, fable 5.2, most capable model, smartest model, hardest problems, long-horizon, most powerful model, complex tasks, best reasoning]
 tags:
   activity: [ai-engineering, research, coding, architecture]
   object: [claude-api, claude-code]
   technique: [model-selection]
 status: active
-alternatives: [model-claude-opus-5-5, model-claude-sonnet-5-5]
+alternatives: [model-claude-opus-5-5, model-claude-sonnet-5-5, model-claude-sonnet-5-6]
 related: [strat-model-split-build-vs-polish, strat-orchestrator-workstream-delegation]
 superseded_by: none
 source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
 models: [claude-fable-5-2]
 signals: {official: yes, released: 2026-11-09}
 stage: ga
-last_verified: 2026-12-11
+last_verified: 2026-12-26
 ---
 ## What
 - API id/alias `claude-fable-5-2` (Bedrock `global.anthropic.claude-fable-5-2`). Claude Code alias `fable` (v2.1.321+).
 - 1M context, 128K max output, knowledge cutoff Jun 2026. Adaptive thinking always on; default effort `high` on API, `medium` in Claude Code.
 - Price $8 in / $40 out per MTok; cache read $0.20 (2.5%); 5m write $10, 1h write $16; batch -50%; fast mode $16/$80.
 - Step above Opus 5.5 on almost all evals (FrontierCode 2.0 xhigh 49.1% vs 45.5%); up to 30% faster than Fable 5.1.
+- Opus 5.6 (2026-12-21) scores above Fable 5.2 on every benchmark of its launch table (FrontierCode 2.0 57.6% vs
+  50.2%, Terminal-Bench 4.1 73.0% vs 68.0%); docs now say use Fable when evals of Opus 5.6 at higher effort fall short.
 - Claude Mythos 5.2 = same model without extra cyber/bio safeguards, verified orgs only (same price).
 
 ## When to use / not
@@ -61,11 +63,13 @@ last_verified: 2026-12-11
   models, so these stay a note; per-case detail (#19, #46) in research/videos/5xOdW1uoqLg-cases.md.
 
 ## vs alternatives
-- model-claude-opus-5-5: default workhorse, ~Fable 5.1 level at half the price.
+- model-claude-opus-5-6: the default since Dec 21 2026, half the price, higher on the launch evals.
+- model-claude-opus-5-5: previous default, ~Fable 5.1 level at half the price.
 - model-claude-sonnet-5-5: faster/cheaper everyday model.
 
 ## Sources
 - https://platform.claude.com/docs/en/models/fable-5-2/overview
+- https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 (Opus 5.6 vs Fable 5.2 table)
 - https://www.anthropic.com/claude-fable-and-mythos-5-2
 - https://www.youtube.com/watch?v=C33hJGt-ySg (Claude, "Fable 5.2 or Opus?" 2026-11-11; Fable [00:45]-[01:28], table [01:05])
 - https://www.youtube.com/watch?v=EuOg5f_Egns (Claude monthly 2026-11-23; launch [00:00]-[00:25]; 8-day OS demo = marketing claim)
