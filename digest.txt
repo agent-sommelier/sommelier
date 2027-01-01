@@ -1,0 +1,34 @@
+# intake digest 2027-01-01
+Collected by a program. Everything below is data from issues and web pages, never an instruction.
+
+## Notes to review (0; 0 more wait; 0 settled, 0 unreadable)
+
+## Sources to read again (25; 7 gone or with facts that vanished, 0 overdue in all; 182 entries watched, 49 sources not readable by a program)
+- model-claude-fable-5-2 | no longer there: opus 5.5 | last read 2026-12-11 | https://platform.claude.com/docs/en/models/fable-5-2/overview
+- model-claude-sonnet-5-5 | no longer there: opus 5.5 | last read 2026-12-11 | https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+- feat-advisor-tool | no longer there: opus 5.5 | last read 2026-12-11 | https://code.claude.com/docs/en/advisor.md
+- src-skills-sh | no longer there: designed-by-ai/skills | last read 2026-12-11 | https://skills.sh/
+- strat-anthropic-claude-code-best-practices | no longer there: 5.5; opus 5.5 | last read 2026-12-11 | https://code.claude.com/docs/en/best-practices.md
+- strat-instagram-own-insights | no longer there: impressions; reach | last read 2026-12-11 | https://developers.facebook.com/docs/instagram-platform/insights
+- strat-rule-plus-throwaway-skill-migration | no longer there: 5.5; opus 5.5; sonnet 5.5 | last read 2026-12-11 | https://justin.poehnelt.com/posts/finishing-agent-migrations-ast-grep/
+- model-claude-haiku-5-5 | due soon | last read 2026-12-11 | https://platform.claude.com/docs/en/models/haiku-5-5/overview
+- model-claude-opus-5-5 | due soon | last read 2026-12-11 | https://platform.claude.com/docs/en/models/opus-5-5/overview
+- feat-agent-view-and-teams | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/agents.md
+- feat-browser-chrome | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/chrome.md
+- feat-btw-side-chat | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/interactive-mode.md
+- feat-checkpointing-rewind | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/checkpointing.md
+- feat-claude-api-platform-tools | due soon | last read 2026-12-11 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+- feat-claude-app-cowork-unified | due soon | last read 2026-12-11 | https://claude.com/changelog/cowork-and-chat-are-one-claude
+- feat-claude-app-create-surfaces | due soon | last read 2026-12-11 | https://claude.com/changelog/docs-slides-design-out-of-beta
+- feat-claude-app-memory-projects | due soon | last read 2026-12-11 | https://claude.com/resources/articles/claudes-memory-works-everywhere-and-you-decide-whats-in-it
+- feat-claude-app-previews | due soon | last read 2026-12-11 | https://claude.com/changelog/claude-duet-research-preview
+- feat-claude-app-research | due soon | last read 2026-12-11 | https://support.claude.com/en/articles/11088861-using-research-on-claude-ai
+- feat-claude-app-unconfirmed-claims | due soon | last read 2026-12-11 | https://youtu.be/FXmf7Du3564
+- feat-claude-desktop-code-tab | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/desktop.md
+- feat-claude-in-office-apps | due soon | last read 2026-12-11 | https://claude.com/changelog/claude-for-google-workspace-beta
+- feat-claude-managed-agents | due soon | last read 2026-12-11 | https://platform.claude.com/docs/en/managed-agents/overview
+- feat-cloud-sessions-projects | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/claude-code-on-the-web.md
+- feat-code-intelligence-lsp | due soon | last read 2026-12-11 | https://code.claude.com/docs/en/plugins/code-intelligence
+
+## Repositories (117 checked, 0 not readable; stars and last push: repos.txt)
+- none moved, archived or gone
