@@ -14,8 +14,8 @@ related: [strat-agent-layer-choice]
 superseded_by: none
 source_url: https://github.com/anthropics/skills/tree/main/skills/claude-api
 install: "/plugin install example-skills@anthropic-agent-skills"
-signals: {stars: 206664, last_commit: 2026-12-04, official: yes}
-last_verified: 2026-12-11
+signals: {stars: 212209, last_commit: 2026-12-22, official: yes}
+last_verified: 2026-12-26
 ---
 ## What
 Per-language references (Python, TypeScript, Java, Go, Ruby, C#, PHP, curl) and topic docs; prevents stale model
@@ -23,6 +23,9 @@ ids and wrong parameters. Built into Claude Code in this environment as `claude-
 - Sub-commands: `/claude-api prompt-audit` (prompts/tool descriptions written for older models), `/claude-api
   harness-audit` (agent loop code), `/claude-api managed-agents-secure` (compares a Managed Agents agent's settings
   with Anthropic's security guide, read-only; v2.1.304+).
+- 2026-12-22 update (#2448): default model `claude-opus-5-6`, Sonnet 5.6, async tools, Rust SDK guides, C# Managed
+  Agents, beta-header migration notes, a `user-profiles` subcommand. Model docs suggest it for migrations:
+  `/claude-api list what breaks moving to claude-opus-5-6. Don't edit code.`
 
 ## When to use / not
 - Use: any code calling Anthropic APIs, model migration, cost/caching questions.

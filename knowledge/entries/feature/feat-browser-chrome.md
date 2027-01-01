@@ -16,7 +16,7 @@ superseded_by: none
 source_url: https://code.claude.com/docs/en/chrome.md
 signals: {official: yes}
 stage: ga
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 - Claude in Chrome (GA since Jul 2026): extension v1.0.36+ in Chrome/Edge/Chromium; `claude --chrome`, `--no-chrome`,

@@ -16,7 +16,7 @@ superseded_by: none
 source_url: https://code.claude.com/docs/en/agents.md
 signals: {official: yes}
 stage: preview
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 - Agent view (research preview): `claude agents` opens one screen of all background sessions; dispatch with
@@ -36,8 +36,11 @@ last_verified: 2026-12-11
 
 ## Notes
 - Token use multiplies with each session. Teams: one team per session, no nesting, no `-p`, no rewind of teammates.
-- Background sessions stop if the machine shuts down; use cloud sessions/projects for work that must survive.
-- Deleting a background session removes its Claude-created worktree including uncommitted changes.
+- Background sessions survive machine sleep but stop on shutdown; use cloud sessions/projects for work that must survive.
+- By default background sessions commit and push (or open a draft PR) unless your git instructions say otherwise.
+- Delete in agent view removes the Claude-created worktree including uncommitted changes; `claude rm` keeps worktree
+  and row when uncommitted changes exist; deletion is refused with unpushed commits.
+- The agents page lists five approaches, Projects included.
 
 ## vs alternatives
 - feat-subagents: in-session, summary-only. feat-dynamic-workflows: script orchestration at scale.

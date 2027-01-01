@@ -15,7 +15,7 @@ superseded_by: none
 source_url: https://code.claude.com/docs/en/desktop.md
 signals: {official: yes}
 os: [macos, windows]
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What (verified in docs)
 - Panes you can drag/resize: chat, diff, browser (live app preview), terminal (`Ctrl+\``), file, plan, tasks,
@@ -24,7 +24,7 @@ last_verified: 2026-12-11
 - Diff view: hover a line, click **+**, write a comment; submit all with Cmd/Ctrl+Enter - Claude applies them and
   shows a new diff. Then watch the PR through CI from the app.
 - Side chat: Cmd/Ctrl+; (or `/btw`) asks about the session without adding to it (feat-btw-side-chat).
-- Environment selector: local, SSH, cloud, or a saved environment (folders + worktree default); Desktop pre-creates
+- Environment selector: local, SSH, WSL, cloud, or a saved environment (folders + worktree default); Desktop pre-creates
   up to 8 from your most-used folders. Environment card can edit CLAUDE.md ("Draft for me") and auto memory.
 - Parallel sessions with worktree isolation, sessions that message each other, Dispatch from phone, Remote Control.
 
@@ -35,7 +35,9 @@ last_verified: 2026-12-11
 ## When to use / not
 - Use: frontend/mobile work needing a visible preview; reviewing diffs line by line; running ~5 worktree sessions
   on one repo without terminal juggling.
-- Not: headless/CI work (`claude -p`); Linux desktops (check availability).
+- Not: headless/CI work (`claude -p`). Linux is beta (Ubuntu 22.04+ / Debian 12+, apt; docs desktop-linux).
+- Also: tabbed Browser pane for external sites (Cmd/Ctrl+Shift+B, per-site approval); "Talk to Claude" voice calls
+  (public beta, Pro/Max/Ultra/Team).
 
 ## vs alternatives
 - feat-browser-chrome: drives your real Chrome with logins; the Desktop browser pane is the isolated preview.
@@ -43,5 +45,6 @@ last_verified: 2026-12-11
 
 ## Sources
 - https://code.claude.com/docs/en/desktop.md (panes, diff comments, side chat, environments)
+- https://code.claude.com/docs/en/desktop-linux.md
 - https://www.youtube.com/watch?v=WH-CuZEQa_A (ByteGrad 2026-11-22; Desktop tour [00:23]-[02:10])
 - https://www.youtube.com/watch?v=O7DN7V65F4k (Maddy Zhang 2026-12-06; worktree sessions, live preview [02:02]-[02:41])

@@ -15,7 +15,7 @@ implements: [strat-rewind-instead-of-correcting]
 superseded_by: none
 source_url: https://code.claude.com/docs/en/checkpointing.md
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 `/rewind` (alias `/undo`) or double `Esc` on an empty prompt. Options: Restore code and conversation, Restore
@@ -27,8 +27,10 @@ Snapshots kept for the 100 most recent checkpoints, swept ~30 days later (`clean
 - Not a replacement for git: commit before risky work.
 
 ## Notes
-- Not tracked: changes made via Bash (rm, mv, sed, scripts), subagent edits (except foreground `context: fork` skills),
-  symlinked/hard-linked files, background `/code-review --fix` edits, external edits.
+- Once Claude edited a file with its edit tools, /rewind also undoes later Bash changes to it; files changed only by
+  Bash are not tracked. Subagent edits: rewinding restores only files Claude itself already edited. Also not tracked:
+  symlinked/hard-linked files, background `/code-review --fix` edits. Restore can discard external edits to tracked
+  files; mid-turn messages show "No code restore"; after `/clear` a `/resume <id> (previous session)` entry appears.
 - Agent SDK offers file checkpointing too.
 
 ## vs alternatives

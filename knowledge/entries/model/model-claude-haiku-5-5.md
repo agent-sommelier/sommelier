@@ -15,7 +15,7 @@ source_url: https://platform.claude.com/docs/en/models/haiku-5-5/overview
 models: [claude-haiku-5-5]
 signals: {official: yes, released: 2026-10-07}
 stage: ga
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 - API id `claude-haiku-5-5`; Claude Code alias `haiku` (v2.1.293+). 1M context, 128K output, cutoff Jun 2026.
@@ -33,7 +33,7 @@ last_verified: 2026-12-11
 - Successor to Haiku 4.5 (still active). Retirement not sooner than 2027-10-07.
 
 ## vs alternatives
-- model-claude-sonnet-5-5: smarter, ~20x input price.
+- model-claude-sonnet-5-6: smarter, ~20x input price (Sonnet 5.5 is legacy since 2026-12-21).
 
 ## Sources
 - https://platform.claude.com/docs/en/models/haiku-5-5/overview

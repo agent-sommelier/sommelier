@@ -14,11 +14,11 @@ superseded_by: none
 source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 signals: {official: yes}
 stage: ga
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 Server tools (run by Anthropic, no handler code):
-- `web_search` (type `web_search_20260209`, dynamic filtering of results by code; `max_uses`, allowed/blocked domains,
+- `web_search` (type `web_search_20260209`+; newest `web_search_20260318` adds response-inclusion control; dynamic filtering of results by code; `max_uses`, allowed/blocked domains,
   user_location; billed per search on top of tokens). `web_fetch`: full page/PDF content of given URLs.
 - `code_execution`: sandboxed Python/Bash container to analyze data and create files (extra usage pricing).
 - `tool_search`: load tools on demand when you have hundreds/thousands. Advisor tool (feat-advisor-tool).

@@ -15,17 +15,19 @@ superseded_by: none
 source_url: https://code.claude.com/docs/en/best-practices.md
 signals: {official: yes}
 pending_proposal: [prop-2026-12-11-plan-mode-guidance]
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What (actionable rules)
 1. Verification first: give Claude a pass/fail check (tests, exit code, linter, screenshot). The test command is the
    most valuable line in CLAUDE.md. Ask for evidence (the command and its output), not "tests pass".
 2. CLAUDE.md = only what Claude can't learn from the repo: exact test/typecheck/lint commands, misleading code,
    team decisions, anything corrected twice. No architecture tours, and (Nov 2026) no stack or "where to look" lines
-   either. The doc suggests pruning with `/doctor prompt-audit` after each model upgrade (feat-doctor-prompt-audit).
-3. Make non-negotiables deterministic: hooks, deny rules, sandbox, `/goal` for unattended runs. Layered gates:
-   PostToolUse lint per edit, TaskCompleted tests per task, Stop full suite; scripts must exit 2 (exit 1 is
-   non-blocking - the task just completes). If a CLAUDE.md line needs more emphasis, it should be a hook.
+   either. `/doctor prompt-audit` flags instructions written for older models, missing files and contradictions;
+   `/doctor` suggests cuts; keep it under 200 lines (feat-doctor-prompt-audit).
+3. Make non-negotiables deterministic: hooks, deny rules, sandbox, `/goal` for unattended runs. Page examples:
+   a Stop hook `pnpm tsc --noEmit 1>&2 || exit 2` (overridden after 8 blocked stops in a row,
+   `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`), a PostToolUse formatter, a PreToolUse exit-2 block on `migrations/`,
+   `onFailure: "block"`; prompt/agent hooks are not deterministic. If a CLAUDE.md line needs more emphasis, it should be a hook.
    (A single Stop hook is the simpler start: strat-stop-hook-quality-gate.)
    Keep the enforced set small: hooks for mere preferences (e.g. report tone) -> delete; "at forty" most are
    preferences. Personal prefs -> gitignored `CLAUDE.local.md`.
@@ -35,13 +37,14 @@ last_verified: 2026-12-11
 6. `/clear` between unrelated tasks; `/rewind` rather than correcting in a polluted context. Steering rule (verbatim
    doc): watch the first minute, `Esc` the moment Claude drifts, after two failed corrections `/clear` + a better prompt.
 7. Independent review in fresh context: `/code-review` (or a reviewer subagent), not the writing session.
+   Also on the page: `/verify` after done, a "skip style" review prompt, `/fewer-permission-prompts`.
 8. Planning. Earlier editions: "plan mode for unfamiliar or multi-file changes" - still this ontology's default until
    the user decides. What the Nov 2026 page says instead (knowledge): unclear WHAT -> "interview me until you could
    write the spec, write SPEC.md", then build in a fresh session; clear WHAT -> one full brief (goal, constraints,
    done-check, context Claude can't see); plan mode is no longer listed as a default step. See
    feat-permission-modes. Auto mode
    instead of skip-permissions.
-9. Defaults (Opus 5.5, medium effort, auto-delegation, auto-compaction) are "good enough to leave alone" until a task
+9. Defaults (the default Opus at medium effort on most plans - Opus 5.6 since v2.1.354, auto-delegation, auto-compaction, interactive terminal and VS Code sessions start in auto mode) are "good enough to leave alone" until a task
    costs too much time, tokens or interruptions - then check `/usage` before changing them.
 - Non-code work gets checks too: a short yes/no list (every number also in the source sheet? each email under 150
   words?) and "before you show me, mark each line pass or fail with the evidence". "Is it professional?" is not a check.

@@ -15,7 +15,7 @@ superseded_by: none
 source_url: https://code.claude.com/docs/en/model-config.md
 signals: {official: yes}
 pending_proposal: [prop-2026-12-11-subagent-model-effort-rule]
-last_verified: 2026-12-11
+last_verified: 2026-12-26
 ---
 ## What
 - Effort: `low`, `medium`, `high`, `xhigh`, `max` via `/effort`, `--effort`, `effortLevel` setting,
@@ -23,13 +23,16 @@ last_verified: 2026-12-11
   workflows). Admins: `lockedEffortLevel`. `ultrathink` always adds a deeper-reasoning instruction for that turn
   (session effort unchanged); it also raises the turn to xhigh only in the terminal (v2.1.311+, rainbow word), VS Code
   chat and the desktop Code tab local session (v2.1.316+). Not on Bedrock/Agent Platform/gateway - set effort there.
-- Claude Code defaults: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 = medium; Opus 4.7 = xhigh; other models high.
+- Claude Code defaults: Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5 = medium; Opus 4.7 = xhigh; other models high.
   Opus/Sonnet 4.6 have no xhigh (falls back to high).
-- API defaults: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium. Thinking is adaptive and can't be
-  disabled on Fable/Opus 5.5 (Sonnet 5.5 allows `between_tools`).
-- Model aliases: `default`, `best`, `fable` (Fable 5.2, may need usage credits), `opus` (Opus 5.5), `sonnet`
-  (Sonnet 5.5), `haiku` (Haiku 5.5), `opusplan`, `[1m]` variants. Set via `/model`, `--model`, `ANTHROPIC_MODEL`, `model`.
-  Default: Opus 5.5 on most plans/API (Sonnet 5.5 on Foundry). Bedrock/Vertex aliases may resolve to older models.
+- API defaults: Fable 5.2 high, Opus 5.6/5.5 medium, Sonnet 5.6 medium (Sonnet 5.5 high), Haiku 5.5 medium. Thinking is
+  adaptive and can't be disabled on Fable, Opus 5.5+ and Sonnet 5.6 (Sonnet 5.5 allows `between_tools`).
+- v2.1.354: effort and auto-compact values saved for a 5.5 model don't carry over to 5.6 (set them again with
+  `/effort`, `/autocompact`); Shift+Up/Down changes effort (Apple Terminal: Ctrl+X then = or -).
+- Model aliases: `default`, `best`, `fable` (Fable 5.2, may need usage credits), `opus` (Opus 5.6), `sonnet`
+  (Sonnet 5.6), `haiku` (Haiku 5.5), `opusplan`, `[1m]` variants. Set via `/model`, `--model`, `ANTHROPIC_MODEL`, `model`.
+  Default: Opus 5.6 on Pro/Max/Ultra/Team/API (Enterprise: Opus 5.5 until the org allows 5.6; Sonnet 5.6 on Foundry
+  and for setup-token CI logins). Pin: `/model claude-opus-5-5` or `ANTHROPIC_DEFAULT_OPUS_MODEL`. Bedrock/Vertex aliases may resolve to older models.
 
 ## When to use / not
 - Start at the model default; raise to xhigh/max only when evals/tasks measurably improve; lower effort first to cut

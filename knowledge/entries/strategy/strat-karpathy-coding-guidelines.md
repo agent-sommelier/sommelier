@@ -35,6 +35,8 @@ match style); Goal-Driven Execution (define verifiable success, loop until tests
 - strat-lean-claude-md-agents-import: how to keep any such rules small.
 
 ## Notes
+- Fake look-alike forks of andrej-karpathy-skills carried the TrojanPony Windows malware (AIR Security, 2026-11-26);
+  install only from the repo above (strat-vet-third-party-skills).
 - watch: measure before adopting (feat-plugin-eval / strat-ab-test-skill-before-adoption).
 
 ## Sources

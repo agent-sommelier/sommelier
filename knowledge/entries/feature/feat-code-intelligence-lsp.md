@@ -17,7 +17,7 @@ source_url: https://code.claude.com/docs/en/plugins/code-intelligence
 install: "npm install -g typescript-language-server typescript; then /plugin install typescript-lsp@claude-plugins-official"
 signals: {official: yes}
 stage: ga
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 Install the language server binary, then the plugin: clangd-lsp, csharp-lsp, gopls-lsp, jdtls-lsp, kotlin-lsp, lua-lsp,

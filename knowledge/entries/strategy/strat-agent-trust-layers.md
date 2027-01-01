@@ -3,7 +3,7 @@ id: strat-agent-trust-layers
 type: strategy
 title: "Agent trust layers (model, bound, watch, respond) and the six 'appropriate trust' settings"
 summary: "Trust agents in 4 layers; 6 knobs: reads run/writes ask, needed hosts only, narrow key, reader!=actor, read-only memory, sized budget"
-keywords: [agent trust, least privilege, agent permissions, prompt injection, injection, external content, blast radius, agent security, untrusted content, limit agent access, safe setup, too much access]
+keywords: [agent trust, least privilege, agent permissions, prompt injection, injection, external content, blast radius, agent security, untrusted content, limit agent access, safe setup, too much access, how much permission, agent access design]
 tags:
   activity: [security, ai-engineering, automation]
   object: [claude-code, claude-api]

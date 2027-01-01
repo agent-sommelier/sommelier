@@ -23,7 +23,8 @@ test-driven-development, systematic-debugging, subagent-driven-development, requ
 using-git-worktrees, verification-before-completion, writing-skills. #1 in the Claude plugin directory ranking.
 Ontology entries for its skills: skill-superpowers-brainstorming, skill-superpowers-tdd,
 skill-superpowers-systematic-debugging, skill-superpowers-code-review,
-skill-superpowers-verification-before-completion, skill-superpowers-writing-skills.
+skill-superpowers-verification-before-completion, skill-superpowers-writing-skills,
+skill-superpowers-executing-plans.
 
 ## When to use / not
 - Use for multi-step feature work where you want enforced design -> plan -> TDD -> review discipline.

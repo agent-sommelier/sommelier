@@ -15,7 +15,7 @@ related: [strat-human-gate-irreversible-actions, strat-claude-surface-by-delegat
 superseded_by: none
 source_url: https://claude.com/changelog/claude-for-google-workspace-beta
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 - Claude for Google Workspace (public beta Oct 6 2026, paid plans): sidebar in Docs, Sheets, Slides; default mode

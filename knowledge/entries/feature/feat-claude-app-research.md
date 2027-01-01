@@ -14,13 +14,13 @@ related: [feat-dynamic-workflows]
 superseded_by: none
 source_url: https://support.claude.com/en/articles/11088861-using-research-on-claude-ai
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
-Turn on Research in the composer (Research button or + menu; web search must be on). Claude runs several searches
+Turn on Research in the composer ("+" > Research; on mobile maybe under "More"; web search must be on). Claude runs several searches
 that build on each other, can also read connected tools (Google Workspace etc.; on mobile web only), and returns a
-report with citations in minutes. Paid plans (Pro, Max, Team, Enterprise) on web, desktop and mobile; uses limits
-faster than normal chat.
+report with citations in minutes. Paid plans (Pro, Max, Ultra, Team, Enterprise) on web, desktop and mobile; uses limits
+faster than normal chat. Cannot use local MCP servers configured in Claude Desktop.
 Prompt pattern (video): task + "conditions:" bullets (region, eligibility, "cite official notices, write
 'unconfirmed' when not verified") + result shape (conclusion first, then a table with source links). Shown run:
 109 sources, 5 min 38 s.

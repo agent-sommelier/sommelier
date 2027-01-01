@@ -45,9 +45,12 @@ Independent numbers are smaller: a video cites an unnamed third-party test at ~-
 questions the star growth (unproven). README date-picker demo: library/hand-built calendar 335 lines -> 10 lines
 (native date input + existing component). Treat vendor %s as upper bounds; our A/B above is the trusted figure.
 Install only from DietrichGebert/ponytail or npm `@dietrichgebert/ponytail` (author warns of fake copies with .exe).
+The fake `0xwilliamortiz/ponytail-improved` 4.8.4 marketplace shipped a signed gup.exe that side-loads a malicious
+libcurl.dll on Windows (issue #735, closed 2026-10-05); part of the TrojanPony campaign (strat-vet-third-party-skills).
 
 ## Sources
 - https://github.com/DietrichGebert/ponytail (README, opened 2026-12-11)
+- https://github.com/DietrichGebert/ponytail/issues/735
 - https://youtu.be/fuNsKrTZTEQ (Boss Only Talks, 2026-11-25; [16:10]-[17:22])
 - https://www.youtube.com/watch?v=4vMut4ZEUoY (Onkeuteuri, 2026-12-08; README benchmark [03:38]-[04:25])
 - https://www.youtube.com/watch?v=XJILzLeuAfg (Eralnam / Boston Builder, 2026-11-25; influencer; toggle + -10% third-party claim [05:52]-[08:30])

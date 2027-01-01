@@ -16,7 +16,7 @@ implements: [strat-local-cloud-handoff-teleport, strat-orchestrator-workstream-d
 superseded_by: none
 source_url: https://code.claude.com/docs/en/claude-code-on-the-web.md
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 - Cloud sessions: start at claude.ai/code, Claude app Code tab, Desktop (Cloud env), or `claude --cloud "<task>"`
@@ -35,7 +35,10 @@ last_verified: 2026-12-11
 
 ## When to use / not
 - Use: long or parallel work that should continue with the laptop closed; mobile kickoff; multi-week efforts (Projects).
-- Not: needs local-only files, user-level MCP servers/plugins/settings, or `~/.claude` config.
+- Not: user-level MCP servers/plugins/settings or `~/.claude` config. Local-only files: a cloud session can use a
+  folder on your computer through Desktop (Pro/Max/Ultra: Desktop v5.11492.5+ macOS/Linux, v19.28495.0+ Windows;
+  Team: v19.28495.0+ plus Owner toggles).
+- `/big-bets` (public beta) starts large cloud efforts.
 - What loads (verified 2026-12-11): a single-repo cloud session reads the repo's committed `.claude/settings.json`
   (permission/deny rules, hooks, env) and `.mcp.json` - so commit deny rules and they come along (Anthropic advice).
   Project threads and multi-repo sessions do NOT apply repo permission rules, hooks, env or `.mcp.json`: use
@@ -45,7 +48,7 @@ last_verified: 2026-12-11
   pushes and connector messages are not - keep auto mode and deny rules on.
 
 ## Notes
-- Plans: Pro, Max, Ultra, Team, Enterprise (premium seats). Usage counts toward plan; no VM charge.
+- Plans: Pro, Max, Ultra, Team, Enterprise (a seat that includes Claude Code). Usage counts toward plan; no VM charge.
 - Not available with ZDR/HIPAA/CMEK or Bedrock/Vertex/Foundry. Idle VMs are reclaimed; workflows' results persist.
 - Cloud sessions load repo `.claude/skills` but not your local user plugins.
 - Independent confirmation (Factory "Workstreams", Nov 2026): same coordinator/threads design; practitioners keep the

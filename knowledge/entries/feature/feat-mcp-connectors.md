@@ -26,6 +26,9 @@ last_verified: 2026-12-11
 - Manage: `/mcp` (enable/disable, `all`), `claude mcp list|get|remove|login|logout`, `/mcp reconnect all`.
 - claude.ai connectors (Gmail, Drive, Slack...; mcp-google-workspace-connectors) load with claude.ai login. Skills from MCP servers generally available (2.1.353);
   subscribing to events from MCP servers is an opt-in beta on Pro, Max and Ultra (2.1.349).
+- File transfer with connectors (GA 2026-12-18, 2.1.354): Claude can send local files to connectors and save files
+  they offer (to `connector-downloads` under `~/.claude/projects`); terminal, VS Code, desktop, not `-p`. On Team and
+  Enterprise an owner must turn on "File transfers".
 
 ## When to use / not
 - Use: Claude needs to reach an external system (DB, SaaS, internal API). Prefer an official connector when one exists.
@@ -43,7 +46,8 @@ last_verified: 2026-12-11
 - feat-plugins-marketplaces: ships MCP servers bundled with skills. feat-skills: knowledge, not connectivity.
 
 ## Sources
-- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.349, 2.1.353)
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (2.1.349, 2.1.353, 2.1.354)
+- https://claude.com/changelog (2026-12-18 file transfer GA)
 - https://www.youtube.com/watch?v=O7DN7V65F4k (Maddy Zhang 2026-12-06; tool-audit day [10:04]-[10:23])
 - https://code.claude.com/docs/en/mcp.md
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md

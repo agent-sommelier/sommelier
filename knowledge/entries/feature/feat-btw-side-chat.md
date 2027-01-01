@@ -14,7 +14,7 @@ related: [feat-subagents, feat-context-compaction, feat-claude-desktop-code-tab]
 superseded_by: none
 source_url: https://code.claude.com/docs/en/interactive-mode.md
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 `/btw why did we skip the cache in sync.ts?` opens an overlay that answers from what is already in the conversation

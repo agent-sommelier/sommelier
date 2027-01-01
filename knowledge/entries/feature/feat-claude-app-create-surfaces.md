@@ -2,24 +2,25 @@
 id: feat-claude-app-create-surfaces
 type: feature
 title: "claude.ai create surfaces: Docs, Slides, Design, Sheets, Whiteboards, Claude Data"
-summary: "claude.ai makes Docs, Slides, Designs (all plans, Oct 8 2026), Sheets/Whiteboards (beta), Claude Data (Nov 10); viewer/commenter/editor."
+summary: "claude.ai makes Docs, Slides, Designs (Oct 8 2026), Sheets/Whiteboards (all plans Dec 17), Claude Data (Nov 10); viewer/commenter/editor."
 keywords: [claude docs, claude slides, claude design, claude sheets, whiteboard, claude data, dashboard, sharing permissions, claude.ai slides, collaborative sheet, editor permissions, spreadsheet in claude, online whiteboard, share for comments]
 tags:
   activity: [writing, presentation, design, data-analysis]
   object: [claude-app, slides, spreadsheet, diagram]
   technique: [artifact]
 status: active
-stage: beta
+stage: ga
 alternatives: [skill-anthropic-pptx, skill-anthropic-xlsx, feat-claude-in-office-apps, skill-anthropic-docs, mcp-canva, skill-anthropic-theme-brand, skill-open-design]
 related: [strat-claude-app-context-layers, strat-claude-surface-by-delegation-level, strat-sns-card-news-pipeline, strat-data-analysis-compute-verify]
 superseded_by: none
 source_url: https://claude.com/changelog/docs-slides-design-out-of-beta
 signals: {official: yes}
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 - Docs, Slides, Design: paid beta from Sep 16 2026; out of beta on every plan incl. Free since Oct 8 2026.
-- Sheets and Whiteboards (beta) and Claude Data (GA, formerly Claude Dashboards): Nov 10 2026, paid plans.
+- Sheets and Whiteboards: beta on paid plans Nov 10 2026; generally available on all plans incl. Free since Dec 17 2026.
+  Claude Data (GA, formerly Claude Dashboards, Nov 10 2026) needs a data connector. On Enterprise, Docs/Slides/Design are on by default from Oct 15.
 - Collaboration: in Docs select text, comment and @mention Claude to have it edit; "Edit with Claude" on a
   highlighted passage edits only that spot. Share by link with Viewer / Commenter / Editor roles.
 - Claude Design moved into Claude (Dec 1 2026) as an artifact type on every plan; standalone claude.ai/design closes

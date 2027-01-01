@@ -307,7 +307,7 @@ plan-coding:
   group: "Plan & build software"
   what: "Think a feature or project through before writing code — questions, options, plan."
   core: [skill-superpowers-brainstorming, skill-pocock-grill-me, strat-interview-driven-spec, strat-spec-driven-development-files, strat-research-plan-implement-fic, feat-permission-modes, tool-spec-kit, skill-humanlayer-rpi, strat-task-start-playbook, skill-pocock-to-spec]
-  also: [plugin-superpowers, plugin-feature-dev, tool-bmad-method, skill-planning-with-files, skill-addyosmani-agent-skills, strat-small-to-large-staged-build, strat-cross-model-review-codex, strat-spec-prompt-priorities-done-condition, plugin-product-management, tool-gsd-core, feat-advisor-tool, skill-pocock-improve-codebase-architecture]
+  also: [plugin-superpowers, plugin-feature-dev, tool-bmad-method, skill-planning-with-files, skill-addyosmani-agent-skills, strat-small-to-large-staged-build, strat-cross-model-review-codex, strat-spec-prompt-priorities-done-condition, plugin-product-management, tool-gsd-core, skill-pocock-improve-codebase-architecture, skill-superpowers-executing-plans, feat-advisor-tool]
 
 project-setup:
   group: "Plan & build software"
@@ -319,7 +319,7 @@ build-app:
   group: "Plan & build software"
   what: "Build a new app, script, bot or feature from an idea, or adopt a complete development method for it."
   core: [plugin-superpowers, plugin-feature-dev, tool-bmad-method, skill-addyosmani-agent-skills, tool-spec-kit, tool-gsd-core, strat-interview-driven-spec, strat-spec-driven-development-files, strat-small-to-large-staged-build]
-  also: [skill-superpowers-brainstorming, plugin-everything-claude-code, strat-anthropic-claude-code-best-practices, strat-task-start-playbook, skill-humanlayer-rpi, strat-research-plan-implement-fic, tool-app-deploy-platforms, strat-compound-engineering-loop, strat-agent-layer-choice, skill-anthropic-claude-api, strat-verification-feedback-loop-browser, strat-claude-as-local-universal-interface, skill-cook, plugin-ralph-loop, skill-pocock-tdd, model-claude-opus-5-5, plugin-wshobson-agents, skill-ponytail, skill-superpowers-tdd, strat-tdd-failing-tests-first]
+  also: [skill-superpowers-brainstorming, plugin-everything-claude-code, strat-anthropic-claude-code-best-practices, strat-task-start-playbook, skill-humanlayer-rpi, strat-research-plan-implement-fic, tool-app-deploy-platforms, strat-compound-engineering-loop, strat-agent-layer-choice, skill-anthropic-claude-api, strat-verification-feedback-loop-browser, strat-claude-as-local-universal-interface, skill-cook, plugin-ralph-loop, skill-pocock-tdd, plugin-wshobson-agents, skill-ponytail, skill-superpowers-tdd, strat-tdd-failing-tests-first, skill-superpowers-executing-plans, model-claude-opus-5-5]
 
 understand-code:
   group: "Plan & build software"
@@ -343,13 +343,13 @@ migrate-upgrade:
   group: "Plan & build software"
   what: "Upgrade, migrate, rename or change something across many files or systems."
   core: [strat-rule-plus-throwaway-skill-migration, strat-scripted-batch-edits, strat-ralph-loop-external-checks, tool-ast-grep, feat-dynamic-workflows]
-  also: [mcp-serena, skill-testmu-agent-skills, src-claude-model-deprecations, mcp-context7, plugin-ralph-loop, model-claude-previous-gen, model-claude-retired, skill-anthropic-claude-api, feat-code-intelligence-lsp, strat-harness-subtraction-per-model]
+  also: [mcp-serena, skill-testmu-agent-skills, src-claude-model-deprecations, mcp-context7, plugin-ralph-loop, model-claude-previous-gen, model-claude-retired, skill-anthropic-claude-api, feat-code-intelligence-lsp, strat-harness-subtraction-per-model, model-claude-opus-5-6, model-claude-sonnet-5-6]
 
 long-job:
   group: "Plan & build software"
   what: "Keep a big job going over many hours or sessions without losing track."
-  core: [strat-anthropic-long-running-harness, skill-planning-with-files, strat-handoff-doc-fresh-session, feat-loop-goal, strat-ralph-loop-external-checks, plugin-ralph-loop, feat-context-compaction]
-  also: [feat-cloud-sessions-projects, tool-gsd-core, feat-dynamic-workflows, skill-cook, strat-research-plan-implement-fic, plugin-claude-mem, strat-spec-prompt-priorities-done-condition, strat-permission-allowlist-sandbox-yolo, model-claude-fable-5-2, feat-remote-control, feat-agent-view-and-teams, model-claude-opus-5-5, strat-orchestrator-workstream-delegation, plugin-ruflo, strat-small-to-large-staged-build, strat-spec-driven-development-files]
+  core: [strat-anthropic-long-running-harness, skill-planning-with-files, strat-handoff-doc-fresh-session, feat-loop-goal, strat-ralph-loop-external-checks, plugin-ralph-loop, feat-context-compaction, skill-superpowers-executing-plans]
+  also: [feat-cloud-sessions-projects, tool-gsd-core, feat-dynamic-workflows, skill-cook, strat-research-plan-implement-fic, plugin-claude-mem, strat-spec-prompt-priorities-done-condition, strat-permission-allowlist-sandbox-yolo, model-claude-fable-5-2, feat-remote-control, feat-agent-view-and-teams, model-claude-opus-5-6, strat-orchestrator-workstream-delegation, plugin-ruflo, strat-small-to-large-staged-build, strat-spec-driven-development-files, model-claude-opus-5-5]
 
 parallel-agents:
   group: "Plan & build software"
@@ -361,7 +361,7 @@ delegate-subagents:
   group: "Plan & build software"
   what: "Split one task over subagents or an agent team."
   core: [feat-subagents, feat-agent-view-and-teams, feat-dynamic-workflows, strat-agent-teams-adversarial-review, strat-layout-contract-file-ownership, strat-anthropic-agent-and-tool-design, strat-orchestrator-workstream-delegation, strat-one-agent-many-skills, skill-harness, plugin-ruflo]
-  also: [strat-blind-critic-subagent, strat-task-start-playbook, plugin-wshobson-agents, model-claude-haiku-5-5, feat-worktrees, strat-multi-vendor-orchestration, strat-adversarial-multi-account-security-test, plugin-claude-hud, plugin-superpowers, skill-superpowers-code-review, tool-t3-code]
+  also: [strat-blind-critic-subagent, strat-task-start-playbook, plugin-wshobson-agents, model-claude-haiku-5-5, feat-worktrees, strat-multi-vendor-orchestration, strat-adversarial-multi-account-security-test, plugin-claude-hud, plugin-superpowers, skill-superpowers-code-review, tool-t3-code, model-claude-sonnet-5-6, skill-superpowers-executing-plans]
 
 other-ai-tools:
   group: "Plan & build software"
@@ -379,13 +379,13 @@ debug:
   group: "Check & fix software"
   what: "Find and fix a bug, crash, error message or flaky behaviour."
   core: [skill-superpowers-systematic-debugging, skill-pocock-diagnosing-bugs, plugin-engineering, feat-code-intelligence-lsp]
-  also: [mcp-chrome-devtools, strat-agent-teams-adversarial-review, skill-testmu-agent-skills, strat-verification-feedback-loop-browser, strat-tdd-failing-tests-first, strat-rewind-instead-of-correcting, strat-windows-korean-utf8, skill-anthropic-webapp-testing, tool-llm-observability, mcp-github, feat-ship-steward, mcp-supabase]
+  also: [mcp-chrome-devtools, strat-agent-teams-adversarial-review, skill-testmu-agent-skills, strat-verification-feedback-loop-browser, strat-tdd-failing-tests-first, strat-rewind-instead-of-correcting, strat-windows-korean-utf8, skill-anthropic-webapp-testing, tool-llm-observability, mcp-github, feat-ship-steward, mcp-supabase, feat-claude-tag-slack]
 
 write-tests:
   group: "Check & fix software"
   what: "Write tests or decide what to test."
   core: [skill-superpowers-tdd, skill-pocock-tdd, strat-tdd-failing-tests-first, skill-testmu-agent-skills, skill-anthropic-webapp-testing, plugin-engineering]
-  also: [skill-storybook-skills, skill-playwright-skill, mcp-playwright, plugin-pr-review-toolkit, skill-addyosmani-agent-skills, strat-stop-hook-quality-gate, tool-playwright-cli, strat-llm-app-evals, plugin-superpowers, skill-superpowers-verification-before-completion, strat-adversarial-multi-account-security-test]
+  also: [skill-storybook-skills, skill-playwright-skill, mcp-playwright, plugin-pr-review-toolkit, skill-addyosmani-agent-skills, strat-stop-hook-quality-gate, tool-playwright-cli, strat-llm-app-evals, plugin-superpowers, skill-superpowers-verification-before-completion, strat-adversarial-multi-account-security-test, skill-superpowers-executing-plans]
 
 test-in-browser:
   group: "Check & fix software"
@@ -397,7 +397,7 @@ prove-done:
   group: "Check & fix software"
   what: "Make Claude check its own work before it says it is done."
   core: [skill-superpowers-verification-before-completion, strat-stop-hook-quality-gate, strat-verification-feedback-loop-browser, strat-blind-critic-subagent, strat-spec-prompt-priorities-done-condition, strat-anthropic-claude-code-best-practices, feat-loop-goal]
-  also: [strat-writer-reviewer-simplify-pass, strat-tdd-failing-tests-first, strat-ralph-loop-external-checks, feat-hooks, strat-instrument-unperceivable-quality, plugin-gstack, plugin-ralph-loop, skill-anthropic-webapp-testing, strat-cross-model-review-codex, strat-data-analysis-compute-verify, skill-cook, strat-human-readable-agent-prs, mcp-godot-ai, skill-superpowers-code-review, skill-superpowers-tdd, skill-pocock-code-review, skill-pocock-tdd, strat-anthropic-long-running-harness, strat-karpathy-coding-guidelines]
+  also: [strat-writer-reviewer-simplify-pass, strat-tdd-failing-tests-first, strat-ralph-loop-external-checks, feat-hooks, strat-instrument-unperceivable-quality, plugin-gstack, plugin-ralph-loop, skill-anthropic-webapp-testing, strat-cross-model-review-codex, strat-data-analysis-compute-verify, skill-cook, strat-human-readable-agent-prs, mcp-godot-ai, skill-superpowers-code-review, skill-superpowers-tdd, skill-pocock-code-review, skill-pocock-tdd, strat-anthropic-long-running-harness, strat-karpathy-coding-guidelines, skill-superpowers-executing-plans]
 
 code-rules:
   group: "Check & fix software"
@@ -421,24 +421,24 @@ schedule-task:
   group: "Automate & deploy"
   what: "Have Claude do something regularly or at a set time."
   core: [feat-scheduled-tasks-cloud, feat-cowork-scheduled-tasks, feat-scheduled-tasks-desktop, strat-headless-cron-pipelines, feat-loop-goal]
-  also: [feat-github-actions, feat-headless-agent-sdk, skill-anthropic-morning, mcp-n8n, strat-sns-self-improving-content-loop, tool-postiz, strat-claude-surface-by-delegation-level, feat-claude-managed-agents]
+  also: [feat-github-actions, feat-headless-agent-sdk, skill-anthropic-morning, mcp-n8n, strat-sns-self-improving-content-loop, tool-postiz, strat-claude-surface-by-delegation-level, feat-claude-managed-agents, feat-claude-tag-slack]
 
 run-in-scripts:
   group: "Automate & deploy"
   what: "Run Claude without a chat — scripts, CI, GitHub Actions, bots."
   core: [feat-headless-agent-sdk, feat-github-actions, strat-headless-cron-pipelines, feat-scheduled-tasks-cloud]
-  also: [strat-agent-layer-choice, strat-ralph-loop-external-checks, feat-loop-goal, feat-claude-managed-agents, feat-scheduled-tasks-desktop, strat-agent-pr-wip-limit]
+  also: [strat-agent-layer-choice, strat-ralph-loop-external-checks, feat-loop-goal, feat-claude-managed-agents, feat-scheduled-tasks-desktop, strat-agent-pr-wip-limit, feat-claude-tag-slack]
 
 ship-pr:
   group: "Automate & deploy"
   what: "Commit, open a pull request, explain it well and get it merged."
   core: [feat-ship-steward, strat-human-readable-agent-prs, mcp-github, feat-code-review, skill-humanlayer-show-me, plugin-gstack, plugin-pr-review-toolkit, strat-agent-pr-wip-limit, strat-slash-command-precomputed-context]
-  also: [strat-writer-reviewer-simplify-pass, feat-github-actions, skill-addyosmani-agent-skills]
+  also: [strat-writer-reviewer-simplify-pass, feat-github-actions, skill-addyosmani-agent-skills, feat-claude-tag-slack]
 
 connect-apps:
   group: "Automate & deploy"
   what: "Connect Claude to Slack, Notion, Jira, a CRM, shop, calendar or other service, or automate steps between apps."
-  core: [feat-mcp-connectors, mcp-zapier, mcp-slack, mcp-n8n, mcp-notion, mcp-google-workspace-connectors]
+  core: [feat-mcp-connectors, mcp-zapier, mcp-slack, mcp-n8n, mcp-notion, mcp-google-workspace-connectors, feat-claude-tag-slack]
   also: [mcp-github, plugin-knowledge-work-plugins, strat-cli-skills-vs-mcp-choice, mcp-meeting-notes-connectors, src-mcp-registry, tool-google-workspace-cli, plugin-claude-plugins-official, mcp-canva, feat-claude-in-office-apps, feat-scheduled-tasks-cloud, feat-remote-control, feat-code-mode, mcp-instagram-graph, skill-anthropic-mcp-builder, tool-postiz, mcp-deepl]
 
 deploy-app:
@@ -487,13 +487,13 @@ spend-less:
   group: "Work better with Claude"
   what: "Use fewer tokens, hit limits less, pay less."
   core: [strat-cost-reduction-checklist, feat-usage-costs-limits, skill-anthropic-explain-usage, strat-prompt-cache-friendly-sessions, tool-ccusage, feat-effort-levels, strat-compress-command-output-rtk, skill-caveman, model-claude-haiku-5-5]
-  also: [feat-context-compaction, strat-harness-subtraction-per-model, strat-model-split-build-vs-polish, feat-advisor-tool, strat-scripted-batch-edits, feat-code-mode, skill-ponytail, strat-cli-skills-vs-mcp-choice, strat-deprecated-prune-mcp-for-tokens, feat-btw-side-chat, strat-lean-installed-skill-set, tool-ccstatusline, model-claude-sonnet-5-5, strat-kb-grep-first-catalog-index, tool-graphify, mcp-serena, skill-agent-browser, strat-handoff-doc-fresh-session, strat-slash-command-precomputed-context]
+  also: [feat-context-compaction, strat-harness-subtraction-per-model, strat-model-split-build-vs-polish, strat-scripted-batch-edits, feat-code-mode, skill-ponytail, strat-cli-skills-vs-mcp-choice, strat-deprecated-prune-mcp-for-tokens, feat-btw-side-chat, strat-lean-installed-skill-set, tool-ccstatusline, model-claude-sonnet-5-6, strat-kb-grep-first-catalog-index, tool-graphify, mcp-serena, skill-agent-browser, strat-handoff-doc-fresh-session, strat-slash-command-precomputed-context, model-claude-opus-5-6, model-claude-sonnet-5-5, feat-advisor-tool]
 
 pick-model:
   group: "Work better with Claude"
   what: "Choose a model, effort level or speed."
-  core: [feat-effort-levels, model-claude-opus-5-5, model-claude-sonnet-5-5, model-claude-fable-5-2, model-claude-haiku-5-5, feat-fast-mode, strat-task-start-playbook, feat-advisor-tool, strat-model-split-build-vs-polish, model-claude-previous-gen, src-claude-model-deprecations, strat-deprecated-thinking-keyword-ladder, strat-strong-model-for-delegated-agents]
-  also: [strat-fair-model-comparison, model-claude-retired, strat-multi-vendor-orchestration, strat-cost-reduction-checklist, strat-prompt-cache-friendly-sessions]
+  core: [feat-effort-levels, model-claude-opus-5-6, model-claude-sonnet-5-6, model-claude-fable-5-2, model-claude-haiku-5-5, feat-fast-mode, strat-task-start-playbook, strat-model-split-build-vs-polish, model-claude-previous-gen, src-claude-model-deprecations, strat-deprecated-thinking-keyword-ladder, strat-strong-model-for-delegated-agents]
+  also: [strat-fair-model-comparison, model-claude-retired, strat-multi-vendor-orchestration, strat-cost-reduction-checklist, strat-prompt-cache-friendly-sessions, model-claude-opus-5-5, model-claude-sonnet-5-5, feat-advisor-tool]
 
 undo:
   group: "Work better with Claude"
@@ -505,7 +505,7 @@ permissions-safety:
   group: "Work better with Claude"
   what: "Be asked for permission less, and stop Claude from deleting, sending or leaking things."
   core: [feat-permission-modes, strat-permission-allowlist-sandbox-yolo, feat-sandbox-bash, strat-human-gate-irreversible-actions, strat-agent-trust-layers, strat-secrets-handling, strat-deprecated-skip-permissions-on-host, strat-hooks-format-guard-notify]
-  also: [feat-hooks, feat-settings-what-claude-can-change, strat-vet-third-party-skills, plugin-gstack, strat-email-triage-draft-replies, feat-checkpointing-rewind]
+  also: [feat-hooks, feat-settings-what-claude-can-change, strat-vet-third-party-skills, plugin-gstack, strat-email-triage-draft-replies, feat-checkpointing-rewind, feat-claude-tag-slack]
 
 hooks:
   group: "Work better with Claude"
@@ -523,19 +523,19 @@ which-claude:
   group: "Work better with Claude"
   what: "Find out which Claude app, plan or feature does what, and whether it exists."
   core: [strat-claude-surface-by-delegation-level, feat-claude-app-cowork-unified, feat-claude-app-create-surfaces, feat-claude-app-unconfirmed-claims, feat-claude-app-previews, src-claude-code-docs-index, feat-claude-desktop-code-tab, feat-usage-costs-limits]
-  also: [feat-cloud-sessions-projects, feat-claude-in-office-apps, feat-cowork-scheduled-tasks, feat-claude-app-memory-projects, src-claude-code-changelog, feat-claude-app-research, feat-browser-chrome, feat-fast-mode, feat-cowork-record-a-skill]
+  also: [feat-cloud-sessions-projects, feat-claude-in-office-apps, feat-cowork-scheduled-tasks, feat-claude-app-memory-projects, src-claude-code-changelog, feat-claude-app-research, feat-browser-chrome, feat-fast-mode, feat-cowork-record-a-skill, model-claude-opus-5-6, feat-claude-tag-slack]
 
 work-anywhere:
   group: "Work better with Claude"
   what: "Continue from phone, cloud or another computer; talk instead of type."
   core: [feat-remote-control, feat-cloud-sessions-projects, strat-local-cloud-handoff-teleport, feat-voice-dictation, feat-cowork-scheduled-tasks]
-  also: [tool-orca, feat-scheduled-tasks-cloud, feat-agent-view-and-teams, src-ykdojo-claude-code-tips, strat-handoff-doc-fresh-session, feat-claude-desktop-code-tab]
+  also: [tool-orca, feat-scheduled-tasks-cloud, feat-agent-view-and-teams, src-ykdojo-claude-code-tips, strat-handoff-doc-fresh-session, feat-claude-desktop-code-tab, feat-claude-tag-slack]
 
 call-claude-api:
   group: "Build with AI"
   what: "Use the Claude API in code — tools, caching, structured output, batches."
   core: [feat-claude-api-platform-tools, skill-anthropic-claude-api, strat-agent-layer-choice, src-claude-model-deprecations]
-  also: [model-claude-retired, feat-headless-agent-sdk, feat-claude-managed-agents, strat-anthropic-prompting-current-models, model-claude-haiku-5-5, model-claude-sonnet-5-5, feat-web-search-fetch, model-claude-opus-5-5, strat-anthropic-agent-and-tool-design, strat-llm-app-evals, model-claude-previous-gen, feat-managed-agents-dreams, strat-product-rag-retrieval, strat-prompt-cache-friendly-sessions]
+  also: [model-claude-retired, feat-headless-agent-sdk, feat-claude-managed-agents, strat-anthropic-prompting-current-models, model-claude-haiku-5-5, model-claude-sonnet-5-6, feat-web-search-fetch, model-claude-opus-5-6, strat-anthropic-agent-and-tool-design, strat-llm-app-evals, model-claude-previous-gen, feat-managed-agents-dreams, strat-product-rag-retrieval, strat-prompt-cache-friendly-sessions, model-claude-opus-5-5, model-claude-sonnet-5-5]
 
 design-agent:
   group: "Build with AI"
@@ -607,7 +607,7 @@ find-extension:
   group: "Extend Claude & keep up"
   what: "Find, judge or install a skill, plugin, MCP server or connector."
   core: [skill-find-skills, plugin-claude-plugins-official, feat-plugins-marketplaces, src-skills-sh, strat-vet-third-party-skills, src-claude-plugin-directory, src-mcp-registry, strat-ab-test-skill-before-adoption, src-awesome-claude-code, src-voltagent-awesome-agent-skills, src-shareuhack-skills-ranking, strat-lean-installed-skill-set, src-mcpmarket, src-mcpmarket-skills-leaderboard, strat-cli-skills-vs-mcp-choice, feat-mcp-connectors]
-  also: [plugin-knowledge-work-plugins, plugin-wshobson-agents, plugin-claude-md-management, feat-plugin-eval, skill-notebooklm, strat-vet-ai-showcase-claims, feat-skills, src-youtube-boss-only-talks, tool-cc-switch, plugin-everything-claude-code]
+  also: [plugin-knowledge-work-plugins, plugin-wshobson-agents, plugin-claude-md-management, feat-plugin-eval, skill-notebooklm, strat-vet-ai-showcase-claims, feat-skills, src-youtube-boss-only-talks, tool-cc-switch, plugin-everything-claude-code, skill-superpowers-executing-plans]
 
 write-skill:
   group: "Extend Claude & keep up"
@@ -619,4 +619,4 @@ claude-news:
   group: "Extend Claude & keep up"
   what: "Keep up with news, changes and tips about Claude and AI tools."
   core: [src-anthropic-news-engineering, src-claude-code-changelog, src-claude-youtube-official, src-reddit-claude-communities, src-claude-code-docs-index, src-hacker-news-claude-code, src-ykdojo-claude-code-tips, src-youtube-boss-only-talks, strat-vet-ai-showcase-claims]
-  also: [src-awesome-claude-code, src-claude-model-deprecations, src-claude-plugin-directory, feat-claude-app-unconfirmed-claims, feat-claude-app-previews, src-mcpmarket, skill-last30days]
+  also: [src-awesome-claude-code, src-claude-model-deprecations, src-claude-plugin-directory, feat-claude-app-unconfirmed-claims, feat-claude-app-previews, src-mcpmarket, skill-last30days, model-claude-opus-5-6, model-claude-sonnet-5-6]

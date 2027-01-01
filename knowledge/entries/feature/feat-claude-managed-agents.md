@@ -15,13 +15,15 @@ superseded_by: none
 source_url: https://platform.claude.com/docs/en/managed-agents/overview
 signals: {official: yes}
 stage: beta
-last_verified: 2026-12-11
+last_verified: 2027-01-02
 ---
 ## What
 API product (beta header `managed-agents-2026-04-01`, on by default for API accounts; also Bedrock, Claude Platform on
 AWS, Google Cloud). Four concepts: **Agent** (model, system prompt, tools, MCP servers, skills), **Environment**
 (Anthropic cloud sandbox or self-hosted sandbox, e.g. NVIDIA OpenShell), **Session** (stateful run, resumable),
 **Events** (SSE stream; steer or interrupt mid-run). Endpoints `/v1/agents`, `/v1/sessions`, `/v1/environments`.
+Self-hosted Claude Managed Agents (since 2026-11-12, via your account team): you host the service and the sandboxes
+and choose the inference provider (https://platform.claude.com/docs/en/managed-agents/self-hosted).
 - Built-in toolset `agent_toolset_20260401` (bash, read, write, edit, glob, grep, web_fetch, web_search) + custom tools
   + MCP connector. Per-tool `permission_policy`: always allow, always ask (session pauses until your code answers),
   or `auto` (server classifier checks each call).
